@@ -21,41 +21,41 @@ services:
       - hcml-network
 
   # .NET HCML Web
-  hcml-web:
-    build:
-      context: ./HCML.Web
-      dockerfile: Dockerfile
-    container_name: hcml_web
-    ports:
-      - "5000:80"
-      - "5001:443"
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=https://+:443;http://+:80
-      - ASPNETCORE_Kestrel__Certificates__Default__Password=your_password_here
-      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
-      - ConnectionStrings__DefaultConnection=Server=mssql;Database=HCML;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True
-      - NODE_ENV=development
-    volumes:
-      - ./HCML.Web:/app
-      - ~/.aspnet/https:/https:ro
-      - /app/node_modules
-      - /app/obj
-      - /app/bin
-      - /app/wwwroot/lib
-      - /app/wwwroot/dist
-    depends_on:
-      mssql:
-        condition: service_healthy
-    networks:
-      - hcml-network
-    restart: unless-stopped
-    healthcheck:
-      test: curl --fail http://localhost:80/health || exit 1
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 20s
+  # hcml-web:
+  #   build:
+  #     context: ./HCML.Web
+  #     dockerfile: Dockerfile
+  #   container_name: hcml_web
+  #   ports:
+  #     - "5000:80"
+  #     - "5001:443"
+  #   environment:
+  #     - ASPNETCORE_ENVIRONMENT=Development
+  #     - ASPNETCORE_URLS=https://+:443;http://+:80
+  #     - ASPNETCORE_Kestrel__Certificates__Default__Password=your_password_here
+  #     - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/aspnetapp.pfx
+  #     - ConnectionStrings__DefaultConnection=Server=mssql;Database=HCML;User Id=sa;Password=YourStrong@Password123;TrustServerCertificate=True
+  #     - NODE_ENV=development
+  #   volumes:
+  #     - ./HCML.Web:/app
+  #     - ~/.aspnet/https:/https:ro
+  #     - /app/node_modules
+  #     - /app/obj
+  #     - /app/bin
+  #     - /app/wwwroot/lib
+  #     - /app/wwwroot/dist
+  #   depends_on:
+  #     mssql:
+  #       condition: service_healthy
+  #   networks:
+  #     - hcml-network
+  #   restart: unless-stopped
+  #   healthcheck:
+  #     test: curl --fail http://localhost:80/health || exit 1
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #     start_period: 20s
 
   # MS SQL SERVER
   mssql:
