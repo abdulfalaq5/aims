@@ -1,0 +1,41 @@
+﻿@model MarineGrowthViewModel
+
+@{
+    ViewBag.Title = "title";
+    Layout = null;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MarineGrowthID" />
+            <input type="hidden" asp-for="PipelineSectionID" />
+
+            <div class="form-group">
+                <label asp-for="WaterDepth" class="control-label"></label>
+                <input asp-for="WaterDepth" class="form-control" />
+                <span asp-validation-for="WaterDepth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ActualThickness" class="control-label"></label>
+                <input asp-for="ActualThickness" class="form-control" />
+                <span asp-validation-for="ActualThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AllowableThickness" class="control-label"></label>
+                <input asp-for="AllowableThickness" class="form-control" />
+                <span asp-validation-for="AllowableThickness" class="text-danger"></span>
+            </div>
+
+            @*<div class="form-group">
+                <label asp-for="DentDiameter" class="control-label"></label>
+                <input asp-for="DentDiameter" class="form-control" />
+                <span asp-validation-for="DentDiameter" class="text-danger"></span>
+            </div>*@
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>

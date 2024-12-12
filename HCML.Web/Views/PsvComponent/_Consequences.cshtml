@@ -1,0 +1,134 @@
+@model PSVComponentViewModel
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.COFOD" class="control-label"></label>
+                <input asp-for="Calculation.COFOD" class="form-control" disabled />
+                <span asp-validation-for="Calculation.COFOD" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.COFODRating" class="control-label"></label>
+                <input asp-for="Calculation.COFODRating" class="form-control" disabled />
+                <span asp-validation-for="Calculation.COFODRating" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.Fr" class="control-label"></label>
+                <input asp-for="Calculation.Fr" class="form-control" disabled />
+                <span asp-validation-for="Calculation.Fr" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.EstimatedLeakDuration" class="control-label"></label>
+                <input asp-for="Calculation.EstimatedLeakDuration" class="form-control" disabled />
+                <span asp-validation-for="Calculation.EstimatedLeakDuration" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.CostInventory" class="control-label"></label>
+                <input asp-for="Calculation.CostInventory" class="form-control" disabled />
+                <span asp-validation-for="Calculation.CostInventory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.CostShutdown" class="control-label"></label>
+                <input asp-for="Calculation.CostShutdown" class="form-control" disabled />
+                <span asp-validation-for="Calculation.CostShutdown" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.CostProduction" class="control-label"></label>
+                <input asp-for="Calculation.CostProduction" class="form-control" disabled />
+                <span asp-validation-for="Calculation.CostProduction" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.COL" class="control-label"></label>
+                <input asp-for="Calculation.COL" class="form-control" disabled />
+                <span asp-validation-for="Calculation.COL" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.COLRating" class="control-label"></label>
+                <input asp-for="Calculation.COLRating" class="form-control" disabled />
+                <span asp-validation-for="Calculation.COLRating" class="text-danger"></span>
+            </div>
+            
+        </div>
+    </div>
+
+
+    
+
+</div>
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.RiskODatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.RiskODatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.RiskODatRBIDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.FODRiskatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.FODRiskatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.FODRiskatRBIDate" class="text-danger"></span>
+            </div>
+
+            
+            <div class="form-group">
+                <label asp-for="Calculation.RiskOfLeakatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.RiskOfLeakatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.RiskOfLeakatRBIDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.LeakRiskCategoryatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.LeakRiskCategoryatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.LeakRiskCategoryatRBIDate" class="text-danger"></span>
+            </div>
+
+             <div class="form-group">
+                <label asp-for="Calculation.TargetRiskFOD" class="control-label"></label>
+                <input asp-for="Calculation.TargetRiskFOD" class="form-control" disabled />
+                <span asp-validation-for="Calculation.TargetRiskFOD" class="text-danger"></span>
+            </div>
+             <div class="form-group">
+                <label asp-for="Calculation.TargetRiskOfLeak" class="control-label"></label>
+                <input asp-for="Calculation.TargetRiskOfLeak" class="form-control" disabled />
+                <span asp-validation-for="Calculation.TargetRiskOfLeak" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.RiskFODCategoryatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.RiskFODCategoryatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.RiskFODCategoryatPlanDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.RiskLeakCategoryatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.RiskLeakCategoryatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.RiskLeakCategoryatPlanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.TargetDatePOFOD" class="control-label"></label>
+                @*<input type="text" value="@Model.Calculation.TargetDatePOFOD.ToString("MM/dd/yyyy")" class="form-control" disabled />*@
+                @Html.TextBoxFor(x => x.Calculation.TargetDatePOFOD, "{0:MM/dd/yyyy}", new { @class = "form-control", @disabled = "disabled" })
+
+                <span asp-validation-for="Calculation.TargetDatePOFOD" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.TargetDatePOL" class="control-label"></label>
+                @*<input type="text" value="@Model.Calculation.TargetDatePOL.ToString("MM/dd/yyyy")" class="form-control" disabled />*@
+                @Html.TextBoxFor(x => x.Calculation.TargetDatePOL, "{0:MM/dd/yyyy}", new { @class = "form-control", @disabled = "disabled" })
+
+                <span asp-validation-for="Calculation.TargetDatePOL" class="text-danger"></span>
+            </div>
+             <div class="form-group">
+                <label asp-for="Calculation.MitigationRecommendation" class="control-label"></label>
+                <textarea asp-for="Calculation.MitigationRecommendation" class="form-control" disabled ></textarea>
+                <span asp-validation-for="Calculation.MitigationRecommendation" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,77 @@
+﻿@model IEnumerable<AreaDto>
+
+@{
+    ViewBag.Title = "Index";
+    ViewData["Title"] = "Field Management";
+
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-wrench"></i>Master Data</a></li>
+        <li class="active">Field Management</li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+
+        </div>
+        <div class="box-body">
+
+            <p>
+                @Html.ActionLink("Create New", "Create","Area",null,new{@class="btn btn-primary" })
+            </p>
+            <table class="table table-bordered" id="tbarea">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Name)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(item.Name, "Details", new { areaid = item.AreaId })
+
+                            @*@Html.DisplayFor(modelItem => item.Name)*@
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "Edit", new { areaid = item.AreaId }) |
+                            @*@Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |*@
+                            @Html.ActionLink("Delete", "Delete", new { areaid = item.AreaId }, new { @id = "btndelete" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+
+    </div>
+</section>
+@section scripts{
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            $('#tbarea tbody').on('click', 'td a#btndelete',function (e) {
+                var res = confirm('Are you sure to delete?');
+                if (res === false) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+}

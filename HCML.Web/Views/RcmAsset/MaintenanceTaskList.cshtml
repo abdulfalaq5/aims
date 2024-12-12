@@ -1,0 +1,32 @@
+@model IEnumerable<RCMMaintenanceTaskListViewModel>
+
+@{
+    Layout = null;
+}
+<table class="table table-bordered">
+    <caption>
+        Maintenance Task
+    </caption>
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(x => x.PMTask)
+
+        </th>
+        <th>
+            @Html.DisplayNameFor(x => x.IntervalReliabilityBased)
+
+        </th>
+       
+    </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.PMTask</td>
+            <td>@item.IntervalReliabilityBased</td>
+        </tr>
+}    
+    </tbody>
+</table>

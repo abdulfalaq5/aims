@@ -1,0 +1,30 @@
+﻿body {
+}
+.login-box {
+    background-color: #eeeeee;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.4);
+}
+
+.login-logo, .register-logo {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 0px;
+    font-weight: 200;
+    padding-top: 40px;
+}
+
+    .login-logo a, .login-box-msg small {
+        color: rgb(0, 84, 150);
+        padding: 0px;
+        margin: 0;
+    }
+
+.login-box-body {
+    background-color: #eeeeee;
+    color: rgb(0, 84, 150);
+}
+
+.login-page {
+    background-color: #ffffff;
+    margin-top:15px;
+}

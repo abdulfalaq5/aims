@@ -1,0 +1,147 @@
+﻿@model PipelineSectionViewModel
+<!--
+
+    OFFSHORE CONDITION
+
+-->
+
+<div class="box box-default">
+    <div class="box-header">
+        Pipeline Condition
+    </div>
+    <div class="box-body">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="ActivityLevel" class="control-label"></label>
+                <select asp-for="ActivityLevel" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofActivityLevel" disabled></select>
+                <span asp-validation-for="ActivityLevel" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DamageHistories" class="control-label"></label>
+                @*<select asp-for="DamageHistories" class="form-control"
+                asp-items="PipelineHtmlHelper.PipelinePofDamageHistories"></select>
+        <span asp-validation-for="DamageHistories" class="text-danger"></span>*@
+                <table class="table table-bordered" id="damageHistories">
+                    <thead>
+                        <tr>
+                            <th>KP</th>
+                            <th>Dent (in)</th>
+                            <th>Dent/Diameter (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+
+                </table>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Debris" class="control-label"></label>
+                <select asp-for="Debris" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofDebris" disabled></select>
+                <span asp-validation-for="Debris" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PipelineCrossing" class="control-label"></label>
+                <select asp-for="PipelineCrossing" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofCrossingOffShore" disabled></select>
+                <span asp-validation-for="PipelineCrossing" class="text-danger"></span>
+            </div>
+
+           </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="Seismic" class="control-label"></label>
+                <input value="@Html.DisplayFor(d=> d.Seismic)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                 <label asp-for="FreeSpans" class="control-label"></label>
+                @* <select asp-for="FreeSpans" class="form-control" *@
+                @*         asp-items="ViewBag.FreeSpans"></select> *@
+                @* <span asp-validation-for="FreeSpans" class="text-danger"></span> *@
+                <table class="table table-bordered" id="freeSpans">
+                    <thead>
+                    <tr>
+                        <th>KP</th>
+                        <th>Span Length (m)</th>
+                        <th>Allowable Span (m)</th>
+                        <th>Span Length / Allowable Span (SF)</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                    <tfoot>
+                    <tr>
+                        <td colspan="2"></td>
+                        <td>@Html.DisplayNameFor(d => d.MaxSF)</td>
+                        <td>@Html.DisplayFor(d => d.MaxSF)</td>
+                        <td></td>
+
+                    </tr>
+                    </tfoot>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="form-group">
+                <label asp-for="MarineGrowths" class="control-label"></label>
+
+                <table class="table table-bordered" id="marineGrowths">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">Water Depth - Measurement (m)</th>
+                            <th colspan="2">Thickness (mm)</th>
+                            <th rowspan="2">Ratio of measured / allowable</th>
+                        </tr>
+                        <tr>
+                            <th>Actual</th>
+                            <th>Allowable</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+
+                </table>
+            </div>
+
+               @* <div class="form-group"> *@
+                        @*     <label asp-for="Stabilities" class="control-label"></label> *@
+                        @*     <select asp-for="Stabilities" class="form-control" > *@
+                        @* *@
+                        @*     </select> *@
+                        @*     <span asp-validation-for="Stabilities" class="text-danger"></span> *@
+                        @* </div> *@
+               <div class="form-group">
+                   <label asp-for="Stability" class="control-label"></label>
+                   <input value="@Html.DisplayFor(d=> d.Stability)" class="form-control" disabled />
+                   @* <span asp-validation-for="Stability" class="text-danger"></span> *@
+               </div>
+
+
+               <div class="form-group">
+                   <label asp-for="LeakHistory" class="control-label"></label>
+                   <select asp-for="LeakHistory" class="form-control"
+                           asp-items="PipelineHtmlHelper.PipelinePofLeakHistory" disabled></select>
+                   <span asp-validation-for="LeakHistory" class="text-danger"></span>
+               </div>
+
+
+               <div class="form-group">
+                   <label asp-for="PipelineConditionRemarks" class="control-label"></label>
+                   <input asp-for="PipelineConditionRemarks" class="form-control" disabled/>
+                   <span asp-validation-for="PipelineConditionRemarks" class="text-danger"></span>
+               </div>
+
+        </div>
+        <div class="col-md-4">
+
+
+        </div>
+
+    </div>
+</div>
+
+<div class="input-group-btn">
+    <a asp-action="EditOffsCondition"  class="btn btn-primary" asp-route-id="@Model.PipelineSectionID">Edit</a> |
+</div>

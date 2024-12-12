@@ -1,0 +1,94 @@
+﻿@model IEnumerable<PSVComponentViewModel>
+
+
+@{
+    ViewData["Title"] = "PSV";
+}
+
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Integrity</a></li>
+        <li class="active">Mechanical</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PSVNo)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ProtectedEquipmentAssetID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PSVType)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PSVOverpressureCase)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DischargeLocation)
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+
+                            <tr>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@item.PSVComponentID"
+                                       asp-controller="PsvComponent" target="_blank">
+                                        @item.PSVNo
+                                    </a>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ProtectedEquipmentAssetID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PSVType)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PSVOverpressureCase)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DischargeLocation)
+                                </td>
+                            </tr>
+
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5">
+                                <a asp-controller="PsvComponent" asp-action="Create" class="btn btn-success">New</a>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+        $(function () {
+            $(".table").DataTable();
+        })
+    </script>
+}

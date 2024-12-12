@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewData["Title"] = "Platform Summary";
+}
+
+<section class="content-header">
+    <h1>
+        <small>@ViewData["Title"]</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-action="AssetOverView" asp-controller="Platform"><i class="fa fa-dashboard"></i> Asset Overview</a></li>
+        <li class="active">
+            @*<a asp-action="Summary" asp-controller="Platform"><i class="fa fa-table"></i> Here</a>*@
+            Platform Summary
+        </li>
+
+    </ol>
+</section>
+<section class="content container-fluid">
+
+    <div class="panel ">
+        @*<div class="panel-heading">
+            </div>*@
+        <div class="panel-body ">
+            <h4 class="box-title">RBI Assessment Result Summary and Long-Term inspection Plan</h4>
+
+            <div class="form-group form-inline">
+
+                <form asp-action="AssetOverview" method="post">
+                    <label>RBI Runs :</label>
+                    <select id="runid" name="runid" class="form-control"></select>
+                </form>
+            </div>
+            <div class="form-group col-md-4">
+                <form asp-action="DownloadRiskSummary" method="post">
+                    <input type="hidden" id="runidvalue" name="runidvalue" />
+                    <button class="btn btn-primary">Download</button>
+                </form>
+            </div>
+
+        </div>
+        <div class="panel-body">
+            <div id="tbOverview" class="table-responsive"></div>
+
+        </div>
+    </div>
+</section>
+
+@section scripts{
+    <script src="~/lib/jquery/jquery.js"></script>
+    <script src="~/lib/datatables.net/js/jquery.dataTables.js"></script>
+    <script src="~/lib/datatables.net-bs/js/dataTables.bootstrap.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(function () {
+                $.ajax({
+                    url: '/assesment/list',
+                    data: {
+                        platformId: 0
+                    },
+                    method: 'GET',
+                    success: function (d) {
+                        $('#runid').append('<option value="0"></option>');
+                        var opt = "<option value='latest'>";
+                        opt += "Latest</option>";
+                        $('#runid').append(opt);
+                        $.each(d, function (k, data) {
+                            var opt = "<option value='" + data.assesmentRunID + "'>";
+                            opt += data.title + "</option>";
+                            $('#runid').append(opt);
+                        });
+                    },
+                    error: function (msg) {
+                        console.log(msg);
+                    }
+                });
+
+                $("#runid").bind('change', function () {
+                    var newValue = $(this).val();
+                    console.log('reload result ' + newValue);
+                    $('#runidvalue').val(newValue);
+                    loadSummary(newValue);
+                    //loadGroupingsByRunId(newValue);
+                });
+
+                loadSummary('Latest');
+
+
+                function loadSummary(runid) {
+                    $('#tbOverview').html('');
+                    $.ajax({
+                        url: '/platform/overviewtable',
+                        data: {
+                            runid: runid
+                        },
+                        method: 'GET',
+                        success: function (d) {
+                            $('#tbOverview').append(d);
+
+                        },
+                        error: function (msg) {
+                            console.log(msg);
+                        }
+                    })
+                }
+            });
+        })
+    </script>
+}

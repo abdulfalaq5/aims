@@ -1,0 +1,44 @@
+@model DesignDataDto
+
+
+<div class="col-md-12">
+    @await Html.PartialAsync("DesignWaterDepth", Model)
+        @await Html.PartialAsync("DesignWave", Model)
+
+</div>
+
+<div class="col-md-12">
+
+    @await Html.PartialAsync("DesignMarineGrowth", Model)
+            @await Html.PartialAsync("DesignCorrosionAllowance", Model)
+
+</div>
+<div class="col-md-12">
+
+            @await Html.PartialAsync("DesignSeismic", Model)
+        @await Html.PartialAsync("DesignPileCapacity", Model)
+
+    </div>
+
+
+<div class="col-md-12">
+            @await Html.PartialAsync("DesignScourAllowance", Model)
+
+    </div>
+
+
+
+<div class="col-md-12">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title"> Remarks</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="DesignRemarks" class="control-label"></label>
+                <textarea asp-for="DesignRemarks" class="form-control"></textarea>
+                <span asp-validation-for="DesignRemarks" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+</div>

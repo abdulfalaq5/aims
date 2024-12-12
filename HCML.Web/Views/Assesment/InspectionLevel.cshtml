@@ -1,0 +1,35 @@
+@model IEnumerable<PlatformInspectionActivity>  
+@{
+    Layout = null;
+}
+<table class="table table-bordered">
+    <thead>
+    <tr>
+            <th>@Html.DisplayNameFor(model => model.Key)</th>
+            <th>@Html.DisplayNameFor(model => model.Activities)</th>
+    
+        </tr>
+    </thead>
+    <tbody>
+    
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Key</td>
+            <td>
+                <ul >
+                    @foreach (var a in item.Activities)
+                    {
+    
+                            <li>@a</li>
+                    }
+                    
+                </ul>
+                
+            </td>
+        </tr>
+    }
+
+    </tbody>
+
+</table>

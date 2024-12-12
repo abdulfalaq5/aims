@@ -1,0 +1,224 @@
+@*@model IEnumerable<RiskSummaryDto>*@
+@{
+    ViewData["Title"] = "Asset Overview";
+    var yearNow = DateTime.Now.Year;
+}
+@section style{
+    <link rel="stylesheet" href="~/css/risk-matrix.css" type="text/css" />
+    }
+    <section class="content-header">
+        <h1>
+            <small>@ViewData["Title"]</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li class="active"><a asp-action="AssetOverView" asp-controller="Platform"><i class="fa fa-dashboard"></i> Asset Overview</a></li>
+        </ol>
+    </section>
+    <!-- Main content -->
+    <section class="content container-fluid">
+       
+        <!-- /.modal -->
+        <!--------------------------
+        | Your Page Content Here |
+        -------------------------->
+
+        <div class=" panel">
+            <div class="box-header">
+
+            </div>
+            <div class="panel-body">
+              
+                <div class="col-md-10 pull-left">
+
+                    <div class="">
+                        @await Html.PartialAsync("Matrix")
+
+                    </div>
+
+                </div>
+                <div class="col-md-2 pull-left">
+                    <div class="form-group">
+                        
+                        <label>RBI Runs :</label>
+                        <select id="runid" name="runid" class="form-control"></select>
+                        <form asp-action="AssetOverview" method="post"></form>
+                    </div>
+                    <div class="form-group">
+                        <label>Field</label>
+                        <select class="form-control" id="selectField">
+                            <!--
+
+                             <option value="0">All Field</option>
+                             <option value="1">Attaka</option>
+                             <option value="2">Sepinggan</option>
+                             <option value="3">Yakin</option>
+                            -->
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2 pull-left">
+                    <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Risk Level</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="extreme_red"></td>
+                                <td>Extreme</td>
+                            </tr>
+                            <tr>
+                                <td class="extreme_high"></td>
+                                <td>Extreme</td>
+                            </tr>
+                            <tr>
+                                <td class="extreme_orange"></td>
+                                <td>Extreme</td>
+                            </tr>
+                            <tr>
+                                <td class="high_yellow"></td>
+
+                                <td>High</td>
+                            </tr>
+                            <tr>
+                                <td class="tolerable_lightyellow"></td>
+
+                                <td>Tolerable</td>
+                            </tr>
+                            <tr>
+                                <td class="tolerable_lightgreen"></td>
+
+                                <td>Low</td>
+                            </tr>
+                            <tr>
+                                <td class="low_lightgreen"></td>
+
+                                <td>Low</td>
+                            </tr>
+                            <tr>
+                                <td class="low_green"></td>
+
+                                <td>Low</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        
+    </section>
+
+    @section Scripts{
+        <script src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+        <script src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+        <script type="text/javascript">
+            $(function () {
+                $.ajax({
+                    url: '/platform/fields',
+                    method: 'GET',
+                    success: function (d) {
+                        $("select#selectField").append('<option value="All">All</option>');
+
+                        $.each(d, function (idx, val) {
+                            $("select#selectField").append('<option value="' + val.name + '">' + val.name + '</option>');
+
+                        })
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+
+                })
+                $.ajax({
+                    url: '/assesment/list',
+                    data: {
+                        platformId: 0
+                    },
+                    method: 'GET',
+                    success: function (d) {
+                        $('#runid').append('<option value="0"></option>');
+                        var opt = "<option value='latest'>";
+                        opt += "Latest</option>";
+                        $('#runid').append(opt);
+                        $.each(d, function (k, data) {
+                            var opt = "<option value='" + data.assesmentRunID + "'>";
+                            opt += data.title + "</option>";
+                            $('#runid').append(opt);
+                        });
+                        
+
+                    },
+                    error: function (msg) {
+                        console.log(msg);
+                    }
+                });
+                $("select#selectField").on("change", function (d) {
+                    var val = $(this).val();
+                    var runid = $("select#runid").val();
+                    //loadGroupings(val);
+                    loadGroupingsByRunId(runid, val);
+
+                })
+
+                loadGroupingsByRunId('Latest','All');
+
+                $("#runid").bind('change', function () {
+                    var newValue = $(this).val();
+                    var areaVal = $("select#selectField").val();
+
+                    console.log('reload result ' + newValue);
+                    $('#runidvalue').val(newValue);
+                    //loadSummary(newValue);
+                    loadGroupingsByRunId(newValue, areaVal);
+                });
+                function loadGroupingsByRunId(newValue,areaVal) {
+                    
+                    _url = '/RiskCalculator/GroupingByRunId?runid=' + newValue;
+                    if (areaVal) {
+                        _url = _url + '&field=' + areaVal;
+                    }
+                    $.ajax({
+                        url: _url,
+                        method: 'GET',
+                        success: function (d) {
+                            console.log(d);
+                            mapCoordinates(d);
+                        },
+                        error: function (msg) {
+                            alert(msg.responseText);
+                        }
+                    })
+                }
+               
+                function loadGroupings(area) {
+                    _url = '';
+                    if (area === 'All') {
+                        _url = '/RiskCalculator/Grouping';
+                    }
+                    else {
+                        _url = '/RiskCalculator/Grouping?field=' + area;
+                    }
+                    $.ajax({
+                        url: _url,
+                        method: 'GET',
+                        success: function (d) {
+                            console.log(d);
+                            mapCoordinates(d);
+                        },
+                        error: function (msg) {
+                            alert(msg.responseText);
+                        }
+                    })
+                }
+                //loadGroupings('All');
+                $("strong.initialValue").bind('hover', function () {
+                    console.log('hover access');
+                });
+
+            })
+        </script>
+    }

@@ -1,0 +1,78 @@
+﻿@model UserManualDto
+
+@{
+    ViewData["Title"] = "Create User Manual";
+}
+
+
+<section class="content-header">
+    <h1>
+        <small>@ViewData["Title"]</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-wrench"></i> Setting</a></li>
+        <li class="active">Create User Manual</li>
+
+    </ol>
+</section>
+<section class="content container-fluid">
+
+    <div class="row panel panel-body">
+        <div class="col-md-6">
+            <form asp-action="UploadFile" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DocumentFile" class="control-label"></label>
+                    <input asp-for="DocumentFile" class="form-control" type="file" />
+                    <span asp-validation-for="DocumentFile" class="text-danger"></span>
+                </div>
+
+                @*<div class="form-group">
+                    <label asp-for="FileUrl" class="control-label"></label>
+                    <input asp-for="FileUrl" class="form-control" />
+                    <span asp-validation-for="FileUrl" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="Status" /> @Html.DisplayNameFor(model => model.Status)
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="CreatedOn" class="control-label"></label>
+                    <input asp-for="CreatedOn" class="form-control" />
+                    <span asp-validation-for="CreatedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="CreatedBy" class="control-label"></label>
+                    <input asp-for="CreatedBy" class="form-control" />
+                    <span asp-validation-for="CreatedBy" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ModifiedOn" class="control-label"></label>
+                    <input asp-for="ModifiedOn" class="form-control" />
+                    <span asp-validation-for="ModifiedOn" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ModifiedBy" class="control-label"></label>
+                    <input asp-for="ModifiedBy" class="form-control" />
+                    <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+                </div>*@
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-default" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Index">Back to List</a>
+    </div>
+
+</section>

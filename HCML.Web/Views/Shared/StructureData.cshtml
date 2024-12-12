@@ -1,0 +1,140 @@
+@model StructureDataDto
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Pile Capacity Analysis</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="pileCapacityAnalysis">
+                <thead>
+                    <tr>
+                        <th>Leg</th>
+                        <th>Pile Penetration (ft)</th>
+                        <th>Design Capacity (kips)</th>
+                        <th>Total Imposed Load (kips)</th>
+                        <th>Safety Factor</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    @*@if (Model.IsEdit){
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "InspectionMarineGrowth" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td colspan="6"></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Life Extension</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="lifeExtension">
+                <tbody>
+                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Fatique Life</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="fatiqueLife">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Joint ID</th>
+                        <th rowspan="2">Member</th>
+                        <th rowspan="2">Member Type</th>
+                        <th rowspan="2">Location</th>
+                        <th colspan="2">Fatique Life (Years)</th>
+
+                    </tr>
+                    <tr>
+                        <th>Actual</th>
+                        <th>Target</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Wave in Deck</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="waveInDeck">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>1 Year</th>
+                        <th>10 Year</th>
+                        <th>100 Year</th>
+                        <th>1000 Year</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Platform Weight Change</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="platformWeightChange">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Description</th>
+                        <th>Weight (kips)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Remarks</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="StructureAnalysisRemarks"></label>
+                <textarea asp-for="StructureAnalysisRemarks" class="form-control"></textarea>
+
+            </div>
+        </div>
+    </div>
+</div>
+

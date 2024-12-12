@@ -1,0 +1,97 @@
+@model PipelineSectionViewModel
+<!--
+
+    ONSHORE CONDITION
+
+-->
+<div class="box box-default">
+    <div class="box-header">
+        Pipeline Condition
+    </div>
+    <div class="box-body">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="AboveGroundFacility" class="control-label"></label>
+                <select asp-for="AboveGroundFacility" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofAboveGroundFacility" disabled></select>
+                <span asp-validation-for="AboveGroundFacility" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AtmosphericExposure" class="control-label"></label>
+                <select asp-for="AtmosphericExposure" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofAtmosphericExposure" disabled></select>
+                <span asp-validation-for="AtmosphericExposure" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoatingCondition" class="control-label"></label>
+                <select asp-for="CoatingCondition" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofCoatingCondition" disabled></select>
+                <span asp-validation-for="CoatingCondition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubSurfaceCotaingCondition" class="control-label"></label>
+                <select asp-for="SubSurfaceCotaingCondition" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofSubSurfaceCoatingCondition" disabled></select>
+                <span asp-validation-for="SubSurfaceCotaingCondition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RightOfWayCondition" class="control-label"></label>
+                <select asp-for="RightOfWayCondition" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofRightOfWayCondition" disabled></select>
+                <span asp-validation-for="RightOfWayCondition" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ActivityLevel" class="control-label"></label>
+                <select asp-for="ActivityLevel" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofActivityLevelOnShore" disabled></select>
+                <span asp-validation-for="ActivityLevel" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="GroundMovement" class="control-label"></label>
+                <select asp-for="GroundMovement" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofGroundMovement" disabled></select>
+                <span asp-validation-for="GroundMovement" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Support" class="control-label"></label>
+                <select asp-for="Support" class="form-control"
+                        asp-items="PipelineHtmlHelper.PofSupport" disabled></select>
+                <span asp-validation-for="Support" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PipelineCrossing" class="control-label"></label>
+                <select asp-for="PipelineCrossing" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofCrossing" disabled></select>
+                <span asp-validation-for="PipelineCrossing" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label asp-for="Seismic" class="control-label"></label>
+                <input asp-for="Seismic" class="form-control" disabled/>
+                <span asp-validation-for="Seismic" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="LeakHistory" class="control-label"></label>
+                <select asp-for="LeakHistory" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofLeakHistory" disabled></select>
+                <span asp-validation-for="LeakHistory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipelineConditionRemarks" class="control-label"></label>
+                <input asp-for="PipelineConditionRemarks" class="form-control"  disabled/>
+                <span asp-validation-for="PipelineConditionRemarks" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-md-12">
+<div class="input-group">
+    <a asp-action="EditOnsCondition"  class="btn btn-primary" asp-route-id="@Model.PipelineSectionID">Edit</a>
+</div>
+</div>

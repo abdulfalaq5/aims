@@ -1,0 +1,92 @@
+@model IEnumerable<HCML.Pipeline.ViewModels.PipelineRbiRunViewModel>
+
+@{
+    ViewBag.Title = "Risk Calculator for Pipeline";
+}
+
+<section class="content-header">
+    <h2>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h2>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="PostProcessing" asp-controller="RiskCalculator"><i class="fa fa-dashboard"></i>Risk Calculator</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title"></h4>
+        </div>
+        <div class="box-body">
+            <a asp-action="RunPipeline" asp-controller="RiskCalculator" class="btn btn-primary">New RBI Run</a>
+
+            <table class="table table-bordered table-hover" id="#table">
+                <caption> Post Processing RBI Pipepline</caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+
+                        <th>Run by</th>
+                        <th>#</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a href="@Url.Action("PipelinePostProcessingDetail","RiskCalculator", new { id=item.ID  })">
+                                    @item.Title
+                                </a>
+                            </td>
+
+                            <td>@item.CreatedBy</td>
+                            <td>
+                                @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                                {
+                                    <form method="post" asp-action="DeletePipelineAssesment">
+                                        <input hidden asp-for="@item.ID" name="ID" id="ID" />
+                                        <input type="submit" value="Delete" class="btn btn-danger hapus" data-url="" data-title="@item.Title" />
+                                    </form>}
+                            </td>
+                        </tr>
+
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</section>
+@section scripts{
+    <script type="text/javascript" src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            $(".table").DataTable();
+           
+
+
+            $('html').on('click', 'input.hapus', function (e) {
+                var _url = $(this).data('url');
+                var _title = $(this).data('title');
+                console.log(_url);
+                var res = confirm('Are you sure to delete ' + _title + '?');
+                if (res === true) {
+                 
+                }
+                else {
+                    e.preventDefault();
+                }
+
+            })
+        })
+
+    </script>
+
+}

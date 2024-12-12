@@ -1,0 +1,46 @@
+@model CraneMethodologyViewModel
+
+@{
+    ViewData["Title"] = "New Crane Methodology";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Methodology</a></li>
+        <li class="active">@ViewData["Title"]</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <form asp-action="Create" >
+                
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="form-control"/>
+                    </div>
+                    
+                </div>
+
+                <div class="col-md-12">
+                    @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                    {
+                        <a asp-controller="CraneMethodology" asp-action="Index" class="btn btn-default">Back</a>
+                        <input class="btn btn-primary" value="Save" type="submit"/>
+                    }
+                </div>
+                
+            </form>
+        </div>
+    </div>
+    
+</section>

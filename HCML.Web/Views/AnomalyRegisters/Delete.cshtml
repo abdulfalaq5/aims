@@ -1,0 +1,93 @@
+﻿@model AnomalyRegister
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>AnomalyRegister</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.RecommendationNo)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.RecommendationNo)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LastInspectionDate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LastInspectionDate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LastInspectionYear)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LastInspectionYear)
+        </dd>
+        @*<dt>
+            @Html.DisplayNameFor(model => model.EquipmentType)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.EquipmentType)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ProcessComponent)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ProcessComponent)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.TagNumber)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.TagNumber)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.EquipmentDescription)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.EquipmentDescription)
+        </dd>*@
+        <dt>
+            @Html.DisplayNameFor(model => model.Findings)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Findings)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Recommendation)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Recommendation)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Priority)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Priority)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CloseDate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CloseDate)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

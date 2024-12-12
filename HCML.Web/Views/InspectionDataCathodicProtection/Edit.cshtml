@@ -1,0 +1,54 @@
+﻿@model InspectionDataCathodicProtectionDto
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout=null;
+}
+
+<h2>Edit</h2>
+
+<h4>Inspection Data Cathodic Protection</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <input type="hidden" asp-for="InspectionDataID" />
+
+            <div class="form-group">
+                <label asp-for="ComponentId" class="control-label"></label>
+                <input asp-for="ComponentId" class="form-control" />
+                <span asp-validation-for="ComponentId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RPReadingMin" class="control-label"></label>
+                <input asp-for="RPReadingMin" class="form-control" />
+                <span asp-validation-for="RPReadingMin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RPReadingMax" class="control-label"></label>
+                <input asp-for="RPReadingMax" class="form-control" />
+                <span asp-validation-for="RPReadingMax" class="text-danger"></span>
+            </div>
+            @*<div class="form-group">
+                <label asp-for="InspectionDataID" class="control-label"></label>
+                <select asp-for="InspectionDataID" class="form-control" asp-items="ViewBag.InspectionDataID"></select>
+                <span asp-validation-for="InspectionDataID" class="text-danger"></span>
+            </div>*@
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@*<div>
+    <a asp-action="Index">Back to List</a>
+</div>*@
+

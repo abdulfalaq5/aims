@@ -1,0 +1,58 @@
+﻿@{
+    Layout = null;
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
+}
+
+        
+<div class="col-auto">
+
+    
+    <div class="box box-default">
+        <div class="box-body">
+
+            <table class="table table-bordered risk-table" id="@id">
+                <caption class="text-center">
+                    <h4>@titel</h4>
+                </caption>
+                <thead>
+                <tr>
+                    <th>Risk</th>
+                    <th>Risk at RBI Date</th>
+                    <th>Risk at Plan Date (no inspection)</th>
+                    <th>Risk at Plan Date (with inspection)</th>
+ 
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="low_green">Low</td>
+                    <td data-coords="L"></td>
+                    <td data-coords="L-plan"></td>
+                    <td data-coords="L-plan-inspection"></td>
+                </tr>
+                <tr>
+                    <td class="medium_blue">Medium</td>
+                    <td data-coords="M"></td>
+                    <td data-coords="M-plan"></td>
+                    <td data-coords="M-plan-inspection"></td>
+                </tr>
+                <tr>
+                    <td class="high_yellow">High</td>
+                    <td data-coords="H"></td>
+                    <td data-coords="H-plan"></td>
+                    <td data-coords="H-plan-inspection"></td>
+                </tr>
+                <tr>
+                    <td class="extreme_red">Intolerable</td>
+                    <td data-coords="I"></td>
+                    <td data-coords="I-plan"></td>
+                    <td data-coords="I-plan-inspection"></td>
+                </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>

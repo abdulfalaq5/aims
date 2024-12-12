@@ -1,0 +1,54 @@
+﻿@model InspectionDataWallThicknesDto
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+<h2>Create</h2>
+
+<h4>Inspection Data Wall Thicknes</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ComponentId" class="control-label"></label>
+                <input asp-for="ComponentId" class="form-control" />
+                <span asp-validation-for="ComponentId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Measurement" class="control-label"></label>
+                <input asp-for="Measurement" class="form-control" />
+                <span asp-validation-for="Measurement" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Position" class="control-label"></label>
+                <input asp-for="Position" class="form-control" />
+                <span asp-validation-for="Position" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Nominal" class="control-label"></label>
+                <input asp-for="Nominal" class="form-control" />
+                <span asp-validation-for="Nominal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="InspectionDataID" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@* @section Scripts { *@
+@*     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} *@
+@* } *@

@@ -1,0 +1,1 @@
+ dotnet publish -c release -o C:\Users\gsedu\Published\HCML -f netcoreapp3.1 -r win-x64

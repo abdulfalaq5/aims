@@ -1,0 +1,128 @@
+﻿@model MechanicalComponentInspectionViewModel
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+<div class="col-md-6">
+    <div class="form-group">
+        <label asp-for="InspectionYear"></label>
+        <input asp-for="InspectionYear" class="form-control" disabled="" />
+    </div>
+    <div class="box ">
+        <div class="box-header">Internal Thinning</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="InternalThinningInspectionDate"></label>
+                <input asp-for="InternalThinningInspectionDate" class="form-control" disabled="" />
+            </div>
+             <div class="form-group">
+                <label asp-for="InternalThinningCrMethod"></label>
+                <input asp-for="InternalThinningCrMethod" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="InternalThinningMeasuredThickness"></label>
+                <input asp-for="InternalThinningMeasuredThickness" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="InternalThinningNumberOfInspection"></label>
+                <input asp-for="InternalThinningNumberOfInspection" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="InternalThinningInspectionEffectiveness"></label>
+                <input asp-for="InternalThinningInspectionEffectiveness" class="form-control" disabled="" />
+            </div>
+
+            
+        </div>
+    </div>
+    <div class="box ">
+        <div class="box-header">Cracking</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="CrackingNoOfInspection"></label>
+                <input asp-for="CrackingNoOfInspection" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="CrackingInspectionEffectiveness"></label>
+                <input asp-for="CrackingInspectionEffectiveness" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="CrackingLastInspectionDate"></label>
+                <input asp-for="CrackingLastInspectionDate" class="form-control" disabled="" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="box ">
+        <div class="box-header">External Thinning</div>
+        <div class="box-body">
+           
+            <div class="form-group">
+                <label asp-for="ExternalThinningPaintingCondition"></label>
+                <input asp-for="ExternalThinningPaintingCondition" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="ExternalThinningCrMethod"></label>
+                <input asp-for="ExternalThinningCrMethod" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="ExternalThinningInsulationCondition"></label>
+                <input asp-for="ExternalThinningInsulationCondition" class="form-control" disabled="" />
+            </div>
+            <div class="form-group">
+                <label asp-for="ExternalThinningMeasuredExternalCr"></label>
+                <input asp-for="ExternalThinningMeasuredExternalCr" class="form-control" disabled="" />
+            </div>
+            @* <div class="form-group">
+                <label asp-for="ExternalThinningEstimatedExternalCr"></label>
+                <input asp-for="ExternalThinningEstimatedExternalCr" class="form-control" disabled="" />
+            </div> *@
+
+            <div class="form-group">
+                <label asp-for="ExternalThinningNoOfInspection"></label>
+                <input asp-for="ExternalThinningNoOfInspection" class="form-control" disabled="" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ExternalThinningInspectionEffectiveness"></label>
+                <input asp-for="ExternalThinningInspectionEffectiveness" class="form-control" disabled="" />
+            </div>
+             
+        </div>
+    </div>
+    <div class="box box-default">
+     <div class="box-header">Mechanical Fatigue</div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="PipeSupportQuality"></label>
+                                <input asp-for="PipeSupportQuality" class="form-control" disabled="" />
+                            </div>
+                        </div>
+</div>
+@* 
+
+<div class="box">
+    <div class="box-body">
+        <div class="form-group">
+                <label asp-for="CreatedBy"></label>
+                <input asp-for="CreatedBy" class="form-control" disabled="" />
+            </div>
+             <div class="form-group">
+                <label asp-for="CreatedOn"></label>
+                <input asp-for="CreatedOn" class="form-control" disabled="" />
+            </div>
+
+             <div class="form-group">
+                <label asp-for="ModifiedBy"></label>
+                <input asp-for="ModifiedBy" class="form-control" disabled="" />
+            </div>
+             <div class="form-group">
+                <label asp-for="ModifiedOn"></label>
+                <input asp-for="ModifiedOn" class="form-control" disabled="" />
+            </div>
+    </div>
+</div>
+    *@
+</div>

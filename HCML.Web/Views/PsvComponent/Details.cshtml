@@ -1,0 +1,83 @@
+@model PSVComponentViewModel
+
+@{
+ ViewData["Title"] = "PSV Component";
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Mechanical</a>
+        </li>
+        <li class="active">PSV</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title">
+                @ViewData["Title"]
+            </h4>
+        </div>
+        <div class="box-body">
+            @* <div class="row"> *@
+            @*    </div> *@
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li class="active"> <a href="#sectiondata" data-toggle="tab"> Data</a> </li>
+                    <li > <a href="#weibull" data-toggle="tab">Weibull Parameter</a> </li>
+                    <li > <a href="#pofod" data-toggle="tab"> Probability of Failure on Demand</a> </li>
+                    <li > <a href="#consequences" data-toggle="tab"> Consequence</a> </li>
+
+                </ul>
+                <div class="tab-content">
+                    <div id="sectiondata" class="tab-pane row active">
+                        <partial name="_DetailData" model="Model"/>
+                        
+                    </div>
+                    <div id="pofod" class="tab-pane row">
+                        <partial name="_PofodData" model="Model"/>
+                       
+                    </div>
+                    <div id="weibull" class="tab-pane row">
+                        <partial name="_WeibullData" model="Model"/>
+                                          
+                    
+                    </div>
+                    <div id="consequences" class="tab-pane row">
+                        <partial name="_Consequences" model="Model"/>
+                                          
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="input-group-btn">
+                            <a asp-action="MechanicalCategory" asp-controller="AssetRegister" asp-route-areaid="@Model.AreaID" asp-route-category="Psv" class="btn btn-default">Back to List</a>
+                            <a asp-action="Edit" asp-route-id="@Model.PSVComponentID" class="btn btn-primary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@Model.PSVComponentID" class="btn btn-danger">Delete</a>
+                        </div>
+                    </div>
+
+                </div>
+                
+            </div>
+            
+                
+
+                                    
+
+            
+            
+
+                                
+            
+        </div>
+    </div>
+</section>

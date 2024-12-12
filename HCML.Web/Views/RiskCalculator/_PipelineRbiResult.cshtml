@@ -1,0 +1,84 @@
+﻿@model PipelineRbiRunItemViewModel
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    int maxyear = Model.PipelineRbiRunDatas.Max(d => d.Interval ?? 0);
+    var pipe = Model.Pipeline;
+    int yearbuild = pipe.YearBuild;
+    int lastinspectionyear = pipe.PipeSections[0].InspectionYear ?? 0;
+    int rundatas = Model.PipelineRbiRunDatas.Count();
+}
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th>Inspection Method</th>
+        <th>Scope </th>
+        <th>Interval</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.PipelineRbiRunDatas)
+    {
+        <tr>
+            <td>@item.InspectionMethod</td>
+            <td>@item.InspectionScope</td>
+            <td>@item.Interval @item.TimeUnit</td>
+        </tr>
+    }
+
+    </tbody>
+</table>
+<table class="table table-bordered">
+    <thead>
+    <tr>
+        <th rowspan="2">Pipeline</th>
+        <th rowspan="2">Risk</th>
+        <th rowspan="2">Year Build</th>
+        <th colspan="2">Last Inspection</th>
+        <th rowspan="2">Interval</th>
+        <th colspan="@maxyear"> Inspection Scope</th>
+        
+    </tr>
+    <tr>
+        <td>Year</td>
+        <td>Scope</td>
+        @for (int i = 0; i < maxyear; i++)
+        {
+            <td>
+                @{
+                    int re = lastinspectionyear + i;   
+                } 
+                @re
+            </td>
+        }
+    </tr>
+    </thead>
+    <tbody>
+     
+    <tr>
+        <td rowspan="@rundatas"> @pipe.PipelineName </td>
+        <td rowspan="@rundatas"> @pipe.MaximumRisk.Ranking.Rank </td>
+        <td rowspan="@rundatas"> @pipe.YearBuild </td>
+        <td rowspan="@rundatas"></td>
+        <td rowspan="">@Model.PipelineRbiRunDatas[0].InspectionScope</td>
+        <td rowspan="">@Model.PipelineRbiRunDatas[0].Interval @Model.PipelineRbiRunDatas[0].TimeUnit</td>
+        @* <td rowspan="@rundatas"> </td> *@
+        @* <td rowspan="@rundatas"> </td> *@
+        @for (int i = 0; i < maxyear; i++)
+        {
+            <td rowspan="@rundatas">
+                
+            </td>
+        }
+    </tr>
+
+@for (int i = 1; i < rundatas; i++)
+{
+                <tr>
+                    <td>@Model.PipelineRbiRunDatas[i].InspectionScope</td>
+                    <td>@Model.PipelineRbiRunDatas[i].Interval @Model.PipelineRbiRunDatas[i].TimeUnit</td>
+                </tr>
+            }
+    </tbody>
+</table>

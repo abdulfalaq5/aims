@@ -1,0 +1,233 @@
+﻿@model PipelineSectionViewModel
+
+@{
+    ViewData["Title"] = "Details "+ Model.Section;
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline </a></li>
+
+        <li class="active">Details Section</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h3>@Model.Section</h3>
+            <small>Pipeline Sections</small>
+        </div>
+
+        <div class="box-body">
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li class="active"> <a href="#sectiondata" data-toggle="tab"> Data</a> </li>
+
+                    <li> <a href="#condition" data-toggle="tab">Condition </a> </li>
+                    <li> <a href="#operation" data-toggle="tab">Operation & Maintenance </a> </li>
+                    @*<li> <a href="#pof" data-toggle="tab">Probability of Failure</a> </li>*@
+                    <li> <a href="#cof" data-toggle="tab">Consequence </a> </li>
+                    <li> <a href="#rbiassesment" data-toggle="tab">Risk Result</a> </li>
+                    <li>
+                        <a href="#map" data-toggle="tab">Map GIS</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div id="map" class="tab-pane">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="box box-default">
+                                    <div class="box-header">Map</div>
+                                    <div class="box-body">
+                                        @* <div id="root"></div> *@
+                                        <iframe src="http://localhost:5173" frameborder="0" width="100%" height="500px" style="border-radius: 10px;"></iframe>
+                                        @* <button onclick="window.open('http://localhost:8080/map.html?id=@Model.PipelineSectionID', '_blank')" class="btn btn-primary" style="width: 175px; padding: 7px;">Open Fullscreen Map</button> *@
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="sectiondata" class="tab-pane row active">
+                        <div class="col-md-4">
+                            <div class="box box-default box-body">
+                                @await Html.PartialAsync("RiskMatrix_Pipeline", null)
+
+                            </div>
+                            <div class="box box-default">
+                                <div class="box-header">Section</div>
+                                <div class="box-body">
+
+                                    <div class="form-group">
+                                        <label asp-for="PipelineType" class="control-label"></label>
+                                        <input asp-for="PipelineType" class="form-control " disabled />
+                                        <span asp-validation-for="PipelineType" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="Section" class="control-label"></label>
+                                        <input asp-for="Section" class="form-control" disabled />
+                                        <span asp-validation-for="Section" class="text-danger"></span>
+                                    </div>
+                                  
+                                </div>
+                            </div>
+
+
+                            <div class="box box-default">
+                                <div class="box-header">
+                                    Design Data
+                                </div>
+                                <div class="box-body">
+                                  
+
+                                    <div class="form-group">
+                                        <label asp-for="NominalThickness" class="control-label"></label>
+                                        <input value="@Html.DisplayFor(d=> d.NominalThickness)" class="form-control" disabled />
+                                        <span asp-validation-for="NominalThickness" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="DesignFactor" class="control-label"></label>
+                                        <input asp-for="DesignFactor" class="form-control" disabled />
+                                        <span asp-validation-for="DesignFactor" class="text-danger"></span>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="box box-default">
+                                <div class="box-header">Production</div>
+                                <div class="box-body">
+
+                                    <div class="form-group">
+                                        <label asp-for="GasFlowrate" class="control-label"></label>
+                                        <input asp-for="GasFlowrate" class="form-control" disabled />
+                                        <span asp-validation-for="GasFlowrate" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="OilFlowrate" class="control-label"></label>
+                                        <input asp-for="OilFlowrate" class="form-control" disabled />
+                                        <span asp-validation-for="OilFlowrate" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="WaterFlowrate" class="control-label"></label>
+                                        <input asp-for="WaterFlowrate" class="form-control" disabled />
+                                        <span asp-validation-for="WaterFlowrate" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="Length" class="control-label"></label>
+                                        <input asp-for="Length" class="form-control" disabled />
+                                    </div>
+                                    <div class="form-group">
+                                        <label asp-for="Total" class="control-label"></label>
+                                        <input asp-for="Total" class="form-control" disabled />
+                                        <span asp-validation-for="Total" class="text-danger"></span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        
+
+
+
+                        @if (Model.PipelineType == PipelineType.OffShore.ToString())
+                        {
+                            <partial name="_OffShore" model="Model.Data" />
+                        }
+                        else if (Model.PipelineType == PipelineType.OnShore.ToString())
+                        {
+                            <partial name="_OnShore" model="Model.Data" />
+                        }
+                        else if (Model.PipelineType == PipelineType.Riser.ToString())
+                        {
+                            <partial name="_Riser" model="Model.Data" />
+                        }
+                        <div class="col-md-12">
+                            <div class="input-group-btn">
+
+                                <a asp-action="Details" class="btn btn-default" asp-controller="Pipeline"
+                                   asp-route-id="@Model.PipelineId">Back to List</a>
+                                <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model.PipelineSectionID">Edit</a> |
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="condition" class="tab-pane row">
+                        @if (Model.PipelineType == PipelineType.OffShore.ToString())
+                        {
+                            await Html.RenderPartialAsync("_OffShoreCondition", Model);
+                        }
+                        else if (Model.PipelineType == PipelineType.OnShore.ToString())
+                        {
+                            await Html.RenderPartialAsync("_OnShoreCondition", Model);
+                        }
+                        else if (Model.PipelineType == PipelineType.Riser.ToString())
+                        {
+                            await Html.RenderPartialAsync("_RiserCondition", Model);
+                        }
+                    </div>
+                    <div id="operation" class="tab-pane row">
+                        @if (Model.PipelineType == PipelineType.OffShore.ToString())
+                        {
+                            await Html.RenderPartialAsync("_OffShoreOperation", Model);
+                        }
+                        else if (Model.PipelineType == PipelineType.OnShore.ToString())
+                        {
+                            await Html.RenderPartialAsync("_OnShoreOperation", Model);
+                        }
+                        else if (Model.PipelineType == PipelineType.Riser.ToString())
+                        {
+                            await Html.RenderPartialAsync("_RiserOperation", Model);
+                        }
+                    </div>
+
+                    <div id="rbiassesment" class="tab-pane row">
+                        <partial name="_RbiAssesment" model="Model" />
+                        <partial name="_PofView" model="Model" />
+                        <partial name="_CofViewResult" model="Model" />
+
+                    </div>
+                    @*<div id="pof" class="tab-pane row">
+                        <partial name="_PofView" model="Model" />
+                    </div>*@
+                    <div id="cof" class="tab-pane row">
+                        <partial name="_CofView" model="Model" />
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+</section>
+@section Scripts{
+    <script src="~/js/pipeline-asset.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            let p = new PipelineAsset();
+
+        p.LoadSectionConditionData(@Model.PipelineSectionID, false);
+          $.ajax({
+                        url: '/pipelinesections/rbi/'+@Model.PipelineSectionID,
+                        method: 'GET',
+                        success: function (d) {
+                            console.log(d);
+                            mapMatrix({ cof: d.maxCofScore, lof: d.maxPofScore, totalPl: 1 });
+                        },
+                        error: function (msg) {
+                            alert('error:'+msg.responseText);
+                        }
+                    })
+    })
+    </script>
+}

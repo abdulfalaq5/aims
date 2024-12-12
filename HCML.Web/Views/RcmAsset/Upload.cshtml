@@ -1,0 +1,116 @@
+@model RCMUploadFile
+
+@{
+    ViewBag.Title = "Upload RCM ";
+}
+
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Register</a></li>
+        <li>RCM</li>
+        <li class="active">        @ViewData["Title"] </li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="box box-default">
+                <div class="box-header"> Data </div>
+                <div class="box-body">
+                    <form asp-action="Upload" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="form-group">
+                            <a asp-action="DownloadTemplateRcm" asp-route-templatename="rcm" class="btn btn-default">Download Template</a>
+                        </div>
+                                
+                        <input type="hidden" asp-for="AreaId"/>
+
+                            <div class="form-group">
+                                <label asp-for="File"></label>
+                                <input asp-for="File" class="form-control"/>
+                            </div>
+                            <div class="form-group input-group-btn">
+
+                                <a asp-route-areaid="@Model.AreaId" asp-action="RCM" asp-controller="AssetRegister"
+                                class="btn btn-default" >Cancel</a>
+                                <input type="submit" class="btn btn-primary" value="Save"/>
+                            </div>
+                        <div class="col-md-6">
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="box box-default">
+                <div class="box-header"> Maintenance Task  </div>
+                <div class="box-body">
+                        <form asp-action="UploadTaskHcml" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="form-group">
+                            <a asp-action="DownloadTemplateRcm" asp-route-templatename="maintenance" class="btn btn-default">Download Template</a>
+                        </div>
+                                
+                        <input type="hidden" asp-for="AreaId" value="@Model.AreaId"/>
+                       
+
+                            <div class="form-group">
+                                <label > File</label>
+                                <input asp-for="File" class="form-control"/>
+                            </div>
+                            <div class="form-group input-group-btn">
+
+                                <a asp-route-areaid="@Model.AreaId" asp-action="RCM" asp-controller="AssetRegister"
+                                class="btn btn-default" >Cancel</a>
+                                <input type="submit" class="btn btn-primary" value="Save"/>
+                            </div>
+                        <div class="col-md-6">
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="box box-default">
+                <div class="box-header"> Recertification Task  </div>
+                <div class="box-body">
+                        <form asp-action="UploadTaskMigas" enctype="multipart/form-data">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div class="form-group">
+                            <a asp-action="DownloadTemplateRcm" asp-route-templatename="recertification" class="btn btn-default">Download Template</a>
+                        </div>
+                                
+                        <input type="hidden" asp-for="AreaId" value="@Model.AreaId"/>
+                       
+
+                            <div class="form-group">
+                                <label > File</label>
+                                <input asp-for="File" class="form-control"/>
+                            </div>
+                            <div class="form-group input-group-btn">
+
+                                <a asp-route-areaid="@Model.AreaId" asp-action="RCM" asp-controller="AssetRegister"
+                                class="btn btn-default" >Cancel</a>
+                                <input type="submit" class="btn btn-primary" value="Save"/>
+                            </div>
+                        <div class="col-md-6">
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</section>

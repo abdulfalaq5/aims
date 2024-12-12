@@ -1,0 +1,321 @@
+﻿@model HCML.Mechanical.ViewModels.PSVComponentViewModel
+
+@{
+    ViewData["Title"] = "Edit PSV Component";
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Mechanical</a>
+        </li>
+        <li class="active">Create PSV</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title">
+                @ViewData["Title"]
+            </h4>
+        </div>
+        <div class="box-body">
+            <form asp-action="Edit" asp-route-id="@Model.PSVComponentID">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+
+                        <input type="hidden" asp-for="PSVComponentID" class="form-control" />
+                        <div class="box box-default">
+                            <div class="box-header">Asset Hierarchy</div>
+                            <div class="box-body">
+
+                                <div class="form-group">
+                                    <label asp-for="Area" class="control-label"></label>
+                                    <input asp-for="Area" class="form-control" />
+                                    <span asp-validation-for="Area" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="SiteName" class="control-label"></label>
+                                    @*<input asp-for="SiteName" class="form-control" />*@
+                                    <select asp-for="AreaID" class="form-control" asp-items="ViewBag.Areas"></select>
+
+                                    <span asp-validation-for="SiteName" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="FacilityName" class="control-label"></label>
+                                    <input asp-for="FacilityName" class="form-control" />
+                                    <span asp-validation-for="FacilityName" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="PSVNo" class="control-label"></label>
+                                    <input asp-for="PSVNo" class="form-control" />
+                                    <span asp-validation-for="PSVNo" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="FuncLoc" class="control-label"></label>
+                                    @* <input asp-for="FuncLoc" class="form-control" /> *@
+                                    <select asp-items="ViewBag.Equipments" asp-for="FuncLoc" class="form-control chosen"></select>
+                                    <span asp-validation-for="FuncLoc" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box box-default">
+                            <div class="box-header">Asset Hierarchy</div>
+                            <div class="box-body">
+
+
+
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="ProtectedEquipment" /> @Html.DisplayNameFor(model => model.ProtectedEquipment)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="ProtectedEquipmentAssetID" class="control-label"></label>
+                                    <input asp-for="ProtectedEquipmentAssetID" class="form-control" />
+                                    <span asp-validation-for="ProtectedEquipmentAssetID" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="ConditionIfNoProtectionEquipmentIsAvailable" class="control-label"></label>
+                                    <select asp-for="ConditionIfNoProtectionEquipmentIsAvailable" asp-items="PsvHtmlHelper.ConditionIfNoProtectionEquipmentIsAvailable"
+                                            class="form-control"></select>
+                                    <span asp-validation-for="ConditionIfNoProtectionEquipmentIsAvailable" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="PSVType" class="control-label"></label>
+                                    <select asp-for="PSVType" asp-items="PsvHtmlHelper.PsvType"
+                                            class="form-control"></select>
+                                    <span asp-validation-for="PSVType" class="text-danger"></span>
+                                </div>
+
+                                <div class="box box-default">
+                                    <div class="box-header">Service Severity</div>
+                                    <div class="box-body">
+                                        <div class="form-group">
+                                            <label asp-for="FailToOpen" class="control-label"></label>
+                                            <select asp-for="FailToOpen" asp-items="PsvHtmlHelper.Severity"
+                                                    class="form-control"></select>
+                                            <span asp-validation-for="PSVType" class="text-danger"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label asp-for="Leak" class="control-label"></label>
+                                            <select asp-for="Leak" asp-items="PsvHtmlHelper.Severity"
+                                                    class="form-control"></select>
+                                            <span asp-validation-for="Leak" class="text-danger"></span>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="SoftSeatDesign" /> @Html.DisplayNameFor(model => model.SoftSeatDesign)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="PSVOverpressureCase" class="control-label"></label>
+                                    <select asp-for="PSVOverpressureCase" asp-items="PsvHtmlHelper.OverPressureDemandCases"
+                                            class="form-control"></select>
+                                    <span asp-validation-for="PSVOverpressureCase" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="DischargeLocation" class="control-label"></label>
+                                    @*<input asp-for="DischargeLocation" class="form-control" />*@
+                                    <select asp-for="DischargeLocation" class="form-control" asp-items="PsvHtmlHelper.DischargeLocations"></select>
+                                    <span asp-validation-for="DischargeLocation" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="RatedCapacity" class="control-label"></label>
+                                    <input asp-for="RatedCapacity" class="form-control" />
+                                    <span asp-validation-for="RatedCapacity" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="InletSize" class="control-label"></label>
+                                    <input asp-for="InletSize" class="form-control" />
+                                    <span asp-validation-for="InletSize" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="OutletSize" class="control-label"></label>
+                                    <input asp-for="OutletSize" class="form-control" />
+                                    <span asp-validation-for="OutletSize" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+
+                        <div class="box box-default">
+                            <div class="box-header">Environment Condition Modifier</div>
+                            <div class="box-body">
+                                <div class="form-group">
+                                    <label asp-for="TemperatureOp" class="control-label"></label>
+                                    <input asp-for="TemperatureOp" class="form-control" />
+                                    <span asp-validation-for="TemperatureOp" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="OperatingPressure" class="control-label"></label>
+                                    <input asp-for="OperatingPressure" class="form-control" />
+                                    <span asp-validation-for="OperatingPressure" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="SetPressure" class="control-label"></label>
+                                    <input asp-for="SetPressure" class="form-control" />
+                                    <span asp-validation-for="SetPressure" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="OperatingRatio" /> @Html.DisplayNameFor(model => model.OperatingRatio)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="InstalledPipingVibration" /> @Html.DisplayNameFor(model => model.InstalledPipingVibration)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="PulsatingCyclicalService" /> @Html.DisplayNameFor(model => model.PulsatingCyclicalService)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="HistoryOfExcessiveActuationService" /> @Html.DisplayNameFor(model => model.HistoryOfExcessiveActuationService)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="HistoryOfChatter" /> @Html.DisplayNameFor(model => model.HistoryOfChatter)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="box box-default">
+                            <div class="box-header">Inspection History</div>
+                            <div class="box-body">
+
+                                <div class="form-group">
+                                    <label asp-for="InstallationDate" class="control-label"></label>
+                                    <input asp-for="InstallationDate" class="form-control" type="date" />
+                                    <span asp-validation-for="InstallationDate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="TestingDate" class="control-label"></label>
+                                    <input asp-for="TestingDate" class="form-control " type="date" />
+                                    <span asp-validation-for="TestingDate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="RbiDate" class="control-label"></label>
+                                    <input asp-for="RbiDate" class="form-control " type="date" />
+                                    <span asp-validation-for="RbiDate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="PlanDate" class="control-label"></label>
+                                    <input asp-for="PlanDate" class="form-control " type="date" />
+                                    <span asp-validation-for="PlanDate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="TestType" class="control-label"></label>
+                                    <input asp-for="TestType" class="form-control" />
+                                    <span asp-validation-for="TestType" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="InspectionEffectiveness" class="control-label"></label>
+                                    @* <input asp-for="InspectionEffectiveness" class="form-control" /> *@
+                                    <select asp-for="InspectionEffectiveness" class="form-control"
+                                            asp-items="PsvHtmlHelper.PsvInspectionEffectivenesses"></select>
+                                    <span asp-validation-for="InspectionEffectiveness" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="PressureTestResults" class="control-label"></label>
+                                    @* <input asp-for="PressureTestResult" class="form-control" /> *@
+                                    <select asp-for="PressureTestResults" class="form-control"
+                                            asp-items="PsvHtmlHelper.PressureTestResult"></select>
+                                    <span asp-validation-for="PressureTestResults" class="text-danger"></span>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label asp-for="Overpressure" class="control-label"></label>
+                                    <input asp-for="Overpressure" class="form-control" />
+                                    <span asp-validation-for="Overpressure" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="LeakTestResults" class="control-label"></label>
+                                    @* <input asp-for="LeakTestResults" class="form-control" /> *@
+                                    <select asp-for="LeakTestResults" class="form-control"
+                                            asp-items="PsvHtmlHelper.LeakTestResult"></select>
+                                    <span asp-validation-for="LeakTestResults" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input asp-for="Overhauled" /> @Html.DisplayNameFor(model => model.Overhauled)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* <div class="form-group">
+                            <label asp-for="Calculation.POFTarget" class="control-label"></label>
+                            <input asp-for="Calculation.POFTarget" class="form-control" />
+                            <span asp-validation-for="Calculation.POFTarget" class="text-danger"></span>
+                        </div> *@
+                    </div>
+
+
+                </div>
+
+                <div class="input-group-btn">
+                    <a asp-action="Details" asp-route-id="@Model.PSVComponentID" class="btn btn-default">Back </a>
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/lib/chosen-js/chosen.jquery.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("select.chosen").chosen();
+        })
+    </script>
+}

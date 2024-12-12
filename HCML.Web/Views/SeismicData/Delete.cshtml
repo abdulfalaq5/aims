@@ -1,0 +1,37 @@
+﻿@model DesignSeismicData
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = null;
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>DesignSeismicData</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Condition)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Condition)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PGA)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PGA)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID"/>
+        <div class="input-group-btn">
+            <a asp-action="Index" class="btn btn-default">Back to List</a>
+            <input type="submit" value="Delete" class="btn btn-danger"/>
+        </div>
+        
+    </form>
+</div>

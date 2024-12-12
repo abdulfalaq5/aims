@@ -1,0 +1,115 @@
+﻿@model PipelineMethodologyViewModel
+@{ 
+    int inspectionIdx = 0;
+    int intervalIdx = 0;
+}
+<div class="col-md-6">
+
+
+    <div class="form-group">
+        <label asp-for="MethodologyName" class="control-label"></label>
+        <input asp-for="MethodologyName" class="form-control" disabled />
+        <span asp-validation-for="MethodologyName" class="text-danger"></span>
+    </div>
+</div>
+
+
+<div class="col-md-12">
+    @{
+
+    }
+    @foreach (var inspection in Model.MethodologyInspections.OrderBy(d => d.InspectionScope))
+    {
+        intervalIdx = 0;
+
+        <div class="col-md-4">
+            <div class="box box-default">
+                <div class="box-header">
+                    <h4>
+                        @inspection.InspectionMethod (@inspection.InspectionScope)
+                    </h4>
+
+                </div>
+                <div class="box-body">
+                    <input type="hidden" value="@inspection.ID" name="MethodologyInspections[@inspectionIdx].ID" id="MethodologyInspections[@inspectionIdx].ID" />
+                    <input type="hidden" value="@inspection.PipelineMethodologyId" name="MethodologyInspections[@inspectionIdx].PipelineMethodologyId" id="MethodologyInspections[@inspectionIdx].PipelineMethodologyId" />
+
+
+                    <input type="hidden" value="@inspection.InspectionMethod" name="MethodologyInspections[@inspectionIdx].InspectionMethod" id="MethodologyInspections[@inspectionIdx].InspectionMethod" />
+                    <input type="hidden" value="@inspection.InspectionScope" name="MethodologyInspections[@inspectionIdx].InspectionScope" id="MethodologyInspections[@inspectionIdx].InspectionScope" />
+
+
+                    @*<div class="form-group">
+                            <label asp-for="@inspection.InspectionMethod" class="control-label"></label>
+                            <input type="text" name="MethodologyInspections[@inspectionIdx].InspectionMethod"
+                                   id="MethodologyInspections[@inspectionIdx].InspectionMethod"
+                                   class="form-control" value="@inspection.InspectionMethod" disabled />
+                            <span asp-validation-for="@inspection.InspectionMethod" class="text-danger"></span>
+                        </div>
+                                                <div class="form-group">
+                                                    <label asp-for="@inspection.InspectionScope" class="control-label"></label>
+                                                    <input type="text" name="MethodologyInspections[@inspectionIdx].InspectionScope"
+                                                           id="MethodologyInspections[@inspectionIdx].InspectionScope"
+                                                           class="form-control" value="@inspection.InspectionScope" class="form-control" disabled />
+                                                    <span asp-validation-for="@inspection.InspectionScope" class="text-danger"></span>
+                                                </div>
+                    *@
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Maximum Risk</th>
+                                <th>Interval </th>
+                                <th>Time Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            @foreach (var interval in inspection.PipelineMethodologyInspectionIntervals.OrderBy(d => d.MaximumRisk))
+                            {
+                                <input type="hidden" value="@interval.ID" name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].ID"
+                                       id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].ID" />
+                                <input type="hidden" value="@interval.PipelineMethodologyInspectionId"
+                                       name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].PipelineMethodologyInspectionId"
+                                       id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].PipelineMethodologyInspectionId" />
+                                <tr>
+                                    <td>
+                                        <input type="text" name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].MaximumRisk"
+                                               id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].MaximumRisk"
+                                               value="@interval.MaximumRisk" class="form-control" disabled />
+                                    </td>
+                                    <td>
+                                        <input type="number" name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].Interval"
+                                               id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].Interval"
+                                               value="@interval.Interval" class="form-control" disabled />
+                                    </td>
+
+                                    <td>
+                                        @*<select name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].TimeUnit"
+                                                    id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].TimeUnit"
+                                                    asp-items="PipelineHtmlHelper.TimeUnits" disabled
+                                                    value="@interval.TimeUnit" class="form-control">
+
+                                                <option selected="selected">
+                                                    @interval.TimeUnit
+                                                </option>
+                                            </select>*@
+                                        <input type="text" name="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].TimeUnit"
+                                               id="MethodologyInspections[@inspectionIdx].PipelineMethodologyInspectionIntervals[@intervalIdx].TimeUnit"
+                                               value="@interval.TimeUnit" class="form-control" disabled />
+                                    </td>
+
+                                </tr>
+
+                                intervalIdx++;
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+        inspectionIdx++;
+
+    }
+
+</div>

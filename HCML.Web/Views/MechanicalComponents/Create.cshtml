@@ -1,0 +1,529 @@
+﻿@model MechanicalComponentViewModel
+
+@{
+    ViewData["Title"] = " New Mechanical Component";
+}
+
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Mechanical</a>
+        </li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+<div class="box box-default">
+<div class="box-header">
+    <h4 class="box-title">
+                @ViewData["Title"]
+    </h4>
+</div>
+<div class="box-body">
+<div class="row">
+<form asp-action="Create">
+<div asp-validation-summary="All" class="text-danger"></div>
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header">Asset Hierarchy</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="SiteName" class="control-label"></label>
+                <input asp-for="SiteName" class="form-control" />
+                <span asp-validation-for="SiteName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AreaID" class="control-label"></label>
+                <select asp-for="AreaID" asp-items="@ViewBag.Areas" class="form-control"></select>
+                <span asp-validation-for="AreaID" class="text-danger"></span>
+            </div>
+          
+            <div class="form-group">
+                <label asp-for="FacilityName" class="control-label"></label>
+                <input asp-for="FacilityName" class="form-control" />
+                <span asp-validation-for="FacilityName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SystemID" class="control-label"></label>
+                <input asp-for="SystemID" class="form-control" />
+                <span asp-validation-for="SystemID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CC" class="control-label"></label>
+                <input asp-for="CC" class="form-control" />
+                <span asp-validation-for="CC" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipingID" class="control-label"></label>
+                <input asp-for="PipingID" class="form-control" />
+                <span asp-validation-for="PipingID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipingTagNo" class="control-label"></label>
+                <input asp-for="PipingTagNo" class="form-control" />
+                <span asp-validation-for="PipingTagNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipmentName" class="control-label"></label>
+                <input asp-for="EquipmentName" class="form-control" />
+                <span asp-validation-for="EquipmentName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FuncLoc" class="control-label"></label>
+                <input asp-for="FuncLoc" class="form-control" />
+                <span asp-validation-for="FuncLoc" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">
+            General Properties
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="ComponentType" class="control-label"></label>
+                <select asp-for="ComponentType" asp-items="@MechanicalHtmlHelper.ComponentTypes"
+                        class="form-control">
+                </select>
+                <!-- <input asp-for="ComponentType" class="form-control" /> -->
+                <span asp-validation-for="ComponentType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComponentCategory" class="control-label"></label>
+                <select asp-for="ComponentCategory" asp-items="@MechanicalHtmlHelper.ComponentCategory"
+                        class="form-control">
+                </select>
+                <!-- <input asp-for="ComponentCategory" class="form-control" /> -->
+                <span asp-validation-for="ComponentCategory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PID" class="control-label"></label>
+                <input asp-for="PID" class="form-control"/>
+                <span asp-validation-for="PID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="StartDate"  class="control-label"></label>
+                <input asp-for="StartDate" type="text" class="form-control date"/>
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlanDate" class="control-label"></label>
+                <input asp-for="PlanDate" type="text" class="form-control date"/>
+                <span asp-validation-for="PlanDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RBIDate" class="control-label"></label>
+                <input asp-for="RBIDate" type="text" class="form-control date"/>
+                <span asp-validation-for="RBIDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header">
+            Operating
+        </div>
+        <div class="box-boxy">
+
+            <div class="form-group">
+                <label asp-for="OperatingTemperature" class="control-label"></label>
+                <input asp-for="OperatingTemperature" class="form-control"/>
+                <span asp-validation-for="OperatingTemperature" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="OperatingPressure" class="control-label"></label>
+                <input asp-for="OperatingPressure" class="form-control"/>
+                <span asp-validation-for="OperatingPressure" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-md-4">
+
+
+    <div class="box box-default">
+        <div class="box-header">
+            Design
+        </div>
+        <div class="box-boxy">
+
+            <div class="form-group">
+                <label asp-for="DesignTemperature" class="control-label"></label>
+                <input asp-for="DesignTemperature" class="form-control"/>
+                <span asp-validation-for="DesignTemperature" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DesignPressure" class="control-label"></label>
+                <input asp-for="DesignPressure" class="form-control"/>
+                <span asp-validation-for="DesignPressure" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="form-inline">
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="Insulation"/> @Html.DisplayNameFor(model =>
+                                                              model.Insulation)
+                        </label>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="Cladding"/> @Html.DisplayNameFor(model =>
+                                                            model.Cladding)
+                        </label>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="PWHT"/> @Html.DisplayNameFor(model => model.PWHT)
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group">
+
+    </div>
+    <div class="form-group">
+
+    </div>
+    <div class="box box-default">
+        <div class="box-header">
+            Geometry
+        </div>
+        <div class="box-body">
+
+
+            <div class="form-group">
+                <label asp-for="Diameter" class="control-label"></label>
+                <input asp-for="Diameter" class="form-control"/>
+                <span asp-validation-for="Diameter" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Length" class="control-label"></label>
+                <input asp-for="Length" class="form-control"/>
+                <span asp-validation-for="Length" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header">
+            Material
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="MaterialSpec" class="control-label"></label>
+                <!-- <input asp-for="MaterialSpec" class="form-control" /> -->
+                <select asp-for="MaterialSpec" asp-items="@MechanicalHtmlHelper.Material"
+                        class="form-control">
+                </select>
+                <span asp-validation-for="MaterialSpec" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FurnishedThickness" class="control-label"></label>
+                <input asp-for="FurnishedThickness" class="form-control"/>
+                <span asp-validation-for="FurnishedThickness" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CorrosionAllowance" class="control-label"></label>
+                <input asp-for="CorrosionAllowance" class="form-control"/>
+                <span asp-validation-for="CorrosionAllowance" class="text-danger"></span>
+            </div>
+            @* <div class="form-group"> *@
+            @*     <label asp-for="CorrosionAllowance" class="control-label"></label> *@
+            @*     <input asp-for="CorrosionAllowance" class="form-control"/> *@
+            @*     <span asp-validation-for="CorrosionAllowance" class="text-danger"></span> *@
+            @* </div> *@
+
+            <div class="form-group">
+                <label asp-for="Hardness" class="control-label"></label>
+                <input asp-for="Hardness" class="form-control"/>
+                <span asp-validation-for="Hardness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Weld" class="control-label"></label>
+                <select asp-for="Weld" asp-items="@MechanicalHtmlHelper.ProductTypes"
+                        class="form-control">
+                </select>
+                <!-- <input asp-for="Weld" class="form-control" /> -->
+                <span asp-validation-for="Weld" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header">
+            Fluid
+        </div>
+        <div class="box-body">
+
+            <div class="form-group">
+                <label asp-for="FluidName" class="control-label"></label>
+                <input asp-for="FluidName" class="form-control"/>
+                <span asp-validation-for="FluidName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HMB" class="control-label"></label>
+                <input asp-for="HMB" class="form-control"/>
+                <span asp-validation-for="HMB" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClContent" class="control-label"></label>
+                <input asp-for="ClContent" class="form-control"/>
+                <span asp-validation-for="ClContent" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="pH" class="control-label"></label>
+                <input asp-for="pH" class="form-control"/>
+                <span asp-validation-for="pH" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipingServiceClass" class="control-label"></label>
+                <input asp-for="PipingServiceClass" class="form-control"/>
+                <span asp-validation-for="PipingServiceClass" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header"> Expected Damage Mechanism</div>
+        <div class="box-body">
+            <div class="form-group">
+                <div class="form-inline">
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="InternalThinning"/> @Html.DisplayNameFor(model =>
+                                                                    model.InternalThinning)
+                        </label>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="ExternalThinning"/> @Html.DisplayNameFor(model =>
+                                                                    model.ExternalThinning)
+                        </label>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="Cracking"/> @Html.DisplayNameFor(model => model.Cracking)
+                        </label>
+                    </div>
+                    <div class="checkbox">
+                        <label>
+                            <input asp-for="MechanicalFatique"/> @Html.DisplayNameFor(model => model.MechanicalFatique)
+                        </label>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="col-md-4">
+
+    <div class="box box-default">
+        <div class="box-header"> Internal Thinning </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_Mechanism" class="control-label"></label>
+                <select asp-for="Internal_Thinning_Mechanism" asp-items="@MechanicalHtmlHelper.InternalThinningMechanism"
+                        class="form-control">
+                </select>
+                <span asp-validation-for="Internal_Thinning_Mechanism" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_CRMethod" class="control-label"></label>
+                <select asp-for="Internal_Thinning_CRMethod" asp-items="@MechanicalHtmlHelper.CRMethod"
+                        class="form-control">
+                </select>
+
+                <span asp-validation-for="Internal_Thinning_CRMethod" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_CalculatedCR" class="control-label"></label>
+                <input asp-for="Internal_Thinning_CalculatedCR" class="form-control"/>
+                <span asp-validation-for="Internal_Thinning_CalculatedCR" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_LastInspectionDate" class="control-label"></label>
+                <input asp-for="Internal_Thinning_LastInspectionDate" type="text" class="form-control date"/>
+                <span asp-validation-for="Internal_Thinning_LastInspectionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_NoOfInspection"></label>
+                <select asp-for="Internal_Thinning_NoOfInspection" class="form-control" asp-items="MechanicalHtmlHelper.NoOfInspection"></select>
+                <span asp-validation-for="Internal_Thinning_NoOfInspection" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_InspectionEffectiveness"></label>
+                <select asp-for="Internal_Thinning_InspectionEffectiveness" class="form-control" asp-items="MechanicalHtmlHelper.Effectiveness"></select>
+                <span asp-validation-for="Internal_Thinning_InspectionEffectiveness" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header"> External Thinning </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="External_Thinning_GoverningExternalThinningMechanism"></label>
+                <input asp-for="External_Thinning_GoverningExternalThinningMechanism" class="form-control disabled " />
+                <span asp-validation-for="External_Thinning_GoverningExternalThinningMechanism" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_PaintingCondition"></label>
+                <select asp-for="External_Thinning_PaintingCondition" class="form-control " asp-items="MechanicalHtmlHelper.PaintingCondition"></select>
+                <span asp-validation-for="External_Thinning_PaintingCondition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_ClimateFactor"></label>
+                <input asp-for="External_Thinning_ClimateFactor" class="form-control "/>
+                <span asp-validation-for="External_Thinning_ClimateFactor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_CRMethod"></label>
+                <select asp-for="External_Thinning_CRMethod" class="form-control " asp-items="MechanicalHtmlHelper.CRMethod"></select>
+                <span asp-validation-for="External_Thinning_CRMethod" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_InsulationCondition"></label>
+                <select asp-for="External_Thinning_InsulationCondition" class="form-control " asp-items="MechanicalHtmlHelper.InsulationCondition"></select>
+                <span asp-validation-for="External_Thinning_InsulationCondition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_MeasuredExternalCR"></label>
+                <input asp-for="External_Thinning_MeasuredExternalCR" class="form-control "/>
+                <span asp-validation-for="External_Thinning_MeasuredExternalCR" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_EstimatedExternalCR"></label>
+                <input asp-for="External_Thinning_EstimatedExternalCR" class="form-control "/>
+                <span asp-validation-for="External_Thinning_EstimatedExternalCR" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_NoofInspection"></label>
+                @* <input asp-for="External_Thinning_NoofInspection" class="form-control "/> *@
+                <select asp-for="External_Thinning_NoofInspection" class="form-control" asp-items="MechanicalHtmlHelper.NoOfInspection"></select>
+                <span asp-validation-for="External_Thinning_NoofInspection" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="External_Thinning_InspectionEffectiveness"></label>
+                <select asp-for="External_Thinning_InspectionEffectiveness" class="form-control " asp-items="MechanicalHtmlHelper.Effectiveness"></select>
+                <span asp-validation-for="External_Thinning_InspectionEffectiveness" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+<div class="col-md-4">
+
+
+    <div class="box box-default">
+        <div class="box-header"> Cracking </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Cracking_NoofInspection"></label>
+                @* <input asp-for="Cracking_NoofInspection" class="form-control "/> *@
+                <select asp-for="Cracking_NoofInspection" class="form-control" asp-items="MechanicalHtmlHelper.NoOfInspection"></select>
+                <span asp-validation-for="Cracking_NoofInspection" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cracking_InspectionEffectiveness"></label>
+                <select asp-for="Cracking_InspectionEffectiveness" class="form-control " asp-items="MechanicalHtmlHelper.Effectiveness"></select>
+                <span asp-validation-for="Cracking_InspectionEffectiveness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cracking_LastInspectionDate"></label>
+                <input asp-for="Cracking_LastInspectionDate" type="text" class="form-control date"/>
+                <span asp-validation-for="Cracking_LastInspectionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PipeSupportQuality"></label>
+                <select asp-for="PipeSupportQuality" class="form-control " asp-items="MechanicalHtmlHelper.PipeSupportQuality"></select>
+                <span asp-validation-for="PipeSupportQuality" class="text-danger"></span>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header"> HSE COF </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="HSE_COF_FluidCategory_Flammability"></label>
+                <select asp-for="HSE_COF_FluidCategory_Flammability" class="form-control" asp-items="MechanicalHtmlHelper.HSECOFFluidFlamability"></select>
+                <span asp-validation-for="HSE_COF_FluidCategory_Flammability" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HSE_COF_FluidCategory_Toxicity"></label>
+                <select asp-for="HSE_COF_FluidCategory_Toxicity" class="form-control" asp-items="MechanicalHtmlHelper.HSECOFFluidToxicity"></select>
+                <span asp-validation-for="HSE_COF_FluidCategory_Toxicity" class="text-danger"></span>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="box box-default">
+            <div class="box-header"> Economic COF </div>
+            <div class="box-body">
+                <div class="form-group">
+                    <label asp-for="DailyProductionLost"></label>
+                    <input asp-for="DailyProductionLost" class="form-control" />
+                    <span asp-validation-for="DailyProductionLost" class="text-danger"></span>
+                </div>
+
+            </div>
+        </div>
+
+</div>
+
+<div class="col-md-12">
+    <div class="input-group-btn">
+        <a asp-action="Mechanical" asp-controller="AssetRegister"  class="btn btn-default">Back to List</a>
+        <input type="submit" value="Create" class="btn btn-primary"/>
+
+    </div>
+
+</div>
+
+</form>
+</div>
+
+<div>
+
+</div>
+
+
+</div>
+</div>
+</section>
+
+@section Scripts{
+    <script>
+        $(function(){
+        $(".date").datepicker({});
+    });
+    </script>
+}

@@ -1,0 +1,132 @@
+@model PSVComponentViewModel
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"> </div>
+        <div class="box-body">
+            
+            <div class="form-group">
+                <label asp-for="Calculation.Age" class="control-label"></label>
+                <input asp-for="Calculation.Age" class="form-control" disabled />
+                <span asp-validation-for="Calculation.Age" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.AgeAtPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.AgeAtPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.AgeAtPlanDate" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.Pofod" class="control-label"></label>
+                <input asp-for="Calculation.Pofod" class="form-control" disabled />
+                <span asp-validation-for="Calculation.Pofod" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.PofodBDefault" class="control-label"></label>
+                <input asp-for="Calculation.PofodBDefault" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PofodBDefault" class="text-danger"></span>
+            </div>
+                        
+            <div class="form-group">
+                <label asp-for="Calculation.Pol" class="control-label"></label>
+                <input asp-for="Calculation.Pol" class="form-control" disabled />
+                <span asp-validation-for="Calculation.Pol" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.PolBDefault" class="control-label"></label>
+                <input asp-for="Calculation.PolBDefault" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PolBDefault" class="text-danger"></span>
+            </div>
+            
+            
+            
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+                                                 
+            <div class="form-group">
+                <label asp-for="Calculation.PofodClosedSystemFactor" class="control-label"></label>
+                <input asp-for="Calculation.PofodClosedSystemFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PofodClosedSystemFactor" class="text-danger"></span>
+            </div>
+                        
+            <div class="form-group">
+                <label asp-for="Calculation.POLSoftseatFactor" class="control-label"></label>
+                <input asp-for="Calculation.POLSoftseatFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POLSoftseatFactor" class="text-danger"></span>
+            </div>
+                                                             
+            <div class="form-group">
+                <label asp-for="Calculation.POFODEnvironmentAdjustmentFactor" class="control-label"></label>
+                <input asp-for="Calculation.POFODEnvironmentAdjustmentFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODEnvironmentAdjustmentFactor" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.POLEnvironmentAdjustmentFactor" class="control-label"></label>
+                <input asp-for="Calculation.POLEnvironmentAdjustmentFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POLEnvironmentAdjustmentFactor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.POLSetPressureFactor" class="control-label"></label>
+                <input asp-for="Calculation.POLSetPressureFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POLSetPressureFactor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.POFODnModified" class="control-label"></label>
+                <input asp-for="Calculation.POFODnModified" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODnModified" class="text-danger"></span>
+            </div>
+           
+            
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+     <div class="form-group">
+                    <label asp-for="Calculation.POLnModified" class="control-label"></label>
+                    <input asp-for="Calculation.POLnModified" class="form-control" disabled />
+                    <span asp-validation-for="Calculation.POLnModified" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Calculation.POFODnUpdate" class="control-label"></label>
+                    <input asp-for="Calculation.POFODnUpdate" class="form-control" disabled />
+                    <span asp-validation-for="Calculation.POFODnUpdate" class="text-danger"></span>
+                </div>
+                            
+                <div class="form-group">
+                    <label asp-for="Calculation.POFODnUpdateAtPlanDate" class="control-label"></label>
+                    <input asp-for="Calculation.POFODnUpdateAtPlanDate" class="form-control" disabled />
+                    <span asp-validation-for="Calculation.POFODnUpdateAtPlanDate" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="Calculation.POLnUpdate" class="control-label"></label>
+                    <input asp-for="Calculation.POLnUpdate" class="form-control" disabled />
+                    <span asp-validation-for="Calculation.POLnUpdate" class="text-danger"></span>
+                </div>
+                
+                                     
+                <div class="form-group">
+                    <label asp-for="Calculation.POLnUpdateAtPlanDate" class="control-label"></label>
+                    <input asp-for="Calculation.POLnUpdateAtPlanDate" class="form-control" disabled />
+                    <span asp-validation-for="Calculation.POLnUpdateAtPlanDate" class="text-danger"></span>
+                </div>
+        
+            </div>
+    </div>
+    
+</div>

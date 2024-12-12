@@ -1,0 +1,76 @@
+@model IEnumerable<PipelineSummaryDashboardViewModel>
+
+@{
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
+    Layout = null;
+    List<PipelineInspectionSummary> scopes = new List<PipelineInspectionSummary>();
+    if(Model.Any())
+    {   scopes= Model.FirstOrDefault().InspectionDataDetails;}
+}
+
+<div class="box box-default">
+    <div class="box-body">
+        <div class="table-responsive">
+        
+            <table class="table table-bordered">
+                <caption class="text-center">
+                    @* <h4>Risk Matrix</h4> *@
+                    <h4>@titel</h4>
+                </caption>
+                <thead>
+                <tr>
+                    <th rowspan="2">@Html.DisplayNameFor(d => d.PipelineName)</th>
+                    <th rowspan="2">@Html.DisplayNameFor(d => d.RiskProfile)</th>
+                    <th colspan="7" class="text-center">@Html.DisplayNameFor(d => d.NextInspectionPlan)</th>
+                    @* <th>@Html.DisplayNameFor(d => d.NextInspectionDate)</th> *@
+                </tr>
+                <tr>
+                    @foreach (var item in scopes)
+                    {
+                        <th>@item.Scope </th>
+                    }
+                </tr>
+                </thead>
+
+                <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td > @item.PipelineName</td>
+                        <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                        @foreach (var s in item.InspectionDataDetails)
+                        {
+                            <td>
+                                @if (s.TimeUnit.Contains("Years"))
+                                {
+                                    @s.InspectionInterval
+                                }
+                                else
+                                {
+                                    @(@s.InspectionInterval + " " + @s.TimeUnit)
+                                }
+
+
+                            </td>
+                        }
+                        @*<td> @item.InspectionDataDetails[0].Scope</td>
+            <td> @item.InspectionDataDetails[0].InspectionInterval</td>*@
+                    </tr>
+
+                }
+                @if (Model.Any() == false)
+                {
+                    <tr>
+                        <td colspan="4"> no data. </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+  
+        </div>
+        
+    </div>
+</div>
+

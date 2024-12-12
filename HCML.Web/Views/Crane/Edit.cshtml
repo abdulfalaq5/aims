@@ -1,0 +1,362 @@
+@model CraneViewModel
+
+@{
+    ViewData["Title"] = "Edit Crane";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Integrity</a></li>
+        <li class="active">@ViewData["Title"]</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <form asp-action="Edit" asp-route-id="@Model.ID">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="col-md-5">
+                    <div class="form-group">
+                        <label asp-for="ItemNo"></label>
+                        <input asp-for="ItemNo" class="form-control" />
+                        <span asp-validation-for="ItemNo" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="SerialNo"></label>
+                        <input asp-for="SerialNo" class="form-control" />
+                        <span asp-validation-for="SerialNo" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="PlatformId" class="control-label"></label>
+                        <select asp-for="PlatformId" asp-items="@ViewBag.Platforms" class="form-control"></select>
+                        <span asp-validation-for="PlatformId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="FuncLoc" class="control-label"></label>
+                        <select asp-items="ViewBag.Equipments" asp-for="FuncLoc" class="form-control chosen"></select>
+                        <span asp-validation-for="FuncLoc" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ModelNo"></label>
+                        <input asp-for="ModelNo" class="form-control" />
+                        <span asp-validation-for="ModelNo" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label asp-for="UnitType"></label>
+                        <input asp-for="UnitType" class="form-control" />
+                        <span asp-validation-for="UnitType" class="text-danger"></span>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label asp-for="BoomLength"></label>
+                        <input asp-for="BoomLength" class="form-control" />
+                        <span asp-validation-for="BoomLength" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Manufacturer"></label>
+                        <input asp-for="Manufacturer" class="form-control" />
+                        <span asp-validation-for="Manufacturer" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="YearBuilt"></label>
+                        <input asp-for="YearBuilt" type="text" class="form-control" />
+                        <span asp-validation-for="YearBuilt" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="LastInspectionYear"></label>
+                        <input asp-for="LastInspectionYear" type="text" class="form-control" />
+                        <span asp-validation-for="LastInspectionYear" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="OperatedSince"></label>
+                        <input asp-for="OperatedSince" type="text" class="form-control" />
+                        <span asp-validation-for="OperatedSince" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EngineManufacturer"></label>
+                        <input asp-for="EngineManufacturer" type="text" class="form-control" />
+                        <span asp-validation-for="EngineManufacturer" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="EngineNumber"></label>
+                        <input asp-for="EngineNumber" type="text" class="form-control" />
+                        <span asp-validation-for="EngineNumber" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Location"></label>
+                        <input asp-for="Location" type="text" class="form-control" />
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="TypeOfInstallation"></label>
+                        <select asp-for="TypeOfInstallation" asp-items="ViewBag.TypeOfInstallation" class="form-control"></select>
+                        <span asp-validation-for="TypeOfInstallation" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox">
+                            <label>
+                                <input asp-for="HazardousInventory" /> @Html.DisplayNameFor(model =>
+model.HazardousInventory)
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label asp-for="EnvironmentalData"></label>
+                        <select asp-for="EnvironmentalData" asp-items="ViewBag.EnvironmentalData" class="form-control"></select>
+                        <span asp-validation-for="EnvironmentalData" class="text-danger"></span>
+                    </div>
+
+                    <div class="box box-default">
+                        <div class="box-header">
+                            Wind Speed
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="WindSpeedManufacturerDesign"></label>
+                                <input asp-for="WindSpeedManufacturerDesign" class="form-control" />
+                                <span asp-validation-for="WindSpeedManufacturerDesign" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="WindSpeedReratedDesign"></label>
+                                <input asp-for="WindSpeedReratedDesign" class="form-control" />
+                                <span asp-validation-for="WindSpeedReratedDesign" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="WindSpeedActualSiteData"></label>
+                                <input asp-for="WindSpeedActualSiteData" class="form-control" />
+                                <span asp-validation-for="WindSpeedActualSiteData" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="box box-default">
+                        <div class="box-header">
+                            Significant wave height
+                        </div>
+                        <div class="box-body">
+
+                            <div class="form-group">
+                                <label asp-for="WaveHeightManufacturerDesign"></label>
+                                <input asp-for="WaveHeightManufacturerDesign" class="form-control" />
+                                <span asp-validation-for="WaveHeightManufacturerDesign" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="WaveHeightReratedDesign"></label>
+                                <input asp-for="WaveHeightReratedDesign" class="form-control" />
+                                <span asp-validation-for="WaveHeightReratedDesign" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="WaveHeightActualSiteData"></label>
+                                <input asp-for="WaveHeightActualSiteData" class="form-control" />
+                                <span asp-validation-for="WaveHeightActualSiteData" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MinOffboard"></label>
+                            <input asp-for="MinOffboard" class="form-control" />
+                            <span asp-validation-for="MinOffboard" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MaxOffboard"></label>
+                            <input asp-for="MaxOffboard" class="form-control" />
+                            <span asp-validation-for="MaxOffboard" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CraneWeight"></label>
+                        <input asp-for="CraneWeight" class="form-control" />
+                        <span asp-validation-for="CraneWeight" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="CalculatedFatiqueDamage"></label>
+                        <input asp-for="CalculatedFatiqueDamage" class="form-control" />
+                        <span asp-validation-for="CalculatedFatiqueDamage" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="PeakGroundAccelaration"></label>
+                        <input asp-for="PeakGroundAccelaration" class="form-control" />
+                        <span asp-validation-for="PeakGroundAccelaration" class="text-danger"></span>
+                    </div>
+
+
+
+
+
+
+
+                </div>
+                <div class="col-md-7">
+                    <div id="cranecriticalcomponents" class="box box-default">
+                        <div class="box-header">Crane critical component inspection</div>
+                        <div class="box-body">
+                            <table id="componentInspections" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Component Name</th>
+                                        <th>Wall Thickness</th>
+                                        <th>Condition</th>
+                                        <th>Note</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label asp-for="CraneCapacity"></label>
+                        <select asp-for="CraneCapacity" asp-items="ViewBag.CraneCapacity" class="form-control"></select>
+                        <span asp-validation-for="CraneCapacity" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox">
+                            <label>
+                                <input asp-for="UseAsPersonalTransfer" /> @Html.DisplayNameFor(model =>
+                                            model.UseAsPersonalTransfer)
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Price"></label>
+                        <input asp-for="Price" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="box box-default">
+                        <div class="box-header">
+                            Consequance of Failure Criteria
+                        </div>
+                        <div class="box-body">
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label asp-for="EnvironmentDesc"></label>
+                                    <select asp-for="EnvironmentDesc" class="form-control" asp-items="ViewBag.Consequence"></select>
+                                    <span asp-validation-for="EnvironmentDesc" class="text-danger"></span>
+                                </div>
+
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label asp-for="ReputationDesc"></label>
+                                    <select asp-for="ReputationDesc" class="form-control" asp-items="ViewBag.Consequence"></select>
+                                    <span asp-validation-for="ReputationDesc" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="col-md-10">
+                    @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                    {
+                        <a asp-controller="Crane" asp-action="Details" asp-route-id="@Model.ID" class="btn btn-default">Back</a>
+                        <input class="btn btn-primary" value="Save" type="submit" />
+                    }
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script type="text/javascript" src="~/js/mechanical-asset.js"></script>
+    <script>
+        $(function () {
+            const m = new MechanicalAsset();
+             $('html').on('click', 'button.popup', function (e) {
+                 e.preventDefault();
+                 var ur = $(this).data('url');
+                 var title = $(this).data('title');
+                 console.log(ur);
+                OpenPopup(ur,title);
+            })
+
+
+            function OpenPopup(pageUrl,title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="'+title+'"></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              effect:'blind',
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                m.LoadCraneInspection(@Model.ID, true);
+
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+
+            m.LoadCraneInspection(@Model.ID,true);
+
+
+        })
+    </script>
+}

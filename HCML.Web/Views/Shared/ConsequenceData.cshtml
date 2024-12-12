@@ -1,0 +1,229 @@
+﻿@model ConsequenceOfFailureDto
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                People
+            </span>
+
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label class="form-label" asp-for=NumOfPeopleOnBoard></label>
+                <input asp-for="NumOfPeopleOnBoard" type="text" class="form-control" />
+                @*<select class="form-control" asp-for="HealthImpact" asp-items="@Model.HealthImpactOptions"></select>*@
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="NumOfPeopleOnBoardDescription"></label>
+                <textarea asp-for="NumOfPeopleOnBoardDescription" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Life Safety
+            </span>
+
+            <span class="small">Incident which leading to (multiple) fatalities</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Number of Workforce affected
+                </label>
+                @* <input asp-for="NumOfWorkforceAffected" type="text" class="form-control" /> *@
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Number of Public affected
+                </label>
+                @* <input type="text" asp-for="NumOfPublicAffected" class="form-control" /> *@
+            </div>
+            <div class="form-group">
+                <label class="form-label">Safety Impact</label>
+                @* <input asp-for="SafetyImpact" type="text" class="form-control" /> *@
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                @* <textarea asp-for="SafetyImpactDescription" class="form-control"></textarea> *@
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Environmental
+            </span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Oil Production (BOPD)
+                </label>
+                <input asp-for="OilProduction" type="text" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Spill Period (days)
+                </label>
+                <input type="text" asp-for="SpillPeriod" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Total Oil Spill (BBLS)</label>
+                <input asp-for="TotalOilSpill" type="text" class="form-control" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Business Reputation
+            </span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="BusinessReputationImpact"></label>
+                <input asp-for="BusinessReputationImpact" type="text" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="BusinessReputationImpactDescription">
+                </label>
+                <textarea type="text" asp-for="BusinessReputationImpactDescription" class="form-control" style="min-height:130px"></textarea>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Asset
+            </span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Oil Production (BOPD)
+                </label>
+                <input asp-for="OilProduction" type="text" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Gas Production (MMSCFD)
+                </label>
+                <input type="text" asp-for="GasProduction" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">
+                    Gas Production (BOE)
+                </label>
+                <input type="text" asp-for="GasProductionBOE" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Total Production (BOE)</label>
+                <input asp-for="TotalProduction" type="text" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Platform Dependencies</label>
+
+                <table class="table table-bordered" id="platformDependencies">
+                    <thead>
+                        <tr>
+                            <td>Platform</td>
+                            <td>Oil Production (BOPD)</td>
+                            <td>Gas Production (MMSCFD)</td>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">
+                                @if (Model.IsEdit)
+                                {
+                                    <button class="btn btn-primary popup pull-left" type="button" data-url="@Url.Action("Create", "PlatformDependency" ,new { platformId = Model.PlatformId })">Add</button>
+
+                                }
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="form-group">
+                @*<label class="form-label">
+                    Total production incl' dependancy
+                    (BOPD)
+                </label>*@
+                <label asp-for="TotalProductionNDependencies"></label>
+                <input value="@String.Format("{0:n}",Model.TotalProductionNDependencies)" type="text" class="form-control" />
+            </div>
+
+
+            <div class="form-group">
+                <label class="form-label" asp-for="ReplacementPeriod">
+                </label>
+                <input asp-for="ReplacementPeriod" type="number" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="OriginalPlatformWeight">
+                </label>
+                <input asp-for="OriginalPlatformWeight" type="number" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="OriginalPlatformWeightMT">
+                </label>
+                <input asp-for="OriginalPlatformWeightMT" type="number" class="form-control" />
+            </div>
+        </div> <!-- box-body -->
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Remarks
+            </span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="ConsequenceRemarks" class="control-label"></label>
+                <span asp-validation-for="ConsequenceRemarks" class="text-danger"></span>
+                <textarea asp-for="ConsequenceRemarks" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>

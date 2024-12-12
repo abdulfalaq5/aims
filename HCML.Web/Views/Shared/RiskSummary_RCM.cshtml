@@ -1,0 +1,47 @@
+﻿@{
+    Layout = null;
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
+}
+
+        
+<div class="col-auto">
+
+    
+<div class="box box-default">
+    <div class="box-body">
+
+    <table class="table table-bordered risk-table" id="@id">
+        <caption class="text-center">
+            <h4>@titel</h4>
+        </caption>
+        <thead>
+            <tr>
+                <th>Risk</th>
+                <th> RBI</th>
+                </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="low_green">Low</td>
+                <td data-coords="L"></td>
+            </tr>
+            <tr>
+                <td class="medium_blue">Medium</td>
+                <td data-coords="M"></td>
+            </tr>
+            <tr>
+                <td class="high_yellow">High</td>
+                <td data-coords="H"></td>
+            </tr>
+            <tr>
+                <td class="extreme_red">Intolerable</td>
+                <td data-coords="I"></td>
+            </tr>
+        </tbody>
+
+    </table>
+        </div>
+    </div>
+
+</div>

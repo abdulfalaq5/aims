@@ -1,0 +1,57 @@
+﻿@model IEnumerable<HCML.Data.Models.ItpmFpso>
+
+@*<p>
+    <a asp-action="Create">Create New</a>
+</p>*@
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Month)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Year)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Compliance)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AllPm)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Month)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Year)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Compliance)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AllPm)
+            </td>
+            <td>
+                <div class="btn-group">
+                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-primary">Edit</a>
+                    <button 
+                            onclick="Delete(@item.ID)" class="btn btn-danger">Delete</button>
+
+                </div>
+            
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

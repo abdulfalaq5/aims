@@ -1,0 +1,59 @@
+﻿@model PlatformDependencyDto
+
+@{
+    ViewData["Title"] = "Create";
+    Layout=null;
+}
+
+<h2>Create</h2>
+
+<h4>Platform Dependency</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PlatformId" />
+            <div class="form-group">
+                <label asp-for="DependantPlatformId" class="control-label"></label>
+                <select asp-for="DependantPlatformId" class="form-control" asp-items="ViewBag.Platforms" ></select>
+            </div>
+            <div class="form-group">
+                <label class="control-label">
+                    Gas Production (MMSCFD)
+                </label>
+                <input type="text" id="gasproduction" disabled> 
+                <input type="checkbox" class="checkbox checkbox-inline" asp-for="HasGas" />
+            </div>
+            <div class="form-group">
+                <label class="control-label">
+                    Oil Production (BOPD)
+                </label>
+                <input type="text" id="oilproduction" disabled>
+                <input type="checkbox" class="checkbox checkbox-inline" asp-for="HasOil" />
+            </div>
+      
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#DependantPlatformId").on('change',function (e) {
+        var val = $(this).val();
+        $.ajax({
+            url: '/platform/productiondetail?id=' + val,
+            method: 'GET',
+            success: function (d) {
+                $('#gasproduction').val(d.gasProduction);
+                $('#oilproduction').val(d.oilProduction);
+                console.log(d);
+            },
+            error: function (msg) {
+                alert(msg.responseText);
+            }
+        })
+    })
+</script>

@@ -1,0 +1,1 @@
+namespace HCML.Web.Controllers;

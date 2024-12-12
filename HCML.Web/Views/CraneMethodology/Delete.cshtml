@@ -1,0 +1,49 @@
+@model CraneMethodologyViewModel
+
+@{
+    ViewData["Title"] = " Crane Methodology";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Methodology</a>
+        </li>
+        <li class="active">@ViewData["Title"]</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+
+            <h3>Are you sure you want to delete this?</h3>
+            <partial name="_Details" data="@Model"/>
+
+            <!-- <div class="col-md-6"></div> -->
+            <div class="col-md-12">
+                <form asp-action="Delete" asp-route-id="@Model.ID">
+                    <div class="btn-group">
+
+                        <a asp-controller="CraneMethodology" asp-action="Index" class="btn btn-default">Back</a>
+                        @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                        {
+                            <input type="submit"  class="btn btn-danger" value="Delete"/>
+                    @*<a asp-controller="CraneMethodology" asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-primary">Edit</a> *@
+                        }
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>

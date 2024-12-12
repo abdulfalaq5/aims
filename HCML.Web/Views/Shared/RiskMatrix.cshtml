@@ -1,0 +1,87 @@
+﻿
+@{
+    Layout = null;
+}
+
+<div class="col-md-10">
+    <table class="table table-bordered risk-table" id="risk">
+        <caption class="text-center">
+            <h4>Risk Matrix</h4>
+
+        </caption>
+        <thead>
+
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2"></td>
+                <td colspan="5" class="text-center">LOF</td>
+            </tr>
+            <tr>
+                <td width="10%" colspan="2"></td>
+                
+                <td width="15%" style="text-align: center">1</td>
+                <td width="15%" style="text-align: center">2</td>
+                <td width="15%" style="text-align: center">3</td>
+                <td width="15%" style="text-align: center">4</td>
+                <td width="15%" style="text-align: center">5</td>
+
+            </tr>
+            @* <tr> *@
+            @*     <td rowspan="6" class="text-center"><span class="vertical">COF</span></td> *@
+            @* *@
+            @*     <td align="center">F</td> *@
+            @*     <td align="center" class="low_green" data-coords="1_F">L</td> *@
+            @*     <td align="center" class="low_green" data-coords="2_F">L</td> *@
+            @*     <td align="center" class="low_green" data-coords="3_F">L</td> *@
+            @*     <td align="center" class="low_green" data-coords="4_F">L</td> *@
+            @*     <td align="center" class="low_green" data-coords="5_F">L</td> *@
+            @* </tr> *@
+        <tr>
+             <td rowspan="5" class="text-center"><span class="vertical">COF</span></td>
+            <td align="center">E</td>
+            <td align="center" class="low_green" data-coords="1_E">L</td>
+            <td align="center" class="low_green" data-coords="2_E">L</td>
+            <td align="center" class="low_green" data-coords="3_E">L</td>
+            <td align="center" class="medium_blue" data-coords="4_E">M</td>
+            <td align="center" class="medium_blue" data-coords="5_E">M</td>
+        </tr>
+            <tr>
+                <td align="center">D</td>
+                <td align="center" class="low_green" data-coords="1_D">L</td>
+                <td align="center" class="medium_blue" data-coords="2_D">M</td>
+                <td align="center" class="medium_blue" data-coords="3_D">M</td>
+                <td align="center" class="medium_blue" data-coords="4_D">M</td>
+                <td align="center" class="high_yellow" data-coords="5_D">H</td>
+            </tr>
+            <tr>
+                <td align="center">C</td>
+                <td align="center" class="low_green" data-coords="1_C">L</td>
+                <td align="center" class="medium_blue" data-coords="2_C">M</td>
+                <td align="center" class="high_yellow" data-coords="3_C">H</td>
+                <td align="center" class="high_yellow" data-coords="4_C">H</td>
+                <td align="center" class="high_yellow" data-coords="5_C">H</td>
+            </tr>
+            <tr>
+                <td align="center">B</td>
+                <td align="center" class="medium_blue" data-coords="1_B">M</td>
+                <td align="center" class="medium_blue" data-coords="2_B">M</td>
+                <td align="center" class="high_yellow" data-coords="3_B">H</td>
+                <td align="center" class="extreme_red" data-coords="4_B">I</td>
+                <td align="center" class="extreme_red" data-coords="5_B">I</td>
+            </tr>
+            <tr>
+                <td align="center">A</td>
+                <td align="center" class="medium_blue" data-coords="1_A">M</td>
+                <td align="center" class="high_yellow" data-coords="2_A">H</td>
+                <td align="center" class="high_yellow" data-coords="3_A">H</td>
+                <td align="center" class="extreme_red" data-coords="4_A">I</td>
+                <td align="center" class="extreme_red" data-coords="5_A">I</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            
+        </tfoot>
+    </table>
+
+</div>

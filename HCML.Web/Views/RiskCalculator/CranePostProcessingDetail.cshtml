@@ -1,0 +1,83 @@
+﻿@model CraneRbiRunViewModel
+@{
+    ViewData["Title"] = "PostProcessing Detail";
+}
+
+<section class="content-header">
+    <h2>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h2>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="CranePostProcessing" asp-controller="RiskCalculator"><i class="fa fa-dashboard"></i>Risk Calculator</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title"></h4>
+        </div>
+        <div class="box-body">
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(d => d.Title) :
+                    @Html.DisplayFor(d => d.Title)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(d => d.Methodology) :
+                    @Html.DisplayFor(d => d.CraneMethodologyName)
+                </div>
+            </div>
+            <div class=" col-md-6">
+                <table class="table table-bordered table-hover" id="#table">
+
+                    <thead>
+                        <tr>
+                            <th>Crane </th>
+                            <th>Risk Level</th>
+                            <th>Likelihood of Failure</th><th>Consequence of Failure</th>
+                            <th>#</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.CraneRbiResults)
+                        {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-controller="Crane" asp-route-id="@item.CraneID">@item.CraneItemNo</a>
+                            </td>
+                            <td>
+                                @item.GetMatrix.Ranking.Rank
+                            </td>
+                            <td>
+                                @item.ScoreLofBin - 
+                                @item.ScoreLofDescription
+                            </td>
+                            <td>
+                                @item.ScoreCofBinLetter -
+                                @item.ScoreCofDescription
+                            </td>
+                            <td>
+                                @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                                {
+                                    <form method="post" asp-action="DeletePipelineRunItem" asp-route-id="@item.ID">
+                                        <input hidden value="@item.ID" id="ID" name="ID" />
+                                        <input hidden asp-for="@Model.ID" value="@item.ID" />
+                                        <input type="submit" value="Delete" class="btn btn-danger" />
+                                    </form>
+                                }
+                            </td>
+
+                        </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>

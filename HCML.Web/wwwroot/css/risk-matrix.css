@@ -1,0 +1,155 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+img.platform-photo {
+    min-height: 500px;
+}
+
+table tbody tr td.cell-bold {
+    border: solid;
+    border-color: #df6c02;
+    color: #ffffff;
+}
+
+textarea.impact {
+    width: 100%;
+    height: auto;
+}
+
+.extreme_red {
+    background-color: #e40000;
+}
+
+input.extreme_red {
+    background-color: #e40000;
+    color: rgb(46, 46, 46);
+}
+
+
+/*.extreme_high {*/
+
+
+/*    background-color: #f75c40;*/
+
+
+/*}*/
+
+
+/*.extreme_orange {*/
+
+
+/*    background-color: #e07b40;*/
+
+
+/*}*/
+
+.high_yellow {
+    background-color: #e3d104;
+}
+
+input.high_yellow {
+    background-color: #fde902;
+    color: rgb(46, 46, 46);
+}
+
+
+/*.tolerable_lightyellow {*/
+
+
+/*    background-color: #fcfb9e;*/
+
+
+/*}*/
+
+
+/*.tolerable_lightgreen {*/
+
+
+/*    background-color: #a4faaf;*/
+
+
+/*}*/
+
+
+/*.low_lightgreen {*/
+
+
+/*    background-color: #57d35a;*/
+
+
+/*}*/
+
+.low_green {
+    background-color: #108e2b;
+}
+
+input.low_green {
+    background-color: #108e2b;
+    color: rgb(46, 46, 46);
+}
+
+
+/*.low_fullgreen {*/
+
+
+/*    background-color: #02682d;*/
+
+
+/*}*/
+
+
+/* RISK MATRIX FOR MECHANICAL */
+
+.medium_blue {
+    background-color: #3273ff;
+}
+
+input.medium_blue {
+    background-color: #3273ff;
+    color: rgb(46, 46, 46);
+}
+
+div.riskMatrix {
+    width: 70%;
+    float: left;
+    table {
+        height: 100%;
+        width: 100%;
+        tr {
+            &:last-of-type {
+                td {
+                    text-align: center;
+                    padding-top: 10px;
+                    font-size: 1.2em;
+                    font-family: 'Consolas';
+                    font-weight: bold;
+                }
+            }
+            td {
+                height: 40px;
+                width: 40px;
+                border: 1px solid rgba(0, 0, 0, .2);
+                &:first-of-type {
+                    width: 30px;
+                    height: 30px;
+                    margin-top: 10px;
+                    font-size: 1.2em;
+                    font-family: 'Consolas';
+                    font-weight: bold;
+                    text-align: right;
+                    padding-right: 20px;
+                }
+                &.green {
+                    background-color: #44C14A;
+                }
+                &.yellow {
+                    background-color: #C2C653;
+                }
+                &.red {
+                    background-color: #BB413E;
+                }
+            }
+        }
+    }
+}

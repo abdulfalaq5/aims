@@ -1,0 +1,1 @@
+ dotnet ef database update -p .\HCML.Data\HCML.Data.csproj -s .\HCML.Web\HCML.Web.csproj

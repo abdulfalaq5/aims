@@ -1,0 +1,37 @@
+@model PipelineMethodologyViewModel
+
+@{
+    ViewData["Title"] = "Pipeline Methodology";
+   
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="Index" asp-controller="PipelineMethodologies"><i class="fa fa-dashboard"></i>Methodology</a></li>
+        
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+
+        </div>
+        <div class="box-body">
+
+            <partial name="_MethodData" model="@Model" />
+
+
+
+            <div class="col-md-12">
+                <a asp-action="Index" class="btn btn-default">Back to List</a>
+            </div>
+        </div>
+    </div>
+</section>

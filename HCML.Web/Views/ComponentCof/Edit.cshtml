@@ -1,0 +1,80 @@
+@model ComponentCofViewModel
+
+@{
+        ViewData["Title"] = "Edit";
+
+}
+
+<section class="content-header">
+    <h1>
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-action="MechanicalCategory" asp-controller="AssetRegister"><i class="fa fa-table"></i> Mechanical</a></li>
+        <li><a href="#"><i class="fa fa-arrow"></i> Edit Cof </a></li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4>Edit Cof</h4>
+        </div>
+        <div class="box-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="StaticComponentID"/>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label asp-for="HSE_COF_FluidCategory_Flammability" class="control-label"></label>
+                        <select asp-for="HSE_COF_FluidCategory_Flammability" class="form-control" asp-items="MechanicalHtmlHelper.HSECOFFluidFlamability"></select>
+                        <span asp-validation-for="HSE_COF_FluidCategory_Flammability" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="HSE_COF_FluidCategory_Toxicity" class="control-label"></label>
+                        <select asp-for="HSE_COF_FluidCategory_Toxicity" class="form-control" asp-items="MechanicalHtmlHelper.HSECOFFluidToxicity"></select>
+                        <span asp-validation-for="HSE_COF_FluidCategory_Toxicity" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="DaysToRepair" class="control-label"></label>
+                        <input asp-for="DaysToRepair" class="form-control" />
+                        <span asp-validation-for="DaysToRepair" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PopulationDensityFactor" class="control-label"></label>
+                        <input asp-for="PopulationDensityFactor" class="form-control" />
+                        <span asp-validation-for="PopulationDensityFactor" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label asp-for="DailyProductionLost" class="control-label"></label>
+                        <input asp-for="DailyProductionLost" class="form-control"  />
+                        <span asp-validation-for="DailyProductionLost" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="RepairCost" class="control-label"></label>
+                        <input asp-for="RepairCost" class="form-control" />
+                        <span asp-validation-for="RepairCost" class="text-danger"></span>
+                    </div>
+                  
+
+                </div>
+                <div class="col-md-12">
+                    
+                    <div class="btn-group">
+                        <a asp-action="Details" asp-controller="MechanicalComponents" asp-route-id="@Model.StaticComponentID"
+                           class="btn btn-default" >Back to Component</a>
+
+                        <input type="submit" value="Save" class="btn btn-primary"/>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+<div>
+</div>
+</section>

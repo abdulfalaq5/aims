@@ -1,0 +1,97 @@
+﻿@model HCMLMenu
+
+    @* <li class=""><a asp-controller="AssetRegister" asp-action="Index"><i class="fa fa-list"></i> <span>Asset Register</span></a></li> *@
+
+    <li class="treeview">
+        <a href="#">
+            <i class="fa fa-table"></i> <span>Asset Integrity</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+            @foreach (var item in Model.GetHcmlFields())
+            {
+                <li class="treeview">
+
+                    <a href="#">
+                        <i class="fa fa-list-alt"></i>
+                        <span>
+                            @item.Name Field
+                        </span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+
+                    <ul class="treeview-menu">
+                        <li>
+                            <a asp-action="Platform" asp-controller="AssetRegister" asp-route-areaid="@item.Id">Platform</a>
+                        </li>
+                        <li>
+                            <a asp-action="Crane" asp-controller="AssetRegister" asp-route-areaid="@item.Id">Crane</a>
+                        </li>
+                        <li class="treeview">
+                            @*<a asp-action="Mechanical" asp-controller="AssetRegister" asp-route-areaid="@item.Id"> *@
+                            <a href="#">
+                                <span>
+                                    Mechanical Static
+                                </span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
+                            </a>
+                            <ul class="treeview-menu">
+                                <li>
+                                    <a asp-controller="AssetRegister" asp-action="MechanicalCategory"
+                                       asp-route-areaid="@item.Id"
+                                       asp-route-category="Pressure Vessel">
+                                        <span>Pressure Vessel</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a asp-controller="AssetRegister" asp-action="MechanicalCategory"
+                                       asp-route-areaid="@item.Id"
+                                       asp-route-category="Piping">
+                                        <span>Piping</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a asp-controller="AssetRegister" asp-action="MechanicalCategory"
+                                       asp-route-areaid="@item.Id"
+                                       asp-route-category="Psv">
+                                        <span>PSV</span>
+                                    </a>
+                                </li>
+                            </ul>
+
+                        </li>
+                        <li>
+                            <a asp-action="RCM" asp-controller="AssetRegister" asp-route-areaid="@item.Id">RCM</a>
+                        </li>
+
+                    </ul>
+                </li>
+            }
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-list"></i>
+                    <span>Pipeline</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    @foreach (var item in Model.GetHcmlPipelines())
+                    {
+                        <li>
+                            <a asp-action="Details" asp-route-id="@item.PipeId" asp-controller="PipeLine">@item.Name</a>
+                        </li>
+                    }
+                    <li>
+                        <a asp-action="Create" asp-controller="PipeLine">Add Pipeline</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </li>

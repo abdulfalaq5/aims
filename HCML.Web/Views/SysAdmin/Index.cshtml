@@ -1,0 +1,114 @@
+﻿@using System.Linq;
+@model IEnumerable<UserDto>
+
+@{
+    ViewData["Title"] = "User Management";
+    string[] versions = HCMLSystemInfomation.AssemblyVersion;
+
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-wrench"></i> Setting</a></li>
+        <li class="active">User Management</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title"></h4>
+        </div>
+        <div class="box-body">
+            <p>
+                <a asp-action="AddUser" class="btn btn-primary">Create New</a>
+            </p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Username)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FirstName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.LastName)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Email)
+                        </th>
+                        <th>
+                            @*@Html.DisplayNameFor(model => model.UserRoles)*@
+                            <label>Roles</label>
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.IsActive)
+                        </th>
+                       
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Username)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FirstName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.LastName)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            <td>
+                                @string.Join(", ",item.RoleNames)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.IsActive)
+                            </td>
+                           
+                            <td>
+                                <div class="btn-group">
+                                    <a class="btn btn-primary" asp-action="EditUser" asp-route-id="@item.UserId">Edit</a> 
+                                    <a class="btn btn-default" asp-action="DetailUser" asp-route-id="@item.UserId">Details</a> 
+                                    <a class="btn btn-danger" asp-action="DeleteUser" asp-route-id="@item.UserId">Delete</a>
+                                </div>
+                                
+                                
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            
+        </div>
+             
+                    <!--
+                    @foreach (var item in versions)
+                    {
+                        @item <br/>
+
+                    }
+                    -->
+               
+    </div>
+</section>
+
+@section Scripts{
+    <script type="text/javascript" src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            $(".table").DataTable();
+        })
+    </script>
+}

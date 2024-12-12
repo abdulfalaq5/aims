@@ -1,0 +1,67 @@
+﻿@model IEnumerable<PipelineSectionViewModel>
+
+<table class="table table-condensed" id="sectionstbl">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PipelineType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Section)
+            </th>
+          
+            <th>
+                @Html.DisplayNameFor(model => model.NominalThickness)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.Length)
+            </th>
+
+            <th>
+                @Html.DisplayNameFor(model => model.DesignFactor)
+            </th>
+
+
+
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PipelineType)
+            </td>
+            <td>
+                <a asp-controller="PipelineSections"
+                    asp-action="Details"
+                    asp-route-id="@item.PipelineSectionID">
+                    @item.Section
+                </a>
+            </td>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.NominalThickness)
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.Length)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DesignFactor)
+            </td>
+
+
+            <td>
+                <div class="input-group-btn">
+                    <a asp-action="Details" asp-controller="PipelineSections" class="btn btn-default"    asp-route-id="@item.PipelineSectionID">Details</a>
+                    <a asp-action="Edit" asp-controller="PipelineSections"    class="btn btn-primary" asp-route-id="@item.PipelineSectionID">Edit</a>
+                    <a asp-action="Delete" asp-controller="PipelineSections"  class="btn btn-danger"   asp-route-id="@item.PipelineSectionID">Delete</a>
+                </div>
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

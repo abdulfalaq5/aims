@@ -1,0 +1,53 @@
+﻿@model HCML.Pipeline.ViewModels.PipelineSectionRLViewModel
+@{ 
+    Layout = null;
+
+}
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" asp-route-pipelinesectionId="@Model.PipelineSectionID" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="PredictionYear" class="control-label"></label>
+                <input asp-for="PredictionYear" class="form-control" />
+                <span asp-validation-for="PredictionYear" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PercentDepth" class="control-label"></label>
+                <input asp-for="PercentDepth" class="form-control" />
+                <span asp-validation-for="PercentDepth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MetalLossLength" class="control-label"></label>
+                <input asp-for="MetalLossLength" class="form-control" />
+                <span asp-validation-for="MetalLossLength" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CorrosionRate" class="control-label"></label>
+                <input asp-for="CorrosionRate" class="form-control" />
+                <span asp-validation-for="CorrosionRate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinActualThickness" class="control-label"></label>
+                <input asp-for="MinActualThickness" class="form-control" />
+                <span asp-validation-for="MinActualThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SafetyFactor" class="control-label"></label>
+                <select asp-for="SafetyFactor" class="form-control">
+                    <option value="1.39">1.39</option>
+                    <option value="1.25">1.25</option>
+                </select>
+                <span asp-validation-for="SafetyFactor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AbsoluteDistance" class="control-label"></label>
+                <input asp-for="AbsoluteDistance" class="form-control" />
+                <span asp-validation-for="AbsoluteDistance" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model DesignDataDto
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Scour Allowance</span>
+        </div>
+
+        <div class="box-body">
+
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <label  for="inputName" class="col-sm-2 control-label">Scour Depth Allowance (ft)</label>
+
+                    <div class="col-sm-10">
+                        @if (Model.IsEdit)
+                        {
+                            <input type="text" asp-for="ScourDepth" class="form-control" />
+                            <span asp-validation-for="ScourDepth" class="text-danger"></span>
+
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control" asp-for="ScourDepth" />
+                        }
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inputName" class="col-sm-2 control-label">Remarks</label>
+
+                    <div class="col-sm-10">
+                        @if (Model.IsEdit)
+                        {
+                            <textarea asp-for="ScourDepthRemarks" class="form-control">
+</textarea>
+                            <span asp-validation-for="ScourDepthRemarks" class="text-danger"></span>
+
+                        }
+                        else
+                        {
+                            <input type="text" class="form-control" id="scouredepthremarks" asp-for="ScourDepthRemarks" />
+                        }
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

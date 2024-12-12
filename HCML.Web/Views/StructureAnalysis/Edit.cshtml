@@ -1,0 +1,300 @@
+﻿@model StructureDataDto
+@{
+    ViewData["Title"] = "Edit Structure Data";
+}
+
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-dashboard"></i> Asset Overview</a></li>
+        <li class="active"><a href="#"> Platform</a></li>
+
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+
+    <form asp-action="Edit">
+        <div class="panel box box-default">
+            <div class="box-header">
+                <span class="box-title"></span>
+            </div>
+            <div class="box-body">
+
+                <input type="hidden" asp-for="PlatformId" />
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Pile Capacity Analysis</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="pileCapacityAnalysis">
+                                <thead>
+                                    <tr>
+                                        <th>Leg</th>
+                                        <th>Pile Penetration (ft)</th>
+                                        <th>Design Capacity (kips)</th>
+                                        <th>Total Imposed Load (kips)</th>
+                                        <th>Safety Factor</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    @if (Model.IsEdit)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Pile Capacity Analysis"
+                                                        data-url="@Url.Action("Create", "PileCapacityAnalysis" ,new { platformId = Model.PlatformId })">
+                                                    Add
+                                                </button>
+                                            </td>
+                                            <td colspan="6"></td>
+                                        </tr>
+                                    }
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Life Extension</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="lifeExtension">
+                                <tbody></tbody>
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Fatique Life</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="fatiqueLife">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Joint ID</th>
+                                        <th rowspan="2">Member</th>
+                                        <th rowspan="2">Member Type</th>
+                                        <th rowspan="2">Location</th>
+                                        <th colspan="2">Fatique Life (Years)</th>
+                                        <th></th>
+
+                                    </tr>
+                                    <tr>
+                                        <th>Actual</th>
+                                        <th>Target</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    @if (Model.IsEdit)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Fatique Life"
+                                                        data-url="@Url.Action("Create", "FatiqueLifeAnalysis" ,new { platformId = Model.PlatformId })">
+                                                    Add
+                                                </button>
+                                            </td>
+                                            <td colspan="6"></td>
+                                        </tr>
+                                    }
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Wave in Deck</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="waveInDeck">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>1</th>
+                                        <th>10</th>
+                                        <th>100</th>
+                                        <th>1000</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Platform Weight Change</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="platformWeightChange">
+                                <thead>
+                                    <tr>
+                                        <th>Year</th>
+                                        <th>Description</th>
+                                        <th>Weight (kips)</th>
+                                        <th></th>
+
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    @if (Model.IsEdit)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Platform Weight Change"
+                                                        data-url="@Url.Action("Create", "PlatformWeightChange" ,new { platformId = Model.PlatformId })">
+                                                    Add
+                                                </button>
+                                            </td>
+                                            <td colspan="6"></td>
+                                        </tr>
+                                    }
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Remarks</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="StructureAnalysisRemarks"></label>
+                                <textarea asp-for="StructureAnalysisRemarks" class="form-control"></textarea>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="input-group-btn">
+                        <a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default">Back To Platform</a> 
+                        <input type="submit" value="Save" class="btn btn-primary" />
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+</section>
+
+@section scripts{
+
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script type="text/javascript" src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+
+            function OpenPopup(pageUrl,title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="'+title+'"></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                reLoadStructureData(@Model.PlatformId, true);
+
+                            }
+                            console.log(data);
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+
+            reLoadStructureData(@Model.PlatformId, true);
+
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'), $(this).data('title'));
+            })
+
+            //$('button.popup').on('click', function (e) {
+            //    e.preventDefault();
+            //    OpenPopup($(this).data('url'));
+            //})
+
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        reLoadStructureData(_platformid, _isedit);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+        })
+    </script>
+}

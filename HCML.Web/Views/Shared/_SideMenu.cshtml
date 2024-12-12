@@ -1,0 +1,131 @@
+@using HCML.Web.Providers
+@using Microsoft.Extensions.Options
+@using HCML.Data
+<ul class="sidebar-menu" data-widget="tree">
+
+    <li class=""><a asp-controller="Home" asp-action="RiskSummary"><i class="fa fa-columns"></i> <span>Dashboard</span></a></li>
+
+    @await Component.InvokeAsync("AssetRegisterNav")
+    @await Component.InvokeAsync("SideNav")
+
+    @*<li class="treeview">
+        <a href="#">
+            <i class="fa fa-wrench"></i>
+            <span>IMR</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+            <li><a asp-action="All" asp-controller="Imr">All</a></li>
+            <li><a href="#">Platform</a></li>
+        </ul>
+    </li>*@
+    <li class="treeview">
+        <a href="#">
+            <i class="fa fa-book"></i> <span>Methodology</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+            <li><a asp-action="Index" asp-controller="PipelineMethodologies">Pipeline</a></li>
+            <li><a asp-action="Platform" asp-controller="Methodologies">Platform</a></li>
+            <li><a asp-action="Index" asp-controller="CraneMethodology">Crane</a></li>
+            <li><a asp-action="RCM" asp-controller="Methodologies">RCM</a></li>
+
+        </ul>
+    </li>
+    <li class="treeview">
+        <a href="#">
+            <i class="fa fa-calculator"></i> <span>Risk Calculator</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+            <li><a asp-action="PipelinePostProcessing" asp-controller="RiskCalculator">Pipeline</a></li>
+            <li><a asp-action="PostProcessing" asp-controller="RiskCalculator">Platform</a></li>
+            <li><a asp-action="CranePostProcessing" asp-controller="RiskCalculator">Crane</a></li>
+            @*<li class="treeview">
+                <a href="#">
+                    <span>MechanicalStatic</span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    <li><a asp-action="Index" asp-controller="FluidHMBDatas">Fluid HMB Data</a></li>
+                </ul>
+            </li>*@
+            <li><a asp-action="RunMechanical" asp-controller="RiskCalculator">Mechanical Static</a></li>
+
+            @*
+            /**
+            OLD MECHANICAL STATIC RISK CALCULATOR ONLY OPENS ASSET REGISTER AND VIEW RISK RESULT.    
+            */
+            <li><a asp-action="Mechanical" asp-controller="AssetRegister">Mechanical Static</a></li>
+            *@
+
+        </ul>
+    </li>
+    <li class="treeview">
+        <a href="#">
+            <i class="fa fa-clone"></i> <span>File</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+
+            <li><a asp-action="DocumentRepository" asp-controller="Report">Repository</a></li>
+            @*<li><a asp-action="Export" asp-controller="Report">Export Data</a></li>*@
+
+        </ul>
+
+    </li>
+        <li class=""><a asp-controller="WorkPack" asp-action="Index">
+        <i class="fa fa-cubes"></i> 
+        <span>Work Pack</span></a>
+    </li>
+
+    @await Component.InvokeAsync("IntegrityStatusNav")
+
+    @if (User.IsInRole(RoleStatic.SuperAdmin))
+    {
+        <li class="treeview">
+            <a href="#">
+                <i class="fa fa-cogs"></i> <span>Setting</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                <li><a asp-action="Index" asp-controller="Area">Field</a></li>
+                <li><a asp-action="Index" asp-controller="SysAdmin">User Management</a></li>
+                <li class="treeview">
+                    <a href="#">
+                        <span>
+                            ITPM
+                        </span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+
+                        <li>
+                            <a asp-action="Fpso" asp-controller="ItpmAdmin">FPSO</a>
+                        </li>
+                        <li><a asp-action="AllAsset" asp-controller="ItpmAdmin">BD</a></li>
+
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    }
+    @if (AimsAppSetting.Authentication== AuthMode.Form)
+    {
+        <li class=""><a asp-action="Logout" asp-controller="Account"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></a></li>
+    }
+</ul>

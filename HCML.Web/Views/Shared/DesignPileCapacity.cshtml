@@ -1,0 +1,71 @@
+@model DesignDataDto
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Pile Capacity</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="pileCapacity">
+                <thead>
+                    <tr>
+                        <th>
+                            Description
+                        </th>
+                        <th>
+                            Depth (ft)
+                        </th>
+                        <th>
+                            Ultimate Pile Capacity (kip)
+                        </th>
+                        @if (Model.IsEdit)
+                        {
+                            <th></th>    
+                        }
+                        
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    @if (Model.IsEdit)
+                    {
+                        <tr>
+                            <td>
+                                <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                        data-url="@Url.Action("Create", "PileCapacityData" ,new { platformId = Model.PlatformId })">
+                                    Add 
+                                </button>
+                            </td>
+                            <td colspan="3"></td>
+                        </tr>
+                    }
+                </tfoot>
+            </table>
+        </div>
+
+    </div><!--end box-->
+
+
+    <div class="modal fade" id="modal-pilecapacity">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title">Pile Capacity</h4>
+                </div>
+                <div class="modal-body">
+                    <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="save-marinegrowth">Save changes</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+</div>

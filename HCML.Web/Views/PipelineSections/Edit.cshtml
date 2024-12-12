@@ -1,0 +1,191 @@
+﻿@model PipelineSectionDataViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline </a></li>
+
+        <li class="active">Details Section</li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4> EditPipeline Section</h4>
+        </div>
+        <div class="box-body">
+
+            <div class="row">
+                <form asp-action="Edit" asp-route-id="@Model.PipelineSectionID">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <input type="hidden" asp-for="PipelineSectionID" />
+                    <input type="hidden" asp-for="PipelineId" />
+                    <div class="col-md-4">
+
+                        <div class="box box-default">
+                            <div class="box-header">Section</div>
+                            <div class="box-body">
+
+                                <div class="form-group">
+                                    <label asp-for="PipelineType" class="control-label"></label>
+                                    <!-- <input asp-for="PipelineType" class="form-control" /> -->
+                                    <select asp-for="PipelineType" asp-items="ViewBag.PipelineTypes"
+                                            class="form-control"></select>
+                                    <span asp-validation-for="PipelineType" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Section" class="control-label"></label>
+                                    <input asp-for="Section" class="form-control" />
+                                    <span asp-validation-for="Section" class="text-danger"></span>
+                                </div>
+
+                                @* <div class="form-group"> *@
+                                @*     <div class="checkbox"> *@
+                                @*         <label> *@
+                                @*             <input asp-for="Piggable" /> @Html.DisplayNameFor(model => model.Piggable) *@
+                                @*         </label> *@
+                                @*     </div> *@
+                                @* </div> *@
+                                @* <div class="form-group"> *@
+                                @*     <label asp-for="HydrotestPressure" class="control-label"></label> *@
+                                @*     <input asp-for="HydrotestPressure" class="form-control" /> *@
+                                @*     <span asp-validation-for="HydrotestPressure" class="text-danger"></span> *@
+                                @* </div> *@
+
+                            </div>
+                        </div>
+                        <div class="box box-default">
+                            <div class="box-header">
+                                Design Data
+                            </div>
+                            <div class="box-body">
+                                @*<div class="form-group">
+                                    <label asp-for="InspectionYear" class="control-label"></label>
+                                    <input asp-for="InspectionYear" class="form-control" />
+                                    <span asp-validation-for="InspectionYear" class="text-danger"></span>
+                                </div>*@
+
+                                <div class="form-group">
+                                    <label asp-for="NominalThickness" class="control-label"></label>
+                                    <input asp-for="NominalThickness" class="form-control" />
+                                    <span asp-validation-for="NominalThickness" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="DesignFactor" class="control-label"></label>
+                                    <input asp-for="DesignFactor" class="form-control" />
+                                    <span asp-validation-for="DesignFactor" class="text-danger"></span>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="box box-default">
+                            <div class="box-header">Production</div>
+                            <div class="box-body">
+
+                                <div class="form-group">
+                                    <label asp-for="GasFlowrate" class="control-label"></label>
+                                    <input asp-for="GasFlowrate" class="form-control" />
+                                    <span asp-validation-for="GasFlowrate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="OilFlowrate" class="control-label"></label>
+                                    <input asp-for="OilFlowrate" class="form-control" />
+                                    <span asp-validation-for="OilFlowrate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="WaterFlowrate" class="control-label"></label>
+                                    <input asp-for="WaterFlowrate" class="form-control" />
+                                    <span asp-validation-for="WaterFlowrate" class="text-danger"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label asp-for="Length" class="control-label"></label>
+                                    <input asp-for="Length" class="form-control" />
+                                    <span asp-validation-for="Length" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="Total" class="control-label"></label>
+                                    <input asp-for="Total" class="form-control" />
+                                    <span asp-validation-for="Total" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                        @if (Model.PipelineType == PipelineType.OffShore.ToString())
+                        {
+                        // await Html.RenderPartialAsync("_OffShore", Model);
+                            <partial name="EditOffsData" model="Model"/>
+                        }
+                        else if (Model.PipelineType == PipelineType.OnShore.ToString())
+                        {
+                        // await Html.RenderPartialAsync("_OnShore", Model);
+                            <partial name="EditOnsData" model="Model"/>
+                        }
+                        else if (Model.PipelineType == PipelineType.Riser.ToString())
+                        {
+                        // await Html.RenderPartialAsync("_Riser", Model);
+                            <partial name="EditRiserData" model="Model" />
+                        }
+
+
+
+                    <div id="sectiondetails"></div>
+                    <div class="col-md-12">
+                        <div class="input-group-btn">
+                <a asp-action="Details" asp-controller="PipelineSections" asp-route-id="@Model.PipelineSectionID" class="btn btn-default">Back to List</a>
+
+                            <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            loadtypeview($("select#PipelineType").val());
+
+            $("select#PipelineType").change(function () {
+                loadtypeview($(this).val());
+            })
+
+            function loadtypeview(type) {
+            /* $.ajax({
+                    url: '/PipelineSections/Render?type=' + type+'&pipelinesectionId='+@Model.PipelineSectionID,
+                    type: 'GET',
+                    success: function (data) {
+                    $("#sectiondetails").html(data);
+
+                    },
+                    error: function (msg) {
+                        console.log(msg);
+                        alert(msg.statusText);
+                    }
+                })
+                */
+        }
+
+        })
+    </script>
+}

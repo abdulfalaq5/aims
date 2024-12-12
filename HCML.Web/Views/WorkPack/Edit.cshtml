@@ -1,0 +1,160 @@
+@model WorkPackViewModel
+
+@{
+    ViewBag.Title = "Edit Work Pack";
+    ViewData["Title"] = "Edit Work Pack";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-cubes"></i> Work Pack</a>
+        </li>
+        <!--
+        <li class="active">Search</li>
+        -->
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="row">
+        <div class="box box-default">
+            <div class="box-body">
+                <div class="col-md-6">
+                    <form asp-action="Edit" asp-route-id="@Model.ID" id="popupForm" autocomplete="off">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+
+                        <input type="hidden" asp-for="WpNumber" />
+                        <div class="form-group">
+                            <label class="control-label" asp-for="WpNumber"></label>
+                            <input asp-for="WpNumber" type="text" class="form-control"  disabled/>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label" asp-for="InstructionRemarks"> </label>
+                            <textarea class="form-control" asp-for="InstructionRemarks">
+
+                 </textarea>
+                            <span class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label">
+                                Asset Type
+                            </label>
+                            <input asp-for="AssetType" type="text" class="form-control" />
+
+                            @*<select class="form-control" id="AssetType" asp-for="AssetType" asp-items="ViewBag.AssetTypes">
+                            </select>*@
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label" asp-for="EquipmentId"></label>
+                            <input asp-for="Equipment.FuncLoc" type="text" class="form-control" />
+
+                            @*<select asp-for="EquipmentId" class="form-control">
+                                <option></option>
+                            </select>*@
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label" asp-for="InspectionScope"></label>
+                            <input asp-for="InspectionScope" type="text" class="form-control" />
+
+                            @*<select asp-for="InspectionScope" class="form-control">
+                                <option></option>
+                            </select>*@
+                        </div>
+  <div class="form-group">
+                            <label class="control-label" asp-for="StartDate"></label>
+                            <input asp-for="StartDate" type="date" class="form-control" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label" asp-for="TargetDate"></label>
+                            <input asp-for="TargetDate" type="date" class="form-control" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label" asp-for="NumberOfCapacities"></label>
+                            <input asp-for="NumberOfCapacities"  class="form-control" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="control-label" asp-for="Duration"></label>
+                            <input asp-for="Duration"  class="form-control" />
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="control-label" asp-for="Work"></label>
+                            <input asp-for="Work" class="form-control" />
+                        </div>
+                        
+                        <div class="btn-group">
+                            <a asp-action="Index" class="btn btn-default">Back To List</a>
+                            <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+                    </form>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script type="text/javascript" src="~/js/workpack.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            let w = new WorkPack();
+            $("#AssetType").bind('change', function (e) {
+                var data = $(this).val();
+                if (data === 'Platform') {
+                    w.PlatformRbi();
+                }
+                else if (data === 'Pipeline') {
+                    w.PipelineRbi();
+                }
+                else if (data === 'Crane') {
+                    w.CraneRbi();
+                }
+                else if (data === 'Mechanical Static') {
+                    w.MechanicalRbi();
+                }
+                else if (data === 'PSV') {
+                    w.PsvRbi();
+                }
+            })
+            $('#EquipmentId').bind('change', function (e) {
+                var data = $(this).val();
+                const assetType = $('#AssetType').val();
+                if (assetType === 'Platform') {
+                    w.PlatformInspection(data);
+                }
+                else if (assetType === 'Pipeline') {
+                    w.PipelineInspection(data);
+                }
+                else if (assetType === 'Crane') {
+                    w.CraneInspection(data);
+                }
+                else if (assetType === 'Mechanical Static') {
+                    w.MechanicalInspection(data);
+                }
+                else if (assetType === 'PSV') {
+                    w.PsvInspection(data);
+                }
+
+            });
+            $('#InspectionScope').bind('change', function (e) {
+                var data = $(this).val();
+                //$('#TargetDate').val(data);
+            })
+
+        });
+    </script>
+}

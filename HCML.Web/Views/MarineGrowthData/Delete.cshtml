@@ -1,0 +1,39 @@
+﻿@model MarineGrowthData
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>MarineGrowthData</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Level)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Level)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Elevation)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Elevation)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Thickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Thickness)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="ID" />
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

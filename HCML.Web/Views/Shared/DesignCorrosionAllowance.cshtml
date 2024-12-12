@@ -1,0 +1,73 @@
+@model DesignDataDto
+
+<div class="col-md-6">
+    <div class="panel box ">
+        <div class="box-header">
+            <span class="box-title">Corrosion Allowance</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="CorrosionAllowance">
+                <thead>
+                    <tr>
+                        <th>
+                            Elevation (ft)
+                        </th>
+                        <th>
+                            Corrosion Allowance (inch)
+                        </th>
+                        @if (Model.IsEdit)
+                        {
+                            <th></th>   
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                   
+                </tbody>
+                <tfoot>
+                    @if (Model.IsEdit)
+                    {
+
+                        <tr>
+                            <td>
+                                <!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modal-corrosion">Add Elevation</button> -->
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Corrosion Allowance"
+                                  data-url="@Url.Action("Create", "CorrosionAllowanceData" ,new { platformId = Model.PlatformId })"
+                                >
+                                    Add Elevation
+                                </button>
+                            </td>
+                            <td colspan="3"></td>
+                        </tr>
+                    }
+                </tfoot>
+            </table>
+
+        </div>
+    </div>
+
+    
+
+    <div class="modal fade" id="modal-corrosion">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <h4 class="modal-title">Default Modal</h4>
+                </div>
+                <div class="modal-body">
+                    <p>One fine body&hellip;</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save changes</button>
+                </div>
+            </div>
+            <!-- /.modal-content -->
+        </div>
+        <!-- /.modal-dialog -->
+    </div>
+    <!-- /.modal -->
+</div>

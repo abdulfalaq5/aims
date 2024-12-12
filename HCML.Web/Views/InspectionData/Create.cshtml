@@ -1,0 +1,150 @@
+﻿@model InspectionDataDto
+
+@{
+    ViewData["Title"] = "Add Inspection Data ";
+}
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-dashboard"></i> Platform</a></li>
+        <li class="active"><a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId">@Model.PlatformName</a></li>
+
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+
+    <form asp-action="Create">
+        <div class="panel box box-default">
+            <div class="box-header">
+                <span class="box-title"></span>
+            </div>
+            <div class="box-body">
+                <div class="form-group">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="PlatformId" />
+
+                </div>
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title"></span>
+                        </div>
+                        <div class="box-body">
+
+                            <div class="form-group col-md-4">
+                                <label asp-for="InspectionLevel" class="control-label"></label>
+
+                                <select asp-for="InspectionLevel" asp-items="@Model.InspectionLevelOptions" class="form-control"></select>
+                                <span asp-validation-for="InspectionLevel" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="InspectionYear" class="control-label"></label>
+                                <input asp-for="InspectionYear" class="form-control" />
+                                <span asp-validation-for="InspectionYear" class="text-danger"></span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+
+                <div class="col-md-12">
+                    <div class="input-group-btn">
+                        <a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default">Back To Platform</a> 
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+
+    </form>
+</section>
+
+@section scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script type="text/javascript">
+        $(function(){
+
+            $('button.popup').on('click', function(e){
+                e.preventDefault();
+                OpenPopup($(this).data('url'));
+            })
+            function OpenPopup(pageUrl) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" ></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              position: {my:'center top+30', at :'bottom', of:'nav'},
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    var formdata = $("#popupForm").serializeArray();
+                    console.log(formdata);
+
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                reLoadDesignData(@Model.PlatformId,true);
+                            }
+                        }
+                    })
+                    e.preventDefault();
+                })
+                $dialog.dialog('open');
+            }
+            //reLoadInspectionData(@Model.PlatformId, true);
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        reLoadDesignData(_platformid, _isedit);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+
+        })
+    </script>
+}

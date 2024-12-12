@@ -1,0 +1,54 @@
+@model HCML.Mechanical.Models.RCMAssetMaintenanceTask
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+
+}
+
+<h1>Create</h1>
+
+<h4>RCMAssetMaintenanceTask</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="RCMAssetID" class="control-label"></label>
+                <select asp-for="RCMAssetID" class ="form-control" asp-items="ViewBag.RCMAssetID" readonly></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="PMTask" class="control-label"></label>
+                <input asp-for="PMTask" class="form-control" readonly />
+                <span asp-validation-for="PMTask" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="IntervalReliabilityBased" class="control-label"></label>
+                <input asp-for="IntervalReliabilityBased" class="form-control" />
+                <span asp-validation-for="IntervalReliabilityBased" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquiptmentType" class="control-label"></label>
+                <input asp-for="EquiptmentType" class="form-control" />
+                <span asp-validation-for="EquiptmentType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

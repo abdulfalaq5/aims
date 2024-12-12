@@ -1,0 +1,136 @@
+@model MechanicalComponentViewModel
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header">People COF</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="HSE_COF_FluidCategory_Flammability" class="control-label"></label>
+                <input asp-for="HSE_COF_FluidCategory_Flammability" class="form-control" disabled />
+                <span asp-validation-for="HSE_COF_FluidCategory_Flammability" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HSE_COF_FluidCategory_Toxicity" class="control-label"></label>
+                <input asp-for="HSE_COF_FluidCategory_Toxicity" class="form-control" disabled />
+                <span asp-validation-for="HSE_COF_FluidCategory_Toxicity" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.ComponentMass" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.ComponentMass)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="InventoryMass" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.InventoryMass)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.SelectedMass" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.SelectedMass)" class="form-control" disabled />
+            </div>
+            @* <div class="form-group"> *@
+            @*     <label asp-for="RiskResult.Cof.Flamability" class="control-label"></label> *@
+            @*     <input value="@Html.DisplayFor(d => d.RiskResult.Cof.Flamability)" class="form-control" disabled /> *@
+            @* </div> *@
+            @* *@
+            @* *@
+           
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.HseFlammabilityCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.HseFlammabilityCof)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.HseToxicityCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.HseToxicityCof)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.VcePotential" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.VcePotential)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.FluidReleaseQuantityScore" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.FluidReleaseQuantityScore)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.HseVceCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.HseVceCof)" class="form-control" disabled />
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.TotalHseCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.TotalHseCof)" class="form-control" disabled />
+            </div>
+            
+        </div>
+    </div>
+    
+
+</div>
+<div class="col-md-4">
+    <div class="box box-default">
+            <div class="box-header">Environment COF</div>
+            <div class="box-body">
+                <div class="form-group">
+                    <label asp-for="RiskResult.Cof.EnvironmentReleaseQuantityScore" class="control-label"></label>
+                    <input value="@Html.DisplayFor(d => d.RiskResult.Cof.EnvironmentReleaseQuantityScore)" class="form-control" disabled />
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="RiskResult.Cof.EnvironmentPotential" class="control-label"></label>
+                    <input value="@Html.DisplayFor(d => d.RiskResult.Cof.EnvironmentPotential)" class="form-control" disabled />
+                </div>
+                
+                <div class="form-group">
+                    <label asp-for="RiskResult.Cof.EnvironmentCof" class="control-label"></label>
+                    <input value="@Html.DisplayFor(d => d.RiskResult.Cof.EnvironmentCof)" class="form-control" disabled/>
+    
+                </div>
+            </div>
+        </div>
+    
+    
+        <div class="box box-default box-body">
+             <div class="form-group">
+                        <label asp-for="PopulationDensityFactor" class="control-label"></label>
+                        <input value="@Html.DisplayFor(d => d.PopulationDensityFactor)" class="form-control" disabled />
+            
+                    </div>
+            <div class="form-group">
+                <label asp-for="VolumeofEquipment" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.VolumeofEquipment)" class="form-control" disabled/>
+    
+            </div>
+        </div>
+    <div class="box box-default">
+        <div class="box-header">Economic COF</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="DaysToRepair" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.DaysToRepair)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="DailyProductionLost" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.DailyProductionLost)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RepairCost" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RepairCost)" class="form-control" disabled/>
+
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.EconomicCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.EconomicCof)" class="form-control" disabled/>
+            </div>
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">Total COF</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.TotalCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.TotalCof)" class="form-control" disabled/>
+
+            </div>
+        </div>
+    </div>
+</div>
+

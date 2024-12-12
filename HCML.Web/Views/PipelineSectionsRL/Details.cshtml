@@ -1,0 +1,59 @@
+﻿@model HCML.Pipeline.ViewModels.PipelineSectionViewModel
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+}
+
+
+<div class="form-group">
+    <label asp-for="AbsoluteDistance" class="control-label"></label>
+    <input asp-for="AbsoluteDistance" class="form-control" disabled />
+    <span asp-validation-for="AbsoluteDistance" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="PredictionYear" class="control-label"></label>
+    <input asp-for="PredictionYear" class="form-control" disabled />
+    <span asp-validation-for="PredictionYear" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="PercentDepth" class="control-label"></label>
+    <input asp-for="PercentDepth" class="form-control" disabled />
+    <span asp-validation-for="PercentDepth" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="MetalLossLength" class="control-label"></label>
+    <input asp-for="MetalLossLength" class="form-control" disabled />
+    <span asp-validation-for="MetalLossLength" class="text-danger"></span>
+</div>
+@*<div class="form-group">
+    <label asp-for="Width" class="control-label"></label>
+    <input asp-for="Width" class="form-control" disabled />
+    <span asp-validation-for="Width" class="text-danger"></span>
+</div>*@
+<div class="form-group">
+    <label asp-for="RemainingLifeCalc.PredictionDT" class="control-label"></label>
+    <input asp-for="RemainingLifeCalc.PredictionDT" class="form-control" disabled />
+    <span asp-validation-for="RemainingLifeCalc.PredictionDT" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="RemainingLifeCalc.PredictionErf" class="control-label"></label>
+    <input asp-for="RemainingLifeCalc.PredictionErf" class="form-control" disabled />
+    <span asp-validation-for="RemainingLifeCalc.PredictionErf" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="RemainingLifeCalc.PredictionFlawAcceptable" class="control-label"></label>
+    <input asp-for="RemainingLifeCalc.PredictionFlawAcceptable" class="form-control" disabled />
+    <span asp-validation-for="RemainingLifeCalc.PredictionFlawAcceptable" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <button type="button" class="btn btn-primary popup" id="btnAddHistory" data-title="Remaining Life Calculation"
+            data-url="@Url.Action("Edit", "PipelineSectionsRL" ,new { pipelinesectionId = Model.PipelineSectionID})">
+        Edit Remaining Life
+    </button>
+</div>

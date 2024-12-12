@@ -1,0 +1,104 @@
+@model IEnumerable<ComponentPofViewModel>
+
+@{
+        ViewData["Title"] = "Index";
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.InternalThinning)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ExternalThinning)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MechanicalFatique)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cracking)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.GFF)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_Mechanism)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_CRMethod)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_CalculatedCR)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_LastInspectionDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_NoOfInspection)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Internal_Thinning_InspectionEffectiveness)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.InternalThinning)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ExternalThinning)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MechanicalFatique)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cracking)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.GFF)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_Mechanism)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_CRMethod)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_CalculatedCR)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_LastInspectionDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_NoOfInspection)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Internal_Thinning_InspectionEffectiveness)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿@model InspectionDataScourSurveyDto
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+<h2>Create</h2>
+
+<h4>Inspection Data Scour Survey</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Leg" class="control-label"></label>
+                <input asp-for="Leg" class="form-control" />
+                <span asp-validation-for="Leg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Depth" class="control-label"></label>
+                <input asp-for="Depth" class="form-control" />
+                <span asp-validation-for="Depth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="hidden" asp-for="InspectionDataID" />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@* @section Scripts { *@
+@*     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} *@
+@* } *@

@@ -1,0 +1,237 @@
+﻿@model AnomalyRegisterEditingDto
+@*IEnumerable<AnomalyRegisterDto>*@
+
+@{
+    ViewData["Title"] = "Details";
+    int platfromid = 0;
+    if (Context.Request.Query["platformid"].ToString() != null)
+    {
+        platfromid = int.Parse(Context.Request.Query["platformid"].ToString()); //Model.FirstOrDefault().PlatformId;
+    }
+    string color = "White";
+
+}
+
+<section class="content container-fluid">
+    <h2>Edit Anomaly Register</h2>
+
+    <div class="panel">
+        <div class="panel-body">
+            <div class="form-group">
+                <button class="btn btn-primary popup" data-url="@Url.Action("Create","AnomalyRegisters", new { platformid=platfromid })" type="button">Add</button>
+            </div>
+
+            <div id="platformAnomalies" class="table-responsive">
+
+                <table class="table table-bordered " id="platformAnomalies">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].RecommendationNo)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].LastInspectionDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].LastInspectionYear)
+                            </th>
+                            @*<th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].EquipmentType)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].ProcessComponent)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].TagNumber)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].EquipmentDescription)
+                            </th>*@
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Findings)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Recommendation)
+                            </th>
+                            @*<th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].ReportFileName)
+                            </th>*@
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Priority)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Status)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].CloseDate)
+                            </th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.AnomalyRegisterDtos)
+                        {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.RecommendationNo)
+                            </td>
+                            <td>
+                                @{ 
+                                string inspectiondate = item.LastInspectionDate.HasValue ? item.LastInspectionDate.Value.ToString("yyyy-MM-dd") : "";
+                            }
+                                @inspectiondate
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.LastInspectionYear)
+                            </td>
+                            @*<td>
+                                @Html.DisplayFor(modelItem => item.EquipmentType)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ProcessComponent)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.TagNumber)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.EquipmentDescription)
+                            </td>*@
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Findings)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Recommendation)
+                            </td>
+                            @*<td>
+                                <a asp-action="Download" asp-controller="ReportFiles" asp-route-id="@item.ReportFileId">@item.ReportFileName</a>
+                            </td>*@
+
+                            @{
+                                color = AnomalyPriority.GetColor(item.Priority);
+                            }
+                            <td style="background: @color">
+                                @Html.DisplayFor(modelItem => item.Priority)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td>
+                                @{
+                                    string closedate = item.CloseDate.HasValue ? item.CloseDate.Value.ToString("yyyy-MM-dd") : "";
+                                }
+                                @closedate
+                            </td>
+                            <td>
+                                @if (Model.IsEdit)
+                                {
+                                    <button type="button" class="btn btn-default popup" data-url="@Url.Action("Edit","AnomalyRegisters", new { id=item.ID})">Edit</button>
+                                    <button class="btn btn-danger hapus" data-id="@item.ID"
+                                            data-url="@Url.Action("Delete","AnomalyRegisters", new { id=item.ID})">
+                                        Delete
+                                    </button>
+
+
+                                }
+                            </td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+
+            <a asp-action="Details" asp-controller="Platform" asp-route-id="@platfromid" class="btn btn-default">Back To Platform</a>
+
+        </div>
+
+    </div>
+
+</section>
+@section Scripts{
+    <script src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script type="text/javascript">
+        $(function () {
+            $("table#platformAnomalies").dataTable();
+
+            //loadAnomalies(@platfromid, true);
+
+            $('button.popup').on('click', function(e){
+                e.preventDefault();
+                OpenPopup($(this).data('url'));
+            })
+            
+            $('html').on('click', 'button.hapus', function (e) {
+                var _id=$(this).data('id');
+                $.ajax({
+                    url: '/anomalyregisters/delete',
+                    data: {
+                        id: _id
+                    },
+                    type: 'POST',
+                    success: function (d) {
+                        console.log(d);
+                        loadAnomalies(@platfromid, true);
+                    },
+                    error: function (msg) {
+                        alert(msg);
+                    }
+                })
+            })
+            function OpenPopup(pageUrl) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" ></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:true,
+                              autoOpen : false,
+                              modal: true,
+                              width:'600px',
+                              position:'top',
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+            reLoadConsequenceData(@platfromid, true);
+
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+
+                $('.datepicker').datepicker({ changeYear: true, changeMonth: true });
+
+            }
+
+        })
+    </script>
+
+}

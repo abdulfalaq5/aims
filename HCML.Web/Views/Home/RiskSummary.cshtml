@@ -1,0 +1,431 @@
+@model Summaries
+@{
+    ViewData["Title"] = "Risk Summary";
+}
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Dashboard
+        <!-- <small>Optional description</small> -->
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-dashboard"></i> Dashboard</a>
+        </li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="row" id="dashboard-boxes">
+
+       
+
+    </div>
+
+    <!-- ASSET RISK SUMMARY -->
+    <h3 class="page-header">Asset Risk Summary</h3>
+    <div class="row">
+
+        <div class="col-md-12 col-xs-12">
+            <div class="col-md-8">
+                @{ ViewData["titel"] = "Platform"; }
+
+                <partial name="RiskSummary_Platform" view-data="ViewData" model="@Model.PlatformSummary"/>
+
+                @{ ViewData["titel"] = "Crane"; }
+                <partial name="RiskSummary_Crane" view-data="ViewData" model="@Model.CraneSummary"/>
+
+                @{ ViewData["titel"] = "Pipeline"; }
+                <partial name="RiskSummary_Pipeline" view-data="ViewData" model="@Model.PipelineSummary"/>
+            </div>
+
+            <div class="col-md-4">
+                <div class="col-md-12">
+
+                    @{
+                        ViewData["titel"] = "Mechanical Static";
+                        ViewData["id"] = "Mechanical";
+                    }
+
+                    <partial name="RiskSummary_Mechanical" view-data="ViewData"/>
+                </div>
+
+                <div class="col-md-6">
+                    @{
+                        ViewData["titel"] = "RCM ";
+                        ViewData["id"] = "RCM";
+                    }
+
+                    <partial name="RiskSummary_RCM" view-data="ViewData"/>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- ITPM -->
+        <div class="col-lg-12 col-xs-12">
+            <div class="box box-default">
+                <div class="box-header">
+                    <h3 class="box-title">ITPM Summary</h3>
+                </div>
+                <div class="box-body">
+                    <div class="nav-tabs-custom">
+                        <ul class="nav nav-tabs">
+                            <li class="active">
+                                <a href="#fpso" data-toggle="tab">FPSO</a>
+                            </li>
+
+                            <li>
+                                @*<a href="#platform" data-toggle="tab">BD (WHP	&amp; GMS)</a>*@
+                                <a href="#platform" data-toggle="tab">BD</a>
+
+                            </li>
+
+                        </ul>
+
+                        <div class="tab-content">
+                            <div id="fpso" class="tab-pane row active">
+                                <div class="col-md-12 col-xs-12">
+                                    <div>
+                                        <label>Year</label>
+                                        <select id="itpmYear">
+                                            @*<option></option>
+                                            <option>2019</option>
+                                            <option>2020</option>
+                                            <option>2021</option>*@
+
+                                        </select>
+                                    </div>
+                                    <canvas id="itpm"></canvas>
+                                </div>
+                            </div>
+                            <div id="platform" class="tab-pane row">
+                                <div class="col-md-12 col-xs-12">
+                                    <div>
+                                        <label>Year</label>
+                                        <select id="itpmPlatformYear">
+                                            @*<option></option>
+                                            <option>2019</option>
+                                            <option>2020</option>
+                                            <option>2021</option>*@
+
+                                        </select>
+                                    </div>
+                                    <canvas id="itpm-platform"></canvas>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+@section scripts{
+    <script src="~/lib/chart.js/dist/Chart.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/mechanical-asset.js"></script>
+
+    <script>
+        let itpmPlatform = document.getElementById("itpm-platform").getContext('2d');
+        let itpmPlatformSummaryData = {labels:[], datasets:[]};
+        let itpmPlatformChart = new Chart(itpmPlatform,{
+       type: 'bar',
+                  data: itpmPlatformSummaryData,
+            options: {
+                legend: {
+                    position: 'bottom',
+                },
+                legends: {
+                           labels: {
+                              // This more specific font property overrides the global property
+                              fontColor: 'black',
+                              defaultFontSize: 16,
+                          }
+                      },
+                      responsive: true,
+                      title: {
+                          display: true,
+                          fontSize:20,
+                          text: 'ITPM BD Field ',
+                          position : 'top'
+                      },
+                      animation: {
+                                     onComplete: function() {
+                                       const chartInstance = this.chart,
+                                         ctx = chartInstance.ctx;
+                      
+                                       ctx.font = Chart.helpers.fontString(
+                                         18,
+                                         Chart.defaults.global.defaultFontStyle,
+                                         Chart.defaults.global.defaultFontFamily
+                                       );
+                                       ctx.textAlign = "center";
+                                       ctx.textBaseline = "top";
+                      
+                                       this.data.datasets.forEach(function(dataset, i) {
+                                         const meta = chartInstance.controller.getDatasetMeta(i);
+                                           meta.data.forEach(function (bar, index) {
+
+                                               const data = dataset.data[index];
+                                               ctx.fillStyle = "#666464";
+
+                                               if (bar._datasetIndex === 0) {
+                                                   ctx.fillText(data, bar._model.x, bar._model.y + 10);
+                                               }
+                                               else {
+                                                   ctx.fillText(data, bar._model.x, bar._model.y - 18);
+                                               }
+                                         });
+                                       });
+                                     }
+                                   },
+                      tooltips: {
+                          enabled:true,
+                          mode: 'index',
+                          intersect: true
+                      },
+                      
+                      scales: {
+                          yAxes: [{
+                              type: 'linear', // only linear but allow scale type registration. This allows extensions to exist solely for log scale for instance
+                              display: true,
+                              position: 'left',
+                              id: 'axis1',
+                              ticks: {
+                                  steps: 10,
+                                  stepValue: 5,
+                                  max: 100
+                              }
+                              
+                          }, {
+                              type: 'linear', // only linear but allow scale type registration. This allows extensions to exist solely for log scale for instance
+                              display: true,
+                              position: 'right',
+                              id: 'axis2'
+                          }],
+                      }
+                  }
+              });
+        
+        let itpmsummary = document.getElementById("itpm").getContext('2d');
+        let itpmsummarydata = {
+            labels :[],
+            datasets:[]
+        };
+        let itpmchart = new Chart(itpmsummary,{
+            type: 'bar',
+            data: itpmsummarydata,
+            options: {
+                legend: {
+                    position: 'bottom',
+                },
+                legends :{
+                     labels: {
+                        // This more specific font property overrides the global property
+                        fontColor: 'black',
+                        defaultFontSize:16
+                    }
+                },
+                responsive: true,
+                title: {
+                    display: true,
+                    text: 'ITPM FPSO',
+                    fontSize: 20,
+                    position: 'top'
+                },
+                animation: {
+                               onComplete: function() {
+                                 const chartInstance = this.chart,
+                                   ctx = chartInstance.ctx;
+                
+                                 ctx.font = Chart.helpers.fontString(
+                                   18,
+                                   Chart.defaults.global.defaultFontStyle,
+                                   Chart.defaults.global.defaultFontFamily
+                                 );
+                                 ctx.textAlign = "center";
+                                 ctx.textBaseline = "top";
+                
+                                 this.data.datasets.forEach(function(dataset, i) {
+                                   const meta = chartInstance.controller.getDatasetMeta(i);
+                                   meta.data.forEach(function(bar, index) {
+                                     const data = dataset.data[index];
+                                     ctx.fillStyle = "#666464";
+                                       if (bar._datasetIndex === 0) {
+                                           ctx.fillText(data, bar._model.x, bar._model.y + 10);
+                                       }
+                                       else {
+                                           ctx.fillText(data, bar._model.x, bar._model.y - 18);
+                                       }
+                                   });
+                                 });
+                               }
+                             },
+                tooltips: {
+                    enabled:true,
+                    mode: 'index',
+                    intersect: true
+                },
+                
+                scales: {
+                    yAxes: [{
+                        type: 'linear', // only linear but allow scale type registration. This allows extensions to exist solely for log scale for instance
+                        display: true,
+                        position: 'left',
+                        id: 'axis1',
+                        
+                    }, {
+                        type: 'linear', // only linear but allow scale type registration. This allows extensions to exist solely for log scale for instance
+                        display: true,
+                        position: 'right',
+                        id: 'axis2'
+                    }],
+                }
+            }
+        });
+         
+        $(function () {
+
+            $.ajax({
+                url: '/api/dashboard/ItpmSummaryYears',
+                method: 'get',
+                success: function (d) {
+                    $.each(d, function (k, data) {
+                        $('select#itpmYear').append('<option>' + data + '</option>');
+                    });
+                    reloadItpm($('select#itpmYear').val());
+                },
+                error: function (msg) {
+                    console.error(msg);
+                }
+            });
+
+            $.ajax({
+                url: '/api/dashboard/ItpmPlatformYears',
+                method: 'get',
+                success: function (d) {
+                    $.each(d, function (k, data) {
+                        $('select#itpmPlatformYear').append('<option>' + data + '</option>');
+                    });
+                    reloadItpmPlatform($('select#itpmPlatformYear').val());
+                },
+                error: function (msg) {
+                    console.error(msg);
+                }
+            });
+
+            $('#itpmYear').bind('change', function (e) {
+                console.log(e);
+                let val = $(this).val();
+                console.log('selected year :' + val);
+                reloadItpm(val);
+            });
+            $('#itpmPlatformYear').bind('change', function (e) {
+                console.log(e);
+                let val = $(this).val();
+                console.log('selected year :' + val);
+                reloadItpmPlatform(val);
+            });
+            $.ajax({
+                url: '/home/dashboard-boxes',
+                method: 'get',
+                success: function (d) {
+                    $('#dashboard-boxes').html(d);
+                },
+                error: function (msg) {
+                    console.error(msg);
+                }
+
+            });
+
+            let m = new MechanicalAsset();
+            function reloadItpm(year) {
+                itpmchart.data.datasets = [];
+                itpmchart.data.labels = [];
+                $.ajax({
+                    url: '/api/dashboard/ITPMSummary?year=' + year,
+                        method: 'get',
+                        success: function (d) {
+                            itpmsummarydata = d;
+                            itpmsummarydata.labels = d.labels;
+                            $.each(itpmsummarydata.datasets, function (idx, data) {
+                                itpmchart.data.datasets.push(data);
+                            });
+                            $.each(itpmsummarydata.labels, function (idx, data) {
+                                itpmchart.data.labels.push(data);
+                            });
+                            itpmchart.update();
+                        },
+                        error: function (msg) {
+                            console.error(msg);
+                        }
+                });
+            }
+
+            function reloadItpmPlatform(year) {
+                itpmPlatformChart.data.datasets = [];
+                itpmPlatformChart.data.labels = [];
+                $.ajax({
+                    url: '/api/dashboard/ItpmPlatform?year=' + year,
+                    method: 'get',
+                    success: function (d) {
+                        itpmPlatformSummaryData = d;
+                        itpmPlatformSummaryData.labels = d.labels;
+                        $.each(itpmPlatformSummaryData.datasets, function (idx, data) {
+                            itpmPlatformChart.data.datasets.push(data);
+                        });
+                        $.each(itpmPlatformSummaryData.labels, function (idx, data) {
+                            itpmPlatformChart.data.labels.push(data);
+                        })
+                        itpmPlatformChart.update();
+                    },
+                    error: function (msg) {
+                        console.error(msg);
+                    }
+                });
+            }
+            
+            
+            
+         $.ajax({
+            url: '/api/dashboard/NewAssetRiskSummary',
+            method: 'get',
+            success: function (d) {
+                $.each(d.mechanical,function(idx,data){
+                    var _url = '/AssetRegister/MechanicalDashboard?rank='+data.rank;
+                    m.mapMatrixTableId({ totalAsset:data.totalAssetRbiDate, totalAssetPlanDate:data.totalAssetPlanDate, totalAssetPlanDateWithInspection: data.totalAssetPlanDateWithInspection, rank:data.rank, url:_url } ,'Mechanical')
+                });       
+                 $.each(d.rcm,function(idx,data){
+                     var _url = '/AssetRegister/rcmdashboard?rank=' + data.rank + '&cof=' + data.cof;
+                     //let data = {  cof: data.cof, lof: data.lof, totalPl: data.totalAsset, ids: data.ids, url: _url };
+                     m.mapMatrixTableId({ totalAsset: data.totalAssetRbiDate, rank:data.rank, url:_url },'RCM')
+                });
+            },
+            error: function (msg) {
+                console.log(msg);
+                alert(msg.responseText);
+            }
+        });
+        var baroptions = {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }]
+            }
+        }
+    })
+</script>
+}

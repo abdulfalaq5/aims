@@ -1,0 +1,282 @@
+@model PlatformDto
+
+@{
+    ViewBag.Title = "Details";
+
+}
+
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title">
+                @Model.Name
+
+            </h4>
+        </div>
+        <div class="box-body">
+
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li class="active"> <a href="#Overview" data-toggle="tab">Overview</a> </li>
+
+                    <li> <a href="#DesignData" data-toggle="tab">Design Data</a> </li>
+                    <li> <a href="#Structure" data-toggle="tab">Structural Analysis Result</a> </li>
+
+                    <li> <a href="#Inspection" data-toggle="tab">Inspection Data</a> </li>
+
+                    <li> <a href="#Consequence" data-toggle="tab">Consequence</a> </li>
+                    <!-- <li> <a href="#Anomaly" data-toggle="tab">Anomaly Register</a> </li> -->
+
+                    <li> <a href="#ReportFiles" data-toggle="tab">Report Files</a> </li>
+                    <li> <a href="#RBIAssesment" data-toggle="tab">RBI Assesment</a> </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- <div id="Anomaly" class="tab-pane row">
+                        <div class="form-group col-md-12">
+
+                            @if (User.IsInRole(RoleStatic.Admin))
+                            {
+                                <div class="pull-right">
+                                    <a asp-action="EditMode" asp-controller="AnomalyRegisters" asp-route-platformid="@Model.PlatformId" asp-route-isedit="true" class="btn btn-default">Edit</a>
+                                </div>}
+                        </div>
+                        @await Html.PartialAsync("AnomalyRegister")
+
+                    </div> -->
+                    <div id="Overview" class="tab-pane row active">
+                        <div class="form-group col-md-12">
+                            @if (User.IsInRole(RoleStatic.Admin))
+                            {
+
+                                <div class="form-group pull-right ">
+                                    <form asp-action="Delete" asp-controller="Platform" asp-route-id="@Model.PlatformId" method="post">
+                                        <span class="btn-inline">
+                                            <input type="submit" value="Delete" id="btndeletePlatform" class="btn btn-danger" />
+                                            <a asp-action="Edit" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default"> Edit</a>
+                                        </span>
+                                    </form>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+                            @await Html.PartialAsync("RiskMatrix", Model)
+
+                        </div>
+
+                        @*@await Html.PartialAsync("Overview", Model)*@
+                        <partial name="Overview" model="Model" />
+                    </div>
+
+                    <div id="DesignData" class="tab-pane row">
+                        <div class="row col-md-12">
+                            @if (User.IsInRole(RoleStatic.Admin))
+                            {
+                                <div class=" pull-right">
+                                    <a asp-action="Edit" asp-controller="DesignData" asp-route-platformid="@Model.PlatformId" class="btn btn-default"> Edit</a>
+                                </div>
+                            }
+                        </div>
+                        @await Html.PartialAsync("DesignData", Model.DesignData)
+
+                    </div>
+                    <div id="Inspection" class="tab-pane row">
+                        <div class="form-group col-md-12">
+                            <div class=" pull-right form-inline ">
+                                <select id="inspectionDataOpts" class="form-control"></select>
+                            </div>
+                            <div class="input-group-btn">
+                                @if (User.IsInRole(RoleStatic.Admin))
+                                {
+                                    <span class="btn-inline">
+                                        @if (Model.InspectionDatas.Count() > 0)
+                                        {
+                                            <form asp-action="SetActive" asp-controller="InspectionData" asp-route-inspectiondataid="@Model.PlatformId" method="post" >
+                                                </form>
+                                                <span id="frm-setactive">
+
+                                                <input type="button" value="Set Active" id="btnsetactive" class="btn btn-info"/>
+                                                <input type="button" value="Delete" id="btndelete" class="btn btn-danger"/>
+                                                </span>
+                                            
+                                        }
+                                        <a asp-action="Create" asp-controller="InspectionData" asp-route-platformid="@Model.PlatformId" class="btn btn-primary">Add</a>
+                                        <span id="containerBtnEdit">
+                                        </span>
+                                    </span>
+                                }
+                            </div>
+                        </div>
+
+                        @await Html.PartialAsync("InspectionData")
+
+                    </div>
+
+                    <div id="Consequence" class="tab-pane row">
+                        <div class="form-group row col-md-12">
+                            @if (User.IsInRole(RoleStatic.Admin))
+                            {
+                                <div class="pull-right">
+                                    <a asp-action="Edit" asp-controller="Consequence" asp-route-platformid="@Model.PlatformId" class="btn btn-default"> Edit</a>
+                                </div>
+                            }
+                        </div>
+
+                        @await Html.PartialAsync("ConsequenceData", Model.ConsequenceData)
+                    </div>
+                    <div id="Structure" class="tab-pane row">
+                        <div class="form-group row col-md-12">
+                            <div class=" pull-right form-inline">
+                                @if (User.IsInRole(RoleStatic.Admin))
+                                {
+                                    <div class="form-group pull-right">
+                                        <a asp-action="Edit" asp-controller="StructureAnalysis" asp-route-platformid="@Model.PlatformId" class="btn btn-default"> Edit</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        @await Html.PartialAsync("StructureData", Model.StructureData)
+                    </div>
+                    <div id="ReportFiles" class="tab-pane row">
+                        <div class="form-group row col-md-12">
+                            <div class=" pull-right form-inline">
+                                @if (User.IsInRole(RoleStatic.Admin))
+                                {
+                                    <div class="form-group pull-right">
+                                        <a asp-action="Edit" asp-controller="ReportFiles" asp-route-platformid="@Model.PlatformId" class="btn btn-default"> Edit</a>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        @await Html.PartialAsync("ReportFile", Model)
+
+                    </div>
+                    <div id="RBIAssesment" class="tab-pane row">
+                        <div class="form-group row col-md-12">
+                            <div class=" pull-right form-inline ">
+                                <select id="rbiAssesments" class="form-control"></select>
+                            </div>
+                        </div>
+                        <div id="assesmentdata"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+@section scripts{
+    <script src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("span#frm-setactive").hide();
+
+            $("#btndeletePlatform").click(function(e){
+                var res = confirm("Are you sure to delete this platform?");
+                if(!res){
+                    e.preventDefault();
+                }
+            })
+            loadDesignData(@Model.PlatformId, false);
+            reLoadConsequenceData(@Model.PlatformId, false);
+            reLoadStructureData(@Model.PlatformId, false);
+            loadInspectionYear(@Model.PlatformId);
+            loadRBIAssesment(@Model.PlatformId);
+            reLoadReportFiles(@Model.PlatformId, false);
+            loadAnomalies(@Model.PlatformId, false);
+
+            $.ajax({
+                url: '/assesment/lastassesment?platformid='+@Model.PlatformId,
+                method: 'GET',
+                success: function (d) {
+                    mapMatrix({ cof: d.cof, lof: d.lof, totalPl: d.totalPl });
+                },
+                error: function (msg) {
+                    alert('error:'+msg.responseText);
+                }
+            })
+
+
+            $("#btnsetactive").on('click', function (e) {
+                var insID = $("#inspectionDataOpts").val();
+                console.log(insID);
+                $.post('/InspectionData/SetActive', { inspectiondataId: insID }, function (d) {
+                }).done(function () {
+                    console.log('active');
+
+                    loadInspectionYear(@Model.PlatformId);
+
+                    }).fail(function (msg) {
+                        alert(msg.responseText);
+                    });
+
+            })
+
+            $("#btndelete").on('click', function (e) {
+                var insID = $("#inspectionDataOpts").val();
+                var res = confirm('Are you sure to delete?');
+                if (res === false) {
+                    e.preventDefault();
+                } else {
+                    console.log(insID);
+                    $.post('/InspectionData/Delete?inspectiondataId=' + insID, { inspectiondataId: insID }, function (d) {
+                    }).done(function (d) {
+                        console.log(d);
+                        loadInspectionYear(@Model.PlatformId);
+
+                    }).fail(function (msg) {
+                        alert(msg.responseText);
+                    });
+                }
+
+            })
+
+            $("#rbiAssesments").on('change', function (e) {
+                var val = $(this).val();
+                $.ajax({
+                    url: '/assesment/result?assesmentid=' + val,
+                    method: 'GET',
+                    success: function (d) {
+                        $('#assesmentdata').html(d);
+                        loadMatrix(val);
+                    },
+                    error: function (msg) {
+                        console.log(msg);
+                        //alert(msg.statusText);
+                    }
+                });
+            })
+            $("#inspectionDataOpts").on("change", function (e) {
+                var val = $(this).val();
+                console.log(val);
+                if(val){
+                    var edit = "<a href='/InspectionData/Edit?id="+val+"' class='btn btn-default' >Edit</a>";
+                    $("#containerBtnEdit").html(edit);
+                    $("span#frm-setactive").show();
+                }
+                else{
+                    $("#containerBtnEdit").html('');
+                    $("span#frm-setactive").hide();
+                }
+                
+                reLoadInspectionData(val, false);
+            })
+            $('#save-marinegrowth').click(function () {
+                console.log('save marine growth');
+            });
+
+            $("table#platformAnomalies").dataTable();
+
+
+
+
+        });
+    </script>
+
+}

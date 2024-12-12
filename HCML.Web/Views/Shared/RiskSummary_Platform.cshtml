@@ -1,0 +1,77 @@
+@model IEnumerable<PlatformSummaryDashboardViewModel>
+
+@{
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
+    Layout = null;
+    string[] Levels = new string[]{ };
+    int span = 0;
+    if (Model.Any())
+    {
+        Levels= Model.FirstOrDefault().NextInspectionPlan.Split(',');
+        span = Levels.Length;
+    }
+}
+<div class="box box-default">
+    <div class="box-body">
+        <div class="table-responsive">
+            
+        
+
+            <table class="table table-bordered">
+                <caption class="text-center">
+                    @* <h4>Risk Matrix</h4> *@
+                    <h4>@titel</h4>
+                </caption>
+                <thead>
+                <tr>
+                    <th rowspan="2">@Html.DisplayNameFor(d => d.PlatformName)</th>
+                    <th rowspan="2">@Html.DisplayNameFor(d => d.RiskProfile)</th>
+                    <th colspan="@span" class="text-center">@Html.DisplayNameFor(d => d.NextInspectionPlan)</th>
+                    @* <th>@Html.DisplayNameFor(d => d.NextInspectionDate)</th> *@
+                </tr>
+                <tr>
+                    @foreach (var item in Levels)
+                    {
+                        <!-- 
+                        @item
+                        -->
+                        <th>@item </th>
+                    }
+                </tr>
+                </thead>
+
+                <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td> @item.PlatformName</td>
+                        <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                        @foreach (var i in Levels)
+                        {
+                            if (i == "L1")
+                            {
+                                <td> Annual</td>
+                            }
+                            else
+                            {
+                                <td> @item.NextInspectionDate </td>
+                            }
+                        }
+                    </tr>
+                }
+                @if (Model.Any() == false)
+                {
+                    <tr>
+                        <td colspan="4"> no data. </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+
+        </div>
+        
+    </div>
+        
+</div>

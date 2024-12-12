@@ -1,0 +1,42 @@
+﻿@model DamageHistoryViewModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout=null;
+}
+@* *@
+@* <h2>Create</h2> *@
+@* *@
+@* <h4>DamageHistory</h4> *@
+@* <hr /> *@
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="PipelineSectionID" />
+            <div class="form-group">
+                <label asp-for="KP" class="control-label"></label>
+                <input asp-for="KP" class="form-control" />
+                <span asp-validation-for="KP" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Dent" class="control-label"></label>
+                <input asp-for="Dent" class="form-control" />
+                <span asp-validation-for="Dent" class="text-danger"></span>
+            </div>
+            @*<div class="form-group">
+                <label asp-for="DentDiameter" class="control-label"></label>
+                <input asp-for="DentDiameter" class="form-control" />
+                <span asp-validation-for="DentDiameter" class="text-danger"></span>
+            </div>*@
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@*<div>
+    <a asp-action="Index">Back to List</a>
+</div>*@
+

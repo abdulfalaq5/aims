@@ -1,0 +1,211 @@
+﻿@model PipelineViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline</a></li>
+
+        <li class="active">@Model.PipelineName</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+
+            <h2>@Model.PipelineName</h2>
+            <small>Pipeline </small>
+
+        </div>
+        <div class="box-body">
+            <hr />
+            <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs">
+                    <li class="active"> <a href="#pipelinedata" data-toggle="tab">Pipeline Data</a> </li>
+
+                    @* <li> <a href="#cof" data-toggle="tab">Consequence of Failure </a> </li> *@
+                    <li> <a href="#summary" data-toggle="tab">RBI Result</a> </li>
+
+                </ul>
+
+                <div class="tab-content">
+                    <div id="pipelinedata" class="tab-pane row active">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="PipelineName"></label>
+                                <input asp-for="PipelineName" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="FuncLoc"></label>
+                                <div class="form-control " disabled>
+                                    <a asp-action="Equipment" asp-controller="AssetRegister" target="_blank" asp-route-id="@Model.EquipmentId">@Model.FuncLoc</a>
+                                </div>
+
+                                @*<input asp-for="FuncLoc" class="form-control " disabled />*@
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="AreaID"></label>
+                                <input asp-for="AreaName" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="ServiceName"></label>
+                                <input asp-for="ServiceName" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="DesignLife"></label>
+                                <input asp-for="DesignLife" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="DesignCode"></label>
+                                <input asp-for="DesignCode" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Length"></label>
+                                <input asp-for="Length" class="form-control " disabled />
+                            </div>
+
+                            @*<div class="form-group">
+                                <label asp-for="NominalThickness"></label>
+                                <input asp-for="NominalThickness" class="form-control " disabled />
+                            </div>*@
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label asp-for="YearBuild"></label>
+                                <input asp-for="YearBuild" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="LastInspectionYear"></label>
+                                <input asp-for="LastInspectionYear" class="form-control " disabled />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MAOP"></label>
+                                <input asp-for="MAOP" class="form-control " disabled />
+                            </div>
+
+
+                            <div class="form-group">
+                                <label asp-for="DesignPressure"></label>
+                                <input asp-for="DesignPressure" class="form-control " disabled />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="MaterialGrade"></label>
+                                <input asp-for="MaterialGrade" class="form-control " disabled />
+                            </div>
+
+                            <div class="form-group">
+                                <label asp-for="SMYS"></label>
+                                <input asp-for="SMYS" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="OutsideDiameter"></label>
+                                <input asp-for="OutsideDiameter" class="form-control " disabled />
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="DesignTemperature"></label>
+                                <input asp-for="DesignTemperature" class="form-control " disabled />
+                            </div>
+
+                            @*<div class="form-group">
+                                <label asp-for="DesignFactor"></label>
+                                <input asp-for="DesignFactor" class="form-control " disabled />
+                            </div>*@
+                            <input type="hidden" asp-for="PipelineId" />
+
+
+
+                        </div>
+                        <div class="col-md-12">
+                            <form method="post" asp-action="delete" asp-route-id="@Model.PipelineId">
+
+                                <div class="input-group-btn">
+                                    <a asp-action="Pipeline" class="btn btn-default " asp-controller="AssetRegister">Back to List</a>
+                                    <a asp-action="Edit" class="btn btn-primary" asp-route-id="@Model.PipelineId">Edit</a>
+
+                                    <input type="submit" value="Delete" class="btn btn-danger" id="delete" />
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    @*                     <div id="cof" class="tab-pane row"> *@
+                    @*                         <partial name="_PipeCof" model="Model" /> *@
+                    @*                         @{ *@
+                    @*                             //    await Html.RenderPartialAsync("_PipeCof", Model); *@
+                    @*                         } *@
+                    @*                     </div> *@
+
+                    <div id="summary" class="tab-pane row">
+                        <partial name="_PipeSummary" model="Model" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box box-default">
+            <fieldset>
+                <div class="box-header">
+                    <legend>Sections</legend>
+
+                    <p>
+                        <a asp-action="Create" asp-route-pipeId="@Model.PipelineId" asp-controller="PipelineSections" class="btn btn-default">Create New</a>
+                    </p>
+                </div>
+                <div class="box-body table-responsive" id="pipesections">
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+</section>
+@section scripts{
+    <script src="~/js/pipeline-asset.js" type="text/javascript"></script>
+    
+    <script type="text/javascript">
+    $(function () {
+        var idx = @Model.PipelineId;
+        let p = new PipelineAsset();
+        $("#delete").click(function(e){
+            var res = confirm("Are you sure to delete this pipeline?");
+                if(!res){
+                    e.preventDefault();
+                }
+        });
+
+        
+        p.LoadPipelineSections(idx);
+        
+        $(".sectionstbl").DataTable();
+
+        p.LoadRbiRuns(idx);
+        
+        
+        $('#pipelineRbiRuns').on('change',function (e) {
+            var val = $(this).val();
+            $('#pipelineRbiRun').html('');
+            if (val === 0) {
+
+            }
+            else {
+                p.LoadRbiResult(val);                
+            }           
+        });
+        
+        $("#sectionstbl").DataTable();
+
+    });
+    </script>
+}

@@ -1,0 +1,14 @@
+@model PipelineViewModel
+
+<p>
+                                  <label asp-for="AreaID"></label>
+  @Model.AreaName
+                                   <label asp-for="PipelineName"></label>
+ @Model.PipelineName
+                                  <label asp-for="ServiceName"></label>
+  @Model.ServiceName
+                                 <label asp-for="FuncLoc"></label>
+   @Html.DisplayFor(d=> d.FuncLoc)
+                                  <label asp-for="DesignCode"></label>
+  @Model.DesignCode
+</p>

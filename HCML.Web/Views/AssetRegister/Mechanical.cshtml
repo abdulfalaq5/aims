@@ -1,0 +1,112 @@
+﻿@model IEnumerable<MechanicalComponentListItem>
+
+@{
+    ViewData["Title"] = "Mechanical Static";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Mechanical Static
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Integrity</a></li>
+        <li class="active">Mechanical</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Identifier)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Internal_Thinning_MeasuredThickness)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PipingTagNo)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.SiteName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.ComponentCategory)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.ComponentType)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.RiskRankingRbiDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.RiskRankingPlanDate)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.RiskRankingPlanDateWithInspection)
+                            </th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(var item in Model){
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.StaticComponentID"
+                                   asp-controller="MechanicalComponents" target="_blank">
+                                    @item.Identifier
+                                </a>
+                            </td>
+                            <td>@item.Internal_Thinning_MeasuredThickness</td>
+                            <td>@item.PipingTagNo</td>
+                            <td>@item.SiteName</td>
+                            <td>@item.ComponentCategory</td>
+                            <td>@item.ComponentType</td>
+                            <td>@item.RiskRankingRbiDate</td>
+                            <td>@item.RiskRankingPlanDate</td>
+                            <td>@item.RiskRankingPlanDateWithInspection</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                    <tr>
+                        <td colspan="5">
+                            <a asp-controller="MechanicalComponents" asp-action="Create" class="btn btn-success">New</a>
+                        </td>
+                    </tr>
+                    </tfoot>
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+
+  @* <div class="box">
+        <div class="box-body">
+            <div class="table-responsive">
+                @await Component.InvokeAsync("PSVList")
+
+            </div>
+        </div>
+
+    </div> *@
+
+</section>
+
+
+@section Scripts{
+    <script>
+        $(function () {
+            $(".table").DataTable();
+        })
+    </script>
+}

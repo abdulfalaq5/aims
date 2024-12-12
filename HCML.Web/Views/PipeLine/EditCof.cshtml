@@ -1,0 +1,97 @@
+﻿@model PipelineViewModel
+
+@{
+    ViewData["Title"] = "Create Pipeline";
+
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline</a></li>
+
+        <li class="active">Edit COF</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4>Edit COF</h4>
+
+        </div>
+
+        <div class="box-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="EditCof" asp-route-id="@Model.PipelineId">
+                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <input type="hidden" asp-for="PipelineId" />
+                        <input type="hidden" asp-for="AreaID" />
+                        <input type="hidden" asp-for="PipelineName" />
+                        <input type="hidden" asp-for="ServiceName" />
+                        <input type="hidden" asp-for="DesignCode" />
+                        <input type="hidden" asp-for="Length" />
+                        <input type="hidden" asp-for="DesignLife" />
+
+
+                        <input type="hidden" asp-for="YearBuild" />
+                        <input type="hidden" asp-for="MaterialGrade" />
+                        <input type="hidden" asp-for="SMYS" />
+                        <input type="hidden" asp-for="OutsideDiameter" />
+                        @*<input type="hidden" asp-for="NominalThickness" />*@
+                        <input type="hidden" asp-for="DesignPressure" />
+
+
+                        <input type="hidden" asp-for="DesignTemperature" />
+                        @*<input type="hidden" asp-for="DesignFactor" />*@
+                        <input type="hidden" asp-for="MAOP" />
+
+
+                        <div class="form-group">
+                            <label asp-for="People" class="control-label"></label>
+                            <select asp-for="People" class="form-control" asp-items="ViewBag.People" ></select>
+                            <span asp-validation-for="People" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Asset_Production" class="control-label"></label>
+                            <select asp-for="Asset_Production" class="form-control" asp-items="ViewBag.Asset_Production" ></select>
+                            <span asp-validation-for="Asset_Production" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Environment" class="control-label"></label>
+                            <select asp-for="Environment" class="form-control" asp-items="ViewBag.Environment" ></select>
+                            <span asp-validation-for="Environment" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Reputation" class="control-label"></label>
+                            <select asp-for="Reputation" class="form-control" asp-items="ViewBag.Reputation"></select>
+                            <span asp-validation-for="Reputation" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="ConsequenceOfFailureRemarks" class="control-label"></label>
+                            <textarea asp-for="ConsequenceOfFailureRemarks" class="form-control" ></textarea>
+                            <span asp-validation-for="ConsequenceOfFailureRemarks" class="text-danger"></span>
+                        </div>
+                        <div class="input-group-btn">
+                            <a asp-action="Details" asp-route-id="@Model.PipelineId" class=" btn btn-default">Back to List</a>
+
+                            <input type="submit" value="Save" class="btn btn-primary" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
