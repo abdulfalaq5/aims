@@ -103,11 +103,11 @@ services:
         Driver = /opt/microsoft/msodbcsql18/lib64/libmsodbcsql-18.*.so.*.*.* 
         TrustServerCertificate = yes" > /etc/odbcinst.ini
 
-        # Run database restore script if it exists
-        if [ -f /docker-entrypoint-initdb.d/restore-databases.sh ]; then
-          chmod +x /docker-entrypoint-initdb.d/restore-databases.sh
-          /docker-entrypoint-initdb.d/restore-databases.sh
-        fi
+        # # Run database restore script if it exists
+        # if [ -f /docker-entrypoint-initdb.d/restore-databases.sh ]; then
+        #   chmod +x /docker-entrypoint-initdb.d/restore-databases.sh
+        #   /docker-entrypoint-initdb.d/restore-databases.sh
+        # fi
         
         # Keep container running
         sleep infinity
