@@ -13,25 +13,26 @@ RUN apt-get update && \
     apt-get install -y nodejs && \
     npm install -g gulp-cli
 
-# Copy package.json and install dependencies
-COPY ["package.json", "package-lock.json*", "./"]
-RUN npm install
-
-# Copy gulpfile and TypeScript configs
-COPY ["gulpfile.js", "tsconfig.json*", "./"]
-
-# Copy everything else
-COPY . .
-
-# Run gulp tasks
-RUN gulp
-
-# Restore .NET dependencies
+# Copy the solution file and all project files first
 COPY ["HCML.Web.csproj", "./"]
+COPY ["package.json", "package-lock.json*", "gulpfile.js", "./"]
+
+# Restore NuGet packages
 RUN dotnet restore "HCML.Web.csproj"
 
-# Build and publish
+# Install npm packages
+RUN npm install
+
+# Copy the rest of the source code
+COPY . .
+
+# Run gulp tasks (only if needed)
+RUN npm run gulp
+
+# Build the application
 RUN dotnet build "HCML.Web.csproj" -c Release -o /app/build
+
+# Publish the application
 RUN dotnet publish "HCML.Web.csproj" -c Release -o /app/publish
 
 FROM base AS final
