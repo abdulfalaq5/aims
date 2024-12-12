@@ -260,11 +260,13 @@ namespace Aims.Application.Repositories
             var res = new List<AssetGrouping>();
             foreach (var i in data.Select(d => d.FuncLoc).Distinct())
             {
-                var field = new AssetGrouping(i, i);
+
+                string modifiedFuncLoc = (i == "HK") ? "2M" : i; 
+
+                var field = new AssetGrouping(modifiedFuncLoc, modifiedFuncLoc);
                 var platforms = data.Where(d => d.FuncLoc == i).Select(d => d.Platform).Distinct().ToList();
                 foreach (var pl in platforms)
                 {
-
                     var items = data.Where(da => da.FuncLoc == i && da.Platform == pl).Select(d => new WkCenterGroup(d.WkCenter, d.WkCenter)).ToList();
                     var newpl = new Platformgroup(pl, pl, items);
                     field.SubGroup.Add(newpl);
