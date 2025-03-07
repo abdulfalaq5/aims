@@ -81,6 +81,8 @@ namespace HCML.Data.ViewModels
 
                 if (_wkCenterName.ToLower().Contains("safety"))
                     return "Safety";
+                else if (_wkCenterName.ToLower().Contains("hse"))
+                    return "HSE";
                 else if (_wkCenterName.ToLower().Contains("elec"))
                     return "Electrical";
                 else if (_wkCenterName.ToLower().Contains("mech"))
@@ -122,6 +124,8 @@ namespace HCML.Data.ViewModels
                     return "Unknown";
                 if (wkCenterName.ToLower().Contains("safety"))
                     return "Safety";
+                else if (wkCenterName.ToLower().Contains("hse"))
+                    return "HSE";
                 else if (wkCenterName.ToLower().Contains("elec"))
                     return "Electrical";
                 else if (wkCenterName.ToLower().Contains("mech"))
