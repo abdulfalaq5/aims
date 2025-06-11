@@ -1,0 +1,36 @@
+﻿@model HCML.Pipeline.Models.FreeSpan
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>FreeSpan</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.KP)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.KP)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SpanLength)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SpanLength)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.AllowableSpan)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AllowableSpan)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.FreeSpanID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

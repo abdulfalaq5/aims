@@ -1,0 +1,77 @@
+﻿@{
+    Layout = null;
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
+}
+
+<div class="col-md-10">
+    <table class="table table-bordered symetric" id="@id">
+        <caption class="text-center">
+            <h4>@titel</h4>
+        </caption>
+        <thead>
+
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="2"></td>
+                <td colspan="5" class="text-center">LOF</td>
+            </tr>
+            <tr>
+                <td width="10%" colspan="2"></td>
+
+                <td width="15%" style="text-align: center"></td>
+                <td width="15%" style="text-align: center"></td>
+                <td width="15%" style="text-align: center"></td>
+                <td width="15%" style="text-align: center"></td>
+                <td width="15%" style="text-align: center"></td>
+
+            </tr>
+            <tr>
+                <td rowspan="5" class="text-center"><span class="vertical">SEV</span></td>
+                <td align="center"></td>
+                <td align="center" class="low_green" data-coords="1_E"></td>
+                <td align="center" class="low_green" data-coords="2_E"></td>
+                <td align="center" class="low_green" data-coords="3_E"></td>
+                <td align="center" class="medium_blue" data-coords="4_E"></td>
+                <td align="center" class="medium_blue" data-coords="5_E"></td>
+            </tr>
+            <tr>
+                <td align="center"></td>
+                <td align="center" class="low_green" data-coords="1_D"></td>
+                <td align="center" class="medium_blue" data-coords="2_D"></td>
+                <td align="center" class="medium_blue" data-coords="3_D"></td>
+                <td align="center" class="medium_blue" data-coords="4_D"></td>
+                <td align="center" class="high_yellow" data-coords="5_D"></td>
+            </tr>
+            <tr>
+                <td align="center"></td>
+                <td align="center" class="low_green" data-coords="1_C"></td>
+                <td align="center" class="medium_blue" data-coords="2_C"></td>
+                <td align="center" class="high_yellow" data-coords="3_C"></td>
+                <td align="center" class="high_yellow" data-coords="4_C"></td>
+                <td align="center" class="high_yellow" data-coords="5_C"></td>
+            </tr>
+            <tr>
+                <td align="center"></td>
+                <td align="center" class="medium_blue" data-coords="1_B"></td>
+                <td align="center" class="medium_blue" data-coords="2_B"></td>
+                <td align="center" class="high_yellow" data-coords="3_B"></td>
+                <td align="center" class="extreme_red" data-coords="4_B"></td>
+                <td align="center" class="extreme_red" data-coords="5_B"></td>
+            </tr>
+            <tr>
+                <td align="center"></td>
+                <td align="center" class="medium_blue" data-coords="1_A"></td>
+                <td align="center" class="high_yellow" data-coords="2_A"></td>
+                <td align="center" class="high_yellow" data-coords="3_A"></td>
+                <td align="center" class="extreme_red" data-coords="4_A"></td>
+                <td align="center" class="extreme_red" data-coords="5_A"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+
+        </tfoot>
+    </table>
+
+</div>

@@ -1,0 +1,23 @@
+﻿@*@using SIMS.WebCore.Models*@
+@inject SIMSUSerPrincipal SIMSUSer
+@{
+    var r = SIMSUSer.GetSIMSUser(User);
+    var roles = string.Join(',', r.Roles);
+    var createdon = r.CreatedOn;
+}
+
+    <span class=" hidden-xs badge">
+        @if (User.Identity.IsAuthenticated)
+        {
+            @r.Name
+            <!--
+
+        <small>
+            @User.Identity.Name
+            (
+            @roles
+            )
+        </small>
+        -->
+        }
+    </span>

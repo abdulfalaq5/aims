@@ -1,0 +1,307 @@
+﻿@model ConsequenceOfFailureDto
+@{
+    ViewData["Title"] = "Edit";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-dashboard"></i> Asset Overview</a></li>
+        <li class="active"><a href="#"><i class="fa fa-link"></i> Platform</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <!--------------------------
+    | Your Page Content Here |
+    -------------------------->
+    <form asp-action="Edit">
+        <div class="box box-primary">
+            <div class="box-header">
+                <span>Platform @Model.PlatformName data</span>
+            </div>
+            <div class="box-body">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                @Html.HiddenFor(d => d.PlatformId)
+
+                <div class="col-md-6">
+                    <div class="panel box">
+                        <div class="box-header">
+                            <span class="box-title">
+                                People
+                            </span>
+
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label class="form-label">Number of POB </label>
+                                <input asp-for="NumOfPeopleOnBoard" type="text" class="form-control" />
+                                <span asp-validation-for="NumOfPeopleOnBoard" class="text-danger"></span>
+                                
+                             
+                            </div>
+                            <div class="form-group">
+                           
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box">
+                        <div class="box-header">
+                            <span class="box-title">
+                                Environmental
+                            </span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Spill Period (days)
+                                </label>
+                                <input type="text" asp-for="SpillPeriod" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="panel box">
+                        <div class="box-header">
+                            <span class="box-title">
+                                Business Reputation
+                            </span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" asp-for="BusinessReputationImpact"></label>
+                                <select asp-items="ConsequenceOfFailureDto.BusinessReputationImpactOptions" asp-for="BusinessReputationImpact" data-type="@nameof(Model.BusinessReputationImpact)" class="form-control impact"></select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" asp-for="BusinessReputationImpactDescription">
+                                </label>
+                                <textarea type="text" asp-for="BusinessReputationImpactDescription" class="form-control impact @nameof(Model.BusinessReputationImpact)"></textarea>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box">
+                        <div class="box-header">
+                            <span class="box-title">
+                                Asset
+                            </span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Platform Dependencies</label>
+
+                                <table class="table table-bordered" id="platformDependencies">
+                                    <thead>
+                                        <tr>
+                                            <th>Platform</th>
+                                            <th>Oil Production (BOPD)</th>
+                                            <th>Gas Production (MMSCFD)</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="4">
+                                                @if (Model.IsEdit)
+                                                {
+                                                    <button class="btn btn-primary popup pull-left" type="button" data-title="Platform Dependecies" 
+                                                            data-url="@Url.Action("Create", "PlatformDependency" ,new { platformId = Model.PlatformId })">Add</button>
+
+                                                }
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                <label class="form-label" asp-for="ReplacementPeriod">
+                                </label>
+                                <input asp-for="ReplacementPeriod" type="number" class="form-control" />
+                            </div>
+
+                        </div> <!-- box-body -->
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="panel box">
+                        <div class="box-header">
+                            <span class="box-title">
+                                Remarks
+                            </span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="ConsequenceRemarks" class="control-label"></label>
+                                <span asp-validation-for="ConsequenceRemarks" class="text-danger"></span>
+                                <textarea asp-for="ConsequenceRemarks" class="form-control"></textarea>
+                            </div>
+                        </div> <!-- box-body -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="box box-primary">
+            <div class="box-body">
+                <div class="input-group-btn">
+                    <a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default">Back To Platform</a>
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+@section scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script type="text/javascript">
+        $(function () {
+            reLoadConsequenceData(@Model.PlatformId, true);
+            $("#HealthImpact").on('change', function () {
+                var val = $(this).val();
+                $.ajax({
+                    url:'/Consequence/healtimpact?cat'
+                })
+            })
+            $("#DependantPlatformId").on('change',function (e) {
+                var val = $(this).val();
+                $.ajax({
+                    url: '/platform/productiondetail?id=' + val,
+                    method: 'GET',
+                    success: function (d) {
+                        $('#gasproduction').val(d.gasproduction);
+                        $('#oilproduction').val(d.oilproduction);
+                        console.log(d);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+            })
+            $("select.impact").on('change', function () {
+                var val = $(this).val();
+                var type = $(this).data('type');
+                $.ajax({
+                    url: '/Consequence/ImpactDesc?val=' + val + '&type=' + type,
+                    method: 'GET',
+                    success: function (d) {
+                        console.log(d);
+                        $('textarea.impact.' + type).val(d.description);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+
+                })
+            })
+         $('button.popup').on('click', function(e){
+                e.preventDefault();
+                OpenPopup($(this).data('url'),$(this).data('title'));
+            })
+            function OpenPopup(pageUrl, title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="'+title+'"></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+            reLoadConsequenceData(@Model.PlatformId, true);
+
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        reLoadConsequenceData(@Model.PlatformId, true);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+
+        })
+    </script>
+}

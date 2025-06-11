@@ -1,0 +1,144 @@
+@model CraneReportFileViewModel
+
+@{
+    ViewData["Title"] = "Edit Report Files";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-dashboard"></i> Crane </a>
+        </li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+    <form asp-action="Edit">
+        <div class="panel box box-default">
+            <div class="box-header">
+                <span class="box-title"></span>
+            </div>
+            <div class="box-body">
+                <div class="col-md-6">
+                        <div class="panel box box-default">
+                            <div class="box-header">
+                                <span class="box-title"></span>
+                            </div>
+                            <div class="box-body">
+                                <table class="table table-bordered" id="tbReportFile">
+                                    <caption></caption>
+                                    <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Year</th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                    <tr>
+                                        <td colspan="4">
+                                            <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Report File"
+                                                    data-url="@Url.Action("Create", "CraneReportFile", new { craneid = Model.CraneID})">
+                                                Add
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                <div class="col-md-12">
+                    <a asp-action="Details" asp-controller="Crane" asp-route-id="@Model.CraneID" class="btn btn-default">Back</a>
+                </div>
+            </div>
+        </div>
+    
+    </form>
+</section>
+
+@section scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script type="text/javascript" src="~/js/mechanical-asset.js"></script>
+
+    <script type="text/javascript">
+    $(function () {
+        let m = new MechanicalAsset();
+         $('button.popup').on('click', function(e){
+                e.preventDefault();
+                OpenPopup($(this).data('url'),$(this).data('title'));
+            })
+            function OpenPopup(pageUrl,title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="'+title+'" ></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+/*
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        contentType: undefined,
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                            }
+                        }
+                    })
+                    e.preventDefault();
+                })*/
+                $dialog.dialog('open');
+        }
+
+            m.reloadCraneReportFiles(@Model.CraneID, true);
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        m.reloadCraneReportFiles(@Model.CraneID, true);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+
+    })
+    </script>
+}

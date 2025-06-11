@@ -1,0 +1,210 @@
+﻿@model PlatformDto
+
+@{
+    ViewData["Title"] = "Add Platform";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="Index" asp-controller="Platform"><i class="fa fa-dashboard"></i> Platform</a></li>
+        <li class="active">Add Platform</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <!-- <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+
+        </div>
+    </div> -->
+
+
+    <form asp-action="Create" class="form" enctype="multipart/form-data">
+
+        <div class="col-md-6">
+
+            <div class="box box-default ">
+                <div class="box-header"></div>
+                <div class="box-body">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name" class="control-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+                    @*<div class="form-group">
+                            <label asp-for="FuncLoc" class="control-label"></label>
+                            <input asp-for="FuncLoc" class="form-control" />
+                            <span asp-validation-for="FuncLoc" class="text-danger"></span>
+                        </div>*@
+                    <div class="form-group">
+                        <label asp-for="FuncLoc" class="control-label"></label>
+                        @* <input asp-for="FuncLoc" class="form-control" /> *@
+                        <select asp-items="ViewBag.Equipments" asp-for="FuncLoc" class="form-control chosen"></select>
+                        <span asp-validation-for="FuncLoc" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PlatformType" class="control-label"></label>
+                        <select asp-for="PlatformType" asp-items="PlatformDto.PlatformTypeOptions" class="form-control"></select>
+                        <span asp-validation-for="PlatformType" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PlatformFunction" class="control-label"></label>
+                        <select asp-for="PlatformFunction" asp-items="PlatformDto.PlatformFunctionOptions" class="form-control"></select>
+
+                        <span asp-validation-for="PlatformFunction" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="YearBuild" class="control-label"></label>
+                        <input asp-for="YearBuild" class="form-control" />
+                        <span asp-validation-for="YearBuild" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="AreaId" class="control-label"></label>
+                        <select asp-for="AreaId" asp-items="@ViewBag.Areas" class="form-control"></select>
+                        <span asp-validation-for="AreaId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Coordinate" class="control-label"></label>
+                        <input asp-for="Coordinate" class="form-control" />
+                        <span asp-validation-for="Coordinate" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="DesignLife" class="control-label"></label>
+                        <input asp-for="DesignLife" class="form-control" />
+                        <span asp-validation-for="DesignLife" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="YearRequalification" class="control-label"></label>
+                        <input asp-for="YearRequalification" class="form-control" />
+                        <span asp-validation-for="YearRequalification" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ServiceLifeExtension" class="control-label"></label>
+                        <input asp-for="ServiceLifeExtension" class="form-control" />
+                        <span asp-validation-for="ServiceLifeExtension" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="BracingCombination" class="control-label"></label>
+                        <select asp-for="BracingCombination" asp-items="PlatformDto.BracingCombinationOptions" class="form-control"></select>
+                        @*<input asp-for="BracingCombination" class="form-control" />*@
+                        <span asp-validation-for="BracingCombination" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="LowestDeckElevation" class="control-label"></label>
+                        <input asp-for="LowestDeckElevation" class="form-control" />
+                        <span asp-validation-for="LowestDeckElevation" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="NoOfLegs" class="control-label"></label>
+                        <input asp-for="NoOfLegs" class="form-control" />
+                        <span asp-validation-for="NoOfLegs" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+
+            <div class="box box-default">
+                <div class="box-header"></div>
+                <div class="box-body">
+
+
+                    <div class="form-group">
+                        <label asp-for="NoPiles" class="control-label"></label>
+                        <input asp-for="NoPiles" class="form-control" />
+                        <span asp-validation-for="NoPiles" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="GroutedPiles" class="control-label"></label>
+                        <select asp-for="GroutedPiles" asp-items="PlatformDto.GroutedPileOptions" class="form-control"></select>
+                        <span asp-validation-for="GroutedPiles" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="OilProduction" class="control-label"></label>
+                        <input asp-for="OilProduction" class="form-control" />
+                        <span asp-validation-for="OilProduction" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="GasProduction" class="control-label"></label>
+                        <input asp-for="GasProduction" class="form-control" />
+                        <span asp-validation-for="GasProduction" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="GasLift" class="control-label"></label>
+                        <input asp-for="GasLift" class="form-control" />
+                        <span asp-validation-for="GasLift" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="CathodicProtection" class="control-label"></label>
+                        <input asp-for="CathodicProtection" class="form-control" />
+                        <span asp-validation-for="CathodicProtection" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="SubStructreWeight" class="control-label"></label>
+                        <input asp-for="SubStructreWeight" class="form-control" />
+                        <span asp-validation-for="SubStructreWeight" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="TopsideWeight" class="control-label"></label>
+                        <input asp-for="TopsideWeight" class="form-control" />
+                        <span asp-validation-for="TopsideWeight" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EquipmentWeight" class="control-label"></label>
+                        <input asp-for="EquipmentWeight" class="form-control" />
+                        <span asp-validation-for="EquipmentWeight" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="PileWeight" class="control-label"></label>
+                        <input asp-for="PileWeight" class="form-control" />
+                        <span asp-validation-for="PileWeight" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="file" class="control-label"></label>
+                        <input asp-for="file" class="form-control" />
+                        <span asp-validation-for="file" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="OverviewRemarks" class="control-label"></label>
+                        <textarea asp-for="OverviewRemarks" class="form-control"></textarea>
+                        <span asp-validation-for="OverviewRemarks" class="text-danger"></span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="box box-default col-md-12">
+            <div class="box-footer">
+                <input type="submit" value="Submit" class="btn btn-primary" />
+
+            </div>
+        </div>
+
+    </form>
+</section>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/lib/chosen-js/chosen.jquery.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("select.chosen").chosen();
+        })
+    </script>
+}
+

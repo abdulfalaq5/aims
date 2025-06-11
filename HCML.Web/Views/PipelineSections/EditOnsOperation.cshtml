@@ -1,0 +1,389 @@
+@model PipelineSectionOperationViewModel
+
+@{
+    ViewBag.Title = "Edit Offshore Operation";
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline </a>
+        </li>
+
+        <li class="active">Edit Section</li>
+    </ol>
+</section>
+
+
+<section class="content container-fluid">
+<div class="box box-default">
+<div class="box-header">
+    <h4> Edit Pipeline Section</h4>
+</div>
+<div class="box-body">
+<div class="row">
+<form asp-action="EditOnsOperation" asp-route-id="@Model.PipelineSectionID">
+<div asp-validation-summary="All" class="text-danger"></div>
+<input type="hidden" asp-for="PipelineSectionID"/>
+<input type="hidden" asp-for="PipelineId"/>
+<input type="hidden" asp-for="CPSurveryStatus" value=" "/>
+<input type="hidden" asp-for="ExternalInspection" value=" "/>
+
+
+<div class="col-md-6">
+    <div class="form-group">
+        <label asp-for="PipelineCathodicProtections" class="control-label"></label>
+        <table class=" table table-bordered" id="cathodicProtections">
+            <thead>
+            <tr>
+                <th>KP</th>
+                <th>Potential (-mV)</th>
+
+            </tr>
+
+            </thead>
+            <tbody>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td></td>
+                <td colspan="2">
+                    <button type="button" class="btn btn-primary popup" id="btnAddHistory" data-title="Cathodic Protection"
+                            data-url="@Url.Action("Create", "PipelineCathodicProtection" ,new { sectionId = Model.PipelineSectionID})">
+                        Add
+                    </button>
+
+                </td>
+            </tr>
+            </tfoot>
+
+        </table>
+    </div>
+
+
+    <div class="box box-default">
+        <div class="box-header">
+            Remaining Life
+        </div>
+        <div class="box-body">
+            @*<div class="form-group">
+                <label asp-for="RemainingLifeCalc.CorrosionRate" class="control-label"></label>
+                <input asp-for="RemainingLifeCalc.CorrosionRate" class="form-control" />
+                <span asp-validation-for="RemainingLifeCalc.CorrosionRate" class="text-danger"></span>
+            </div>*@
+            <div class="form-group">
+                <label asp-for="InspectionYear" class="control-label"></label>
+                <input asp-for="InspectionYear" class="form-control" />
+                <span asp-validation-for="InspectionYear" class="text-danger"></span>
+            </div>
+            <div id="rlcal">
+
+            </div>
+            @*<div class="form-group">
+            <label asp-for="InspectionYear" class="control-label"></label>
+            <input asp-for="InspectionYear" class="form-control"  />
+            <span asp-validation-for="InspectionYear" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="AbsoluteDistance" class="control-label"></label>
+            <input asp-for="AbsoluteDistance" class="form-control"  />
+            <span asp-validation-for="AbsoluteDistance" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="PredictionYear" class="control-label"></label>
+            <input asp-for="PredictionYear" class="form-control" />
+            <span asp-validation-for="PredictionYear" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="PercentDepth" class="control-label"></label>
+            <input asp-for="PercentDepth" class="form-control" />
+            <span asp-validation-for="PercentDepth" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="MetalLossLength" class="control-label"></label>
+            <input asp-for="MetalLossLength" class="form-control" />
+            <span asp-validation-for="MetalLossLength" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Width" class="control-label"></label>
+            <input asp-for="Width" class="form-control" />
+            <span asp-validation-for="Width" class="text-danger"></span>
+        </div>*@
+
+
+
+        </div>
+    </div>
+
+
+
+</div>
+
+<div class="col-md-6">
+
+
+
+<div class="box box-default">
+        <div class="box-header">Damage Mechanism</div>
+    <div class="box-body">
+         <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>Damage mechanism</th>
+                    <th>Susceptibility</th>
+                    <th>Inspection Effectiveness</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label asp-for="AtmosphericCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="AtmosphericCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="AtmosphericCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="PittingCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="PittingCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="PittingCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="GalvanicCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="GalvanicCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="GalvanicCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="ErrosionCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="ErrosionCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="ErrosionCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="COCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="COCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="COCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="H2SCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="H2SCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="H2SCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="MIC_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="MIC_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="MIC_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="SCCSSC_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="SCCSSC_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="SCCSSC_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="StrayCurrentCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="StrayCurrentCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control"></select>
+                        </td>
+                        <td>
+                            <select asp-for="StrayCurrentCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control"></select>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+    </div>
+</div>
+
+    <div class="form-group">
+        <label asp-for="Patrol" class="control-label"></label>
+        @* <input asp-for="Patrol" class="form-control"/> *@
+        <select asp-for="Patrol" class="form-control" asp-items="PipelineHtmlHelper.PipelinePofPatrol"></select>
+        <span asp-validation-for="Patrol" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PublicAwarenessProgram" class="control-label"></label>
+        @* <input asp-for="PublicAwarenessProgram" class="form-control"/> *@
+        <select asp-for="PublicAwarenessProgram" class="form-control" asp-items="PipelineHtmlHelper.PipelinePofPublicAwarenessProgram"></select>
+        <span asp-validation-for="PublicAwarenessProgram" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="SafetyFactor" class="control-label"></label>
+        <input asp-for="SafetyFactor" class="form-control"/>
+        <span asp-validation-for="SafetyFactor" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PressureCycling" class="control-label"></label>
+        <input asp-for="PressureCycling" class="form-control"/>
+        <span asp-validation-for="PressureCycling" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="CleaningPigging" class="control-label"></label>
+        @* <input asp-for="CleaningPigging" class="form-control"/> *@
+        <select asp-for="CleaningPigging" class="form-control" asp-items="PipelineHtmlHelper.PipelinePofCleaningPigging"></select>
+        <span asp-validation-for="CleaningPigging" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="HSEManagementSystem" class="control-label"></label>
+        <input asp-for="HSEManagementSystem" class="form-control"/>
+        <span asp-validation-for="HSEManagementSystem" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="PipelineOperationRemarks" class="control-label"></label>
+        @*<input asp-for="PipelineOperationRemarks" class="form-control"  />*@
+        <textarea asp-for="PipelineOperationRemarks" class="form-control" ></textarea>
+        <span asp-validation-for="PipelineOperationRemarks" class="text-danger"></span>
+    </div>
+
+</div>
+<div class="col-md-12">
+    <div class="input-group-btn">
+        <a class="btn btn-default" asp-action="Details" asp-route-id="@Model.PipelineSectionID">Back</a>
+        <input type="submit" class="btn btn-primary" value="Save" />
+    </div>
+</div>
+
+
+</form>
+
+
+</div>
+</div>
+</div>
+
+</section>
+
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script src="~/js/pipeline-asset.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            let p = new PipelineAsset();
+            p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'), $(this).data('title'));
+            });
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            });
+
+
+            function OpenPopup(pageUrl, title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="' + title + '"></div>')
+                    .html($pageContent)
+                    .dialog({
+                        resizable: false,
+                        autoOpen: false,
+                        modal: true,
+                        effect: 'blind',
+                        buttons: {
+                            Cancel: function () {
+                                $dialog.dialog("close");
+                            }
+                        },
+                        close: function () {
+                            $dialog.dialog('destroy').remove();
+                        }
+                    })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                });
+
+                $dialog.dialog('open');
+            }
+
+        });
+    </script>
+}

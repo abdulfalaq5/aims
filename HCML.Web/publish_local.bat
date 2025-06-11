@@ -1,0 +1,1 @@
+dotnet publish -c release -o C:\users\gsedu\Published\HCML -f net6.0 -p:EnvironmentName=Production

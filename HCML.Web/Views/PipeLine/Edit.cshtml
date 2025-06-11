@@ -1,0 +1,153 @@
+@model PipelineViewModel
+
+@{
+    ViewData["Title"] = "Edit Pipeline";
+
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline</a></li>
+
+        <li class="active">Edit</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+
+    <div class="box box-default">
+        <div class="box-header">
+            <h4>Edit Pipeline</h4>
+
+        </div>
+
+        <div class="box-body">
+            <div class="row">
+                <form asp-action="Edit">
+                    <input type="hidden" asp-for="PipelineId" />
+                    <div class="col-md-4">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group">
+                            <label asp-for="AreaID" class="control-label"></label>
+                            <select asp-for="AreaID" class="form-control" asp-items="ViewBag.Areas"></select>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PipelineName" class="control-label"></label>
+                            <input asp-for="PipelineName" class="form-control" />
+                            <span asp-validation-for="PipelineName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="FuncLoc" class="control-label"></label>
+                            <select asp-items="ViewBag.Equipments" asp-for="FuncLoc" class="form-control chosen"></select>
+                            <span asp-validation-for="FuncLoc" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="ServiceName" class="control-label"></label>
+                            <input asp-for="ServiceName" class="form-control" />
+                            <span asp-validation-for="ServiceName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="DesignCode" class="control-label"></label>
+                            <input asp-for="DesignCode" class="form-control" />
+                            <span asp-validation-for="DesignCode" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Length" class="control-label"></label>
+                            <input asp-for="Length" class="form-control" />
+                            <span asp-validation-for="Length" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="DesignLife" class="control-label"></label>
+                            <input asp-for="DesignLife" class="form-control" />
+                            <span asp-validation-for="DesignLife" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="YearBuild" class="control-label"></label>
+                            <input asp-for="YearBuild" class="form-control" />
+                            <span asp-validation-for="YearBuild" class="text-danger"></span>
+                        </div>
+
+
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label asp-for="LastInspectionYear" class="control-label"></label>
+                            <input asp-for="LastInspectionYear" class="form-control" />
+                            <span asp-validation-for="LastInspectionYear" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="MaterialGrade" class="control-label"></label>
+                            <select asp-for="MaterialGrade" class="form-control" asp-items="ViewBag.MaterialGrades"></select>
+                            <span asp-validation-for="MaterialGrade" class="text-danger"></span>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label asp-for="OutsideDiameter" class="control-label"></label>
+                            <input asp-for="OutsideDiameter" class="form-control" />
+                            <span asp-validation-for="OutsideDiameter" class="text-danger"></span>
+                        </div>
+                        @*<div class="form-group">
+                            <label asp-for="NominalThickness" class="control-label"></label>
+                            <input asp-for="NominalThickness" class="form-control" />
+                            <span asp-validation-for="NominalThickness" class="text-danger"></span>
+                        </div>*@
+                        <div class="form-group">
+                            <label asp-for="DesignPressure" class="control-label"></label>
+                            <input asp-for="DesignPressure" class="form-control" />
+                            <span asp-validation-for="DesignPressure" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="DesignTemperature" class="control-label"></label>
+                            <input asp-for="DesignTemperature" class="form-control" />
+                            <span asp-validation-for="DesignTemperature" class="text-danger"></span>
+                        </div>
+                        @*<div class="form-group">
+                            <label asp-for="DesignFactor" class="control-label"></label>
+                            <input asp-for="DesignFactor" class="form-control" />
+                            <span asp-validation-for="DesignFactor" class="text-danger"></span>
+                        </div>*@
+                        <div class="form-group">
+                            <label asp-for="MAOP" class="control-label"></label>
+                            <input asp-for="MAOP" class="form-control" />
+                            <span asp-validation-for="MAOP" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-xs-12">
+                        <div class="input-group-btn">
+                            <a asp-action="Pipeline" asp-controller="AssetRegister" class="btn btn-default">Back to List</a>
+                            <input type="submit" value="Update" class="btn btn-primary" />
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script src="~/lib/chosen-js/chosen.jquery.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("select.chosen").chosen();
+        })
+    </script>
+}

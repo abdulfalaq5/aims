@@ -1,0 +1,110 @@
+﻿@model AnomalyRegisterDto
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = null;
+}
+
+<section class="content container-fluid">
+
+    <div >
+        <form asp-action="Create" id="popupForm" autocomplete="off" >
+            @*<input type="hidden" asp-for="PlatformId" />*@
+            <div class="col-md-6">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="RecommendationNo" class="control-label"></label>
+                    <input asp-for="RecommendationNo" class="form-control" />
+                    <span asp-validation-for="RecommendationNo" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastInspectionDate" class="control-label"></label>
+                    <input asp-for="LastInspectionDate" class="form-control date" autocomplete="off" type="date" />
+                    <span asp-validation-for="LastInspectionDate" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="LastInspectionYear" class="control-label"></label>
+                    <input asp-for="LastInspectionYear" class="form-control" autocomplete="off" type="text" />
+                    <span asp-validation-for="LastInspectionYear" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="EquipmentId" class="control-label"></label>
+                    <select asp-for="EquipmentId" asp-items="ViewBag.Equipments" class="form-control select2"></select>
+                    <span asp-validation-for="EquipmentId" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="TagNumber" class="control-label"></label>
+                    <input asp-for="TagNumber" class="form-control" autocomplete="off" type="text" />
+                    <span asp-validation-for="TagNumber" class="text-danger"></span>
+                </div>
+                @*<div class="form-group">
+            <label asp-for="EquipmentType" class="control-label"></label>
+            <input asp-for="EquipmentType" class="form-control" />
+            <span asp-validation-for="EquipmentType" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="ProcessComponent" class="control-label"></label>
+            <input asp-for="ProcessComponent" class="form-control" />
+            <span asp-validation-for="ProcessComponent" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="TagNumber" class="control-label"></label>
+            <input asp-for="TagNumber" class="form-control" />
+            <span asp-validation-for="TagNumber" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="EquipmentDescription" class="control-label"></label>
+            <input asp-for="EquipmentDescription" class="form-control" />
+            <span asp-validation-for="EquipmentDescription" class="text-danger"></span>
+        </div>*@
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label asp-for="Findings" class="control-label"></label>
+                    <textarea asp-for="Findings" class="form-control"></textarea>
+
+                    <span asp-validation-for="Findings" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Recommendation" class="control-label"></label>
+                    <textarea asp-for="Recommendation" class="form-control"></textarea>
+
+                    <span asp-validation-for="Recommendation" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Priority" class="control-label"></label>
+                    @*<input asp-for="Priority" class="form-control" />*@
+                    <select asp-for="Priority" asp-items="ViewBag.Priorities" class="form-control"></select>
+                    <span asp-validation-for="Priority" class="text-danger"></span>
+                </div>
+                @*<div class="form-group">
+                    <label asp-for="Status" class="control-label"></label>
+                    <input asp-for="Status" class="form-control" />
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="CloseDate" class="control-label"></label>
+                    <input asp-for="CloseDate" class="form-control date" autocomplete="off" type="date" />
+                    <span asp-validation-for="CloseDate" class="text-danger"></span>
+                </div>
+               <div class="form-group">
+            <label asp-for="ReportFileId" class="control-label"></label>
+            <select asp-for="ReportFileId" class="form-control" asp-items="ViewBag.ReportFileId"></select>
+        </div>
+        <div class="form-group">
+                <label asp-for="PlatformId" class="control-label"></label>
+                <select asp-for="PlatformId" class="form-control" asp-items="ViewBag.PlatformId"></select>
+            </div>*@
+               
+            </div>
+            <div class="col-md-12">
+                <div class="btn-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+
+                </div>
+            </div>
+        </form>
+
+    </div>
+</section>
+

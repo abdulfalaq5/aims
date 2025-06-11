@@ -1,0 +1,36 @@
+﻿@model HCML.Pipeline.Models.DamageHistory
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>DamageHistory</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.KP)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.KP)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Dent)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Dent)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.DentDiameter)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DentDiameter)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.DamageHistoryID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>

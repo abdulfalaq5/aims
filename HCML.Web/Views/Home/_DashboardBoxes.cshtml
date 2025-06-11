@@ -1,0 +1,60 @@
+﻿@model DashboardBoxesViewModel
+@using HCML.Utility
+<div class="col-lg-4 col-xs-6">
+    <div class="small-box bg-gray">
+        <div class="inner">
+            <h3 title="All entry this month.">@Model.IntegrityStatus</h3>
+            <p>Integrity Status</p>
+
+            <small title="All that open until @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>Open:</i></b> @Model.IntegrityStatusOpenStr</small>&nbsp;
+            <small title="InProgress until @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>InProgress:</i></b> @Model.IntegrityStatusInProgressStr</small>&nbsp;
+            <small title="Closed from @DateTimeUtil.CurrentMonthStartDate.AddMonths(-1).ToString("yyyy-MM-dd") to @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>Closed:</i></b> @Model.IntegrityStatusClosedStr</small>&nbsp;
+
+        </div>
+        <div class="icon">
+            <span class="glyphicon glyphicon-briefcase" aria-hidden="false"></span>
+
+        </div>
+        <a class="small-box-footer" asp-action="AssetIntegrity" asp-controller="Report">
+            Details
+            <i class="fa fa-arrow-circle-right"></i>
+        </a>
+    </div>
+</div>
+
+<div class="col-lg-4 col-xs-6">
+    <div class="small-box bg-blue">
+        <div class="inner">
+            <h3 title="Open anomalies.">@Model.Anomalies</h3>
+            <p>Anomalies Registered</p>
+        
+            <small>&nbsp;</small>
+        </div>
+        <div class="icon">
+            <i class="glyphicon glyphicon-alert"></i>
+        </div>
+        <a class="small-box-footer" asp-action="Index" asp-controller="AnomalyRegisters">
+            Details
+            <i class="fa fa-arrow-circle-right"></i>
+        </a>
+    </div>
+
+</div>
+<div class="col-lg-4 col-xs-6">
+    <div class="small-box bg-maroon">
+        <div class="inner">
+            <h3>@Model.WellIntegrity</h3>
+            <p>Well Integrity</p>
+
+            <small>&nbsp;</small>
+        </div>
+        <div class="icon">
+            <i class="glyphicon glyphicon-screenshot"></i>
+        </div>
+        <a class="small-box-footer" asp-action="WellIntegrity" asp-controller="Report">
+            Details
+            <i class="fa fa-arrow-circle-right"></i>
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,142 @@
+﻿@model MechanicalComponentViewModel
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header">RBI Date</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="GeneralFailureFrequency" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.GeneralFailureFrequency)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.TotalDfRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.TotalDfRbiDate)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.TotalPofRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.TotalPofRbiDate)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.ProbabilityRatingRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.ProbabilityRatingRbiDate)" class="form-control" disabled/>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.TotalCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.TotalCof)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.Rating" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.Rating)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskRbiDate)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskCategoryRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskCategoryRbiDate)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskRankingRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskRankingRbiDate.Rank)"
+                       class="form-control @Model.RiskResult.RiskRankingRbiDate.Color" />
+            </div>
+
+        </div>
+    </div>
+
+
+</div>
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header">Plan Date</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="GeneralFailureFrequency" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.GeneralFailureFrequency)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.TotalDfPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.TotalDfPlanDate)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.TotalPofPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.TotalPofPlanDate)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.ProbabilityRatingPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.ProbabilityRatingPlanDate)" class="form-control" disabled/>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.TotalCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.TotalCof)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.Rating" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.Rating)" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskPlanDate)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskCategoryPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskCategoryPlanDate)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskRankingPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskRankingPlanDate.Rank)" class="form-control @Model.RiskResult.RiskRankingPlanDate.Color" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"> Plan Date (With Inspection) </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="GeneralFailureFrequency" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.GeneralFailureFrequency)" class="form-control" disabled />
+            </div>
+
+          
+            <div class="form-group">
+                <label asp-for="RiskResult.MinInspEffectiveRecommendation.TotalDfPlanDateWithInspection" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.MinInspEffectiveRecommendation.TotalDfPlanDateWithInspection)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.MinInspEffectiveRecommendation.TotalPofPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.MinInspEffectiveRecommendation.TotalPofPlanDate)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.MinInspEffectiveRecommendation.ProbabilityRatingPlanDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.MinInspEffectiveRecommendation.ProbabilityRatingPlanDate)" class="form-control" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.TotalCof" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.TotalCof)" class="form-control" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RiskResult.Cof.Rating" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Cof.Rating)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskPlanDateWithInspection" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskPlanDateWithInspection)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="RiskResult.RiskRankingPlanDateWithInspection" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.RiskRankingPlanDateWithInspection.Rank)" class="form-control @Model.RiskResult.RiskRankingPlanDateWithInspection.Color" />
+            </div>
+        </div>
+    </div>
+</div>

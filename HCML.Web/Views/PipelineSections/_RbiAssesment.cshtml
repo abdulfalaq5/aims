@@ -1,0 +1,162 @@
+﻿@model PipelineSectionViewModel
+<div class="col-xs-12 col-md-8">
+    <table class="table table-default table-condensed table-striped">
+        <caption>
+            Summary of RBI Assesment
+        </caption>
+        <thead>
+        </thead>
+        <tbody>
+        <tr>
+            <td colspan="2">
+                <table class="table table-striped">
+                    <thead>
+                    <tr class="text-bold">
+                        <td colspan="3"> Pipeline Summary </td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Pipeline name</td>
+                        <td></td>
+                        <td> @Model.Pipeline.PipelineName</td>
+                    </tr>
+                    <tr>
+                        <td>Segment</td>
+                        <td></td>
+                        <td> @Model.Section </td>
+                    </tr>
+                    <tr>
+                        <td>Area</td>
+                        <td></td>
+                        <td> @Model.Pipeline.AreaName</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <table class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Probability of Failure</th>
+                        <th>Score</th>
+                        <th>Max. Score</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Pof.ThirdPartyDamageFactor)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Pof.ThirdPartyDamageFactor.Item2) </td>
+                        <td rowspan="4">
+                            @Html.DisplayFor(d => d.RbiAssesment.MaxPofScore)
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Pof.CorrosionFactor)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Pof.CorrosionFactor.Item2) </td>
+
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Pof.DesignFactor)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Pof.DesignFactor.Item2) </td>
+
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Pof.OperationFactor)
+                        </td>
+                        <td> @Html.DisplayFor(d => d.Pof.OperationFactor.Item2) </td>
+
+                    </tr>
+                    <tr>
+                        <th>Consequence of Failure</th>
+                        <th>Score</th>
+                        <th>Max. Score</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Cof.PeopleScore)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Cof.PeopleScore.Item2) </td>
+
+                        <td rowspan="4">
+                            @Html.DisplayFor(d => d.RbiAssesment.MaxCofScore)
+                        </td>
+
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Cof.AssetProductionScore)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Cof.AssetProductionScore.Item2) </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Cof.EnvironmentScore)
+                        </td>
+
+                        <td> @Html.DisplayFor(d => d.Cof.EnvironmentScore.Item2) </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.Cof.ReputationScore)
+                        </td>
+                        <td> @Html.DisplayFor(d => d.Cof.ReputationScore.Item2) </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label>Risk Level</label>
+            </td>
+            <td class="@Model.RbiAssesment.GetRiskLevel.Ranking.Color">
+                @Html.DisplayFor(d => d.RbiAssesment.GetRiskLevel.Ranking.Rank)
+            </td>
+            @*<td>
+                    <table class="table">
+                        <tr>
+                        </tr>
+                    </table>
+                </td>*@
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+<div class="col-md-4">
+    <partial name="RiskMatrix_Pipeline"/>
+
+</div>

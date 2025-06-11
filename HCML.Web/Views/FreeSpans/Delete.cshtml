@@ -1,0 +1,39 @@
+﻿@model HCML.Pipeline.Models.FreeSpan
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>FreeSpan</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.KP)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.KP)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SpanLength)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SpanLength)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.AllowableSpan)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AllowableSpan)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="FreeSpanID" />
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

@@ -1,0 +1,182 @@
+@model CraneMethodologyViewModel
+@{
+    int idx = 0;
+}
+<div class="col-md-12">
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" disabled/>
+    </div>
+
+</div>
+<div class="col-md-4">
+    <h4>Score Weights</h4>
+    <table class="table table-bordered ">
+        <caption>Likelihood Of Failure </caption>
+        <tbody>
+        <tr>
+            <td>
+                <div class="form-group">
+                    <label asp-for="SafeWorkingLoad"></label>
+                    <input asp-for="SafeWorkingLoad" class="form-control" disabled/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="DynamicCoeficient"></label>
+                    <input asp-for="DynamicCoeficient" class="form-control" disabled/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="EnvironmentalData"></label>
+                    <input asp-for="EnvironmentalData" class="form-control" disabled/>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="FatiqueDamage"></label>
+                    <input asp-for="FatiqueDamage" class="form-control" disabled/>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="WallThickness"></label>
+                    <input asp-for="WallThickness" class="form-control" disabled/>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CriticalComponent"></label>
+                    <input asp-for="CriticalComponent" class="form-control" disabled/>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="SeismicZone"></label>
+                    <input asp-for="SeismicZone" class="form-control" disabled/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="TypeOfInstallation"></label>
+                    <input asp-for="TypeOfInstallation" class="form-control" disabled/>
+                </div>
+                <div class="form-group">
+                    <label asp-for="HazardousInventory"></label>
+                    <input asp-for="HazardousInventory" class="form-control" disabled/>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+
+</div> <!-- end col 1 -->
+<div class="col-md-4">
+    <h4>Assesment Score Range</h4>
+    <table class="table table-bordered">
+        <caption>Consequence Of Failure</caption>
+        <thead>
+        <tr>
+            <th>Description</th>
+            <th>Bin</th>
+            @* <th>Lower</th> *@
+            @* <th>Upper</th> *@
+            @* <th>Type</th> *@
+        </tr>
+        </thead>
+        <tbody>
+        @{ idx = 0; }
+
+        @foreach (var item in Model.CraneMethodologyScore
+            .Where(d => d.AssesmentType == "COF")
+            .OrderBy(d => d.Bin).OrderBy(d => d.AssesmentType))
+        {
+            <tr>
+                <td>
+                    @item.Description
+
+                    <input type="hidden" value="@item.ID" name="RBIAssesmentScores[@idx].ID" id="RBIAssesmentScores[@idx].ID"/>
+                    <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].Bin" id="RBIAssesmentScores[@idx].Bin"/>
+                    <input type="hidden" value="@item.BinLetter" name="RBIAssesmentScores[@idx].BinLetter" id="RBIAssesmentScores[@idx].BinLetter"/>
+
+                    <input type="hidden" value="@item.AssesmentType" name="RBIAssesmentScores[@idx].AssesmentType" id="RBIAssesmentScores[@idx].AssesmentType"/>
+                    <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description"/>
+                </td>
+                <td>
+                    @if (item.AssesmentType == RBIAssesmentType.LOF)
+                    {
+                        @item.Bin
+                    }
+                    else
+                    {
+                        @item.BinLetter
+                    }
+                </td>
+                @* <td> *@
+                @*     <input type="number" value="@item.Lower" name="RBIAssesmentScores[@idx].Lower" id="RBIAssesmentScores[@idx].Lower" disabled *@
+                @*            class="form-control" step="0.1"/> *@
+                @* </td> *@
+                @* <td> *@
+                @*     <input type="number" value="@item.Upper" name="RBIAssesmentScores[@idx].Upper" id="RBIAssesmentScores[@idx].Upper" disabled *@
+                @*            class="form-control" step="0.1"/> *@
+                @* </td> *@
+                @* <td> *@
+                @*     @item.AssesmentType *@
+                @* </td> *@
+            </tr>
+
+
+            idx++;
+        }
+        </tbody>
+    </table>
+
+    <table class="table table-bordered">
+        <caption>Likelihood Of Failure</caption>
+        <thead>
+        <tr>
+            <th>Description</th>
+            <th>Bin</th>
+            <th>Lower</th>
+            <th>Upper</th>
+            @* <th>Type</th> *@
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.CraneMethodologyScore
+            .Where(d => d.AssesmentType == "LOF")
+            .OrderBy(d => d.Bin).OrderBy(d => d.AssesmentType))
+        {
+            <tr>
+                <td>
+                    @item.Description
+
+                    <input type="hidden" value="@item.ID" name="RBIAssesmentScores[@idx].ID" id="RBIAssesmentScores[@idx].ID"/>
+                    <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].Bin" id="RBIAssesmentScores[@idx].Bin"/>
+                    <input type="hidden" value="@item.BinLetter" name="RBIAssesmentScores[@idx].BinLetter" id="RBIAssesmentScores[@idx].BinLetter"/>
+
+                    <input type="hidden" value="@item.AssesmentType" name="RBIAssesmentScores[@idx].AssesmentType" id="RBIAssesmentScores[@idx].AssesmentType"/>
+                    <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description"/>
+                </td>
+                <td>
+                    @if (item.AssesmentType == RBIAssesmentType.LOF)
+                    {
+                        @item.Bin
+                    }
+                    else
+                    {
+                        @item.BinLetter
+                    }
+                </td>
+                <td>
+                    <input type="number" value="@item.Lower" name="RBIAssesmentScores[@idx].Lower" id="RBIAssesmentScores[@idx].Lower" disabled
+                           class="form-control" step="0.1"/>
+                </td>
+                <td>
+                    <input type="number" value="@item.Upper" name="RBIAssesmentScores[@idx].Upper" id="RBIAssesmentScores[@idx].Upper" disabled
+                           class="form-control" step="0.1"/>
+                </td>
+                @* <td> *@
+                @*     @item.AssesmentType *@
+                @* </td> *@
+            </tr>
+
+
+            idx++;
+        }
+        </tbody>
+    </table>
+
+</div> <!-- end col 2 -->

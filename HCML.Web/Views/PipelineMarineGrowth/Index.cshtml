@@ -1,0 +1,50 @@
+@model IEnumerable<HCML.Pipeline.ViewModels.MarineGrowthViewModel>
+
+@{
+    ViewBag.Title = "Pipeline Section Marine Growth";
+}
+
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.WaterDepth)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ActualThickness)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AllowableThickness)
+        </th>
+        <th>
+                        @Html.DisplayNameFor(model => model.RationMeasuredAllowable)
+        </th>
+                <th></th>
+
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.WaterDepth)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ActualThickness)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AllowableThickness)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RationMeasuredAllowable)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MarineGrowthID">Edit</a> |
+                @* <a asp-action="Details" asp-route-id="@item.MarineGrowthID">Details</a> | *@
+                @* <a asp-action="Delete" asp-route-id="@item.MarineGrowthID">Delete</a> *@
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

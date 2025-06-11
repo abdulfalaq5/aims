@@ -1,0 +1,91 @@
+﻿@model AnomalyRegisterDto
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Integrity Status</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Anomaly Registers</a>
+        </li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="box">
+            <div class="box-header">
+                Anomaly Registers
+            </div>
+            <div class="box-body">
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.RecommendationNo)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.RecommendationNo)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.LastInspectionDate)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.LastInspectionDate)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.LastInspectionYear)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.LastInspectionYear)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Findings)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Findings)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Recommendation)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Recommendation)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Priority)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Priority)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Status)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Status)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.CloseDate)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.CloseDate)
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div>
+        <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-primary">Edit</a> |
+        <a asp-action="Index" class="btn btn-default">Back to List</a>
+    </div>
+
+
+</section>

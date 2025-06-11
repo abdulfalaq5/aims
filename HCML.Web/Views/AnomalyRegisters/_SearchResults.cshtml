@@ -1,0 +1,104 @@
+﻿@model IEnumerable<AnomalyRegisterDto>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.RecommendationNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastInspectionDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LastInspectionYear)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Funcloc)
+
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Findings)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recommendation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Priority)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CloseDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreatedOn)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @*<a asp-action="Details" asp-route-id="@item.ID" target="_blank">@item.RecommendationNo</a>*@
+                @item.RecommendationNo
+            </td>
+            <td>
+                @*@{
+                string inspectiondate = item.LastInspectionDate.HasValue ? item.LastInspectionDate.Value.ToString("yyyy-MM-dd") : "";
+            }
+            @inspectiondate*@
+                @Html.DisplayFor(modelItem => item.LastInspectionDate)
+
+            </td>
+
+            <td>
+                @Html.DisplayFor(modelItem => item.LastInspectionYear)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Funcloc)
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Findings)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Recommendation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Priority)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @*@{
+                string closedate = item.CloseDate.HasValue ? item.CloseDate.Value.ToString("yyyy-MM-dd") : "";
+            }
+            @closedate*@
+                @Html.DisplayFor(modelItem => item.CloseDate)
+
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedOn)
+            </td>
+            <td>
+                @if (item.Status != "Close" && (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin)))
+                {
+                    <button class="btn btn-default popup" data-url="@Url.ActionLink("Edit","AnomalyRegisters", new{ id=item.ID })"
+                            data-title="Anomaly Register" type="button">
+                        Edit
+                    </button>
+                    <button class="btn btn-danger hapus" data-url="@Url.ActionLink("Delete","AnomalyRegisters", new{ id=item.ID})"
+                            data-recommendation-no="@item.RecommendationNo">
+                        Delete
+                    </button>
+                }
+
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

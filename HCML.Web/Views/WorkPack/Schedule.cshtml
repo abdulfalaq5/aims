@@ -1,0 +1,53 @@
+@model WorkpackSchedule
+@{
+    ViewData["Title"] = "Schedule";
+}
+
+<div id="app">
+
+    <section class="content-header">
+        <h1>
+            @ViewData["Title"]
+            <small>@*Optional description*@</small>
+        </h1>
+        <ol class="breadcrumb">
+            <li class="active">
+                <a href="#"><i class="fa fa-cubes"></i> Work Pack</a>
+            </li>
+            <li class="active">Schedule</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content container-fluid">
+        <div class="row">
+            <div class="box box-default">
+                <div class="box-body">
+                    <div>
+                        <h1>Count is: {{ count }}</h1>
+                        <br>
+                        <p>
+                            <button v-on:click="count++">Increment Count!</button>
+                        </p>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts{
+
+<script src="https://unpkg.com/vue/dist/vue.js"></script>
+<script>
+    var vueApp = new Vue({
+        el: '#app',
+        data: {
+            count: 0
+        }
+    })
+</script>
+}

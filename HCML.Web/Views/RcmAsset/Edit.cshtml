@@ -1,0 +1,293 @@
+@model RCMAssetViewModel
+
+@{
+    ViewData["Title"] = "RCM Asset";
+}
+
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Register</a></li>
+        <li class="active">        @ViewData["Title"] </li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <form asp-action="Edit" class="form" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
+
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <label asp-for="AreaID" class="control-label"></label>
+                        <select asp-for="AreaID" asp-items="@ViewBag.Areas" class="form-control" disabled></select>
+                        <span asp-validation-for="AreaID" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="SAPNumber"></label>
+                        <input asp-for="SAPNumber" class="form-control" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="FuncLoc"></label>
+                        <input asp-for="FuncLoc" class="form-control" disabled />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Description"></label>
+                        <input asp-for="Description" class="form-control" disabled />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Si"></label>
+                        <input asp-for="Si" class="form-control" />
+                        <span asp-validation-for="Si" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Oi"></label>
+                        <input asp-for="Oi" class="form-control" />
+                        <span asp-validation-for="Oi" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Di"></label>
+                        <input asp-for="Di" class="form-control" />
+                        <span asp-validation-for="Di" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="RPNi"></label>
+                        <input asp-for="RPNi" class="form-control" disabled />
+                        <span asp-validation-for="RPNi" class="text-danger"></span>
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-group">
+                        <label asp-for="RiskCategory"></label>
+                        <input asp-for="RiskCategory" class="form-control" disabled />
+                        <span asp-validation-for="RiskCategory" class="text-danger"></span>
+                    </div>
+
+                    <div class="box box-default">
+                        <div class="box-body">
+                            <Table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Label</th>
+                                        <th>Question</th>
+                                        <th>Answer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th> <label asp-for="RdaSafety"></label> </th>
+                                        <th> <label asp-for="RdaSafety"></label> </th>
+                                        <th>
+                                            <select asp-for="RdaSafety" class="form-control">
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </th>
+
+                                    </tr>
+                                    <tr>
+                                        <th> <label asp-for="RdaDetectability"></label> </th>
+                                        <th> <label asp-for="RdaDetectability"></label> </th>
+                                        <th>
+                                            <select asp-for="RdaDetectability" class="form-control">
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </th>
+
+                                    </tr>
+                                    <tr>
+                                        <th> <label asp-for="RdaOperation"></label> </th>
+                                        <th> <label asp-for="RdaOperation"></label> </th>
+                                        <th>
+                                            <select asp-for="RdaOperation" class="form-control">
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </th>
+
+                                    </tr>
+                                    <tr>
+                                        <th> <label asp-for="RdaEconomic"></label> </th>
+                                        <th> <label asp-for="RdaEconomic"></label> </th>
+                                        <th>
+                                            <select asp-for="RdaEconomic" class="form-control">
+                                                <option value="No">No</option>
+                                                <option value="Yes">Yes</option>
+                                            </select>
+                                        </th>
+
+                                    </tr>
+                                </tbody>
+                            </Table>
+                        </div>
+                    </div>
+
+                    <div id="maintenanceTask">
+
+                        <table id="maintenance-task" class="table table-bordered">
+                            <caption>
+                                Maintenance Task
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(x => x.MaintenanceTaskLists.FirstOrDefault().PMTask)</th>
+                                    <th>@Html.DisplayNameFor(x => x.MaintenanceTaskLists.FirstOrDefault().IntervalReliabilityBased)</th>
+
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div id="recertificationTask"></div>
+
+                    @* <div class="form-group"> *@
+                    @*     <label asp-for="Supplier"></label> *@
+                    @*     <input asp-for="Supplier" class="form-control" /> *@
+                    @*     <span asp-validation-for="Supplier" class="text-danger"></span> *@
+                    @* </div> *@
+                    @* *@
+                    @* *@
+                    @* <div class="form-group"> *@
+                    @*     <label asp-for="SimilarTo"></label> *@
+                    @*     <input asp-for="SimilarTo" class="form-control" /> *@
+                    @*     <span asp-validation-for="SimilarTo" class="text-danger"></span> *@
+                    @* </div> *@
+                    @* *@
+                    @* *@
+                    @* <div class="form-group"> *@
+                    @*     <label asp-for="URD"></label> *@
+                    @*     <input asp-for="URD" class="form-control" /> *@
+                    @*     <span asp-validation-for="URD" class="text-danger"></span> *@
+                    @* </div> *@
+                    @* *@
+                    @* <div class="form-group"> *@
+                    @*     <label asp-for="Comments"></label> *@
+                    @*     <input asp-for="Comments" class="form-control" /> *@
+                    @*     <span asp-validation-for="Comments" class="text-danger"></span> *@
+                    @* </div> *@
+                    @* *@
+                    @* <div class="form-group"> *@
+                    @*     <label asp-for="ReliabilityModel"></label> *@
+                    @*     <input asp-for="ReliabilityModel" class="form-control" /> *@
+                    @*     <span asp-validation-for="ReliabilityModel" class="text-danger"></span> *@
+                    @* </div> *@
+                </div>
+                <div class="col-md-12 col-xs-12">
+                    <div class="form-group input-group-btn">
+                        <a asp-action="Details" asp-controller="RcmAsset" asp-route-id="@Model.ID" class="btn btn-default">Back to Details</a>
+                        <input type="submit" value="Update" class="btn btn-primary" />
+
+                    </div>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+
+@section scripts{
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @*<script type="text/javascript" src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+        <script type="text/javascript" src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>*@
+    <script type="text/javascript" src="~/js/mechanical-asset.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            let m = new MechanicalAsset();
+            //$('button.popup').on('click', function(e){
+            //    e.preventDefault();
+            //    OpenPopup($(this).data('url'));
+            //})
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'),$(this).data('title'));
+            })
+
+            function OpenPopup(pageUrl,title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+                if(!title){
+                    title='';
+                }
+                $dialog = $('<div class="popupWindow modal" title="'+title+'"></div>')
+                          .html($pageContent)
+                          .dialog({
+                            resizable:true,
+                              autoOpen : false,
+                              modal: true,
+                              position: {my:'center top+30', at :'bottom', of:'nav'},
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serializeArray(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                m.LoadRcmAssetMaintenanceTasks(@Model.ID, true);
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+
+            m.LoadRcmAssetMaintenanceTasks(@Model.ID, true);
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+                var co = confirm('Are you sure to delete?')
+                if(co){
+                    $.ajax({
+                        url: _url,
+                        type: 'DELETE',
+                        contentType: 'application/json',
+                        success: function (data) {
+                            if (data.status) {
+                                m.LoadRcmAssetMaintenanceTasks(@Model.ID, true);
+                            }
+                        },
+                        error: function (msg) {
+                            alert(msg.responseText);
+                        }
+                    });
+                }
+            })
+
+            //$('.table').DataTable({ paging: false, searching: false });
+        })
+    </script>
+}

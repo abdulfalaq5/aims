@@ -1,0 +1,88 @@
+﻿@model MechanicalComponentViewModel
+
+<div class="col-md-8">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+
+            @* <div class="form-group">
+                <a asp-action="Create" asp-controller="MechanicalComponentInpsections"
+                asp-route-StaticComponentID="@Model.StaticComponentID" class="btn btn-default">Add Inspection</a>
+                </div> *@
+            <div class="col-md-12">
+                <div class="col-md-4">
+
+                    <div class="form-group">
+                        <label class="control-label">Inspection Year</label>
+                        <select class="form-control" id="inspectionYear">
+                        </select>
+                    </div>
+                    <div class="input-group-btn">
+                        @if (User.IsInRole(RoleStatic.Admin))
+                        {
+                            <div class="btn-inline btn-group" id="containerBtn">
+                                @if (Model.Inspections.Count > 0)
+                                {
+                                    <form asp-action="SetActive" asp-controller="MechanicalComponentInspections"
+                                        asp-route-inspectiondataid="@Model.StaticComponentID" method="post" id="frm-setactive">
+                                    </form>
+                                    <input type="button" value="Set Active" id="btnsetactive" class="btn btn-info" />
+                                    <input type="button" value="Delete" id="btndelete" class="btn btn-danger" />
+                                }
+                                <a asp-action="Create" asp-controller="MechanicalComponentInspections"
+                                    asp-route-StaticComponentID="@Model.StaticComponentID" class="btn btn-primary">Add</a>
+                            
+                            </div>
+                        }
+                    </div>
+                </div>
+                
+            </div>
+
+
+            <div id="componentInspections">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="MaxInspectionIntervalScope" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.MaxInspectionIntervalScope)" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="InspectionAssessment.InspectionScope" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.InspectionAssessment.InspectionScope)" class="form-control"
+                    disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="RiskResult.Pof.RemainingLifeSinceRbiDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.RiskResult.Pof.RemainingLifeSinceRbiDate)" class="form-control"
+                    disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="InspectionAssessment.RiskDriver" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.InspectionAssessment.RiskDriver)" class="form-control" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="InspectionAssessment.TargetDate" class="control-label"></label>
+                <input value="@Html.DisplayFor(d => d.InspectionAssessment.TargetDate)" class="form-control" disabled />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="InspectionAssessment.MitigationRecommendation" class="control-label"></label>
+                <textarea class="form-control" disabled>@Model.InspectionAssessment.MitigationRecommendation</textarea>
+                @* <input value="@Html.DisplayFor(d => d.InspectionAssessment.MitigationRecommendation)"
+                    class="form-control" disabled/> *@
+            </div>
+
+        </div>
+    </div>
+</div>

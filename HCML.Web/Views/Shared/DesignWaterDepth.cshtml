@@ -1,0 +1,100 @@
+﻿@model DesignDataDto
+@{ 
+    var idx = 0;
+}
+<div class="col-md-6">
+    <div class="panel box">
+        <div class="box-header">
+            <span class="box-title">
+                Water Depth
+            </span>
+
+        </div>
+        <div class="box-body">
+
+            <table class="table table-default" id="waterdepthtable">
+                <thead>
+                    <tr>
+                        <th>
+                            Description
+                        </th>
+                        <th>
+                            1 Years (ft)
+                        </th>
+                        <th>
+                            10 Years (ft)
+                        </th>
+                        <th>
+                            100 Years (ft)
+                        </th>
+                        <th>
+                            1000 Years (ft)
+                        </th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.WaterDepth)
+                    {
+                        @if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="hidden" id="WaterDepth[@idx].ID" name="WaterDepth[@idx].ID" value="@item.ID" />
+                                    <input type="hidden" id="WaterDepth[@idx].PlatformId" name="WaterDepth[@idx].PlatformId" value="@item.PlatformId" />
+                                    <input type="text" id="WaterDepth[@idx].Description" name="WaterDepth[@idx].Description" value="@item.Description" class="form-control" readonly />
+                                </td>
+                                <td>
+                                    <input type="number" id="WaterDepth[@idx].Year5" name="WaterDepth[@idx].Year5" value="@item.Year5" class="form-control"/>
+                                </td>
+                                <td>
+                                    <input type="number" id="WaterDepth[@idx].Year10" name="WaterDepth[@idx].Year10" value="@item.Year10" class="form-control"/>
+                                </td>
+                                <td>
+                                    <input type="number" id="WaterDepth[@idx].Year100" name="WaterDepth[@idx].Year100" value="@item.Year100" class="form-control"/>
+                                </td>
+                                <td>
+                                    <input type="number" id="WaterDepth[@idx].Year1000" name="WaterDepth[@idx].Year1000" value="@item.Year1000" class="form-control"/>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>@item.Description</td>
+                                <td>@item.Year5</td>
+                                <td>@item.Year10</td>
+                                <td>@item.Year100</td>
+                                <td>@item.Year1000</td>
+                            </tr>
+                        }
+                        idx++;
+                    }
+
+                </tbody>
+
+                <tfoot>
+                    @if (Model.IsEdit)
+                    {
+                        @*<tr>
+                            <td>
+                            
+
+                                <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                        data-url="@Url.Action("Create", "WaterDepth" ,new { platformId = Model.PlatformId })">
+                                    Add 
+                                </button>
+                            </td>
+                            <td colspan="3"></td>
+                        </tr>*@
+                    }
+                </tfoot>
+            </table>
+
+
+        </div>
+
+    </div><!-- end box -->
+
+</div>
+    

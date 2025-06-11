@@ -1,0 +1,2400 @@
+@model PipelineRbiRunViewModel
+@{ ViewData["Title"] = "FFS Calculator Pipeline"; }
+
+<section class="content-header">
+  <h1>FSS CALCULATOR</h1>
+  <ol class="breadcrumb">
+    <li>
+      <a href="#"><i class="fa fa-dashboard"></i> FSS Calculator</a>
+    </li>
+    <li class="active">Here</li>
+  </ol>
+</section>
+<section class="content container-fluid">
+
+  <form novalidate asp-action="CreatePipeline">
+  <div class="box-body">
+    <div class="box">
+      <div class="box-header">Pipeline</div>
+      <div class="box-body">
+        <!-- Row 1 -->
+        <div class="row">
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-1</strong></h4>
+            <span class="pb-3"
+              >Determine pipe diameter and nominal wall thickness from
+              appropriate records or direct measurement of the pipe.</span
+            >
+          </div>
+          <div class="col-md-12">
+          <div class="form-group">
+            <label>Pipeline</label>
+            <select class="form-control" asp-items="ViewBag.Pipelines" asp-for="PipelineId" name="pipeline"></select>
+        </div>
+        </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Nominal Pipe Size</label>
+              <select class="form-control" id="nominal_pipe">
+                <option value="">Select</option>
+                <option value="2">2</option>
+                <option value="2-1/2">2-1/2</option>
+                <option value="3">3</option>
+                <option value="3-1/2">3-1/2</option>
+                <option value="4">4</option>
+                <option value="4-1/2">4-1/2</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="14">14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+                <option value="20">20</option>
+                <option value="24">24</option>
+                <option value="26">26</option>
+                <option value="28">28</option>
+                <option value="30">30</option>
+                <option value="32">32</option>
+                <option value="34">34</option>
+                <option value="36">36</option>
+                <option value="38">38</option>
+                <option value="40">40</option>
+                <option value="42">42</option>
+                <option value="44">44</option>
+                <option value="46">46</option>
+                <option value="48">48</option>
+                <option value="50">50</option>
+                <option value="52">52</option>
+                <option value="54">54</option>
+                <option value="56">56</option>
+                <option value="60">60</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Material Yield Strength (SMYS)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="material_yield"
+                  value="" step="any"
+
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="material_yield2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="Psi"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Outside Diameter (OD)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="od"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Nominal Pipe Thickness</label>
+
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <select class="form-control" id="nominal_pipe_th">
+                  <option value="">Select</option>
+                  <option value="5s">5s</option>
+                  <option value="10">10</option>
+                  <option value="10s">10s</option>
+                  <option value="20">20</option>
+                  <option value="30">30</option>
+                  <option value="40s">40s</option>
+                  <option value="40">40</option>
+                  <option value="60">60</option>
+                  <option value="80s">80s</option>
+                  <option value="XS">XS</option>
+                  <option value="100">100</option>
+                  <option value="120">120</option>
+                  <option value="140">140</option>
+                  <option value="160">160</option>
+                </select>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="SCH"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Material Ultimate Tensile Strength (SUT)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="material_ultimate"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="material_ultimate2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="Psi"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Standard Thickness</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="standard_tc"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="standard_tc2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Pipe Max. Allowable Operating Pressure (MAOP)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pipeMax"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="" step="any"
+                  id="pipeMax2"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="Psi"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Maximum Operating Temperature</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="max_oper"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="C"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="max_oper2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="F"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Safety Factor</label>
+              <input type="text" id="safety_factor" class="form-control" value="" step="any" />
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Pipe Material Category</label>
+              <select class="form-control" id="pipe_material_cat">
+                <option value="1. Plain Carbon Steel">1. Plain Carbon Steel</option>
+                <option value="2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa">
+                  2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa
+                </option>
+                <option value="3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa">
+                  3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa
+                </option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-2</strong></h4>
+            <span class="pb-3"
+              >Determine Actual Site Thickness and applicable pipe material
+              properties</span
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Actual Pipe Thickness as per TML</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="actual_pipe"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="actual_pipe2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 offset-md-4">
+            <div class="form-group">
+              <label>Thickness difference between actual and spec</label>
+              <input
+                type="text"
+                class="form-control text-warning"
+                id="thick_diff"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-header">LEVEL 0 ASSESSMENT</div>
+      <div class="box-body">
+        <!-- Row 1 -->
+        <div class="row">
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-3</strong></h4>
+            <span class="pb-3"
+              >Measure the maximum depth of the corroded area, d, and
+              longitudinal extent of the corroded area, L, as shown in Fig.
+              2.1-1.</span
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Maximum Depth of the Corroded Area (d)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="max_depth"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="max_depth2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Thickness Loss from Corrosion</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="thick_loss"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Longitudinal Extent of the Corroded Area (L)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="long_ex"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="long_ex2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Pit Interaction Criteria (3t)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pit_int"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pit_int2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Distance of Nearest Pit (Edge-to-Edge)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="distance_nea"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="distance_nea2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Pit Interaction Conclusion</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="pit_int_conc"
+                name="pit_int_conc"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Maximum Depth of the Combined Pit (d2)</label>
+
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="maximum_depth"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="maximum_depth2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 offset-md-4">
+            <div class="form-group">
+              <label>Longitudinal Extent of the Combined Pit</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  id="long_ext_pit"
+                  class="form-control text-center"
+                  value="" step="any"
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="long_ext_pit2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="inch"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 text-center">
+              <img src="~/dist/img/pipeline/1.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            </div>
+  
+            <!-- Gambar 2 -->
+            <div class="col-sm-6 text-center">
+              <img src="~/dist/img/pipeline/2.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            </div>
+          </div>
+          
+
+          <br>
+          <div class="row">
+            <div class="col-sm-6 text-center">
+              <img src="~/dist/img/pipeline/3.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            </div>
+  
+            <!-- Gambar 2 -->
+            <div class="col-sm-6 text-center">
+              <canvas id="thicknessChart" width="400" height="200"></canvas>
+            </div>
+          </div>
+
+
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-4</strong></h4>
+            <span class="pb-3"
+              >Locate the table corresponding to the size of the pipe, D.</span
+            >
+          </div>
+          <div class="col-md-4">
+            <div class="form-group">
+              <label>Selection of Respective Table:</label>
+              <input
+                type="text"
+                id="selec_res"
+                class="form-control text-center"
+                value="" step="any"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label>Pit Depth Considered</label>
+              <input type="text" class="form-control text-center" id="pit_depth_cons" value="" step="any" readonly />
+            </div>
+          </div>
+          <div class="col-md-4 offset-md-4">
+            <div class="form-group">
+              <label>Wall Thickness Considered</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="wall_thick"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Max. Allowable Long. Extent of Corroded Area</label>
+              <input type="text" class="form-control text-center" value="" step="any" readonly />
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Conclusion</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="pit_int_conc"
+                name="pit_int_conc"
+                value="" step="any"
+                readonly
+              />
+            </div
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="box-header">LEVEL 1 ASSESSMENT</div>
+      <div class="box-body">
+        <h4><strong class="bg-primary">STEP-3</strong></h4>
+        <p>
+          Determine applicable pipe material properties from appropriate
+          records.
+        </p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Local Original Metal Area (Ao)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="ao"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm2"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Z factor for Original and Modified B31G</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="z_factor_ori"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Hoop Stress at the Operating Pressure (So)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="so"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="so2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Flow Stress for T < 120 C (Sflow)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sflow"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sflow2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label
+                >Estimated Failure Pressure, Original B31G
+                (P<sub>F1</sub>)</label
+              >
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pf1"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pf12"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label
+                >Estimated Failure Pressure, Original B31G
+                (P<sub>F2</sub>)</label
+              >
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pf2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pf22"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h4><strong class="bg-primary">STEP-4</strong></h4>
+        <p>
+          Select Evaluation Method and Calculate the Estimated Failure Stress
+          (Sf).
+        </p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <h5>(a) Evaluate with Original B31G Method</h5>
+            <div class="form-group">
+              <label>Bulging Stress Magnification Factor (M)</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                value="" step="any"
+                id="bulg_m"
+                readonly
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Original B31G Failure Stress Level (Sf)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sf"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sf2"
+                  value="" step="any" readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5>(b) Evaluate with Modified B31G Method</h5>
+            <div class="form-group">
+              <label>Bulging Stress Magnification Factor (M)</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="bulg_stress_m"
+                value="" step="any"
+                readonly
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Modified B31G Failure Stress Level (Sf)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sf_mod"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="sf_mod2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <h4>Flaw Evaluation Using Level 1 B31G Method</h4>
+          </div>
+              <p>(a) Evaluate with Original B31G Method</p>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>SF 
+              <input
+                          type="text"
+                          id="D113"
+                          class="form-control text-center"
+                          style="width: 10%; display: inline-block;"
+                          value="" step="any"
+                          readonly
+                      /> 
+              SF X SO</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="eval_ori_b31g"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+          <p>(b) Evaluate with Modified B31G Method</p>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>SF 
+              <input
+                          type="text"
+                          id="K113"
+                          class="form-control text-center"
+                          style="width: 10%; display: inline-block;"
+                          value="" step="any"
+                          readonly
+                      /> 
+              SF X SO</label>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="eval_mod_b31g"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <input
+                type="text"
+                id="C117"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+            </div>
+          </div>
+        </div>
+
+        <h4><strong class="bg-primary">STEP-5</strong></h4>
+        <p>Reduce Pressure by using ASME B31G Methods.</p>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label
+                >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
+              >
+              <div
+              class="d-grid gap-1"
+              style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+              <input
+                type="text"
+                class="form-control text-center"
+                id="safe_opert"
+                value="" step="any"
+                readonly
+              />
+                <input
+                type="text"
+                class="form-control text-center"
+                value="MPa"
+                readonly
+              />
+              <input
+                type="text"
+                class="form-control text-center"
+                id="safe_opert2"
+                value="" step="any"
+                readonly
+              />
+              <input
+                type="text"
+                class="form-control text-center"
+                value="Psi"
+                readonly
+              />
+            </div>
+          </div>
+            <p>Final Check SF  
+              <input
+              type="text"
+              id="E124"
+              class="form-control text-center"
+              style="width: 10%; display: inline-block;"
+              value="" step="any"
+              readonly
+          />  SF X SO</p>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label
+                >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
+              >
+              <div
+              class="d-grid gap-1"
+              style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+              <input
+                type="text"
+                class="form-control text-center"
+                id="safe_rev_b31g"
+                value="" step="any"
+                readonly
+              />
+                <input
+                type="text"
+                class="form-control text-center"
+                value="MPa"
+                readonly
+              />
+              <input
+                type="text"
+                class="form-control text-center"
+                id="safe_rev_b31g2"
+                value="" step="any"
+                readonly
+              />
+              <input
+                type="text"
+                class="form-control text-center"
+                value="Psi"
+                readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-12">
+            <h4><strong>CONCLUSION</strong></h4>
+          </div>
+          <div class="col-md-6">
+            <p>(a) Evaluate with Original B31G Method</p>
+            <input
+              type="text"
+              class="form-control text-center"
+              id="eval_w_ori"
+              name="eval_w_ori"
+              value="" step="any"
+              readonly
+            />
+          </div>
+          <div class="col-md-6">
+            <p>(b) Evaluate with Modified B31G Method</p>
+            <input
+              type="text"
+              class="form-control text-center"
+              id="eval_w_mod"
+              name="eval_w_mod"
+              value="" step="any"
+              readonly
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-header">LEVEL 2 ASSESSMENT</div>
+      <div class="box-body">
+        <!-- Row 1 -->
+        <div class="row">
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-4</strong></h4>
+            <p class="pb-3">Evaluations as per Effective Area Methodologies</p>
+          </div>
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-4A</strong></h4>
+            <p class="pb-3">Register the profile of metal loss area</p>
+          </div>
+          <div class="col-md-6">
+            <table class="table table-bordered table-striped">
+              <thead class="table-dark">
+                <tr>
+                  <th>Distance (mm)</th>
+                  <th>Pit Depth (mm)</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (int m = 1; m <= 26; m++) {
+                <tr>
+                  @for (int c = 1; c <= 1; c++) {
+                    <td>
+                      <input type="text"
+                      name="distance[@($"M{m}")][@($"C{c}")]"
+                      class="form-control" oninput="getProfile()" />
+                    </td>
+                  }
+                  @for (int c = 1; c <= 1; c++) {
+                  <td>
+                    <input type="number"
+                    name="pit_depth[@($"M{m}")][@($"C{c}")]"
+                    class="form-control" oninput="getProfile()"/>
+                  </td>
+                  }
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+
+          <div class="col-sm-6">
+            <canvas id="profileChart" width="400" height="100"></canvas>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Local Original Metal Area (Ao)</label>
+              <input
+                type="text"
+                id="local_original"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+              <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm2"
+                  readonly
+                />
+            </div>
+          </div>
+
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Local Metal Loss Area (A)</label>
+              <input
+                type="text"
+                id="local_metal"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+              <input
+                  type="text"
+                  class="form-control text-center"
+                  value="mm2"
+                  readonly
+                />
+            </div>
+          </div>
+          
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-4B</strong></h4>
+            <p class="pb-3">Evaluate with Modified B31G Method</p>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Bulging Stress Magnification factor (M)</label>
+              <input
+                type="text"
+                id="bulging_m"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Modified B31G Failure Stress Level (Sf)</label>
+              <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+              >
+                <input
+                  type="text"
+                  id="mod_sf"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="mod_sf2"
+                  value="" step="any" readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="Psi"
+                  readonly
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <h4><strong class="bg-primary">STEP-5</strong></h4>
+            <p class="pb-3">Conclusion</p>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>SF 
+              <input
+                          type="text"
+                          id="E178"
+                          class="form-control text-center"
+                          style="width: 10%; display: inline-block;"
+                          value="" step="any"
+                          readonly
+                      /> 
+              SF X SO</label>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <h4><strong class="text-primary">CONCLUSION</strong></h4>
+          </div>
+          <div class="col-md-12">
+            <div class="form-group">
+              <label>Evaluate with B31G Method Level 2</label>
+              <input
+                type="text"
+                id="eval2"
+                name="eval2"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <h4>
+              <strong class="text-primary">Fail Safe Criterion</strong>
+            </h4>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Normalized Defect Depth (d/t)</label>
+              <input
+                type="text"
+                id="normalized"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label>Normalized Defect Length (2c/Rt^0.5)</label>
+              <input
+                type="text"
+                id="normalized_defect"
+                class="form-control text-center"
+                value="" step="any" readonly
+              />
+            </div>
+          </div>
+          <div class="col-sm-12">
+            <canvas id="failSafeChart" width="400" height="200"></canvas>
+          </div>
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header bg-dark text-white">Notes</div>
+              <div class="card-body">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item">
+                    1. Please input values in input
+                  </li>
+                  <li class="list-group-item">
+                    2. Please refer to the ASME B 31G Code (Year 2023) for
+                    Eligibility Criteria and Limitations.
+                  </li>
+                  <li class="list-group-item">
+                    3. This spreadsheet covers pipe sizes up to NPS 60" only.
+                    All units are in millimeters.
+                  </li>
+                  <li class="list-group-item">
+                    4. For revisions in pipe schedule thickness, update the Pipe
+                    Data Sheet.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  </div>
+</div>
+</div>
+
+<div class="form-group">
+  <div class="input-group-btn">
+      <a asp-action="Platform" class="btn btn-default">Back to List</a>
+      <input type="submit" value="Save" class="btn btn-primary"/>    
+  </div>
+</form>
+</section>
+
+@section Scripts{
+<!-- CSS -->
+<link
+  href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css"
+  rel="stylesheet"
+/>
+
+<!-- JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<script src="~/lib/chart.js/dist/Chart.min.js"></script>
+<script type="text/javascript">
+
+let pipeData3 = [];
+
+const pipeData = [
+  ['2', 60.325, 1.7, 1.7, 2.8, 2.8, 0.0, 0.0, 3.9, 3.9, 5.5, 5.5, '', '', 8.7, 11.1, 'Table 3-1M'],
+  ['2-1/2', 73.025, 2.1, 2.1, 3.0, 3.0, 0.0, 0.0, 5.2, 5.2, 7.0, 7.0, '', '', 9.5, 14.0, 'Table 3-1M'],
+  ['3', 88.9, 2.1, 2.1, 3.0, 3.0, 0.0, 0.0, 5.5, 5.5, 7.6, 7.6, '', '', 11.1, 15.2, 'Table 3-1M'],
+  ['3-1/2', 101.6, 2.1, 2.1, 3.0, 3.0, 0.0, 0.0, 5.7, 5.7, 8.1, 8.1, '', '', '', 16.2, 'Table 3-1M'],
+  ['4', 114.3, 2.1, 2.1, 3.0, 3.0, 0.0, 0.0, 6.0, 6.0, 7.1, 8.6, '', '', 13.5, 17.1, 'Table 3-1M'],
+  ['4-1/2', 127, '', '', '', '', '', '', 6.3, '', 9.0, '', '', '', '', 18.0, 'Table 3-1M'],
+  ['5', 141.3002, 2.8, 2.8, 3.4, 3.4, 0.0, 0.0, 6.6, 6.6, 9.5, 9.5, '', '', 15.9, 19.1, 'Table 3-1M'],
+  ['6', 168.275, 2.8, 2.8, 3.4, 3.4, 0.0, 0.0, 7.1, 7.1, 11.0, 11.0, '', '', 18.3, 21.9, 'Table 3-2M'],
+  ['7', 193.675, '', '', '', '', '', '', 7.6, '', 12.7, '', '', '', '', 22.2, 'Table 3-2M'],
+  ['8', 219.075, 2.8, 2.8, 3.8, 3.8, 6.4, 7.0, 8.2, 8.2, 10.3, 12.7, 12.7, 15.1, 23.0, 22.2, 'Table 3-2M'],
+  ['10', 273.05, 3.4, 3.4, 4.2, 4.2, 6.4, 7.8, 9.3, 9.3, 12.7, 12.7, 15.1, 18.3, 28.6, 25.4, 'Table 3-3M'],
+  ['11', 298.45, '', '', '', '', '', '', 9.5, '', 12.7, '', '', '', '', '', 'Table 3-3M'],
+  ['12', 323.85, 4.0, 4.2, 4.6, 4.6, 6.4, 8.4, 9.5, 9.5, 10.3, 14.3, 12.7, 17.5, 28.6, 33.3, 'Table 3-3M'],
+  ['14', 355.6, 4.0, '', 6.4, 4.8, 7.9, 9.5, 9.5, 11.1, 15.1, 12.7, 19.1, 23.8, 31.8, 35.7, 'Table 3-3M'],
+  ['16', 406.4, 4.2, '', 6.4, 4.8, 7.9, 9.5, 9.5, 12.7, 16.7, 12.7, 21.4, 26.2, 30.9, 36.5, 'Table 3-4M'],
+  ['18', 457.2, 4.2, '', 7.1, 5.1, 9.5, 11.1, 9.5, 14.3, 19.1, 12.7, 23.8, 29.4, 34.9, 39.7, 'Table 3-4M'],
+  ['20', 508, 4.8, '', 6.4, 5.5, 9.5, 12.7, 9.5, 15.1, 20.6, 12.7, 26.2, 32.5, 38.1, 44.5, 'Table 3-5M'],
+  ['24', 609.6, 5.5, '', 6.4, 6.4, 9.5, 14.3, 9.5, 17.5, 24.6, 12.7, 31.0, 38.9, 46.0, 52.4, 'Table 3-6M'],
+  ['26', 660.4, '', '', '', '', 12.7, '', 9.5, '', '', '', '', '', '', '', 'Table 3-6M'],
+  ['28', 711.2, '', '', '', '', 7.9, 12.7, 15.9, 9.5, '', '', '', '', '', '', 'Table 3-6M'],
+  ['30', 762, 0.3, '', 7.9, 7.9, 12.7, 15.9, 9.5, '', '', '', '', '', '', '', 'Table 3-7M'],
+  ['32', 812.8, '', '', 7.9, 12.7, 15.9, 9.5, '', 17.5, '', '', '', '', '', '', 'Table 3-7M'],
+  ['34', 863.6, '', '', 7.9, 12.7, 15.9, 9.5, '', 17.5, '', '', '', '', '', '', 'Table 3-7M'],
+  ['36', 914.4, '', '', 7.9, '', 15.9, 9.5, '', 19.1, '', 12.7, '', '', '', '', 'Table 3-7M'],
+  ['38', 965, '', '', '', '', '', 9.5, '', 12.7, '', '', '', '', '', '', 'Table 3-8M'],
+  ['40', 1016, '', '', '', '', '', 9.5, '', 12.7, '', '', '', 25.4, '', '', 'Table 3-8M'],
+  ['42', 1067, '', '', '', '', 12.7, 15.9, 9.5, '', 19.1, '', 12.7, '', '', '', 'Table 3-8M'],
+  ['44', 1118, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.5, '', '', '', 12.7, '', '', '', 'Table 3-9M'],
+  ['46', 1168, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-9M'],
+  ['48', 1219, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-9M'],
+  ['50', 1320.8, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-10M'],
+  ['52', 1422.4, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-10M'],
+  ['54', 1524, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-11M'],
+  ['56', 1625.6, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-11M'],
+  ['60', 1727.2, '', '', '', '', '', '', 9.5, '', '', '', 12.7, '', '', '', 'Table 3-12M'],
+];
+
+let thk = 0;
+let lag_pit_lenght = 0;
+let plain_carbon_s = 0;
+let plain_carbon_483 = 0;
+let plain_carbon_551 = 0;
+let m_value_mod = 0;
+let asme = 0;
+let sf_asme = 0;
+let b31g = 0;
+let lag_pit_depth = 0;
+let m_for_depth = 0;
+let b31g2 = 0;
+let thk_val = 0;
+
+$(document).ready(function () {
+  getNormalized();
+  $("#pipeMax").change(function () {
+        val = $(this).val();
+        pipeMax2 = val * 145.038
+        $("#pipeMax2").val(pipeMax2);
+        so();
+
+  });
+
+  $("#material_yield").change(function () {
+        val = $(this).val();
+        material_yield2 = val * 145.038
+        $("#material_yield2").val(material_yield2);
+        plain_carbon_s = 1.1 * val;
+        plain_carbon_483 = 68.9475 + val;
+        plain_carbon();
+        sFlow();
+  });
+
+  $("#material_ultimate").change(function () {
+        val = $(this).val();
+        material_ultimate2 = val * 145.038
+        $("#material_ultimate2").val(material_ultimate2);
+        plain_carbon();
+
+  });
+
+  $("#max_oper").change(function () {
+        val = $(this).val();
+        max_oper2 = (val * 9/5) + 32;
+        $("#max_oper2").val(max_oper2);
+
+  });
+
+   $("#pipe_material_cat").change(function () {
+      sFlow();
+  });
+
+  $("#nominal_pipe").change(function () {
+    val = $(this).val();
+    pipeDataNB();
+    thick_loss();
+    outside_diameter();
+
+    selec_res = vlookup(val, pipeData, 19)
+    $("#selec_res").val(selec_res);
+    
+  });
+
+  $("#actual_pipe").change(function () {
+    actual_pipe2();
+    thick_loss();
+    // sf_asme();
+    NormalizedDepth();
+    NormalizedDefect();
+    getThick();
+  });
+
+  $("#max_depth").change(function () {
+    max_depth2();
+    thick_loss();
+    lag_pit_depth2();
+  });
+
+  $("#maximum_depth").change(function () {
+    val = $(this).val();
+    const value = 0.001 * val;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#maximum_depth2").val(con);
+
+
+    lag_pit_depth2();
+  });
+
+  $("#long_ex").change(function () {
+    long_ex2();
+    ao();
+  });
+
+  $("#distance_nea").change(function () {
+    distance_nea2();
+    pit_interaction();
+  });
+
+  $("#long_ext_pit").change(function () {
+    val = $(this).val();
+    const value = 0.001 * val;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#long_ext_pit2").val(con);
+    ao();
+  });
+
+  $("#safety_factor").change(function () {
+    eval_ori_b31g();
+    safeOpert();
+    modSF();
+    safeRev();
+    evalWOri();
+  });
+
+  $("#nominal_pipe_th").change(function () {
+    standard_thickness();
+  });
+
+
+});
+
+
+function outside_diameter(){
+  nominal_pipe = $('#nominal_pipe').val();
+
+  od = vlookup(nominal_pipe, pipeData, 2)
+  factor = Math.pow(10, 1);
+  outside_d =  Math.ceil(od * factor) / factor;
+
+  $("#od").val(outside_d);
+  zFactorOri();
+  pF1();
+  localMetal();
+  NormalizedDefect();
+  pF2();
+}
+
+function pipeDataNB(){
+  let nominal_pipe = $('#nominal_pipe').val();
+
+  let data = ['5s', '5', '10', '10s', '20', '30', '40s', '40', '60', '80s', 'XS', '100', '120', '140', '160', 'XXS', 'ASME'];
+  let data2 = [];
+  let data3 = ['','','','','','','Std','','','E.H','','','','','','E.H','B 31G']
+  let data4 = [];
+
+    i = 3;
+    for (let j = 0; j < data.length; j++) {
+      let val = vlookup(nominal_pipe, pipeData, i); // asumsi vlookup kolom ke-i
+      if (val > 0) {
+        data2.push(data[j]);
+      } else {
+        data2.push('');
+      }
+      data4.push(val);
+      i++;
+    }
+    pipeData3 = [data2,data3,data4]
+    thick_loss();
+}
+
+function standard_thickness(){
+  nominal_pipe_th = $('#nominal_pipe_th').val();
+  const val = hlookup(nominal_pipe_th, pipeData3, 3); // Ambil dari baris ke-3 (index = 2)
+  const rounded = val !== null ? roundUp(val, 1) : ''; 
+  $("#standard_tc").val(rounded);
+  standard_thickness2();
+  getThick();
+}
+
+
+function standard_thickness2() {
+    const standard_tc = $("#standard_tc").val();
+    const value = 0.001 * standard_tc;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#standard_tc2").val(con);
+    thick_diff();
+}
+
+function actual_pipe2() {
+    const actual_pipe = $("#actual_pipe").val();
+    const value = 0.001 * actual_pipe;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#actual_pipe2").val(con);
+    thick_diff();
+}
+
+function thick_diff() {
+  let actual_pipe = parseFloat($("#actual_pipe").val()) || 0;
+  let standard_tc = parseFloat($("#standard_tc").val()) || 1; // Hindari pembagi 0
+
+  let ratio = 1 - (actual_pipe / standard_tc);
+  let thick_diff_val = (ratio === 1 ? 0 : ratio * 100); // default ke 0 kalau 100% loss
+
+  $("#thick_diff").val(thick_diff_val + '% THK. LOSS');
+}
+
+function max_depth2() {
+    const max_depth = $("#max_depth").val();
+    const value = 0.001 * max_depth;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    const max_depth2 = roundUp(con, 1);
+    $("#max_depth2").val(max_depth2);
+}
+
+function long_ex2() {
+    const long_ex = $("#long_ex").val();
+    const value = 0.001 * long_ex;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#long_ex2").val(con);
+}
+
+function distance_nea2() {
+    const distance_nea = $("#distance_nea").val();
+    const value = 0.001 * distance_nea;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    $("#distance_nea2").val(con);
+}
+
+function thick_loss(){
+  const actual_pipe = $("#actual_pipe").val();
+  const nominal_pipe = $("#nominal_pipe").val();
+
+  if (actual_pipe > 0){
+    thk = actual_pipe;
+  }else{
+    let hVal = hlookup(nominal_pipe, pipeData3, 2);
+    if (hVal !== null) {
+      thk =  Math.ceil(hVal * 1000) / 1000; 
+    } else {
+      thk = 0; 
+    }
+  }
+
+ 
+
+
+    max_depth = $("#max_depth").val();
+    const ratio = 1 - (max_depth / thk);
+    const thick_loss = (ratio === 1 ? " " : ratio);
+    let thick_loss_val = (ratio === 1 ? 0 : ratio * 100); // default ke 0 kalau 100% loss
+
+    $("#thick_loss").val(thick_loss_val + '% THK. LOSS');
+    pit_int = 3 * thk;
+    $("#pit_int").val(pit_int);
+    pit_int2();
+    pit_interaction();
+    ao();
+    zFactorOri();
+    sFlow();
+    sfMod();
+    localMetal();
+}
+
+function pit_int2() {
+    const pit_int = $("#pit_int").val();
+    const value = 0.001 * pit_int;
+    const fromUnit = 'm';
+    const toUnit = 'in';
+
+    const con = convert(value, fromUnit, toUnit);
+    const pit_int2 = roundUp(con, 1);
+    $("#pit_int2").val(pit_int2);
+}
+
+function pit_interaction(){
+  const distance_nea = $("#distance_nea").val();
+  const pit_int = $("#pit_int").val();
+
+  if (distance_nea < 0) {
+      pit_int_conc =  "Check Input";
+    } else if (distance_nea === 0) {
+      pit_int_conc =  "NO OTHER PIT PRESENT, PROCEED TO STEP 4";
+    } else if (distance_nea < pit_int) {
+      pit_int_conc =  "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
+    } else {
+      pit_int_conc =  "No Pit Interaction Present, Proceed to Step 4";
+    }
+
+
+    $("#pit_int_conc").val(pit_int_conc);
+    ao();
+    lag_pit_depth2();
+
+}
+
+function wall_thick(){
+  const actual_pipe = $("#actual_pipe").val();
+  const standard_tc = $("#standard_tc").val();
+
+  if (actual_pipe === I7) {
+    result = I7;
+  } else {
+    const hlookupValue = hlookupApproximate(I6, headerRow);
+    if (inputSheet.H17 === hlookupValue) {
+      result = inputSheet.H17;
+    } else {
+      result = I7;
+    }
+  }
+}
+
+function ao(){
+  const long_ex = $("#long_ex").val();
+  const pit_int_conc = $("#pit_int_conc").val();
+  const long_ext_pit = $("#long_ext_pit").val();
+  const kondisi = "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
+  
+  if (pit_int_conc === kondisi) {
+    lag_pit_lenght =  Math.max(long_ex, long_ext_pit); // LARGE(..., 1) = nilai terbesar
+  } else {
+    lag_pit_lenght =  long_ex;
+  }
+
+  ao2 = lag_pit_lenght * thk;
+
+  $("#ao").val(ao2);
+  $("#local_original").val(ao2);
+  zFactorOri();
+  localMetal();
+  modSF();
+}
+
+function zFactorOri(){
+  const od = $("#od").val();
+  z_factor_ori = (lag_pit_lenght / (od * thk));
+  $("#z_factor_ori").val(z_factor_ori);
+  so();
+
+  m_value_mod = 1 + (0.6275 * z_factor_ori) - (0.003375 * Math.pow(z_factor_ori, 2));
+  asme = (0.032*z_factor_ori) + 3.3
+
+  bulg_m = Math.pow(1 + (0.8*z_factor_ori),0.5);
+  $("#bulg_m").val(bulg_m);
+
+  if (z_factor_ori > 50){
+    bulg_stress_m = asme;
+  }else{
+    bulg_stress_m = m_value_mod;
+  }
+
+
+  $("#bulg_stress_m").val(bulg_stress_m);
+  sf_asme2();
+  sf();
+  sfMod();
+  MforDepth();
+  B31G2();
+  bulgingM();
+  modSF();
+}
+
+function so(){
+  const pipeMax = $("#pipeMax").val();
+  const od = $("#od").val();
+
+  so_res = (pipeMax * od) / (2 * thk);
+  $("#so").val(so_res);
+
+  so2 = 145.038 * so_res;
+  $("#so2").val(so2);
+  eval_ori_b31g();
+  modSF();
+
+}
+
+function plain_carbon(){
+  const material_yield = $("#material_yield").val();
+  const material_ultimate = $("#material_ultimate").val();
+  plain_carbon_551 = ((material_yield + material_ultimate) / 2)
+  sFlow();
+}
+
+function sFlow(){
+  const pipe_material_cat = $("#pipe_material_cat").val();
+  data = [
+  ['1. Plain Carbon Steel',plain_carbon_s],
+  ['2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa',plain_carbon_483],
+  ['3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa',plain_carbon_551]
+  ];
+  sflow = vlookup(pipe_material_cat,data,2)
+  $("#sflow").val(sflow);
+
+  sflow2 = parseInt(sflow) * 145.038;
+  $("#sflow2").val(sflow2);
+  sf_asme2();
+
+  b31g = (parseInt(sflow)*(1-(parseInt(lag_pit_depth) / parseInt(thk))));
+  sf();
+  sfMod();
+  modSF();
+}
+
+function pF1(){
+  const sf = $("#sf").val();
+  const od = $("#od").val();
+  console.log('sf: ' + sf)
+  console.log('od: ' + od)
+
+  pf1 = 2 * parseInt(sf) * thk / parseInt(od);
+  console.log('pf1: ' + od)
+  $("#pf1").val(pf1);
+
+  pf12 = pf1 * 145.038;
+  $("#pf12").val(pf12);
+  safeOpert();
+}
+
+function pF2(){
+  const sf_mod = $("#sf_mod").val();
+  const od = $("#od").val();
+  pf2 = 2 * parseInt(sf_mod) * parseInt(thk)/ parseInt(od);
+  $("#pf2").val(pf2);
+
+  pf22 = parseInt(pf2) * 145.038;
+  $("#pf22").val(pf22);
+  safeRev();
+}
+
+function sf_asme2(){
+  const sflow = $("#sflow").val();
+  const actual_pipe = $("#actual_pipe").val();
+  const bulg_m = $("#bulg_m").val();
+
+  sf_asme = parseInt(sflow) * (1 - (2 / 3) * (parseInt(lag_pit_depth) / parseInt(actual_pipe)) / 1 - ((2 / 3) * (parseInt(lag_pit_depth) / parseInt(actual_pipe)) / parseInt(bulg_m)));
+}
+
+function lag_pit_depth2(){
+  const pit_int_conc = $("#pit_int_conc").val();
+  const max_depth = $("#max_depth").val();
+  const maximum_depth = $("#maximum_depth").val();
+  
+  const kondisi = "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
+
+  if (pit_int_conc === kondisi) {
+    lag_pit_depth =  Math.max(max_depth, maximum_depth); // LARGE(...,1)
+  } else {
+    lag_pit_depth = max_depth;
+  }
+
+  $("#pit_depth_cons").val(pit_depth_cons);
+  sFlow();
+  sfMod();
+  NormalizedDepth();
+  NormalizedDefect();
+}
+
+function sf(){
+  const z_factor_ori = $("#z_factor_ori").val();
+  if(z_factor_ori > 20){
+    sf_res = b31g
+  }else{
+    sf_res = sf_asme
+  }
+
+  $("#sf").val(sf_res);
+
+  sf2 = sf_res * 145.038
+  $("#sf2").val(sf2);
+  pF1();
+  eval_ori_b31g();
+  evalWOri();
+}
+
+function sfMod(){
+  const sflow = $("#sflow").val();
+  const bulg_stress_m = $("#bulg_stress_m").val();
+  sf_mod = parseInt(sflow) * (1 - 0.85 * (parseInt(lag_pit_depth) / parseInt(thk)) / 1 - (0.85 * (parseInt(lag_pit_depth) / parseInt(thk)) / parseInt(bulg_stress_m)));
+
+  $("#sf_mod").val(sf_mod);
+
+  sf_mod2 = parseInt(sf_mod) * 145.038
+
+  $("#sf_mod2").val(sf_mod2);
+  pF2()
+}
+
+function eval_ori_b31g(){
+  const msgUnacceptable = "The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 or Reduce Pressure";
+  const sf = $("#sf").val();
+  const so = $("#so").val();
+  const safety_factor = $("#safety_factor").val();
+
+  if(sf >= (so * safety_factor)){
+    D113 = '≥'
+    eval_ori = "The Flaw is Acceptable";
+  }else{
+    D113 = '<'
+    eval_ori = "The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 or Reduce Pressure";
+  }
+
+  $("#D113").val(D113);
+  $("#eval_ori_b31g").val(eval_ori);
+  $("#K113").val(D113);
+  $("#eval_mod_b31g").val(eval_ori);
+  $("#E124").val(D113);
+
+  if (eval_ori === msgUnacceptable || eval_ori === msgUnacceptable) {
+    C117 =  "The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 or Reduce Pressure";
+  } else {
+    C117 = "The Flaw is acceptable";
+  }
+  $("#C117").val(C117);
+
+}
+
+function safeOpert(){
+  const pf1 = $("#pf1").val();
+  const safety_factor = $("#safety_factor").val();
+
+  safe_opert = (pf1 / safety_factor);
+  $("#safe_opert").val(safe_opert);
+
+  safe_opert2 = safe_opert * 145.038
+  $("#safe_opert2").val(safe_opert2);
+  evalWOri();
+}
+
+function safeRev(){
+  const pf2 = $("#pf2").val();
+  const safety_factor = $("#safety_factor").val();
+
+
+  safe_rev_b31g = (parseInt(pf2) / parseInt(safety_factor));
+  $("#safe_rev_b31g").val(safe_rev_b31g);
+
+
+  safe_rev_b31g2 = safe_rev_b31g * 145.038
+  $("#safe_rev_b31g2").val(safe_rev_b31g2);
+}
+
+function evalWOri(){
+  const safe_opert = $("#safe_opert").val();
+  const sf = $("#sf").val();
+  const safety_factor = $("#safety_factor").val();
+
+  if(safe_opert >= (sf * safety_factor)){
+    eval_w_ori = "The Flaw is Acceptable";
+  }else{
+    eval_w_ori = "The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 or Reduce Pressure";
+  }
+
+  $("#eval_w_ori").val(eval_w_ori);
+  $("#eval_w_mod").val(eval_w_ori);
+
+}
+
+function getProfile(){
+  const distance = document.querySelectorAll('input[name^="distance"]');
+  const pit_depth = document.querySelectorAll('input[name^="pit_depth"]');
+  let labels = [];
+  let dataPoints = [];
+  distance.forEach((input) => {
+        const value = parseFloat(input.value);
+        if (!isNaN(value)) {
+          labels.push(value);
+        }
+  });
+
+  pit_depth.forEach((input) => {
+        const value = parseFloat(input.value);
+        if (!isNaN(value)) {
+          dataPoints.push(value);
+        }
+  });
+
+
+    profile_chart.data.labels = labels;
+    profile_chart.data.datasets[0].data = dataPoints;
+    profile_chart.update(); // Refresh chart dengan data baru
+}
+
+function getThick(){
+  const standard_tc = $("#standard_tc").val();
+  const actual_pipe = $("#actual_pipe").val();
+  thickness_chart.data.datasets[0].data = [standard_tc,actual_pipe];
+  thickness_chart.update();
+}
+
+
+  function getNormalized(){
+     // Ganti labels X
+     failSafeChart.data.labels = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+    // Ganti data untuk dataset ke-1 (kurva)
+    failSafeChart.data.datasets[0].data = [0.75, 0.74, 0.65, 0.55, 0.45, 0.4, 0.35, 0.32, 0.3];
+
+    // Ganti data titik merah
+    failSafeChart.data.datasets[1].data = [0.75, 0.73, 0.62, 0.52, 0.4, 0.37, 0.33, 0.31, 0.3];
+
+    failSafeChart.data.datasets[2].data = [0.75, 0.7, 0.6, 0.5, 0.4, 0.35, 0.3, 0.2, 0.2];
+
+    failSafeChart.data.datasets[3].data = [{x: 0.5159, y: 0.75240625}];
+
+    // Update chart
+    failSafeChart.update();
+  }
+
+
+  const ctx = document.getElementById('profileChart').getContext('2d');
+
+    // Data berdasarkan grafik yang Anda lampirkan
+    const labels = [];
+    const dataPoints = [];
+
+    const profile_chart =  new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Pit Depth Profile',
+            data: dataPoints,
+            borderColor: 'steelblue',
+            backgroundColor: 'rgba(70,130,180,0.1)',
+            fill: false,
+            tension: 0,
+            pointRadius: 0
+          }]
+        },
+        options: {
+          scales: {
+            x: {
+              type: 'linear',
+              title: {
+                display: true,
+                text: 'Longitudinal Length'
+              }
+            },
+            y: {
+              reverse: true,
+              title: {
+                display: true,
+                text: 'Depth'
+              }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            title: {
+              display: true,
+              text: 'Pit Profile',
+              font: {
+                size: 20
+              }
+            }
+          },
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+
+  const ctx2 = document.getElementById('thicknessChart').getContext('2d');
+  
+  const dataPoints2 = [];
+  
+  const thickness_chart = new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Standard Thickness', 'Actual Thickness'],
+      datasets: [{
+        label: 'Thickness (mm)',
+        data: dataPoints2,
+        backgroundColor: ['#4285F4', '#DB4437'], // biru & merah
+        borderRadius: 5,
+      }]
+    },
+    options: {
+      indexAxis: 'x',
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            stepSize: 2
+          },
+          title: {
+            display: true,
+            text: 'mm'
+          }
+        }
+      }
+    }
+  });
+    
+  const ctx3= document.getElementById('failSafeChart').getContext('2d');
+
+  const failSafeChart = new Chart(ctx3, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [
+        {
+          label: 'Modified B31G X42',
+          data: [],
+          borderColor: '#7FB800', // green
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          tension: 0.3,
+        },
+        {
+          label: 'Modified B31G X65',
+          data: [],
+          borderColor: '#8E44AD', // purple
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          tension: 0.3,
+        },
+        {
+          label: 'B31G Original',
+          data: [],
+          borderColor: '#00BFFF', // light blue
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          tension: 0.3,
+        },
+        {
+          label: 'Defect Point',
+          data: [],
+          pointBackgroundColor: 'red',
+          pointRadius: 6,
+          type: 'scatter',
+          showLine: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Fail-Safe Criterion Graph',
+          font: {
+            size: 18
+          }
+        },
+        legend: {
+          position: 'right'
+        },
+        tooltip: {
+          mode: 'nearest',
+          intersect: false
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Normalized Defect Length (2a/Rt^0.5)'
+          },
+          min: 0,
+          max: 8
+        },
+        y: {
+          title: {
+            display: true,
+            text: 'Normalized Defect Depth (d/t)'
+          },
+          min: 0,
+          max: 0.9
+        }
+      }
+    }
+  });
+
+  function localMetal(){
+    const od = $("#od").val();
+    local_metal = (lag_pit_lenght ** 2) / (od * thk);
+    $("#local_metal").val(local_metal);
+  }
+
+  function MforDepth(){
+    const z_factor_ori = $("#z_factor_ori").val();
+
+    const m_for_depth = Math.sqrt(
+      1 + (0.6275 * z_factor_ori) - (0.003375 * Math.pow(z_factor_ori, 2))
+    );
+    bulgingM();
+    modSF();
+  }
+
+  function B31G2(){
+    const z_factor_ori = $("#z_factor_ori").val();
+
+    const b31g2 = 0.032 * z_factor_ori + 3.3
+    bulgingM();
+  }
+
+  function bulgingM(){
+    const z_factor_ori = $("#z_factor_ori").val();
+
+    if(z_factor_ori > 50){
+      bulging_m = b31g2
+    }else{
+      bulging_m = z_factor_ori
+    }
+    $("#bulging_m").val(bulging_m);
+  }
+
+  function modSF(){
+    const sflow = $("#sflow").val();
+    const local_metal = $("#local_metal").val();
+    const ao = $("#ao").val();
+    const bulg_m = $("#bulg_m").val();
+    const safety_factor = $("#safety_factor").val();
+    const so = $("#so").val();
+
+    const mod_sf = parseInt(sflow) * ((1 - parseInt(local_metal) / parseInt(ao)) / (1 - (parseInt(local_metal) / parseInt(ao) / parseInt(bulg_m))));
+    $("#mod_sf").val(mod_sf);
+
+
+    const mod_sf2 = 145.038 * mod_sf;
+    $("#mod_sf2").val(mod_sf2);
+
+    if(mod_sf >= (safety_factor * so)){
+      E178 = '≥'
+      eval2 = 'The Flaw is Acceptable'
+    }else{
+      E178 = '<'
+      eval2 = 'The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 Level 2'
+    }
+    $("#E178").val(E178);
+    $("#eval2").val(eval2);
+  }
+
+  function NormalizedDepth(){
+    const actual_pipe = $("#actual_pipe").val();
+    normalized = parseInt(lag_pit_depth) / parseInt(actual_pipe);
+    $("#normalized").val(normalized);
+    getNormalized();
+  }
+
+  function NormalizedDefect(){
+    const od = $("#od").val();
+    const actual_pipe = $("#actual_pipe").val();
+    
+    normalized_defect = parseInt(lag_pit_depth) / Math.sqrt(parseInt(od) * parseInt(actual_pipe) * 0.5);
+    $("#normalized_defect").val(normalized_defect);
+    getNormalized();
+  }
+
+
+
+
+function convert(cellValue, fromUnit, toUnit) {
+    const conversionFactors = {
+        "m": 1,
+        "in": 39.3701
+    };
+    
+    if (fromUnit === toUnit) return cellValue;
+    return cellValue * conversionFactors[toUnit] / conversionFactors[fromUnit];
+}
+
+function roundUp(value, decimals = 1) {
+    const factor = Math.pow(10, decimals);
+    return Math.ceil(value * factor) / factor;
+}
+
+function vlookup(lookupValue, table, colIndex) {
+
+// Cari nilai di kolom pertama (index 0)
+for (let i = 0; i < table.length; i++) {
+
+    if (table[i][0] == lookupValue) {
+        // Pastikan colIndex tidak melebihi panjang baris
+        if (colIndex > 0 && colIndex <= table[i].length) {
+            return table[i][colIndex - 1]; // Kolom dihitung dari 1 (Excel)
+        }
+    }
+}
+// Jika tidak ditemukan
+return null;
+}
+
+function hlookup(lookupValue, tableArray, rowIndex) {
+  const row = tableArray[0]; // baris pertama = lookup row
+  const colIndex = row.indexOf(lookupValue);
+  if (colIndex === -1) return null; // tidak ditemukan
+  return tableArray[rowIndex - 1][colIndex]; // rowIndex 1-based seperti di Excel
+}
+
+function getSmallestBelow(values, target) {
+  const filtered = values.filter(v => v < target);
+  if (filtered.length === 0) return null;
+
+  filtered.sort((a, b) => a - b); // Urutkan dari kecil ke besar
+  return filtered[filtered.length - 1]; // Ambil nilai terbesar dari yang lebih kecil
+}
+
+
+</script>
+}

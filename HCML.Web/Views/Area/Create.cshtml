@@ -1,0 +1,71 @@
+﻿@model AreaDto
+@{ 
+    ViewData["Title"] = "Add Field";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="index" asp-controller="Platform"><i class="fa fa-dashboard"></i>Master Data</a></li>
+        <li class="active"><a asp-action="index" asp-controller="Area">Field Management</a></li>
+
+        <li class="active"> Add Field</li>
+        @*<li class="active">Here</li>*@
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+
+    <!--------------------------
+    | Your Page Content Here |
+    -------------------------->
+
+    <div class="box box-shadow ">
+        <div class="box-header">
+            @*<h4>Field</h4>*@
+
+
+        </div>
+        <div class="box-body">
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger" })
+             
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-2 col-md-10">
+                            <input type="submit" value="Create" class="btn btn-primary" />
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- <div>
+                @Html.ActionLink("Back to List", "Index")
+            </div> -->
+
+            @section Scripts {
+                <script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+                <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.js"></script>
+            }
+
+        </div>
+
+    </div>
+   
+</section>

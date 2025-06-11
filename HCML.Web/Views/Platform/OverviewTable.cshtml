@@ -1,0 +1,190 @@
+﻿@model IEnumerable<RiskSummaryDto>
+@{
+    var yearNow = DateTime.Now.Year;
+    var min = Model.Min(d => d.LastInspectionYear);
+    var max = Model.Max(d => d.LastInspectionYear);
+    var maxInterval = Model.Max(d => d.InspectionPlan);
+    int idx = 1;
+    int itemMax;
+
+}
+<table id="tbSummary" class="table table-condensed table-bordered">
+    <thead>
+        <tr>
+            <th rowspan="2">No.</th>
+            <th rowspan="2">Platform name            </th>
+            <th rowspan="2">Field                    </th>
+            <th rowspan="2">Water depth    (ft)          </th>
+            <th rowspan="2">Year Build (Year)        </th>
+            @*<th rowspan="2">Year designed            </th>*@
+            <th rowspan="2">Service (years) </th>
+            <th rowspan="2">Next Requal</th>
+            <th rowspan="2">Legs                     </th>
+            <th colspan="5">LoF calculation summary  </th>
+            <th colspan="7">CoF Calculation summary  </th>
+            <th rowspan="2">Platform risk            </th>
+            <th rowspan="2">Inspection Interval</th>
+            <th colspan="2">Last Underwater Inspection</th>
+            <th colspan="@((max+maxInterval)-(min)+1)">Inspection Plan</th>
+        </tr>
+        <tr>
+            <th>Design Score</th>
+            <th>Condition Score</th>
+            <th>Loading Score</th>
+            <th>Total Score</th>
+            <th>Category</th>
+            <th>Health</th>
+            <th>Safety</th>
+            <th>Environmental</th>
+            <th>Production</th>
+            <th>Facility</th>
+            <th>Reputation </th>
+            <th>Category</th>
+            <th>Year</th>
+            <th>Scope</th>
+            @for (int i = min; i <= max + maxInterval; i++)
+            {
+                <th>@i</th>
+            }
+        </tr>
+        <tr>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            <th></th>
+            @for (int i = min; i <= max + maxInterval; i++)
+            {
+                <th></th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@idx</td>
+                <td>
+                    <a asp-action="Details" asp-controller="Platform" asp-route-id="@item.PlatformId">
+
+                        @item.PlatformName
+                    </a>
+                </td>
+
+                <td>@item.AreaName</td>
+                <td>@item.WaterDepth</td>
+                @*<td>@item.YearDesign</td>*@
+
+                <td>@item.YearDesign</td>
+
+                <td>@item.YearOperation</td>
+                <td>@item.NextRequal</td>
+                <td>@item.NumOfLegs</td>
+
+                <td>@item.DesignScore</td>
+                <td>@item.ConditionScore</td>
+                <td>@item.LoadingScore</td>
+                <td>@item.TotalLofScore</td>
+                <td>@item.LOFSummary</td>
+
+                <td>@item.PeopleScore</td>
+                @* <td>@item.SafetyScore.ToString("0")</td> *@
+                <td>@item.EnvironmentalScore</td>
+                <td>@item.ProductionScore</td>
+                @* <td>@item.FacilityScore.ToString("0")</td> *@
+                <td>@item.BusinessReputationScore</td>
+                <td>@item.COFSummary</td>
+
+                <td>@item.PlatformRisk</td>
+                <td>@item.InspectionPlan</td>
+                <td>@item.LastInspectionYear</td>
+                @{
+                    itemMax = item.LastInspectionYear + item.InspectionPlan;
+                    int counter = item.LastInspectionYear;
+
+                }
+                <td>@item.LastInspectionLevel </td>
+                @*@while (counter <= itemMax+max)*@
+                @for (counter = min; counter <= max + maxInterval; counter++)
+                {
+                    var itemlist = item.AssesmentDataInspectionDetails.FirstOrDefault(d => d.Year == counter);
+                    if (itemlist != null)
+                    {
+                        if (!itemlist.Inspected && itemlist.Year == yearNow)
+                        {
+                            <td style="background-color:yellow">@itemlist.InspectionLevel</td>
+
+                        }
+                        else if (itemlist.Inspected == true && itemlist.Year == yearNow)
+                        {
+                            <td style="background-color:green">@itemlist.InspectionLevel</td>
+
+                        }
+                        else if (!itemlist.Inspected && itemlist.Year < yearNow)
+                        {
+                            <td style="background-color:red">@itemlist.InspectionLevel</td>
+
+                        }
+                        else if (itemlist.Inspected && itemlist.Year < yearNow)
+                        {
+                            <td style="background-color:green">@itemlist.InspectionLevel</td>
+                        }
+                        else
+                        {
+                            <td>@itemlist.InspectionLevel</td>
+                        }
+
+                    }
+                    else
+                    {
+                        <td></td>
+                    }
+
+                }
+            </tr>
+            idx = idx + 1;
+
+        }
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function() {
+        $('#tbSummary thead tr:eq(2) th').each(function (i) {
+            var title = $(this).text();
+            $(this).html('<input type="text" placeholder="Search " />');
+
+            $('input', this).on('keyup change', function () {
+                if (table.column(i).search() !== this.value) {
+                    table
+                        .column(i)
+                        .search(this.value)
+                        .draw();
+                }
+            });
+        });
+
+        var table = $('#tbSummary').DataTable({
+            //"responsive": true,
+            "orderCellsTop": true,
+            "fixedHeader":true
+        });
+    })
+</script>

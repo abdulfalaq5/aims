@@ -1,0 +1,74 @@
+@model PipelineSectionConsequenceViewModel
+
+@{
+    ViewBag.Title = "Edit Consequence";
+}
+
+
+<section class="content-header">
+    <h1>
+Edit Consequence COF
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline </a>
+        </li>
+
+        <li class="active">Edit Section COF</li>
+    </ol>
+</section>
+
+
+<section class="content container-fluid">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4> Edit Pipeline Consequence</h4>
+        </div>
+        <div class="box-body">
+            <div class="row">
+                <form asp-action="EditConsequence" asp-route-id="@Model.PipelineSectionID">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <input type="hidden" asp-for="PipelineSectionID" />
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="People" class="control-label"></label>
+                            <select asp-for="People" asp-items="PipelineHtmlHelper.PipelineCofPeople"
+                                    class="form-control"></select>
+                            <span asp-validation-for="People" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Asset_Production" class="control-label"></label>
+                            <select asp-for="Asset_Production" asp-items="PipelineHtmlHelper.PipelineCofAsset_Production"
+                                    class="form-control"></select>
+                            <span asp-validation-for="Asset_Production" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Environment" class="control-label"></label>
+                            <select asp-for="Environment" asp-items="PipelineHtmlHelper.PipelineCofEnvironment"
+                                    class="form-control"></select>
+                            <span asp-validation-for="Environment" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Reputation" class="control-label"></label>
+                            <select asp-for="Reputation" asp-items="PipelineHtmlHelper.PipelineCofReputation"
+                                    class="form-control"></select>
+                            <span asp-validation-for="Reputation" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="ConsequenceOfFailureRemarks" class="control-label"></label>
+                            <textarea asp-for="ConsequenceOfFailureRemarks" class="form-control"></textarea>
+                            <span asp-validation-for="ConsequenceOfFailureRemarks" class="text-danger"></span>
+                        </div>
+                        <div class="input-group-btn">
+                            <a asp-action="Details" asp-route-id="@Model.PipelineSectionID" class="btn btn-default">Back</a>
+                            <input type="submit" class="btn btn-primary" value="Save"/>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+            </div>
+    </div>
+</section>

@@ -1,0 +1,208 @@
+﻿@model MechanicalComponentViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Mechanical</a>
+        </li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title">
+                @Model.Identifier
+            </h4>
+        </div>
+        <div class="box-body">
+            <div class="nav-tabs-custom">
+
+                <ul class="nav nav-tabs">
+                    <li class="active">
+                        <a href="#Data" data-toggle="tab">Data</a>
+                    </li>
+                    @* <li> *@
+                    @*     <a href="#Inspections" data-toggle="tab">Inspection</a> *@
+                    @* </li> *@
+
+                    <li>
+                        <a href="#Pof" data-toggle="tab">Probability of Failure</a>
+                    </li>
+
+                    <li>
+                        <a href="#Cof" data-toggle="tab">Consequence of Failure</a>
+                    </li>
+                    <li>
+                        <a href="#RiskResult" data-toggle="tab">Risk Result</a>
+                    </li>
+                    <li>
+                        <a href="#InspectionAssessment" data-toggle="tab">Inspection Assessment</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div id="Data" class="tab-pane row active">
+
+                        <partial name="_DataView" model="Model" />
+
+                        <div class="col-md-12">
+                            <div class="input-group-btn">
+                                <a asp-action="Mechanical" asp-controller="AssetRegister" asp-route-areaid="@Model.AreaID" class="btn btn-default">Back to List</a>
+                                @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.Mechanical))
+                                {
+                                    <a asp-action="Delete" asp-route-id="@Model.StaticComponentID" class="btn btn-danger">Delete</a>
+                                    <a asp-action="Edit" asp-route-id="@Model.StaticComponentID" class="btn btn-primary">Edit</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+@*                     <div id="Inspections" class="tab-pane row"> *@
+@*                         <div class="form-group col-md-12"> *@
+@*                             <div class=" pull-left form-inline "> *@
+@*                                 <select id="inspectionDataOpts" class="form-control"></select> *@
+@*                             </div> *@
+@* *@
+@*                             <div class="input-group-btn"> *@
+@*                                 @if (User.IsInRole(RoleStatic.Admin)) *@
+@*                                 { *@
+@*                                     <div class="btn-inline btn-group"> *@
+@*                                         @if (Model.Inspections.Count > 0) *@
+@*                                         { *@
+@*                                             <form asp-action="SetActive" asp-controller="MechanicalComponentInpsections" asp-route-inspectiondataid="@Model.StaticComponentID" method="post" id="frm-setactive"></form> *@
+@*                                             <input type="button" value="Set Active" id="btnsetactive" class="btn btn-info" /> *@
+@*                                             <input type="button" value="Delete" id="btndelete" class="btn btn-danger" /> *@
+@*                                         } *@
+@*                                         <a asp-action="Create" asp-controller="MechanicalComponentInpsections" asp-route-StaticComponentID="@Model.StaticComponentID" class="btn btn-primary">Add</a> *@
+@*                                         <span id="containerBtnEdit"> *@
+@*                                         </span> *@
+@*                                     </div> *@
+@* *@
+@*                                 } *@
+@*                             </div> *@
+@*                         </div> *@
+@* *@
+@*                         <div id="componentInspections"> *@
+@* *@
+@*                         </div> *@
+@*                     </div> *@
+                    <div id="Pof" class="tab-pane row ">
+
+                        <partial name="_PofView" model="Model" />
+
+                        <div class="col-md-12">
+                            <div class="input-group-btn">
+                                <a class="btn btn-primary" asp-action="Edit" asp-controller="ComponentPof"
+                                   asp-route-id="@Model.StaticComponentID">
+                                    Edit
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div id="Cof" class="tab-pane row ">
+                        <partial name="_CofView" model="Model" />
+                        <div class="col-md-12">
+
+                            <div class="btn-group">
+                                <a class="btn btn-primary" asp-action="Edit" asp-controller="ComponentCof"
+                                   asp-route-id="@Model.StaticComponentID">
+                                    Edit
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="RiskResult" class="tab-pane row">
+                        <partial name="_RiskResult" model="Model" />
+                    </div>
+                    <div id="InspectionAssessment" class="tab-pane row">
+                        <partial name="_InspectionAssessment" model="Model" />
+                    </div>
+                </div>
+            </div>
+            <div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+
+    <script src="~/js/mechanical-asset.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            let m = new MechanicalAsset();
+            m.LoadComponentInspectionData(@Model.StaticComponentID);
+
+         $.ajax({
+                url: '/api/dashboard/mechanicalassesment?componentid='+@Model.StaticComponentID,
+                method: 'GET',
+                success: function (d) {
+                    mapMatrix({ cof: d.cof, lof: d.lof, totalPl: d.totalPl });
+                },
+                error: function (msg) {
+                    alert('error:'+msg.responseText);
+                }
+            })
+
+            $("#inspectionYear").on("change", function (e) {
+                var val = $(this).val();
+                var edit = "<a href='/MechanicalComponentInspections/Edit/" + val + "' class='btn btn-default' id='deleteInspection'>Edit</a>";
+                $("a#deleteInspection").remove();
+                $("#containerBtn").append(edit);
+                $("form#frm-setactive").show();
+                m.InspectionDataDetails(val, false);
+            })
+
+             $("#btnsetactive").on('click', function (e) {
+                var insID = $("#inspectionYear").val();
+                console.log(insID);
+                 $.post('/MechanicalComponentInspections/SetActive', { ID: insID }, function (d) {
+                }).done(function () {
+                    console.log('active');
+
+                    m.LoadComponentInspectionData(@Model.StaticComponentID);
+
+                    }).fail(function (msg) {
+                        alert(msg.responseText);
+                    });
+
+            });
+            $("#btndelete").on('click', function(e){
+                let selectedText = $('#inspectionYear').find(':selected').text();
+                let conf = confirm('Are you sure to delete inspection '+selectedText+' ?');
+                if(conf){
+                    let selectedVal = $('#inspectionYear').find(':selected').val();
+
+                    $.post('/MechanicalComponentInspections/Delete',{ ID: selectedVal },function(d){
+                        m.LoadComponentInspectionData(@Model.StaticComponentID);
+
+                    }).done(function(){
+                        
+                    }).fail(function(err){
+                        console.error(err);
+                    });
+                }
+                else{
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+
+}

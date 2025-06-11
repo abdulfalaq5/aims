@@ -1,0 +1,122 @@
+﻿@model IEnumerable<HCML.Mechanical.ViewModels.MechanicalComponentListItem>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_HCMLLayout.cshtml";
+}
+
+
+<section class="content-header">
+    <h1>
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li>
+            <a href="#"><i class="fa fa-arrow"></i> Mechanical</a>
+        </li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="box box-body">
+            <p>
+                <a asp-action="Create">Create New</a>
+            </p>
+            <div class="table-responsive">
+                <table class="table table-condensed">
+                    <thead>
+                        <tr>
+                           
+                            <th>
+                                @Html.DisplayNameFor(model => model.SiteName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.SystemID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.FacilityName)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.CC)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PipingTagNo)
+                            </th>
+                          
+                            <th>
+                                @Html.DisplayNameFor(model => model.Identifier)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ComponentType)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.ComponentCategory)
+                            </th>
+                            
+                            
+
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SiteName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.SystemID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FacilityName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CC)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PipingTagNo)
+                                </td>
+                            
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Identifier)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ComponentType)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ComponentCategory)
+                                </td>
+                                
+                                
+
+                                <td>
+                                    <div class="btn-group">
+                                        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.StaticComponentID">Edit</a>
+                                        <a class="btn btn-default" asp-action="Details" asp-route-id="@item.StaticComponentID">Details</a>
+                                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.StaticComponentID">Delete</a>
+                                    </div>
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</section>
+@section Scripts{
+    <script>
+        $(function () {
+            $(".table").DataTable();
+        })
+    </script>
+}

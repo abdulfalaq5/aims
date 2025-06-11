@@ -1,0 +1,184 @@
+﻿@model TriggerMetaData
+
+@{
+    ViewData["Title"] = "Test Form";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-wrench"></i> Setting</a></li>
+
+        <li class="active">Test</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box">
+                <div class=" box-header">
+                    <h4>Import SAP Notif.</h4>
+                </div>
+                <div class="box-body">
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="" id="readAllFiles">
+                        <label class="form-check-label" for="defaultCheck1">
+                            Default checkbox
+                        </label>
+                    </div>
+                    <div class="form-group">
+
+                    <button id="importSapNotif" class="btn btn-default">Import SAP Notif</button>
+
+                </div>
+                </div>
+            </div>
+            <div class="box">
+                <div class=" box-header">
+                    <h4>Misc.</h4>
+                </div>
+                <div class="box-body">
+
+                    <div class="form-group">
+                        <label>Types</label>
+<select id="assetType" class="form-control select2" multiple="">
+   <option>Platform</option> 
+   <option>Pipeline</option> 
+   <option>Crane</option> 
+</select>
+                        <button id="generateWorkPack" class="btn btn-default">Generate WorkPack</button>
+                    </div>
+
+                    <div class="form-group">
+                        <button id="exportWp" class="btn btn-secondary">Export WorkPack</button>
+
+                    </div>
+                  
+
+                    <div class="form-group">
+                        <button id="anomaliesTest" class="btn btn-secondary">Anomalies Register Notif</button>
+
+                    </div>
+                    <strong>Test Email</strong>
+                    <div class="input-group margin">
+                        <input type="text" class="form-control" id="emailaddress" />
+                        <span class="input-group-btn">
+                            <button id="testEmail" class="btn btn-primary">Email</button>
+
+                        </span>
+                    </div>
+                    <div class="form-group">
+
+                    </div>
+
+
+
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-md-6">
+            <div class="box box-default">
+                <div class="box-header">
+                    <h4>Quartz</h4>
+                </div>
+                <div class="box-body">
+                    <div id="status">
+                        @foreach (var i in Model.States)
+                        {
+                        <dl>
+                            <dt>@i.Key</dt>
+                            <dd>@i.Value.State</dd>
+                            <dd>@i.Value.NextFireTime</dd>
+
+                        </dl>
+                        }
+                    </div>
+                    <div class="btn-group">
+
+                      
+
+                        <button id="start-quartz" class=" btn btn-primary">Start Scheduler</button>
+                        <button id="stop-quartz" class=" btn btn-danger">Stop Scheduler</button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    
+
+    
+</section>
+
+@section Scripts{
+     <script src="~/plugins/chosen-js/chosen.proto.min.js" type="text/javascript"></script>
+    <script src="~/plugins/chosen-js/chosen.jquery.min.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+             $(".select2").chosen();
+            $('#generateWorkPack').bind('click',function(e){
+                let assettypes = $("#assetType").val();
+                 $.post('/workpack/BulkCreateByTypes', {types:assettypes}, function (d) { console.log(d);})
+                    .done(function (d) {  })
+                    .fail(function (msg) { console.error(msg); });
+            });
+            $('#exportWp').bind('click', function (e) {
+                $.post('/workpack/TestFtp', {}, function (d) { console.log(d);})
+                    .done(function (d) {  })
+                    .fail(function (msg) { console.error(msg); });
+            });
+            $('#importSapNotif').bind('click', function (e) {
+                const readAllFiles = $('#readAllFiles').prop('checked');
+                $.post('/workpack/ImportSapNotification', { readAllFiles :readAllFiles}, function (d) { })
+                    .done(function (d) {
+                        console.log(d);
+                    })
+                    .fail(function (msg) { console.error(msg); });
+            });
+            $('#testEmail').bind('click', function (e) {
+                let address = $('#emailaddress').val();
+                $.post('/sysadmin/MailTest', { emailaddress:address}, function (d) { })
+                    .done(function (d) {
+                        console.log(d);
+                    })
+                    .fail(function (msg) { console.error(msg); });
+            });
+
+            $('#anomaliesTest').bind('click', function (e) {
+                $.post('/sysadmin/AnomaliesTest', {  }, function (d) { })
+                    .done(function (d) {
+                        console.log(d);
+                    })
+                    .fail(function (msg) { console.error(msg); });
+            });
+
+            $('#start-quartz').bind('click', function (e) {
+                $.post('/sysadmin/startquartz', {}, function (d) {
+                    $('#status').load('/sysadmin/QuartzStatus');
+
+                }).done(function (d) {
+                    console.log(d);
+                }).fail(function (msg) { console.error(msg); })
+            });
+            $('#stop-quartz').bind('click', function (e) {
+                $.post('/sysadmin/stopquartz', {}, function (d) {
+                    $('#status').load('/sysadmin/QuartzStatus');
+                }).done(function (d) {
+                    console.log(d);
+                }).fail(function (msg) { console.error(msg); })
+            });
+        });
+    </script>
+
+}

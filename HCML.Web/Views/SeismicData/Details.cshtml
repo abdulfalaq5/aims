@@ -1,0 +1,31 @@
+﻿@model DesignSeismicData
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = null;
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>DesignSeismicData</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Condition)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Condition)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PGA)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PGA)
+        </dd>
+    </dl>
+</div>
+<div class="input-group-btn">
+    <a asp-action="Index" class="btn btn-default">Back to List</a>
+    <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-primary">Edit</a> 
+</div>

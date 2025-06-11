@@ -1,0 +1,125 @@
+﻿@model WorkPackSearchViewModel
+
+@{
+    ViewBag.Title = "Export Work Pack";
+    ViewData["Title"] = "Export Work Pack";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-cubes"></i> Work Pack</a>
+        </li>
+        <!--
+        <li class="active">Search</li>
+        -->
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="row">
+        <div class="box box-default">
+            <div class="box-body">
+                <div class="col-md-6">
+                    <form asp-action="Export" method="get" autocomplete="off">
+
+                        <div class="form-group col-md-6">
+                            <label class="control-label" name="StartDate">Createdon between </label>
+                            <input asp-for="StartDate" type="text" class="form-control date" autocomplete="off" />
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label class="control-label"> and </label>
+                            <input asp-for="EndDate" type="text" class="form-control date" autocomplete="off" />
+                            <div class="btn-group">
+
+
+                                <input type="submit" value="Search" class="btn btn-primary" />
+
+                            </div>
+
+                        </div>
+                    </form>
+                  
+                 
+                </div>
+
+
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.WpNumber)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.InstructionRemarks)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.AssetType)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.Equipment.FuncLoc)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.InspectionScope)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.StartDate)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.TargetDate)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.CreatedBy)</th>
+                                    <th> @Html.DisplayNameForInnerType((WorkPackViewModel te) => te.CreatedOn)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Data)
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-action="Details" asp-route-id="@item.ID">
+                                                @item.WpNumber
+                                            </a>
+                                        </td>
+
+                                        <td> @item.InstructionRemarks</td>
+                                        <td> @item.AssetType</td>
+                                        <td> @item.Equipment?.FuncLoc</td>
+                                        <td> @item.InspectionScope</td>
+                                        <td> @item.StartDate</td>
+                                        <td> @item.TargetDate</td>
+                                        <td> @item.CreatedBy</td>
+                                        <td> @item.CreatedOn</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="7">
+                                        <form asp-action="Download" method="get">
+                                            <div class="form-group">
+                                                <input asp-for="EndDate" type="hidden" />
+                                                <input asp-for="StartDate" type="hidden" />
+                                                <input type="submit" value="Download" class="btn btn-primary" />
+
+                                                @*<a asp-action="Index" class="btn btn-default">Back To List</a>*@
+                                            </div>
+                                        </form>
+                                    </td>
+                                </tr>
+                              
+                            </tfoot>
+                        </table>
+
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+@section Scripts{
+    <script type="text/javascript">
+        $(function () {
+            $('.date').datepicker();
+            $('table').DataTable();
+
+        });
+    </script>
+}

@@ -1,0 +1,44 @@
+﻿@model AreaDto
+
+@{
+    ViewBag.Title = "Details";
+    ViewData["Title"] = "Details Field";
+
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-wrench"></i>Master Data</a></li>
+        <li class="active"> Field Management </li>
+
+    </ol>
+</section>
+
+<section class="content container-fluid">
+    <div class="box box-default">
+
+        <div class="box-header">
+
+        </div>
+        <div class="box-body">
+            <dl class="dl-horizontal">
+                <dt>
+                    @Html.DisplayNameFor(model => model.Name) : 
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.Name)
+                </dd>
+
+            </dl>
+            <p>
+                @Html.ActionLink("Edit", "Edit", new { areaid = Model.AreaId }) |
+                @Html.ActionLink("Back to List", "Index")
+            </p>
+        </div>
+    </div>
+</section>

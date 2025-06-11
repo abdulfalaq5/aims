@@ -1,0 +1,382 @@
+﻿@model HCML.Pipeline.Models.PipelineSection
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>PipelineSection</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.PipelineType)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipelineType)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Section)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Section)
+        </dd>
+        @*<dt>
+            @Html.DisplayNameFor(model => model.CommisionedDate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CommisionedDate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Product)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Product)
+        </dd>*@
+        @* <dt> *@
+        @*     @Html.DisplayNameFor(model => model.Piggable) *@
+        @* </dt> *@
+        @* <dd> *@
+        @*     @Html.DisplayFor(model => model.Piggable) *@
+        @* </dd> *@
+        @* <dt> *@
+        @*     @Html.DisplayNameFor(model => model.HydrotestPressure) *@
+        @* </dt> *@
+        @* <dd> *@
+        @*     @Html.DisplayFor(model => model.HydrotestPressure) *@
+        @* </dd> *@
+        <dt>
+            @Html.DisplayNameFor(model => model.PipelineDataRemarks)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipelineDataRemarks)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Patrol)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Patrol)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ExternalInspection)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ExternalInspection)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CPSurveryStatus)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CPSurveryStatus)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.tPrevious)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.tPrevious)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.YeartPrevious)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.YeartPrevious)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.tActual)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.tActual)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.YeartActual)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.YeartActual)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.RLShortTerm)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.RLShortTerm)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.RLLongTerm)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.RLLongTerm)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.AtmosphericCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AtmosphericCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PittingCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PittingCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.GalvanicCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.GalvanicCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ErrosionCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ErrosionCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.COCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.COCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.H2SCorrosion_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.H2SCorrosion_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MIC_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MIC_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SCCSSC_Susceptibility)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SCCSSC_Susceptibility)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.AtmosphericCorrosion_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AtmosphericCorrosion_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.GalvanicCorrosion_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.GalvanicCorrosion_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ErrosionCorrosion_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ErrosionCorrosion_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.COCorrosion_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.COCorrosion_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.H2SCorrosion_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.H2SCorrosion_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MIC_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MIC_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SCCSSC_InspectionEffectiveness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SCCSSC_InspectionEffectiveness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PressureCycling)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PressureCycling)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CleaningPigging)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CleaningPigging)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.HSEManagementSystem)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.HSEManagementSystem)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PipelineOperationRemarks)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipelineOperationRemarks)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PipelineCrossing)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipelineCrossing)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.LeakHistory)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.LeakHistory)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Debris)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Debris)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ActivityLevel)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ActivityLevel)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PipelineConditionRemarks)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipelineConditionRemarks)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Seismic)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Seismic)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MaxOperatingPressure)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaxOperatingPressure)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OperatingPressure)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OperatingPressure)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MaxOperatingTemperature)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaxOperatingTemperature)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OperatingTemperature)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OperatingTemperature)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.GasFlowrate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.GasFlowrate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OilFlowrate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OilFlowrate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.WaterFlowrate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.WaterFlowrate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Total)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Total)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CorrosionAllowance)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CorrosionAllowance)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CathodicProtectionSystem)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CathodicProtectionSystem)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ExternalCoatingType)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ExternalCoatingType)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ExternalCoatingThickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ExternalCoatingThickness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ConcreteCoatingThickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ConcreteCoatingThickness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.InternalCoatingType)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.InternalCoatingType)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.InternalCoatingThickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.InternalCoatingThickness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.InternalCorrosionPrevention)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.InternalCorrosionPrevention)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SafetySystem)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SafetySystem)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Rating)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Rating)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.WaterDepth)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.WaterDepth)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="PipelineSectionID" />
+        <input type="submit" value="Delete" class="btn btn-default" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>

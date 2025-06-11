@@ -1,0 +1,339 @@
+@model MechanicalComponentViewModel
+
+<div class="col-md-4">
+
+    <div class="box box-default box-body">
+        <partial name="RiskMatrix_Mechanical"/>
+
+    </div>
+
+
+    <div class="box box-default">
+        <div class="box-header">Asset Hierarchy</div>
+        <div class="box-body">
+
+            @*<div class="form-group">
+            <label asp-for="AreaID" class="control-label"></label>
+            <select asp-for="AreaID" class="form-control" asp-items="@ViewBag.Areas" disabled></select>
+            <span asp-validation-for="AreaID" class="text-danger"></span>
+        </div>*@
+
+
+            <div class="form-group">
+                <label asp-for="SiteName" class="control-label"></label>
+                <input asp-for="SiteName" class="form-control" disabled />
+                <span asp-validation-for="SiteName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Area" class="control-label"></label>
+                @*<select asp-for="Area" class="form-control" disabled>
+                <option>OF</option>
+                <option>ON</option>
+            </select>*@
+                <input asp-for="Area" class="form-control" disabled />
+
+                <span asp-validation-for="Area" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FacilityName" class="control-label"></label>
+                @*<select asp-for="FacilityName" class="form-control" asp-items="@ViewBag.Areas" disabled></select>*@
+                <input asp-for="FacilityName" class="form-control" disabled />
+
+                <span asp-validation-for="FacilityName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SystemID" class="control-label"></label>
+                <input asp-for="SystemID" class="form-control" disabled />
+                <span asp-validation-for="SystemID" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CC" class="control-label"></label>
+                <input asp-for="CC" class="form-control" disabled />
+                <span asp-validation-for="CC" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipingID" class="control-label"></label>
+                <input asp-for="PipingID" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="PipingTagNo" class="control-label"></label>
+                <input asp-for="PipingTagNo" class="form-control" disabled />
+                <span asp-validation-for="PipingTagNo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EquipmentName" class="control-label"></label>
+                <input asp-for="EquipmentName" class="form-control" disabled />
+                <span asp-validation-for="EquipmentName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FuncLoc" class="control-label"></label>
+                <input asp-for="FuncLoc" class="form-control" disabled />
+                <span asp-validation-for="FuncLoc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Identifier" class="control-label"></label>
+                <input asp-for="Identifier" class="form-control" disabled />
+                <span asp-validation-for="Identifier" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">General Properties</div>
+        <div class="box-body">
+
+            <div class="form-group">
+                <label asp-for="ComponentType" class="control-label"></label>
+                <input asp-for="ComponentType" class="form-control" disabled/>
+                <span asp-validation-for="ComponentType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ComponentCategory" class="control-label"></label>
+                <input asp-for="ComponentCategory" class="form-control" disabled/>
+                <span asp-validation-for="ComponentCategory" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PID" class="control-label"></label>
+                <input asp-for="PID" class="form-control" disabled/>
+                <span asp-validation-for="PID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="StartDate"  class="control-label"></label>
+                <input asp-for="StartDate" type="date" class="form-control" disabled/>
+                <span asp-validation-for="StartDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PlanDate" class="control-label"></label>
+                <input asp-for="PlanDate" type="date" class="form-control" disabled/>
+                <span asp-validation-for="PlanDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RBIDate" class="control-label"></label>
+                <input asp-for="RBIDate" type="date" class="form-control" disabled/>
+                <span asp-validation-for="RBIDate" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div>
+<div class="col-md-4">
+
+    <div class="box box-default">
+        <div class="box-header">Operating</div>
+        <div class="box-body">
+            <div class="form-group">
+                    <label asp-for="OperatingTemperature" class="control-label"></label>
+                    <input asp-for="OperatingTemperature" class="form-control" disabled/>
+                    <span asp-validation-for="OperatingTemperature" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="OperatingPressure" class="control-label"></label>
+                    <input asp-for="OperatingPressure" class="form-control" disabled/>
+                    <span asp-validation-for="OperatingPressure" class="text-danger"></span>
+                </div>
+
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">Design</div>
+        <div class="box-body">
+    <div class="form-group">
+            <label asp-for="DesignTemperature" class="control-label"></label>
+            <input asp-for="DesignTemperature" class="form-control" disabled/>
+            <span asp-validation-for="DesignTemperature" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="DesignPressure" class="control-label"></label>
+            <input asp-for="DesignPressure" class="form-control" disabled/>
+            <span asp-validation-for="DesignPressure" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <div class="form-inline">
+                <div class="checkbox">
+                    <label>
+                        <input asp-for="Insulation" disabled/> @Html.DisplayNameFor(model =>
+                                                                      model.Insulation)
+                    </label>
+                </div>
+                <div class="checkbox">
+                    <label>
+                        <input asp-for="Cladding" disabled/> @Html.DisplayNameFor(model =>
+                                                                    model.Cladding)
+                    </label>
+                </div>
+                <div class="checkbox">
+                    <label>
+                        <input asp-for="PWHT" disabled/> @Html.DisplayNameFor(model => model.PWHT)
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+
+    <div class="box box-default">
+        <div class="box-header">
+            Geometry
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                    <label asp-for="Diameter" class="control-label"></label>
+                    <input asp-for="Diameter" class="form-control" disabled/>
+                    <span asp-validation-for="Diameter" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Length" class="control-label"></label>
+                    <input asp-for="Length" class="form-control" disabled/>
+                    <span asp-validation-for="Length" class="text-danger"></span>
+                </div>
+
+        </div>
+    </div>
+
+
+    <div class="box box-default">
+        <div class="box-header">Material</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="MaterialSpec" class="control-label"></label>
+                <input asp-for="MaterialSpec" class="form-control" disabled/>
+                <span asp-validation-for="MaterialSpec" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FurnishedThickness" class="control-label"></label>
+                <input asp-for="FurnishedThickness" class="form-control" disabled/>
+                <span asp-validation-for="FurnishedThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinimumThickness" class="control-label"></label>
+                <input asp-for="MinimumThickness" class="form-control" disabled/>
+                <span asp-validation-for="MinimumThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CorrosionAllowance" class="control-label"></label>
+                <input asp-for="CorrosionAllowance" class="form-control" disabled/>
+                <span asp-validation-for="CorrosionAllowance" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Hardness" class="control-label"></label>
+                <input asp-for="Hardness" class="form-control" disabled/>
+                <span asp-validation-for="Hardness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Weld" class="control-label"></label>
+                <input asp-for="Weld" class="form-control" disabled/>
+                <span asp-validation-for="Weld" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+    @* box default *@
+
+
+</div>
+<div class="col-md-4">
+
+
+
+    <div class="box box-default">
+        <div class="box-header">Fluid</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="FluidName" class="control-label"></label>
+                <input asp-for="FluidName" class="form-control" disabled/>
+                <span asp-validation-for="FluidName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HMB" class="control-label"></label>
+                <input asp-for="HMB" class="form-control" disabled/>
+                <span asp-validation-for="HMB" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FluidHmbData.RepFluid" class="control-label"></label>
+                <input asp-for="FluidHmbData.RepFluid" class="form-control" disabled/>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FluidHmbData.Phase" class="control-label"></label>
+                <input asp-for="FluidHmbData.Phase" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="FluidHmbData.PCO2" class="control-label"></label>
+                <input asp-for="FluidHmbData.PCO2" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="FluidHmbData.PH2S" class="control-label"></label>
+                <input asp-for="FluidHmbData.PH2S" class="form-control" disabled/>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="FluidHmbData.H2S" class="control-label"></label>
+                <input asp-for="FluidHmbData.H2S" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="FluidHmbData.H2O" class="control-label"></label>
+                <input asp-for="FluidHmbData.H2O" class="form-control" disabled/>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClContent" class="control-label"></label>
+                <input asp-for="ClContent" class="form-control" disabled/>
+                <span asp-validation-for="ClContent" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="pH" class="control-label"></label>
+                <input asp-for="pH" class="form-control" disabled/>
+                <span asp-validation-for="pH" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="box box-default">
+        <div class="box-header">MAX Interval</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="PipingServiceClass" class="control-label"></label>
+                @Html.TextBoxFor(x => x.PipingServiceClass, null, new { @class = "form-control", @disabled = "disabled" })
+
+                <span asp-validation-for="PipingServiceClass" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaxInspectionInterval" class="control-label"></label>
+                @Html.TextBoxFor(x=>x.MaxInspectionInterval,null, new {@class="form-control" ,@disabled="disabled"})
+                <span asp-validation-for="MaxInspectionInterval" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaxInspectionIntervalScope" class="control-label"></label>
+                <input asp-for="MaxInspectionIntervalScope" class="form-control" disabled/>
+                <span asp-validation-for="MaxInspectionIntervalScope" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <div class="form-inline">
+                    <label>
+                        <div class="checkbox">
+                            <label>
+                                <input asp-for="MaxInspectionIntervalActivation" disabled/> @Html.DisplayNameFor(model => model.MaxInspectionIntervalActivation)
+                            </label>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>

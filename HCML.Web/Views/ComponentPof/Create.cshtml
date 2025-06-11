@@ -1,0 +1,94 @@
+@model ComponentPofViewModel
+
+@{
+    ViewData["Title"] = "Create";
+
+}
+
+<section class="content-header">
+    <h1>
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Mechanical</a></li>
+        <li><a href="#"><i class="fa fa-arrow"></i> Create Pof </a></li>
+        <li class="active"></li>
+    </ol>
+</section>
+
+<section class="content">
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="InternalThinning" /> @Html.DisplayNameFor(model => model.InternalThinning)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="ExternalThinning" /> @Html.DisplayNameFor(model => model.ExternalThinning)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="MechanicalFatique" /> @Html.DisplayNameFor(model => model.MechanicalFatique)
+                </label>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Cracking" /> @Html.DisplayNameFor(model => model.Cracking)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="GFF" class="control-label"></label>
+                <input asp-for="GFF" class="form-control" />
+                <span asp-validation-for="GFF" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_Mechanism" class="control-label"></label>
+                <input asp-for="Internal_Thinning_Mechanism" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_Mechanism" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_CRMethod" class="control-label"></label>
+                <input asp-for="Internal_Thinning_CRMethod" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_CRMethod" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_CalculatedCR" class="control-label"></label>
+                <input asp-for="Internal_Thinning_CalculatedCR" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_CalculatedCR" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_LastInspectionDate" class="control-label"></label>
+                <input asp-for="Internal_Thinning_LastInspectionDate" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_LastInspectionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_NoOfInspection" class="control-label"></label>
+                <input asp-for="Internal_Thinning_NoOfInspection" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_NoOfInspection" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_InspectionEffectiveness" class="control-label"></label>
+                <input asp-for="Internal_Thinning_InspectionEffectiveness" class="form-control" />
+                <span asp-validation-for="Internal_Thinning_InspectionEffectiveness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Internal_Thinning_MeasuredThickness" class="control-label"></label>
+                <input asp-for="Internal_Thinning_MeasuredThickness" class="form-control" type="text" />
+                <span asp-validation-for="Internal_Thinning_MeasuredThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+</section>

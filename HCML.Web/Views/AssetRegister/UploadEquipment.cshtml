@@ -1,0 +1,44 @@
+@model EquipmentUploadViewModel
+
+@{
+    ViewBag.Title = "Upload Equipment";
+}
+
+<section class="content-header">
+    <h1>
+        Upload Equipment
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="#"><i class="fa fa-table"></i> Asset Register</a>
+        </li>
+        <li class="active">Upload Equipment</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+<div class="box">
+    <div class="box-body">
+ <div class="col-md-4">
+     <form asp-action="UploadEquipment" enctype="multipart/form-data">
+         <div asp-validation-summary="All" class="text-danger"></div>
+         <div class="form-group">
+             <a asp-action="DownloadTemplateEquipment" class="btn btn-default">Download Template</a>
+
+         </div>
+             <div class="form-group">
+                 <label asp-for="EquipmentFile"></label>
+                 <input asp-for="EquipmentFile" class="form-control" />
+                 <span></span>
+             </div>
+             <div class="input-group-btn">
+                 <a asp-action="Index" class="btn btn-default">Back</a>
+                 <input type="submit" value="Submit" class="btn btn-primary" />
+             </div>
+     </form>
+                </div>
+    </div>
+</div>
+</section>

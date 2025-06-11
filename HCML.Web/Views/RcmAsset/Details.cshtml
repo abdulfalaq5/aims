@@ -1,0 +1,213 @@
+@model RCMAssetViewModel
+
+@{
+    ViewData["Title"] = "RCM Asset";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-table"></i> Asset Register</a></li>
+        <li class="active">        @ViewData["Title"] </li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box">
+        <div class="box-body">
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label asp-for="AreaID" class="control-label"></label>
+                    <select asp-for="AreaID" asp-items="@ViewBag.Areas" class="form-control" disabled></select>
+                    <span asp-validation-for="AreaID" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="SAPNumber"></label>
+                    <input asp-for="SAPNumber" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                    <label asp-for="FuncLoc"></label>
+                    <input asp-for="FuncLoc" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Description"></label>
+                    <input asp-for="Description" class="form-control" disabled />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Si"></label>
+                    <input asp-for="Si" class="form-control" disabled />
+                    <span asp-validation-for="Si" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Oi"></label>
+                    <input asp-for="Oi" class="form-control" disabled />
+                    <span asp-validation-for="Oi" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Di"></label>
+                    <input asp-for="Di" class="form-control" disabled />
+                    <span asp-validation-for="Di" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="RPNi"></label>
+                    <input asp-for="RPNi" class="form-control" disabled />
+                    <span asp-validation-for="RPNi" class="text-danger"></span>
+                </div>
+
+                <partial name="RiskMatrix_RCM" />
+
+            </div>
+            <div class="col-md-6 col-xs-12">
+                <div class="form-group">
+                    <label asp-for="RiskCategory"></label>
+                    <input asp-for="RiskCategory" class="form-control" disabled/>
+                    <span asp-validation-for="RiskCategory" class="text-danger"></span>
+                </div>
+                <div class="box box-default">
+                    <div class="box-body">
+                        <Table class="table table-bordered">
+                            <caption>
+                                Risk Discovery Question
+                            </caption>
+                            <thead>
+                            <tr>
+                                <th>Label</th>
+                                <th>Question</th>
+                                <th>Answer</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <th> <label asp-for="RdaSafety"></label> </th>
+                                <th> <label asp-for="RdaSafety"></label> </th>
+                                <th>
+                                    <select asp-for="RdaSafety" class="form-control" disabled>
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </th>
+
+                            </tr>
+                            <tr>
+                                <th> <label asp-for="RdaDetectability"></label> </th>
+                                <th> <label asp-for="RdaDetectability"></label> </th>
+                                <th>
+                                    <select asp-for="RdaDetectability" class="form-control" disabled>
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </th>
+
+                            </tr>
+                            <tr>
+                                <th> <label asp-for="RdaOperation"></label> </th>
+                                <th> <label asp-for="RdaOperation"></label> </th>
+                                <th>
+                                    <select asp-for="RdaOperation" class="form-control" disabled>
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </th>
+
+                            </tr>
+                            <tr>
+                                <th> <label asp-for="RdaEconomic"></label> </th>
+                                <th> <label asp-for="RdaEconomic"></label> </th>
+                                <th>
+                                    <select asp-for="RdaEconomic" class="form-control" disabled>
+                                        <option value="No">No</option>
+                                        <option value="Yes">Yes</option>
+                                    </select>
+                                </th>
+
+                            </tr>
+                            </tbody>
+                        </Table>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input asp-for="IsCritical" disabled/> @Html.DisplayNameFor(model =>
+                                                                   model.IsCritical)
+                    </label>
+                    @if (Model.IsCritical)
+                    {
+                        <img src="~/icons/excl_red.jpg" class="icon-criticality"/>
+                    }
+                    else
+                    {
+                        <img src="~/icons/excl_yellow.jpg" class="icon-criticality"/>
+                    }
+                </div>
+                
+                <partial name="MaintenanceTaskList" model="Model.MaintenanceTaskLists"/>
+                <partial name="RecertificationTaskList" model="Model.RecertificationTaskLists"/>
+                @* <div class="form-group"> *@
+                @*     <label asp-for="Supplier"></label> *@
+                @*     <input asp-for="Supplier" class="form-control" /> *@
+                @*     <span asp-validation-for="Supplier" class="text-danger"></span> *@
+                @* </div> *@
+                @* *@
+                @* *@
+                @* <div class="form-group"> *@
+                @*     <label asp-for="SimilarTo"></label> *@
+                @*     <input asp-for="SimilarTo" class="form-control" /> *@
+                @*     <span asp-validation-for="SimilarTo" class="text-danger"></span> *@
+                @* </div> *@
+                @* *@
+                @* *@
+                @* <div class="form-group"> *@
+                @*     <label asp-for="URD"></label> *@
+                @*     <input asp-for="URD" class="form-control" /> *@
+                @*     <span asp-validation-for="URD" class="text-danger"></span> *@
+                @* </div> *@
+                @* *@
+                @* <div class="form-group"> *@
+                @*     <label asp-for="Comments"></label> *@
+                @*     <input asp-for="Comments" class="form-control" /> *@
+                @*     <span asp-validation-for="Comments" class="text-danger"></span> *@
+                @* </div> *@
+                @* *@
+                @* <div class="form-group"> *@
+                @*     <label asp-for="ReliabilityModel"></label> *@
+                @*     <input asp-for="ReliabilityModel" class="form-control" /> *@
+                @*     <span asp-validation-for="ReliabilityModel" class="text-danger"></span> *@
+                @* </div> *@
+            </div>
+            <div class="col-md-12 col-xs-12">
+                <div class="form-inline input-group-btn">
+                      
+                    <form asp-action="Delete" asp-route-id="@Model.ID">
+                        <input type="hidden" asp-for="ID">
+                        <div class="btn-group">
+
+                            <a asp-action="RCM" asp-controller="AssetRegister" asp-route-areaid="@Model.AreaID" class="btn btn-default">Back to List</a>
+                            <a asp-action="Edit" asp-controller="RCMAsset" asp-route-id="@Model.ID" class="btn btn-primary">
+                                Edit
+                            </a>
+                            <input type="submit" value="Delete" class="btn btn-danger">
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+@section Scripts{
+    <script type="text/javascript">
+    $(function(){
+        let plot = '@Model.RPNi';
+        var spl=plot.split(',',2);
+         mapMatrix({ cof: spl[0], lof: spl[1], totalPl: 0 });
+    })
+    </script>
+}

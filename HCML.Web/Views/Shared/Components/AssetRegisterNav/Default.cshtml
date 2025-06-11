@@ -1,0 +1,65 @@
+@model IEnumerable<AssetGrouping>
+
+<li class="treeview">
+    <a href="#">
+        <i class="fa fa-list"></i> <span>Asset Register</span>
+        <span class="pull-right-container">
+            <i class="fa fa-angle-left pull-right"></i>
+        </span>
+    </a>
+    <ul class="treeview-menu">
+        @foreach (var item in Model)
+        {
+            <li class="treeview">
+                <a href="#">
+                    <i class="fa fa-list-alt"></i>
+                    <span>
+                        @item.Field  Field
+                    </span>
+                    <span class="pull-right-container">
+                        <i class="fa fa-angle-left pull-right"></i>
+                    </span>
+                </a>
+                <ul class="treeview-menu">
+                    @if (string.IsNullOrEmpty(item.ID))
+                    {
+                        <a asp-controller="AssetRegister" asp-action="Index">
+                            <span>
+                                Upload new Equipment
+                            </span>
+                        </a>
+                    }
+                    @foreach (var subitem in item.SubGroup)
+                    {
+                        <li class="treeview">
+
+                            <a href="#">
+                                <i class="fa fa-list-alt"></i>
+                                <span>
+                                    @subitem.PlatformName
+                                </span>
+                                <span class="pull-right-container">
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </span>
+                            </a>
+                            <ul class="treeview-menu">
+                                <li>
+                                    <a asp-controller="AssetRegister" asp-action="FieldSummary" asp-route-field="@item.ID"
+                                       asp-route-platform="@subitem.PlatformName">
+                                        <span>Summary</span>
+                                    </a>
+                                </li>
+                                @foreach (var wkitem in subitem.WkCenterSubGroup)
+                                {
+                                    <li>
+                                        <a asp-action="Index" asp-controller="AssetRegister" asp-route-field="@subitem.ID" asp-route-wkcenter="@wkitem.ID"> @wkitem.WkCenterName</a>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </li>
+        }
+    </ul>
+</li>

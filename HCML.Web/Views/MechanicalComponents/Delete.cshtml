@@ -1,0 +1,220 @@
+﻿@model MechanicalComponentViewModel
+
+@{
+    ViewData["Title"] = "Delete";
+    Layout = "~/Views/Shared/_HCMLLayout.cshtml";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>MechanicalComponent</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.AreaID)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AreaID)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SiteName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SiteName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.SystemID)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.SystemID)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.FacilityName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.FacilityName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CC)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CC)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PipingTagNo)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipingTagNo)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.EquipmentName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.EquipmentName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Identifier)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Identifier)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ComponentType)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ComponentType)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ComponentCategory)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ComponentCategory)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PID)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PID)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.StartDate)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.StartDate)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OperatingTemperature)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OperatingTemperature)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OperatingPressure)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OperatingPressure)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.DesignTemperature)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DesignTemperature)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.DesignPressure)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.DesignPressure)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Insulation)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Insulation)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Cladding)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Cladding)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PWHT)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PWHT)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Diameter)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Diameter)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Length)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Length)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MaterialSpec)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MaterialSpec)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.FurnishedThickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.FurnishedThickness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.MinimumThickness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MinimumThickness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CorrosionAllowance)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CorrosionAllowance)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Hardness)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Hardness)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Weld)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Weld)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.FluidName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.FluidName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.HMB)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.HMB)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ClContent)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ClContent)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.pH)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.pH)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.PipingServiceClass)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.PipingServiceClass)
+        </dd>
+        
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="StaticComponentID" />
+        <div class="input-group-btn">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            <a asp-action="Mechanical" asp-controller="AssetRegister" class="btn btn-default">Back to List</a>
+
+        </div>
+        
+    
+    </form>
+</div>

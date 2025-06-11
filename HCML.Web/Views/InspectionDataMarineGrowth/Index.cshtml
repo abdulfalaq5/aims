@@ -1,0 +1,65 @@
+﻿@model IEnumerable<InspectionDataMarineGrowth>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Elevation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AllowableLevel)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OC9)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OC6)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OC3)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OC12)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Elevation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AllowableLevel)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OC9)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OC6)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OC3)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.OC12)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

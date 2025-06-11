@@ -1,0 +1,47 @@
+﻿@model MarineGrowthDataDto
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Create";
+}
+
+<h2>Create</h2>
+
+<h4>MarineGrowthData</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Create" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <input asp-for="PlatformId" type="hidden" />
+            <div class="form-group">
+                <label asp-for="Level" class="control-label"></label>
+                <input asp-for="Level" class="form-control" />
+                <span asp-validation-for="Level" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Elevation" class="control-label"></label>
+                <input asp-for="Elevation" class="form-control" />
+                <span asp-validation-for="Elevation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Thickness" class="control-label"></label>
+                <input asp-for="Thickness" class="form-control" />
+                <span asp-validation-for="Thickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-default" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <!-- <a asp-action="Index">Back to List</a>
+        -->
+</div>
+
+@*@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}*@

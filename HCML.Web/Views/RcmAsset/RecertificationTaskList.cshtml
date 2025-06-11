@@ -1,0 +1,29 @@
+@model IEnumerable<RCMRecertificationTaskListViewModel>
+
+@{
+    Layout = null;
+}
+<table class="table table-bordered">
+    <caption>
+        Recertification Task
+    </caption>
+    <thead>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(x=> x.Activities)
+        </th>
+        <th>
+            @Html.DisplayNameFor(x => x.VerifiedDocument)
+        </th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Activities</td>
+            <td>@item.VerifiedDocument</td>
+        </tr>
+    }    
+    </tbody>
+</table>

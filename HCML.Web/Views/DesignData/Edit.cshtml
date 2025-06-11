@@ -1,0 +1,163 @@
+﻿@model DesignDataDto
+@{
+    ViewData["Title"] = "Edit Design Data - " + Model.PlatformName;
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-dashboard"></i> Asset Overview</a></li>
+        @*<li class="active">Here</li>*@
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <!--------------------------
+    | Your Page Content Here |
+    -------------------------->
+    <form asp-action="Edit" >
+        <div class="box box-primary">
+            <div class="box-header">
+                <span>Platform @Model.PlatformName data</span>
+            </div>
+            <div class="box-body">
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                @Html.HiddenFor(d => d.PlatformId)
+                @await Html.PartialAsync("DesignData", Model)
+
+            </div>
+
+        </div>
+        @*<div class="box box-primary">
+                <div class="box-header">
+                    <h4 class="box-title">Box 2</h4>
+                </div>
+                <div class="box-body">
+                    <div class="form-group">
+
+                    </div>
+                </div>
+            </div>*@
+        <div class="box box-primary">
+            <div class="box-body">
+                <div class="input-group-btn">
+                    <a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default">Back To Platform</a> 
+
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
+
+@section scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script type="text/javascript">
+        $(function () {
+            function add(){
+                 $.get("@Url.Action("Create", "MarineGrowthData")", function (data){
+                    //modal.find('.modal-body').html().val(data);
+                    $("div#modal-body").append(data);
+                });
+            }
+            
+            //$('button.popup').on('click', function(e){
+            //    e.preventDefault();
+            //    OpenPopup($(this).data('url')); 
+            //})
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'));
+            })
+            function OpenPopup(pageUrl) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+ 
+                });
+            
+                $dialog = $('<div class="popupWindow modal" ></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                            
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+ 
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                reLoadDesignData(@Model.PlatformId,true);
+                            }
+                        }
+                    })
+                    e.preventDefault();
+                })
+                $dialog.dialog('open');
+            }
+            $('#modal-marinegrowth').on('shown.bs.modal', function (event) {
+                //var button = $(event.relatedTarget) // Button that triggered the modal
+                //var recipient = button.data('whatever') // Extract info from data-* attributes
+                // If necessary, you could initiate an AJAX request here (and then do the updating in a callback).
+                // Update the modal's content. We'll use jQuery here, but you could use a data binding library or other methods instead.
+                var modal = $(this)
+                //modal.find('.modal-title').text('New message to ' + recipient)
+                //modal.find('.modal-body input').val(recipient)
+                // inimodal
+                $.get("@Url.Action("Create", "MarineGrowthData" ,new { platformId = Model.PlatformId })", function (data) {
+                    modal.find('.modal-body').append(data);
+                    console.log(data);
+                    //$("div#modal-body").html(data);
+                });
+            })
+           //$(this).reLoadDesignData(@Model.PlatformId);
+            reLoadDesignData(@Model.PlatformId, true);
+
+            
+
+            $('html').on('click','button.hapus',  function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+                
+                $.ajax({
+                    url: _url,
+                    type:'DELETE',
+                    contentType:'application/json',
+                    success: function (d) {
+                        reLoadDesignData(_platformid, _isedit);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+                
+            })
+
+        });
+    </script>
+}
+

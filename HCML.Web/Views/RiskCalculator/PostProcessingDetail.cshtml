@@ -1,0 +1,84 @@
+﻿@model AssesmentRunViewModel
+@{
+    ViewData["Title"] = "PostProcessing Detail";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="PostProcessing" asp-controller="RiskCalculator"><i class="fa fa-dashboard"></i> Risk Calculator</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4 class="box-title"></h4>
+        </div>
+        <div class="box-body">
+            <div class="">
+                <div class="form-group">
+                    @Html.LabelFor(d => d.Title) :
+                    @Html.DisplayFor(d => d.Title)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(d => d.GasPrice) :
+                    @Html.DisplayFor(d => d.GasPrice)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(d => d.OilPrice) :
+                    @Html.DisplayFor(d => d.OilPrice)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(d => d.FabricationCost) :
+                    @Html.DisplayFor(d => d.FabricationCost)
+                </div>
+
+            </div>
+
+            <table class="table table-bordered table-hover" id="#table">
+
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Risk Level</th>
+                        <th>Insepction Interval (years)</th>
+                        <th>#</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PostProcessingDatas)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-controller="Platform" asp-route-id="@item.PlatformId">@item.PlatformName</a>
+                            </td>
+                            <td>@item.RiskLevel</td>
+                            <td>@item.InspectionInterval</td>
+                            <td>
+                                @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                                {
+                                    <form method="post" action="DeleteAssesment">
+                                        <input hidden value="@item.AssesmentDataID" id="AssesmentDataID" name="AssesmentDataID" />
+                                        <input hidden asp-for="@Model.ID" />
+                                        <input type="submit" value="Delete" class="btn btn-danger" />
+                                    </form>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+        <div class="box-footer">
+            <a asp-action="PostProcessing" class="btn btn-default"> Back to Platform</a>
+        </div>
+    </div>
+</section>

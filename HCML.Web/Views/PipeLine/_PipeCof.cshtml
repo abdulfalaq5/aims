@@ -1,0 +1,28 @@
+@model PipelineViewModel
+
+
+    <div class="col-md-4">
+        <div class="form-group">
+            <label asp-for="People"></label>
+            <input asp-for="People" class="form-control " disabled />
+        </div>
+        <div class="form-group">
+            <label asp-for="Asset_Production"></label>
+            <input asp-for="Asset_Production" class="form-control disabled" disabled/>
+        </div>
+        <div class="form-group">
+            <label asp-for="Environment"></label>
+            <input asp-for="Environment" class="form-control disabled" disabled/>
+        </div>
+        <div class="form-group">
+            <label asp-for="Reputation"></label>
+            <input asp-for="Reputation" class="form-control disabled" disabled/>
+        </div>
+        <div class="form-group">
+            <label asp-for="ConsequenceOfFailureRemarks"></label>
+            <textarea asp-for="ConsequenceOfFailureRemarks" class="form-control disabled" disabled ></textarea>
+        </div>
+        <div class="form-group">
+            <a asp-action="EditCof" asp-controller="Pipeline" asp-route-id="@Model.PipelineId" class="btn btn-primary">Edit</a>
+        </div>
+    </div>

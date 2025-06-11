@@ -1,0 +1,43 @@
+﻿@model FreeSpanViewModel
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout=null;
+}
+
+@*<h2>Edit</h2>
+
+<h4>FreeSpan</h4>
+<hr />*@
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="FreeSpanID" />
+            <input type="hidden" asp-for="PipelineSectionID" />
+            <div class="form-group">
+                <label asp-for="KP" class="control-label"></label>
+                <input asp-for="KP" class="form-control" />
+                <span asp-validation-for="KP" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SpanLength" class="control-label"></label>
+                <input asp-for="SpanLength" class="form-control" />
+                <span asp-validation-for="SpanLength" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AllowableSpan" class="control-label"></label>
+                <input asp-for="AllowableSpan" class="form-control" />
+                <span asp-validation-for="AllowableSpan" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-default" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@*<div>
+    <a asp-action="Index">Back to List</a>
+</div>*@
+

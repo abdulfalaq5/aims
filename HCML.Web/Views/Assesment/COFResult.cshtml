@@ -1,0 +1,160 @@
+﻿@model ConsequenceCriteria
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-condensed table-striped">
+    <caption>
+        <h3>Consequence of Failure</h3>
+    </caption>
+    <thead>
+        <tr>
+            <th colspan="3">Consequence Criteria</th>
+            <th>Score</th>
+            <th></th>
+            <th>Consequence Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-bold">
+            <td colspan="3">@CofCriteria.People</td>
+            <td>@Model.PeopleScore</td>
+            <td></td>
+            <td rowspan="14" class="text-bold text-center media-middle">@Model.MinCofScore</td>
+
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>@Model.PeopleCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+        @*<tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.PlatformVintage.Category</td>
+            <td></td>
+            <td></td>
+        </tr>*@
+
+        @* <tr class="text-bold">
+            <td colspan="3">@CofCriteria.LifeSafety</td>
+            <td>@Model.SafetyScore.ToString("0")</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>@Model.SafetyCategory</td>
+            <td></td>
+            <td></td>
+        </tr> *@
+
+        <tr class="text-bold">
+            <td colspan="3">@CofCriteria.Environmental</td>
+            <td>@Model.EnvironmentalScore</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Total Oil Spill (BBLs)</td>
+            <td>@Model.TotalOilSpill</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.EnvironmentalCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+        <tr class="text-bold">
+            <td colspan="3">@CofCriteria.Asset</td>
+            <td>@Model.ProductionScore</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <label asp-for="ProductionLoss" class="control-label label-biasa"></label>
+                </td>
+            <td>@string.Format("{0:n}",Model.ProductionLoss)</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>   <label asp-for="ProductionLossCategory" class="control-label label-biasa"></label></td>
+            <td>@Model.ProductionLossCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+        @* <tr> *@
+        @*     <td></td> *@
+        @*     <td>Facility Loss (USD)</td> *@
+        @*     <td>@string.Format("{0:n}",Model.FinancialLoss)</td> *@
+        @*     <td></td> *@
+        @*     <td></td> *@
+        @* </tr> *@
+        @* <tr> *@
+        @*     <td></td> *@
+        @*     <td>Category</td> *@
+        @*     <td>@Model.FinancialLossCategory</td> *@
+        @*     <td></td> *@
+        @*     <td></td> *@
+        @* </tr> *@
+        <tr class="text-bold">
+            <td colspan="3">@CofCriteria.BusinessReputation</td>
+            <td>@Model.BusinessRepScore</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td>@Model.BusinessRepCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        @*<tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.PileCapacity.Score</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.GroutedPiles</td>
+            <td>@Model.GroutedPile.Score</td>
+            <td>@Model.GroutedPile.Weight</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Grouted Piles</td>
+            <td>@Model.GroutedPile.GroutedPiles</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Year design</td>
+            <td>@Model.GroutedPile.YearDesign</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.GroutedPile.Category</td>
+            <td></td>
+            <td></td>
+        </tr>*@
+
+    </tbody>
+</table>

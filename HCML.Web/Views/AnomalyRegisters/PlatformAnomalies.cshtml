@@ -1,0 +1,124 @@
+﻿@model AnomalyRegisterEditingDto
+@{
+    string color = "White";
+}
+
+<table class="table table-bordered " id="platformAnomalies">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].RecommendationNo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].LastInspectionDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].LastInspectionYear)
+            </th>
+            @*<th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].EquipmentType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].ProcessComponent)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].TagNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].EquipmentDescription)
+            </th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Findings)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Recommendation)
+            </th>
+            @*<th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].ReportFileName)
+
+            </th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Priority)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].Status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnomalyRegisterDtos[0].CloseDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.AnomalyRegisterDtos)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.RecommendationNo)
+            </td>
+            <td>
+                @{
+                    string inspectiondate = item.LastInspectionDate.HasValue ? item.LastInspectionDate.Value.ToString("yyyy-MM-dd") : "";
+                }
+                @inspectiondate
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.LastInspectionYear)
+            </td>
+            @*<td>
+                @Html.DisplayFor(modelItem => item.EquipmentType)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProcessComponent)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TagNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EquipmentDescription)
+            </td>*@
+            <td>
+                @Html.DisplayFor(modelItem => item.Findings)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Recommendation)
+            </td>
+            @*
+            <td>
+                <a asp-action="Download" asp-controller="ReportFiles" asp-route-id="@item.ReportFileId">@item.ReportFileName</a>
+            </td>
+            *@
+
+            @{
+                        color = AnomalyPriority.GetColor(item.Priority);
+                    }
+            <td style="background: @color">
+                @Html.DisplayFor(modelItem => item.Priority)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td>
+                @{
+                    string closedate = item.CloseDate.HasValue ? item.CloseDate.Value.ToString("yyyy-MM-dd") : "";
+                }
+                @closedate
+            </td>
+            <td>
+                @if (Model.IsEdit)
+                {
+                    <button type="button" class="btn btn-default popup" data-url="@Url.Action("Edit","AnomalyRegisters", new { id=item.ID})">Edit</button>
+
+                    <button class="btn btn-danger hapus" data-id="@item.ID"
+                            data-url="@Url.Action("Delete","AnomalyRegisters", new { id=item.ID})">
+                        Delete
+                    </button>
+                }
+
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+@section Scripts{
+  }

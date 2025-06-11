@@ -1,0 +1,181 @@
+﻿@model LoadingSusceptibilityCriteria
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-condensed table-striped">
+    <caption>
+        @*<h3>
+
+        </h3>*@
+    </caption>
+    <thead>
+        <tr>
+            @*<th></th>
+            <th></th>*@
+            <th colspan="3">Loading Susceptibility Criteria</th>
+            <th>Score</th>
+            <th>Weight</th>
+            <th>Loading Score</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.Fatigue</td>
+            <td>
+                @Html.DisplayFor(model =>
+           model.Fatique.Score)</td>
+            <td>
+                 @Html.DisplayFor(model =>
+           model.Fatique.Weight)
+            </td>
+            <td rowspan="15" class="text-bold text-center media-middle">@Model.TotalScore.ToString("0.0")</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Fatique.ActualFatique)</td>
+            <td>@Model.Fatique.ActualFatique</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Fatique.TargetLife)</td>
+            <td>@Model.Fatique.TargetLife</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Fatique.RatioActualTargetLife)</td>
+            <td>@Model.Fatique.RatioActualTargetLife</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Fatique.Crack)</td>
+            <td>@Model.Fatique.Crack</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Fatique.Category)</td>
+            <td>@Model.Fatique.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.Seismic</td>
+            <td>
+                @Html.DisplayFor(model =>
+               model.Seismic.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(model =>
+               model.Seismic.Weight)
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Seismic.Pga)</td>
+            <td>@Model.Seismic.Pga</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.Seismic.Category)</td>
+            <td>@Model.Seismic.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.WaveinDeck</td>
+            <td>
+                @Html.DisplayFor(model => model.WaveInDeck.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(model =>
+           model.WaveInDeck.Weight)
+            </td>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <table class="table table-bordered col-md-6">
+                    <thead>
+                        <tr>
+                            <th>YRP</th>
+                            <th>@Html.LabelFor(d => d.WaveInDeck.AirGapValue)</th>
+                            <th>@Html.LabelFor(d => d.WaveInDeck.AirGapData)</th>
+
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year1000)</td>
+                            <td>@Model.WaveInDeck.AirGapValue.Year1000</td>
+                            <td>@Model.WaveInDeck.AirGapData.Year1000</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year100)</td>
+                            <td>@Model.WaveInDeck.AirGapValue.Year100</td>
+                            <td>@Model.WaveInDeck.AirGapData.Year100</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year10)</td>
+                            <td>@Model.WaveInDeck.AirGapValue.Year10</td>
+                            <td>@Model.WaveInDeck.AirGapData.Year10</td>
+                        </tr>
+                        <tr>
+                            <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year1)</td>
+                            <td>@Model.WaveInDeck.AirGapValue.Year1</td>
+                            <td>@Model.WaveInDeck.AirGapData.Year1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.WaveInDeck.Category)</td>
+            <td>@Model.WaveInDeck.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.PlatformLoadChanges</td>
+            <td>
+                @Html.DisplayFor(model =>
+               model.PlatformLoadChanges.Score)
+            </td>
+            <td>
+                @Html.DisplayFor(model =>
+               model.PlatformLoadChanges.Weight)
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.PlatformLoadChanges.PlatformWeightPercentageIncrease)</td>
+            <td>@Model.PlatformLoadChanges.PlatformWeightPercentageIncrease</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.PlatformLoadChanges.Category)</td>
+            <td>@Model.PlatformLoadChanges.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>

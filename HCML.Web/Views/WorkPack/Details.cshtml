@@ -1,0 +1,73 @@
+@model WorkPackViewModel
+
+@{
+    ViewBag.Title = "Work Pack";
+    ViewData["Title"] = "Work Pack";
+
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-cubes"></i> Work Pack</a>
+        </li>
+        <!--
+        <li class="active">Search</li>
+        -->
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="row">
+        <div class="box box-default">
+            <div class="box-body">
+                <div class="col-md-6">
+                    <partial name="_WpDetail" model="Model"/>
+                    <div class="btn-group">
+                        <a asp-action="Index" class="btn btn-default">Back</a>
+                        @if(Model.Status==WorkPackStatus.Scheduled)
+                        {
+                            <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-primary">Edit</a>
+                        }
+                        <a asp-action="Delete" asp-route-id="@Model.ID" class="btn btn-danger">Delete</a>
+                    </div>                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script type="text/javascript" src="~/js/workpack.js"></script>
+    <script type="text/javascript">
+     $(function () {
+         let w = new WorkPack();
+         var scope = $('#InspectionScope').val();
+           
+            var data = $('#AssetType').val();
+           if (data === 'Platform') {
+              w.PlatformActivities(scope);
+           }
+           else if (data === 'Pipeline') {
+              w.PipelineActivities(scope);
+           }
+           else if (data === 'Crane') {
+
+           }
+           else if (data === 'Mechanical Static') {
+
+           }
+           
+          $('#InspectionScope').bind('change', function (e) {
+             console.log(data);             
+             //$('#TargetDate').val(data);
+         })
+
+     });
+    </script>
+}

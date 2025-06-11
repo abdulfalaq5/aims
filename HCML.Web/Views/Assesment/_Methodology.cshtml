@@ -1,0 +1,135 @@
+﻿@model PlatformMethodology
+
+@{
+    Layout = null;
+    int idx = 0;
+}
+<div class="col-md-12">
+    <div class="col-md-6">
+
+        <table class="table table-default">
+            <caption>
+                <h3>Methodology</h3>
+
+            </caption>
+            <tbody>
+                <tr>
+                    <td>
+
+                        @Html.DisplayNameFor(model => model.MethodologyName):
+
+                    </td>
+                    <td>
+
+                        @Html.DisplayFor(model => model.MethodologyName)
+
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<div class="col-md-6">
+    
+    <table class="table table-bordered">
+        <caption>Consequence Of Failure</caption>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Bin</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @{ idx = 0; }
+
+            @foreach (var item in Model.RBIAssesmentScores.Where(d => d.AssesmentType == "COF").OrderBy(d => d.Bin).OrderBy(d => d.AssesmentType))
+            {
+                <tr>
+                    <td>
+                        @item.Description
+
+                        <input type="hidden" value="@item.ID" name="RBIAssesmentScores[@idx].ID" id="RBIAssesmentScores[@idx].ID" />
+                        <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].Bin" id="RBIAssesmentScores[@idx].Bin" />
+                        <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].BinLetter" id="RBIAssesmentScores[@idx].BinLetter" />
+
+                        <input type="hidden" value="@item.AssesmentType" name="RBIAssesmentScores[@idx].AssesmentType" id="RBIAssesmentScores[@idx].AssesmentType" />
+                        <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description" />
+                    </td>
+                    <td>
+                        @if (item.AssesmentType == RBIAssesmentType.LOF)
+                        {
+                            @item.Bin
+                        }
+                        else
+                        {
+                            @item.BinLetter
+                        }
+                    </td>
+
+                </tr>
+
+
+                idx++;
+            }
+        </tbody>
+    </table>
+</div>
+<div class="col-md-6">
+    <table class="table table-bordered">
+        <caption>Likelihood Of Failure</caption>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th>Bin</th>
+                <th>Lower</th>
+                <th>Upper</th>
+                @* <th>Type</th> *@
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.RBIAssesmentScores.Where(d => d.AssesmentType == "LOF").OrderBy(d => d.Bin).OrderBy(d => d.AssesmentType))
+            {
+                <tr>
+                    <td>
+                        @item.Description
+
+                        <input type="hidden" value="@item.ID" name="RBIAssesmentScores[@idx].ID" id="RBIAssesmentScores[@idx].ID" />
+                        <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].Bin" id="RBIAssesmentScores[@idx].Bin" />
+                        <input type="hidden" value="@item.Bin" name="RBIAssesmentScores[@idx].BinLetter" id="RBIAssesmentScores[@idx].BinLetter" />
+
+                        <input type="hidden" value="@item.AssesmentType" name="RBIAssesmentScores[@idx].AssesmentType" id="RBIAssesmentScores[@idx].AssesmentType" />
+                        <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description" />
+                    </td>
+                    <td>
+                        @if (item.AssesmentType == RBIAssesmentType.LOF)
+                        {
+                            @item.Bin
+                        }
+                        else
+                        {
+                            @item.BinLetter
+                        }
+                    </td>
+                    <td>
+                        <input type="number" value="@item.Lower.Value.ToString("0.0")" name="RBIAssesmentScores[@idx].Lower" id="RBIAssesmentScores[@idx].Lower"
+                               class="form-control" step="0.1" disabled />
+                    </td>
+                    <td>
+                        <input type="number" value="@item.Upper.Value.ToString("0.0")" name="RBIAssesmentScores[@idx].Upper" id="RBIAssesmentScores[@idx].Upper"
+                               class="form-control" step="0.1" disabled />
+                    </td>
+                    @* <td> *@
+                    @*     @item.AssesmentType *@
+                    @* </td> *@
+                </tr>
+
+
+                idx++;
+            }
+        </tbody>
+    </table>
+
+</div>

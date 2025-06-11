@@ -1,0 +1,83 @@
+﻿@model PipelineViewModel
+
+
+<div class="col-md-6">
+    @*<div class="form-group">
+        <label asp-for="People"></label>
+        <input asp-for="People" class="form-control " disabled />
+    </div>*@
+
+    <div class="form-group">
+        <label asp-for="PipelineName"></label>
+        <input asp-for="PipelineName" class="form-control disabled" disabled />
+    </div>
+
+    @*<div class="form-group">
+        <label asp-for="Environment"></label>
+        <input asp-for="Environment" class="form-control disabled" disabled />
+    </div>
+    <div class="form-group">
+        <label asp-for="Reputation"></label>
+        <input asp-for="Reputation" class="form-control disabled" disabled />
+    </div>
+    <div class="form-group">
+        <label asp-for="ConsequenceOfFailureRemarks"></label>
+        <textarea asp-for="ConsequenceOfFailureRemarks" class="form-control disabled" disabled></textarea>
+    </div>
+    <div class="form-group">
+        <a asp-action="EditCof" asp-controller="Pipeline" asp-route-id="@Model.PipelineId" class="btn btn-primary">Edit</a>
+    </div>*@
+<table class="table table-condensed table-bordered">
+    <caption>
+        Summary of RBI Assesment
+    </caption>
+    <thead>
+        <tr>
+            <th rowspan="2">Section </th>
+            <th rowspan="2">Segment </th>
+            <th colspan="2"> POF Key Driver</th>
+            <th colspan="2"> COF Key Driver</th>
+            <th rowspan="2"> Risk </th>
+        </tr>
+        <tr>
+            <th>Dominant Factor</th>
+            <th>Score</th>
+            <th>Dominant Factor</th>
+            <th>Score</th>
+
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.PipeSections)
+    {
+        <tr>
+            <td>@item.PipelineType</td>
+            <td>@item.Section</td>
+            <td>@item.RbiAssesment.MaxPof.Item1</td>
+            <td>@item.RbiAssesment.MaxPof.Item2</td>
+            <td>@item.RbiAssesment.MaxCof.Item3</td>
+            <td>@item.RbiAssesment.MaxCof.Item2</td>
+            <td>@item.RbiAssesment.GetRiskLevel.Ranking.Rank</td>
+
+        </tr>
+    }
+    </tbody>
+    <tfoot>
+    <tr>
+        <td colspan="4"></td>
+        <td colspan="2">Maximum Risk</td>
+        <td>@Model.MaximumRisk.Ranking.Rank</td>
+    </tr>
+    </tfoot>
+</table>
+<div class="form-group">
+    <label>RBI Runs : </label>
+    <select id="pipelineRbiRuns" class="form-control"></select>
+</div>
+
+    <div id="pipelineRbiRun"></div>
+</div>
+<div class="col-md-6">
+    
+     <div id="pipelineSummary"></div>
+</div>

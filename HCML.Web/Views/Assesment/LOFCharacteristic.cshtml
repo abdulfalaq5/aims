@@ -1,0 +1,160 @@
+﻿@model PlatformCharacteristicCriteria
+@{ 
+    Layout = null;
+}
+
+<table class="table table-bordered table-condensed table-striped">
+    <caption>
+        <h3>Likelihood Of Failure</h3>
+        
+    </caption>
+    <thead>
+        <tr>
+            <th colspan="3">Platform Characteristic Criteria</th>
+            <th>Score</th>
+            <th>Weight</th>
+            <th>Characteristic Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.PlatformVintage</td>
+            <td> @Html.DisplayFor(model => model.PlatformVintage.Score)</td>
+            <td> @Html.DisplayFor(model => model.PlatformVintage.Weight)</td>
+            <td rowspan="17" class="text-bold text-center media-middle">@Model.TotalScore.ToString("0.0")</td>
+
+        </tr>
+        <tr>
+            <td></td>
+            <td>Year Design</td>
+            <td>@Model.PlatformVintage.YearDesign</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.PlatformVintage.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.TypeofPlatform</td>
+            <td>
+             @Html.DisplayFor(model => 
+            model.TypeOfPlatform.Score)
+            </td>
+            <td>
+             @Html.DisplayFor(model => 
+            model.TypeOfPlatform.Weight)</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Model.TypeOfPlatform.Type</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.NumberOfLegs</td>
+            <td>
+                
+                 @Html.DisplayFor(model => 
+                model.NumberOfLegs.Score)
+            
+                </td>
+            <td>
+                 @Html.DisplayFor(model => 
+                model.NumberOfLegs.Weight)
+            
+                </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Number of legs</td>
+            <td>@Model.NumberOfLegs.NumOfLegs</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.NumberOfLegs.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.BracingCombination</td>
+            <td>
+                
+                
+                 @Html.DisplayFor(model => model.BracingCombination.Score)
+            
+                </td>
+            <td>
+                @Html.DisplayFor(model => model.BracingCombination.Weight)
+
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Model.BracingCombination.Bracing</td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.PileCapacity</td>
+            <td> @Html.DisplayFor(model => model.PileCapacity.Score)</td>
+            <td> @Html.DisplayFor(model => model.PileCapacity.Weight)</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Lowest Actual Safety Factor</td>
+            <td>@Model.PileCapacity.LowestSafetyFactor</td>
+            <td></td>
+            <td></td>
+        </tr>
+        @*<tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.PileCapacity.Category</td>
+            <td></td>
+            <td></td>
+        </tr>*@
+
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.GroutedPiles</td>
+            <td> @Html.DisplayFor(model => model.GroutedPile.Score)</td>
+            <td> @Html.DisplayFor(model => model.GroutedPile.Weight)</td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Grouted Piles</td>
+            <td>@Model.GroutedPile.GroutedPiles</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Year design</td>
+            <td>@Model.GroutedPile.YearDesign</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.GroutedPile.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+    </tbody>
+</table>

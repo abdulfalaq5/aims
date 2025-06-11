@@ -1,0 +1,77 @@
+@model WorkPackViewModel
+
+
+<div class="form-group">
+    <label asp-for="WpNumber" class="control-label"></label>
+    <input class="form-control" asp-for="WpNumber" disabled/>
+</div>
+
+<div class="form-group">
+    <label asp-for="AssetType" class="control-label"></label>
+    <input class="form-control" asp-for="AssetType" disabled/>
+</div>
+<div class="form-group">
+    <label class="control-label" asp-for="InstructionRemarks"> </label>
+    <textarea class="form-control"  asp-for="InstructionRemarks"
+                         disabled>
+                 </textarea>
+    <span class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label class="control-label" asp-for="InspectionScope"></label>
+    <textarea class="form-control" asp-for="InspectionScope" disabled>
+    </textarea>
+    @*<input  class="form-control" asp-for="InspectionScope" disabled/>*@
+
+    <div id="inspectionlevels">
+    
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label" asp-for="AssetType"></label>
+    <input  class="form-control" asp-for="AssetType" disabled />
+
+</div>
+
+<div class="form-group">
+    <label class="control-label" asp-for="Equipment"></label>
+    <div class="form-control " disabled>
+        <a asp-action="Equipment" asp-controller="AssetRegister" target="_blank" asp-route-id="@(Model.EquipmentId??0)">@Model.Equipment?.FuncLoc</a>
+    </div>
+    @* <input  class="form-control" asp-for="Equipment.FuncLoc" disabled /> *@
+</div>
+<div class="form-group">
+    <label class="control-label" asp-for="StartDate"></label>
+    <input asp-for="StartDate" type="date" class="form-control" disabled />
+</div>
+
+<div class="form-group">
+    <label class="control-label" asp-for="TargetDate"></label>
+    <input type="date" class="form-control" asp-for="TargetDate" disabled />
+
+</div>
+<div class="form-group">
+                            <label class="control-label" asp-for="NumberOfCapacities"></label>
+                            <input asp-for="NumberOfCapacities"  class="form-control" disabled/>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="control-label" asp-for="Duration"></label>
+                            <input asp-for="Duration"  class="form-control" disabled/>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="control-label" asp-for="Work"></label>
+                            <input asp-for="Work" class="form-control" disabled/>
+                        </div>
+                        
+<div class="form-group">
+    <label class="control-label" asp-for="CreatedBy"></label>
+    <input class="form-control" value="@Model.CreatedBy -  @Model.CreatedOn" disabled />
+</div>
+
+<div class="form-group">
+    <label class="control-label" asp-for="ModifiedBy"></label>
+    <input class="form-control" value="@Model.ModifiedBy -  @Model.ModifiedOn" disabled />
+</div>

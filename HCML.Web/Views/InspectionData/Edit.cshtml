@@ -1,0 +1,462 @@
+﻿@model InspectionDataDto
+
+@{
+    ViewData["Title"] = "Edit Inspection Data";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-dashboard"></i> Platform</a></li>
+        <li class="active"><a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId"> @Model.PlatformName</a></li>
+
+
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+
+    <form asp-action="Edit">
+        <div class="panel box box-default">
+            <div class="box-header">
+                <span class="box-title"></span>
+            </div>
+            <div class="box-body">
+
+                <div class="col-md-6">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title"></span>
+                        </div>
+                        <div class="box-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <input type="hidden" asp-for="InspectionDataID" />
+                            <input type="hidden" asp-for="PlatformId" />
+                            <input type="hidden" asp-for="IsActive" />
+
+                            <div class="form-group col-md-4">
+                                <label asp-for="InspectionLevel" class="control-label"></label>
+                                @* <input asp-for="InspectionLevel" class="form-control" /> *@
+                                <select asp-for="InspectionLevel" asp-items="@Model.InspectionLevelOptions" class="form-control"></select>
+                                <span asp-validation-for="InspectionLevel" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label asp-for="InspectionYear" class="control-label"></label>
+                                <input asp-for="InspectionYear" class="form-control" />
+                                <span asp-validation-for="InspectionYear" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel box box-default marine-growth">
+                        <div class="box-header">
+                            <span class="box-title">Marine Growth</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="inspectionMarineGrowth">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Elevation</th>
+                                        <th colspan="4">Hard Marine Growth Thickness (mm)</th>
+                                        <th colspan="2">
+                                            Elevation Thickness Average (mm)
+                                        </th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <th>3 O/C</th>
+                                        <th>6 O/C</th>
+                                        <th>9 O/C</th>
+                                        <th>12 O/C</th>
+                                        <th>Average Actual</th>
+                                        <th>Allowable</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+
+                                <tr>
+                                    <td>
+                                        <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Marine Growth"
+                                                data-url="@Url.Action("Create", "InspectionDataMarineGrowth", new {inspectionDataID = Model.InspectionDataID})">
+                                            Add
+                                        </button>
+                                    </td>
+                                    <td colspan="7"></td>
+                                </tr>
+                                </tfoot>
+                            </table>
+
+                            <table class="table table-bordered" id="inspectionMarineGrowthRatios">
+                                <thead>
+                                    <tr>
+                                        <td>Level</td>
+                                        <td>Avg Actual(mm)</td>
+                                        <td>
+                                            Allowable (mm)
+                                        </td>
+                                        <td>Ratio (Actual/Allow)</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default cathodic-protection">
+                        <div class="box-header">
+                            <span class="box-title">Cathodic Protection</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="inspectionCathodicProtection">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">Component ID</th>
+                                        <th rowspan="2">Location</th>
+
+                                        <th colspan="3">CP Reading (-mV)</th>
+                                        <th rowspan="2"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>Minimum</th>
+                                        <th>Maximum</th>
+                                        <th>Component Average</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Cathodic Protection"
+                                                    data-url="@Url.Action("Create", "InspectionDataCathodicProtection" ,new { inspectiondataid = Model.InspectionDataID})">
+                                                Add
+                                            </button>
+                                        </td>
+                                        <td colspan="5"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default anode-survey">
+                        <div class="box-header">
+                            <span class="box-title">Anode Survey</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="inspectionAnodeSurvey">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            Component/ Anode ID
+                                        </th>
+
+                                        <th>
+                                            Location
+                                        </th>
+                                        <th>
+                                            Condition
+                                        </th>
+                                        <th>
+                                            Depletion (%)
+                                        </th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Anode Survey"
+                                                    data-url="@Url.Action("Create", "inspectionDataAnodeSurvey" ,new { inspectiondataid = Model.InspectionDataID})">
+                                                Add
+                                            </button>
+                                        </td>
+                                        <td colspan="4"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default wall-thickness">
+                        <div class="box-header">
+                            <span class="box-title">Wall Thickness</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="inspectionWallThickness">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2">
+                                            Component/ Anode ID
+                                        </th>
+
+                                        <th rowspan="2">
+                                            Location
+                                        </th>
+                                        <th colspan="3">
+                                            Wall Thickness
+                                        </th>
+                                        <th rowspan="2">
+                                            Ratio Measurement / Nominal
+                                        </th>
+                                        <th rowspan="2"></th>
+                                    </tr>
+                                    <tr>
+                                        <th>Measurement (mm)</th>
+                                        <th>Position</th>
+                                        <th>Nominal (mm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Wall Thickness"
+                                                    data-url="@Url.Action("Create", "InspectionDataWallThicknes" ,new { inspectiondataid = Model.InspectionDataID })">
+                                                Add
+                                            </button>
+                                        </td>
+                                        <td colspan="6"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default scour-survey">
+                        <div class="box-header">
+                            <span class="box-title">Scour Survey</span>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered" id="inspectionScourSurvey">
+                                <thead>
+                                    <tr>
+                                        <td>Leg </td>
+                                        <td>Scour Depth (ft)</td>
+                                        <td></td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td>
+                                            <button type="button" class="btn btn-primary popup" id="btnAddMarine" data-title="Scour Survey"
+                                                    data-url="@Url.Action("Create", "InspectionDataScourSurvey" ,new { inspectiondataid = Model.InspectionDataID})">
+                                                Add
+                                            </button>
+                                        </td>
+                                        <td colspan="2"></td>
+                                        
+                                        
+
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Mechanical Damage</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="NumOfMechanicalDamage"></label>
+                                <input type="number" asp-for="NumOfMechanicalDamage" class="form-control" />
+                            </div>
+                            <div class="form-group">
+
+                                <textarea id="txtMechDamage" asp-for="MechanicalDamage" class="form-control"></textarea>
+                                <span asp-validation-for="MechanicalDamage" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Crack Damage</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="NumOfCrack"></label>
+                                <input type="number" asp-for="NumOfCrack" class="form-control" />
+                            </div>
+                            <div class="form-group">
+
+                                <textarea id="txtMechDamage" asp-for="Crack" class="form-control"></textarea>
+                                <span asp-validation-for="Crack" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Flooded Members</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                @if(Model.NumOfFloodedMembers<=0){
+                                    <span>
+                                        <input type="checkbox" asp-for="NoData" class="checkbox checkbox-inline" />
+                                        No Data
+                                    </span>
+                                }
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="NumOfFloodedMembers"></label>
+                                <input type="number" asp-for="NumOfFloodedMembers" class="form-control" />
+                            </div>
+                            <div class="form-group">
+
+
+                                <span asp-validation-for="FloodedMembers" class="text-danger"></span>
+                                <textarea id="txtFloodMembers" asp-for="FloodedMembers" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="panel box box-default">
+                        <div class="box-header">
+                            <span class="box-title">Remarks</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="InspectionRemarks" class="control-label"></label>
+                                <span asp-validation-for="InspectionRemarks" class="text-danger"></span>
+                                <textarea asp-for="InspectionRemarks" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="input-group-btn">
+                        <a asp-action="Details" asp-controller="Platform" asp-route-id="@Model.PlatformId" class="btn btn-default">Back To Platform</a>
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+</section>
+
+@section scripts{
+
+
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @*<script type="text/javascript" src="~/lib/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="~/lib/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>*@
+    <script type="text/javascript">
+        $(function () {
+            //$('button.popup').on('click', function(e){
+            //    e.preventDefault();
+            //    OpenPopup($(this).data('url'));
+            //})
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'),$(this).data('title'));
+            })
+
+            function OpenPopup(pageUrl,title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+                if(!title){
+                    title='';
+                }
+                $dialog = $('<div class="popupWindow modal" title="'+title+'"></div>')
+                          .html($pageContent)
+                          .dialog({
+                            resizable:true,
+                              autoOpen : false,
+                              modal: true,
+                              position: {my:'center top+30', at :'bottom', of:'nav'},
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serializeArray(),
+                        success: function (data) {
+                            if (data.status) {
+                                reLoadInspectionData(@Model.InspectionDataID, true);
+                                $dialog.dialog('close');
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+
+            reLoadInspectionData(@Model.InspectionDataID, true);
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        reLoadInspectionData(_inspectiondataid, _isedit);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+
+            //$('.table').DataTable({ paging: false, searching: false });
+        })
+    </script>
+}

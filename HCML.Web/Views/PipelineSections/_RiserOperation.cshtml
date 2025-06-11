@@ -1,0 +1,286 @@
+﻿@model PipelineSectionViewModel
+<!--
+
+    RISER Operation
+
+-->
+
+<div class="col-md-6">
+
+    <div class="box box-default">
+        <div class="box-header">Cathodic Protection</div>
+        <div class="box-body">
+
+            <div class="form-group">
+                <label asp-for="PipelineCathodicProtections" class="control-label"></label>
+                <table class=" table table-bordered" id="cathodicProtections">
+                    <thead>
+                    <tr>
+                        <th>KP</th>
+                        <th>Potential (-mV)</th>
+
+                    </tr>
+
+                    </thead>
+                    <tbody>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="CPSurveryStatus" class="control-label"></label>
+                <select asp-for="CPSurveryStatus" class="form-control"
+                asp-items="PipelineHtmlHelper.PipelinePofCPSurvey" disabled></select>
+                <span asp-validation-for="CPSurveryStatus" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+
+    @* *@
+    @* <div class="box box-default"> *@
+    @*     <div class="box-header">Corrosion Rate</div> *@
+    @*     <div class="box-body"> *@
+    @*         <div class="form-group"> *@
+    @*             <label asp-for="tPrevious" class="control-label"></label> *@
+    @*             <input asp-for="tPrevious" class="form-control" disabled/> *@
+    @*             <span asp-validation-for="tPrevious" class="text-danger"></span> *@
+    @*         </div> *@
+    @*         <div class="form-group"> *@
+    @*             <label asp-for="YeartPrevious" class="control-label"></label> *@
+    @*             <input asp-for="YeartPrevious" class="form-control" disabled/> *@
+    @*             <span asp-validation-for="YeartPrevious" class="text-danger"></span> *@
+    @*         </div> *@
+    @*         <div class="form-group"> *@
+    @*             <label asp-for="tActual" class="control-label"></label> *@
+    @*             <input asp-for="tActual" class="form-control" disabled/> *@
+    @*             <span asp-validation-for="tActual" class="text-danger"></span> *@
+    @*         </div> *@
+    @*         <div class="form-group"> *@
+    @*             <label asp-for="YeartActual" class="control-label"></label> *@
+    @*             <input asp-for="YeartActual" class="form-control" disabled/> *@
+    @*             <span asp-validation-for="YeartActual" class="text-danger"></span> *@
+    @*         </div> *@
+    @*     </div> *@
+    @* </div> *@
+
+    <div class="box box-default">
+        <div class="box-header">
+            Remaining Life
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="CorrosionRate" class="control-label"></label>
+                <input asp-for="CorrosionRate" class="form-control" disabled />
+                <span asp-validation-for="CorrosionRate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="InspectionYear" class="control-label"></label>
+                <input asp-for="InspectionYear" class="form-control" disabled />
+                <span asp-validation-for="InspectionYear" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AbsoluteDistance" class="control-label"></label>
+                <input asp-for="AbsoluteDistance" class="form-control" disabled />
+                <span asp-validation-for="AbsoluteDistance" class="text-danger"></span>
+            </div>
+           
+
+            <div class="form-group">
+                <label asp-for="PercentDepth" class="control-label"></label>
+                <input asp-for="PercentDepth" class="form-control" disabled />
+                <span asp-validation-for="PercentDepth" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MetalLossLength" class="control-label"></label>
+                <input asp-for="MetalLossLength" class="form-control" disabled />
+                <span asp-validation-for="MetalLossLength" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MinActualThickness" class="control-label"></label>
+                <input asp-for="MinActualThickness" class="form-control" disabled />
+                <span asp-validation-for="MinActualThickness" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SafetyFactor" class="control-label"></label>
+                <input asp-for="SafetyFactor" class="form-control" disabled />
+                <span asp-validation-for="SafetyFactor" class="text-danger"></span>
+            </div>
+            <div class="box box-default">
+                <div class="box-header">Residual life calculation (Prediction from inspection year)</div>
+                <div class="box-body">
+                    <div class="form-group">
+                        <label asp-for="PredictionYear" class="control-label"></label>
+                        <input asp-for="PredictionYear" class="form-control" disabled />
+                        <span asp-validation-for="PredictionYear" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="RemainingLifeCalc.PredictionDT" class="control-label"></label>
+                        <input asp-for="RemainingLifeCalc.PredictionDT" class="form-control" disabled />
+                        <span asp-validation-for="RemainingLifeCalc.PredictionDT" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RemainingLifeCalc.PredictionErf" class="control-label"></label>
+                        <input asp-for="RemainingLifeCalc.PredictionErf" class="form-control" disabled />
+                        <span asp-validation-for="RemainingLifeCalc.PredictionErf" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RemainingLifeCalc.PredictionFlawAcceptable" class="control-label"></label>
+                        <input asp-for="RemainingLifeCalc.PredictionFlawAcceptable" class="form-control" disabled />
+                        <span asp-validation-for="RemainingLifeCalc.PredictionFlawAcceptable" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+</div>
+<div class="col-md-6">
+    <div class="box box-default">
+        <div class="box-header">Damage Mechanism</div>
+        <div class="box-body">
+
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>Damage mechanism</th>
+                    <th>Susceptibility</th>
+                    <th>Inspection Effectiveness</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label asp-for="AtmosphericCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="AtmosphericCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="AtmosphericCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="PittingCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="PittingCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="PittingCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="GalvanicCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="GalvanicCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="GalvanicCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="ErrosionCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="ErrosionCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="ErrosionCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="COCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="COCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="COCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="H2SCorrosion_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="H2SCorrosion_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="H2SCorrosion_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="MIC_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="MIC_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="MIC_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="SCCSSC_Susceptibility" class="control-label"></label>
+                        </td>
+                        <td>
+                            <select asp-for="SCCSSC_Susceptibility" asp-items="PipelineHtmlHelper.PofSusceptibility" class="form-control" disabled></select>
+                        </td>
+                        <td>
+                            <select asp-for="SCCSSC_InspectionEffectiveness" asp-items="PipelineHtmlHelper.PofInspectionEffectiveness" class="form-control" disabled></select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="form-group">
+                <label asp-for="SafetyFactorDPOP" class="control-label"></label>
+                <input asp-for="SafetyFactorDPOP" class="form-control" disabled />
+                <span asp-validation-for="SafetyFactorDPOP" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PressureCycling" class="control-label"></label>
+                <input asp-for="PressureCycling" class="form-control" disabled/>
+                <span asp-validation-for="PressureCycling" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CleaningPigging" class="control-label"></label>
+                <select asp-for="CleaningPigging" class="form-control"
+                        asp-items="PipelineHtmlHelper.PipelinePofCleaningPigging" disabled></select>
+                <span asp-validation-for="CleaningPigging" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="HSEManagementSystem" class="control-label"></label>
+                <input asp-for="HSEManagementSystem" class="form-control" disabled/>
+                <span asp-validation-for="HSEManagementSystem" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PipelineOperationRemarks" class="control-label"></label>
+                <textarea asp-for="PipelineOperationRemarks" class="form-control" disabled></textarea>
+                <span asp-validation-for="PipelineOperationRemarks" class="text-danger"></span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    <div class="input-group">
+        <a asp-action="EditRiserOperation"  class="btn btn-primary" asp-route-id="@Model.PipelineSectionID">Edit</a>
+    </div>
+</div>

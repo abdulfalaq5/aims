@@ -1,0 +1,103 @@
+@model IEnumerable<HCFluidPropertiesViewModel>
+
+@{
+    ViewData["Title"] = "HC Fluid Properties";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-table"></i>Setting</a>
+        </li>
+        <li class="active">HC Fluid Properties</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Create New</a>
+    </p>
+
+    <div class="box box-default">
+        <div class="box-body ">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Component)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.ToxicityPotential)
+
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EnvironmentalToxicity)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.VcePotential)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.BoilingPoint)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FlashPoint)
+                    </th>
+
+                    <th></th>
+                    </thead>
+
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                        <td>
+                            @Html.DisplayFor(modelitem => item.Component)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.ToxicityPotential)
+
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.EnvironmentalToxicity)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.VcePotential)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.BoilingPoint)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => item.FlashPoint)
+                        </td>
+
+                    <td>
+                        <div class="btn-group">
+                            <a class="btn btn-default" asp-action="Details" asp-route-id="@item.ID">Details</a>
+                            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.ID">Edit</a>
+                            <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                        </div>
+                    </td>
+                    </tr>
+                    }
+                    </tbody>
+                </table>
+
+            </div>
+
+            </div>
+    </div>
+</section>
+
+@section Scripts{
+    <script>
+            $(function () {
+                $(".table").DataTable();
+            })
+        </script>
+}

@@ -1,0 +1,383 @@
+﻿
+@model AssesmentDataDto
+@{
+    var inspInt = int.Parse(Model.InspectionInterval);
+    var yearnow = DateTime.Now.Year;
+    Layout = null;
+}
+<!DOCTYPE html>
+<!--
+This is a starter template page. Use this page to start your new project from
+scratch. This page gets rid of all links and provides the needed markup only.
+-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@ViewData["Title"] - AIMS </title>
+    <link rel="stylesheet" href="~/plugins/pace-barber/pace-theme-barber-shop.css">
+    <script src="~/plugins/pace-barber/pace.min.js"></script>
+
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/lib/font-awesome/css/fontawesome-all.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="~/lib/ionicons/dist/css/ionicons.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/dist/css/AdminLTE.min.css">
+    <!-- AdminLTE Skins. We have chosen the skin-blue for this starter
+          page. However, you can choose any other skin. Make sure you
+          apply the skin class to the body tag so the changes take effect. -->
+    <link rel="stylesheet" href="~/dist/css/skins/_all-skins.css">
+
+    <link rel="stylesheet" href="~/lib/datatables.net-bs/css/dataTables.bootstrap.css" />
+    <link rel="stylesheet" href="~/lib/jquery-ui-bootstrap/jquery.ui.theme.css">
+    <link rel="stylesheet" href="~/lib/jquery-ui-bootstrap/jquery.ui.theme.font-awesome.css">
+    @*<link rel="stylesheet" href="~/dist/jquery-ui-1.12.1.custom/jquery-ui.min.css">
+        <link rel="stylesheet" href="~/dist/jquery-ui-1.12.1.custom/jquery-ui.structure.min.css">
+        <link rel="stylesheet" href="~/dist/jquery-ui-1.12.1.custom/jquery-ui.theme.min.css">*@
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/risk-matrix.css" />
+    <link rel="stylesheet" href="~/plugins/chosen-js/chosen.css" />
+    <link rel="stylesheet" href="~/plugins/pace/pace.css" />
+
+    <!-- favicon -->
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="manifest" href="/icons/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/icons/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    @* <script src="~/lib/ionicons/dist/ionicons/ionicons.esm.js"></script> *@
+    <script src="~/lib/ionicons/dist/ionicons/ionicons.js"></script>
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+    @* <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script> *@
+    @* <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script> *@
+    <![endif]-->
+    <!-- Google Font -->
+    <link rel="stylesheet" href="~/lib/bootstrap-datepicker/css/bootstrap-datepicker.min.css" />
+    @* <link rel="stylesheet" *@
+    @*     href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic"> *@
+
+    <style>
+        .table tbody tr td[data-coords="@string.Format("{1}_{0}",Model.CofBin,Model.LofBin)"] {
+            border: solid;
+            border-color: #df6c02;
+            color: #ffffff;
+        }
+
+        .headercontainer {
+            margin: auto;
+            /*min-width: 50%;*/
+            /*clear: inherit;*/
+            /*float: left;*/
+            /*overflow: hidden;*/
+        }
+
+        small.datestamp {
+            font-size: 0.7em;
+            text-align: center;
+        }
+
+        .user-panel > .info {
+            padding: 0px;
+            /* line-height: 1; */
+            position: relative;
+            left: 0px;
+            margin: auto;
+        }
+
+        div#pdffile {
+            width: 800px;
+            max-width: 800px;
+        }
+    </style>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/js/obj.js" type="module"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/js/chartColors.js"></script>
+
+</head>
+<body>
+    <div id="pdffile" >
+        <div class="col-md-6">
+            <table class="table table-default">
+                <caption>
+                    <h3>Platform Summary</h3>
+                </caption>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.PlatformName):
+                            @Html.DisplayFor(model => model.PlatformName)
+                        </td>
+                        <td>
+                            @Html.LabelFor(model => model.Field):
+                            @Html.DisplayFor(model => model.Field)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.Platform.YearBuild):
+                            @Html.DisplayFor(model => model.Platform.YearBuild)
+                        </td>
+
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-default">
+                <caption>
+                    <h3>Summary of RBI Assesment</h3>
+                </caption>
+                <tbody>
+                    <tr>
+                        <td colspan="2">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Likelihood of Failure</th>
+                                        <th>Score</th>
+                                        <th>Total Score</th>
+                                        <th>Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Characteristic Score</td>
+                                        <td>@Model.PlatformCharacteristic?.TotalScore</td>
+                                        <td rowspan=3>@Model.TotalLOFScore</td>
+                                        <td rowspan=3>@Model.LofCategory</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Platform Condition Score</td>
+                                        <td>@Model.PlatformPresentCondition?.TotalScore</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Loading Score</td>
+                                        <td>@Model.PlatformLoadingSusceptibility?.TotalScore</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Consequence of Failure</th>
+                                        <th>Score</th>
+                                        <th>Worst Score</th>
+                                        <th>Category</th>
+                                    </tr>
+
+                                    <tr>
+                                        <td> People</td>
+                                        <td>@Model.ConsequenceCriteria?.PeopleScore</td>
+                                        <td rowspan=6>@Model.WorstCOFScore</td>
+                                        <td rowspan=6>@Model.CofCategory</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Environmental</td>
+                                        <td>@Model.ConsequenceCriteria?.EnvironmentalScore</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Asset : Production Loss</td>
+                                        <td>@Model.ConsequenceCriteria?.ProductionScore</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Business Reputation</td>
+                                        <td>@Model.ConsequenceCriteria?.BusinessRepScore</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.RiskLevel):
+                            @Html.DisplayFor(model => model.RiskLevel)
+
+                        </td>
+                        <td>
+                            @Html.LabelFor(model => model.InspectionInterval):
+                            @Html.DisplayFor(model => model.InspectionInterval)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.OilPrice) :
+                            @Html.DisplayFor(model => model.OilPrice)
+
+                        </td>
+                        <td>
+                            @Html.LabelFor(model => model.GasPrice) :
+                            @Html.DisplayFor(model => model.GasPrice)
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.Year) :
+                            @Html.DisplayFor(model => model.Year)
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+        <div class="col-md-6">
+            @await Html.PartialAsync("RiskMatrix")
+
+            @await Html.PartialAsync("IntervalMatrix")
+
+        </div>
+        <form asp-action="UpdateInspectionLevel">
+            <div class="col-md-12">
+
+                <hr />
+                <dl class="dl-horizontal"></dl>
+                <table>
+                    <tbody>
+                        <tr></tr>
+                    </tbody>
+                </table>
+
+
+                <div class="col-lg-3">
+                    @Html.HiddenFor(d => d.PlatformId)
+                    @Html.HiddenFor(d => d.AssesmentDataID)
+
+                    @Html.CheckBoxFor(d => d.L1, new { @disabled = "" }) @PlatformInspectionActivity.L1.Key <br />
+                    <ul>
+                        @foreach (var item in PlatformInspectionActivity.L1.Activities)
+                        {
+                            <li>@item</li>
+                        }
+                    </ul>
+
+                </div>
+                <div class="col-lg-3">
+                    @Html.CheckBoxFor(d => d.L2, new { @disabled = "" }) @PlatformInspectionActivity.L2.Key <br />
+                    <ul>
+
+                        @foreach (var item in PlatformInspectionActivity.L2.Activities)
+                        {
+                            <li>@item</li>
+                        }
+
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    @Html.CheckBoxFor(d => d.L3) @PlatformInspectionActivity.L3.Key <br />
+                    <ul>
+
+                        @foreach (var item in PlatformInspectionActivity.L3.Activities)
+                        {
+                            <li>@item</li>
+                        }
+
+                    </ul>
+
+                </div>
+                <div class="col-lg-3">
+                    @Html.CheckBoxFor(d => d.L4) @PlatformInspectionActivity.L4.Key  <br />
+                    <ul>
+                        @foreach (var item in PlatformInspectionActivity.L4.Activities)
+                        {
+                            <li>@item</li>
+                        }
+
+
+                    </ul>
+                </div>
+                @if (User.IsInRole(RoleStatic.Admin) || User.IsInRole(RoleStatic.SuperAdmin))
+                {
+                    <input type="submit" value="Update" class="btn btn-default" />
+                }
+
+
+                <table class="table table-default">
+                    <thead>
+                        <tr>
+                            <th colspan="2">Last Underwater Inspection</th>
+                            <th colspan="@Model.InspectionInterval">Next Inspection Plan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Year</td>
+                            <td>Scope</td>
+                            @for (int i = 1; i <= inspInt; i++)
+                            {
+                                <td>
+                                    @* @(Model.LastInspectionYear + i) *@
+                                    @Model.AssesmentDataInspectionDetails[i - 1].Year
+                                </td>
+                            }
+                        </tr>
+                        <tr>
+                            <td>@Model.LastInspectionYear</td>
+                            <td>@Model.LastInspectionLevel</td>
+                            @for (int i = 1; i <= inspInt; i++)
+                            {
+                                <td>
+                                    <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].ID" value="@Model.AssesmentDataInspectionDetails[i-1].ID" />
+                                    <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Year" value="@(Model.LastInspectionYear+i)" />
+                                    <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].InspectionLevel" value="@(Model.AssesmentDataInspectionDetails[i-1].InspectionLevel)" />
+                                    <input type="checkbox" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Inspected" />
+                                    <label>@Model.AssesmentDataInspectionDetails[i - 1].InspectionLevel</label>
+                                </td>
+
+                            }
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="col-md-12">
+                    @await Html.PartialAsync("LOFCharacteristic", Model.PlatformCharacteristic)
+                    @await Html.PartialAsync("LOFPresentCondition", Model.PlatformPresentCondition)
+
+                    @await Html.PartialAsync("LOFLoadingSusceptibility", Model.PlatformLoadingSusceptibility)
+                    @await Html.PartialAsync("COFResult", Model.ConsequenceCriteria)
+                </div>
+                <div class="col-md-6">
+                    <div class="box">
+                        <div class="box-header">
+                            <span class="box-title">Remarks</span>
+                        </div>
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label asp-for="AssesmentRemarks" class="control-label"></label>
+                                <span asp-validation-for="AssesmentRemarks" class="text-danger"></span>
+                                <textarea asp-for="AssesmentRemarks" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <div class="footer">
+
+            <div class="form-group">
+                Run by
+                @Html.DisplayFor(model => model.CreatedBy)
+                on
+                @Html.DisplayFor(model => model.CreatedOn)
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

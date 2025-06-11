@@ -1,0 +1,207 @@
+﻿@model PlatformDto
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Design Document</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="tbDesignReport">
+                <caption></caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Inspection Report</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="tbInspectionReport">
+                <caption></caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Structural Assesment Document</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="tbStructuralReport">
+                <caption></caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Drawing</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="tbDrawingReport">
+                <caption></caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Misc</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="tbMiscReport">
+                <caption></caption>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Remarks</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="ReportFilesRemarks" class="control-label"></label>
+                <span asp-validation-for="ReportFilesRemarks" class="text-danger"></span>
+                <textarea asp-for="ReportFilesRemarks" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script type="text/javascript">
+    $(function () {
+         $('button.popup').on('click', function(e){
+                e.preventDefault();
+                OpenPopup($(this).data('url'));
+            })
+            function OpenPopup(pageUrl) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+
+                });
+
+                $dialog = $('<div class="popupWindow modal" ></div>')
+                          .html($pageContent)
+                          .dialog({
+                              resizable:false,
+                              autoOpen : false,
+                              modal : true,
+                              position:'top',
+                              buttons:{
+                                Cancel: function() {
+                                    $dialog.dialog( "close" );
+                                }
+                              },
+                              close: function () {
+                                  $dialog.dialog('destroy').remove();
+                              }
+                          })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type : "POST",
+                        url : url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                reLoadReportFiles(@Model.PlatformId, true);
+
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                })
+                $dialog.dialog('open');
+            }
+        reLoadReportFiles(@Model.PlatformId, true);
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        reLoadStructureData(_platformid, _isedit);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            })
+
+    })
+    </script>
+}

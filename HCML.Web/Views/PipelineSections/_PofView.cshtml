@@ -1,0 +1,29 @@
+﻿@model PipelineSectionViewModel
+
+
+    <div class="col-md-12">
+        <div class="box box-default">
+            <div class="box-header">
+                <h3>Probability Of Failure</h3>
+            </div>
+            <div class="box-body">
+
+
+
+                @if (Model.PipelineType == PipelineType.OffShore.ToString())
+                {
+                    <partial name="_PofViewOffShore" model="Model" />
+                }
+                else if (Model.PipelineType == PipelineType.OnShore.ToString())
+                {
+                    <partial name="_PofViewOnShore" model="Model" />
+                }
+                else if (Model.PipelineType == PipelineType.Riser.ToString())
+                {
+                    <partial name="_PofViewRiser" model="Model" />
+                }
+
+            </div>
+        </div>
+
+    </div>

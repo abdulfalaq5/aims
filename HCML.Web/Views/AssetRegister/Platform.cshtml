@@ -1,0 +1,82 @@
+﻿@model IEnumerable<PlatformViewModel>
+
+    @{
+    ViewData["Title"] = "Platform";
+    }
+
+
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <h1>
+            Platform
+            <small></small>
+        </h1>
+        <ol class="breadcrumb">
+            <li><a href="#"><i class="fa fa-table"></i> Asset Integrity</a></li>
+            <li class="active">Platform</li>
+        </ol>
+    </section>
+
+    <!-- Main content -->
+    <section class="content container-fluid">
+        <div class="box">
+            <div class="box-body">
+                <div class="table-responsive">
+
+                    <table class="table table-bordered">
+                        <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Name)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PlatformType)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.PlatformFunction)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.YearBuild)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.YearOperation)
+                            </th>
+
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><a asp-controller="Platform" asp-action="Details" target="_blank"
+                                       asp-route-id="@item.PlatformId"> @item.Name </a></td>
+                                <td>@item.PlatformType </td>
+                                <td>@item.PlatformFunction </td>
+                                <td>@item.YearBuild </td>
+                                <td>@item.YearOperation </td>
+                            </tr>
+                        }
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <td colspan="5">
+                                <a asp-controller="Platform" asp-action="Create" class="btn btn-success">New</a>
+                            </td>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    @section Scripts{
+    <script>
+        $(function () {
+            $(".table").DataTable();
+        })
+    </script>
+    }

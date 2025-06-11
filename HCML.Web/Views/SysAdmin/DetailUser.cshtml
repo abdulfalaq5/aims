@@ -1,0 +1,71 @@
+﻿@model UserDto
+
+@{
+    ViewData["Title"] = "Detail User";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a href="#"><i class="fa fa-wrench"></i> Setting </a></li>
+
+        <li class="active">Detail User</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+        </div>
+        <div class="box-body">
+            <div>
+                <hr />
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Username)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Username)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.FirstName)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.FirstName)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.LastName)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.LastName)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Email)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Email)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.IsActive)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.IsActive)
+                    </dd>
+                    <dt>
+                        @Html.LabelFor(d => d.Roles)
+                    </dt>
+                    <dd>
+                        @ViewBag.Roles
+                    </dd>
+                </dl>
+            </div>
+            <div>
+                <a asp-action="EditUser" asp-route-id="@Model.UserId">Edit</a> |
+                <a asp-action="Index">Back to List</a>
+            </div>
+            </div>
+</div>
+</section>

@@ -1,0 +1,51 @@
+﻿@model FatiqueLifeAnalysisDto
+@{ 
+    Layout=null;
+}
+<h4>Fatique Life Analysis</h4>
+<hr />
+<div class="row">
+    <div class="col-md-12">
+        <form asp-action="Edit" id="popupForm">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <div class="form-group">
+                <input type="hidden" asp-for="PlatformId" />
+                <input type="hidden" asp-for="ID" />
+            </div>
+            <div class="form-group">
+                <label asp-for="JointID" class="control-label"></label>
+                <input asp-for="JointID" class="form-control" />
+                <span asp-validation-for="JointID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Member" class="control-label"></label>
+                <input asp-for="Member" class="form-control" />
+                <span asp-validation-for="Member" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberType" class="control-label"></label>
+                <input asp-for="MemberType" class="form-control" />
+                <span asp-validation-for="MemberType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Location" class="control-label"></label>
+                <input asp-for="Location" class="form-control" />
+                <span asp-validation-for="Location" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ActualYears" class="control-label"></label>
+                <input asp-for="ActualYears" class="form-control" />
+                <span asp-validation-for="ActualYears" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TargetYears" class="control-label"></label>
+                <input asp-for="TargetYears" class="form-control" />
+                <span asp-validation-for="TargetYears" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>

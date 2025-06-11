@@ -1,0 +1,351 @@
+@model CraneRbiResultViewModel
+
+@{
+    Layout = null;
+}
+<div class="box box-default">
+    <div class="box-header">
+        Summary of RBI Assesment and Inspection Planning
+    </div>
+
+    <div class="box-body">
+        <div class="col-md-8">
+            <table class="table table-default">
+                <caption>
+                    <h3>Crane</h3>
+                </caption>
+                <tbody>
+                    <tr>
+                        <td>
+                            <label asp-for="CraneItemNo"></label>
+                        </td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.CraneItemNo)
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="CraneLocation"></label>
+                        </td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.CraneLocation)
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="CraneYearBuilt"></label>
+                        </td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.CraneYearBuilt)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4"></td>
+                    </tr>
+                    <tr>
+                        <td>Likelihood of Failure</td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.ScoreLofBin)
+                            &nbsp;
+                            @Html.DisplayFor(model => model.ScoreLofDescription)
+                        </td>
+                        
+                    </tr>
+                    <tr>
+                        <td>Consequence of Failure</td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.ScoreCofBinLetter)
+                            &nbsp;
+                            @Html.DisplayFor(model => model.ScoreCofDescription)
+                        </td>
+                       
+                    </tr>
+                    <tr>
+                        <td colspan="4"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="GetMatrix"></label>
+                        </td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.GetMatrix.Ranking.Rank)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label asp-for="GetInterval"></label>
+                        </td>
+                        <td>:</td>
+                        <td colspan="2">
+                            @Html.DisplayFor(model => model.GetInterval.Value)
+
+                            Year
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <label>Inspection Planning</label>
+                        </td>
+                        @*<td></td>
+                            <td colspan="2">
+                            </td>
+                        *@
+                    </tr>
+                    <tr>
+                        <td>
+                            Pre-use inspection (PUI)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Based on crane usage history as per API RP 2D 7th Ed. Sec 5.1
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Monthly Inspection (MI)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Based on crane usage history as per API RP 2D 7th Ed. Sec 5.1
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Quartely Inspection (QI)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Based on crane usage history as per API RP 2D 7th Ed. Sec 5.1
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Annual Inspection (AI)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Annually
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Physical Crane Inspection (PCI)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Last Inspection			:	@Model.LastInspectionYear <br />
+                            Next Inspection			:	@Model.NextInspectionYear
+
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Functional Test (FT)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            Last Inspection			:	 @Model.LastInspectionYear <br />
+                            Next Inspection			:	 @Model.NextInspectionYear
+                        </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Load Testing (LT)
+                        </td>
+                        <td>:</td>
+                        <td>
+                            "Required when meet one or more of the following conditions:
+
+                            1. API RP 2D 7th Ed Section 4.7.1 (initial Use)
+                            2. API Spec 2C Section 12.1 (Design verification testing)
+                            3. API Spec 2C 7th Edition Section B.12.13 (Heavy lift load test)"
+
+                        </td>
+                        <td></td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+           
+
+        </div>
+        <div class="col-md-4">
+            @await Html.PartialAsync("RiskMatrix")
+
+            @await Html.PartialAsync("IntervalMatrix_Crane")
+
+        </div>
+        <div class="col-md-12">
+            <table class="table table-bordered">
+                <caption>
+                    <h3>Likelihood of Failure</h3>
+                </caption>
+                <thead>
+                    <tr>
+                        <td colspan="2">
+                            Likelihood of Failure Criteria
+                        </td>
+                        <td>
+                            Description
+                        </td>
+                        <td>
+                            Score
+                        </td>
+                        <td>
+                            Weight
+                        </td>
+                        <td>
+                            Weighted Score
+                        </td>
+                        <td>
+                            Total
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3">Design</td>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.SafeWorkingLoad)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.SafeWorkingLoad.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.SafeWorkingLoad.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.SafeWorkingLoad) </td>
+                        <td>@Html.DisplayFor(d => d.SafeWorkingLoad) </td>
+                        <td rowspan="3">@Html.DisplayFor(d => d.TotalDesign) </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.DynamicCoeficient) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.DynamicCoeficient.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.DynamicCoeficient.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.DynamicCoeficient) </td>
+                        <td>@Html.DisplayFor(d => d.DynamicCoeficient) </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            @Html.DisplayNameFor(d => d.CraneLofCriteria.EnvironmentalData)
+                        </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.EnvironmentalData.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.EnvironmentalData.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.EnvironmentalData) </td>
+                        <td>@Html.DisplayFor(d => d.EnvironmentalData) </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Condition</td>
+                        <td>
+                            @Html.DisplayNameFor(d => d.CraneLofCriteria.FatiqueDamage)
+                        </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.FatiqueDamage.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.FatiqueDamage.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.FatiqueDamage) </td>
+                        <td>@Html.DisplayFor(d => d.FatiqueDamage) </td>
+                        <td rowspan="3">@Html.DisplayFor(d => d.TotalCondition) </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.WallThickness) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.WallThickness.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.WallThickness.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.WallThickness) </td>
+                        <td>@Html.DisplayFor(d => d.WallThickness) </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.CriticalComponent) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.CriticalComponent.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.CriticalComponent.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.CriticalComponent) </td>
+                        <td>@Html.DisplayFor(d => d.CriticalComponent) </td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Loading</td>
+                        <td>
+                            @Html.DisplayNameFor(d => d.CraneLofCriteria.SeismicZone)
+                        </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.SeismicZone.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.SeismicZone.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.SeismicZone) </td>
+                        <td>@Html.DisplayFor(d => d.SeismicZone) </td>
+                        <td rowspan="3">@Html.DisplayFor(d => d.TotalLoading) </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.TypeOfInstallation) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.TypeOfInstallation.Item1) </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.TypeOfInstallation.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.TypeOfInstallation) </td>
+                        <td>@Html.DisplayFor(d => d.TypeOfInstallation) </td>
+                    </tr>
+                    <tr>
+                        <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.HazardousInventory) </td>
+                        <td>@Model.CraneLofCriteria.HazardousInventory.Item1.ToString() </td>
+                        <td>@Html.DisplayFor(d => d.CraneLofCriteria.HazardousInventory.Item2)  </td>
+                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.HazardousInventory) </td>
+                        <td>@Html.DisplayFor(d => d.HazardousInventory) </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2"></td>
+                        <td colspan="4" class="text-right">Total likelihood of failure score</td>
+                        <td>@Html.DisplayFor(d => d.TotalLof) </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"></td>
+                        <td colspan="4" class="text-right">Likelihood of failure category</td>
+                        <td>@Html.DisplayFor(d => d.ScoreLofBin) </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"></td>
+                        <td colspan="4" class="text-right">Likelihood of failure category description</td>
+                        <td>@Html.DisplayFor(d => d.ScoreLofDescription) </td>
+                    </tr>
+                </tfoot>
+            </table>
+            <table class="table table-bordered">
+                <caption>
+                    <h3>Consequence of Failure</h3>
+                </caption>
+                <thead>
+                    <tr>
+                        <td>Consequence of Failure</td>
+                        <td>Description</td>
+                        <td>Category</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>People</td>
+                        <td> @Html.DisplayFor(d => d.PeopleDesc) </td>
+                        <td> @Html.DisplayFor(d => d.PeopleCategory) </td>
+                    </tr>
+                    <tr>
+                        <td>Asset / Production</td>
+                        <td> @Html.DisplayFor(d => d.AssetDesc) </td>
+                        <td> @Html.DisplayFor(d => d.AssetCategory) </td>
+                    </tr>
+                    <tr>
+                        <td>Environment</td>
+                        <td> @Html.DisplayFor(d => d.EnvironmentDesc) </td>
+                        <td> @Html.DisplayFor(d => d.EnvironmentCategory) </td>
+                    </tr>
+                    <tr>
+                        <td>Reputation</td>
+                        <td> @Html.DisplayFor(d => d.ReputationDesc) </td>
+                        <td> @Html.DisplayFor(d => d.ReputationCategory) </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

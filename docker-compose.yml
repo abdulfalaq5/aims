@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development   # Menetapkan environment ke Development
+      DOTNET_USE_POLLING_FILE_WATCHER: 1    # Mengaktifkan polling untuk mendeteksi perubahan file
+    ports:
+      - "5001:5001"  # Port untuk akses aplikasi
+    volumes:
+      - .:/app  # Sinkronisasi kode sumber ke dalam container

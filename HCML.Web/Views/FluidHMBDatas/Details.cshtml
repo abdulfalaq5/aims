@@ -1,0 +1,135 @@
+﻿@model FluidHMBDataViewModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a href="#"><i class="fa fa-table"></i> Setting</a>
+        </li>
+        <li>Fluid HMB Data</li>
+        <li class="active">Details</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4>Fluid HMB Data</h4>
+
+        </div>
+
+        <div class="box-body">
+            <div>
+                <hr/>
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.StreamNo)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.StreamNo)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.StreamDesc)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.StreamDesc)
+                    </dd>
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Temperature)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Temperature)
+                    </dd>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Pressure)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Pressure)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.MassFlow)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.MassFlow)
+                    </dd>
+
+
+                    <dt>
+                        @Html.DisplayNameFor(model => model.MW)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.MW)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.MassDensity)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.MassDensity)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PCO2)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.PCO2)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.PH2S)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.PH2S)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.H2S)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.H2S)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.CO2)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.CO2)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.H2O)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.H2O)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.RepFluid)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.RepFluid)
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Phase)
+                    </dt>
+                    <dd>
+                        @Html.DisplayFor(model => model.Phase)
+                    </dd>
+                </dl>
+            </div>
+            <div class="btn-group">
+                <a class="btn btn-default" asp-action="Index">Back to List</a>
+                <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.ID">Edit</a>
+            </div>
+
+        </div>
+    </div>
+</section>

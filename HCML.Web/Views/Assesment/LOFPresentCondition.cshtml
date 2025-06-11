@@ -1,0 +1,296 @@
+﻿@model PlatformPresentConditionCriteria
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-condensed table-striped">
+    <caption>
+        @*<h3></h3>*@
+    </caption>
+    <thead>
+        <tr>
+            @*<th></th>
+            <th></th>*@
+            <th colspan="3">Platform Present Condition Criteria</th>
+            <th>Score</th>
+            <th>Weight</th>
+            <th>Condition Score</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.InspectionHistory</td>
+            <td>
+                @Html.DisplayFor(model => model.InspectionHistory.Score)
+               
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.InspectionHistory.Weight)
+               
+            </td>
+            <td rowspan="31" class="text-bold text-center media-middle">@Model.TotalScore.ToString("0.0")</td>
+
+        </tr>
+        <tr>
+            <td></td>
+            <td>Last Inspection (year)</td>
+            <td>@Model.InspectionHistory.LastInspectionYear</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Inspection Level</td>
+            <td>@Model.InspectionHistory.LastInspectionLevel</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.MechanicalDamage</td>
+            <td>
+                @Html.DisplayFor(model => model.MechanicalDamage.Score)
+                
+            </td>
+            <td>
+            @Html.DisplayFor(model=> model.MechanicalDamage.Weight)
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Number of Damaged Member</td>
+            <td>@Model.MechanicalDamage.NumOfDamagedMember</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.MechanicalDamage.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Adjust with Bracing Combination Factor</td>
+            <td>@Model.MechanicalDamage.BracingCombinationScore</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.Corrosion</td>
+            <td>
+                @Html.DisplayFor(model => model.Corrosion.Score)
+               
+            </td>
+            <td>
+                @Html.DisplayFor(model =>model.Corrosion.Weight)
+               
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>CP Function</td>
+            <td>@Model.Corrosion.AvgCpScore</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Average CP Readings (-mV)</td>
+            <td>@Model.Corrosion.AvgCpReadings</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>CP Category</td>
+            <td>@Model.Corrosion.AvgCpCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Anode Depletion</td>
+            <td>@Model.Corrosion.AvgAnodeScore</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Average Anode Depletion (%)</td>
+            <td>@Model.Corrosion.AvgAnodeDepletion</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Anode Category</td>
+            <td>@Model.Corrosion.AvgAnodeCategory</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.RemainingWallThickness</td>
+            <td>
+                @Html.DisplayFor(model =>model.WallThickness.Score)
+               
+            </td>
+            <td>
+                @Html.DisplayFor(model =>model.WallThickness.Weight)
+               
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Lowest ratio measured / nominal WT</td>
+            <td>@Model.WallThickness.LowestRatio</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.WallThickness.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.MarineGrowth</td>
+            <td>
+                @Html.DisplayFor(model => model.MarineGrowth.Score)
+               
+            </td>
+            <td>
+                @Html.DisplayFor(model =>model.MarineGrowth.Weight)
+
+                    
+            </td>
+        </tr>
+        <tr>
+            <td colspan="5">
+                <table class="table table-bordered col-md-6">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            <td>Average measured marine growth (mm)</td>
+                            <td>Allowable marine growth (mm)</td>
+                            <td>Ratio measured / allowable thickness</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.MarineGrowth.Ratios != null)
+                        {
+                            @foreach (var item in Model.MarineGrowth.Ratios)
+                            {
+                                <tr>
+                                    <td>@item.Level</td>
+                                    <td>@item.AvgActual</td>
+                                    <td>@item.Allowable</td>
+                                    <td>@item.RatioActualAllow</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.MarineGrowth.MaxRatio)</td>
+            <td>@Model.MarineGrowth.MaxRatio</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>@Html.LabelFor(d => d.MarineGrowth.Category)</td>
+            <td>@Model.MarineGrowth.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.Scour</td>
+            <td>
+                @Html.DisplayFor(model => model.Scour.Score)                    
+            </td>
+            <td>
+                @Html.DisplayFor(model => model.Scour.Weight)               
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Max measured scour depth (ft)</td>
+            <td>@Model.Scour.MaxMeasuredScoureDepth</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Allowable scour depth (ft)</td>
+            <td>@Model.Scour.AllowableScourDepth</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Ratio measured / allowable</td>
+            <td>@Model.Scour.Ratio</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.Scour.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="3">@LofCriteria.FloodedMembers</td>
+            <td>
+                @Html.DisplayFor(model =>model.FloodedMembers.Score)
+               
+            </td>
+            <td>
+                @Html.DisplayFor(model =>model.FloodedMembers.Weight)
+                           
+            </td>
+        </tr>
+        <tr class="text-bold">
+            <td></td>
+            <td>Number of flooded members</td>
+            <td></td>
+            <td>@Model.FloodedMembers.FloodedMembersScore</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Number of flooded members</td>
+            <td>@Model.FloodedMembers.NumofFloodedMember</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Category</td>
+            <td>@Model.FloodedMembers.Category</td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>Adjust with Bracing Configuration Factor</td>
+            <td></td>
+            <td>@Model.FloodedMembers.BracingScore</td>
+            <td></td>
+        </tr>
+    </tbody>
+</table>

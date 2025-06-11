@@ -1,0 +1,524 @@
+@model PipelineSectionViewModel
+
+
+<div class="col-md-6">
+
+    <table class="table table-bordered table-condensed table-striped">
+        <caption>
+            <h3>Third Party Damage Factor</h3>
+
+        </caption>
+        <thead>
+            <tr>
+                <th colspan="5"></th>
+                <th></th>
+                <th> Score</th>
+            </tr>
+        </thead>
+        <tbody>
+       
+
+        <tr class="text-bold">
+            <td colspan="4">
+                <label asp-for="ActivityLevel" class="control-label"></label>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="3"></td>
+            <td> </td>
+            <td>
+                @Model.Pof.ActivityLevelScore().Item1
+            </td>
+            <td>
+                @Model.Pof.ActivityLevelScore().Item2
+            </td>
+            <td rowspan="17" class="text-bold text-center media-middle">@Model.Pof.ThirdPartyDamageFactor.Item2</td>
+        </tr>
+
+<tr class="text-bold">
+                <td colspan="4">
+                    <label asp-for="DamageHistories" class="control-label"></label>
+                </td>
+                <td></td>
+                <td></td>
+
+            </tr>
+
+        <tr>
+            <td colspan="3"></td>
+            <td> </td>
+            <td>
+                @Model.Pof.DamageHistoryScore().Item1
+            </td>
+            <td>
+                @Model.Pof.DamageHistoryScore().Item2
+            </td>
+        </tr>
+
+        <tr class="text-bold">
+            <td colspan="4">
+                <label asp-for="RiserProtection" class="control-label"></label>
+            </td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="3"></td>
+            <td> </td>
+            <td>
+                @Model.Pof.RiserProtectionScore().Item1
+            </td>
+            <td>
+                @Model.Pof.RiserProtectionScore().Item2
+            </td>
+        </tr>
+
+         <tr class="text-bold">
+                    <td colspan="4">
+                        <label asp-for="ClampCondition" class="control-label"></label>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="3"></td>
+                    <td> </td>
+                    <td>
+                        @Model.Pof.ClampConditionScore().Item1
+                    </td>
+                    <td>
+                        @Model.Pof.ClampConditionScore().Item2
+                    </td>
+                </tr>
+  
+        </tbody>
+
+    </table>
+
+
+    <table class="table table-bordered table-condensed table-striped">
+        <caption>
+            <h3>Corrosion Factor</h3>
+        </caption>
+        <thead>
+            <tr>
+                <th colspan="4"></th>
+                <th></th>
+                <th></th>
+                <th> Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Pipeline Age
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    Category
+                </td>
+                <td>
+                    @Model.Pof.PipelineAgeScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.PipelineAgeScore().Item2
+                </td>
+                <td rowspan="20" class="text-bold text-center media-middle">@Model.Pof.CorrosionFactor.Item2</td>
+
+            </tr>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Internal Corrosion
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td>
+                    Product Corrosivity
+                </td>
+                <td>
+                    @Model.Pof.ProductCorrosivityScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.ProductCorrosivityScore().Item2
+                </td>
+                <td rowspan="2">
+                    @Model.Pof.InternalCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td>
+                    Internal  Corrosion Prevention
+                </td>
+                <td>
+                    @Model.Pof.InternalCorrosionPreventionScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.InternalCorrosionPreventionScore().Item2
+                </td>
+            </tr>
+            <tr class="text-bold">
+                <td colspan="4">
+                    External Corrosion
+                </td>
+                <td></td>
+                <td></td>
+
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td>
+                    Coating Condition
+                </td>
+                <td>
+                    @Model.Pof.CoatingConditionScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.CoatingConditionScore().Item2
+                </td>
+                <td rowspan="3">
+                    @Model.Pof.ExternalCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    Cathodic Protection System
+                </td>
+                <td></td>
+                <td></td>
+
+
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td>
+                    CP System Effectiveness
+                </td>
+                <td>
+                    @Model.Pof.CPSystemEffectivenessScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.CPSystemEffectivenessScore().Item2
+                </td>
+
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td>
+                    CP Survey Status
+                </td>
+                <td>
+                    @Model.Pof.CPSurveyStatusScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.CPSurveyStatusScore().Item2
+                </td>
+
+            </tr>
+
+            <tr class="text-bold">
+                <td colspan="4">
+                    Remaining Life
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    Category
+                </td>
+                <td>
+                    @Model.Pof.RemainingLifeScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.RemainingLifeScore().Item2
+                </td>
+            </tr>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Damage Mechanism
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    @Html.DisplayNameFor(d=> d.AtmosphericCorrosion_Susceptibility)
+                </td>
+                <td>
+                    @Model.Pof.AtmosphericCorrosionScore()
+                </td>
+                <td rowspan="10">
+                    @Model.Pof.DamageMechanismScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    Pitting Corrosion
+                </td>
+                <td>
+                    @Model.Pof.PittingCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    Galvanic Corrosion
+                </td>
+                <td>
+                    @Model.Pof.GalvanicCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    Errosion Corrosion
+                </td>
+                <td>
+                    @Model.Pof.ErrosionCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    CO2 Corrosion
+                </td>
+                <td>
+                    @Model.Pof.CO2CorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    H2S Corrosion
+                </td>
+                <td>
+                    @Model.Pof.H2SCorrosionScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    MIC
+                </td>
+                <td>
+                    @Model.Pof.MICScore()
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>
+                    SCC / SSC
+                </td>
+                <td>
+                    @Model.Pof.SCCSSCScore()
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+
+</div>
+<div class="col-md-6">
+    <table class="table table-bordered table-condensed table-striped">
+        <caption>
+            <h3>Design Factor</h3>
+        </caption>
+        <thead>
+            <tr>
+                <th colspan="4"></th>
+                <th></th>
+                <th></th>
+                <th> Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Safety Factor
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>DP / MOP</td>
+                <td>
+                    @Model.SafetyFactorDPOP
+                </td>
+                <td rowspan="2">
+                    @Model.Pof.SafetyFactorScore().Item2
+                </td>
+                <td rowspan="17" class="text-bold text-center media-middle">@Model.Pof.DesignFactor.Item2</td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Category</td>
+                <td>
+                    @Model.Pof.SafetyFactorScore().Item1
+                </td>
+            </tr>
+
+
+            <tr class="text-bold">
+                <td colspan="4">
+                    Seismic
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+        <tr>
+            <td colspan="3"></td>
+            <td>Category</td>
+            <td>
+                @Model.Pof.SeismicScore().Item1
+            </td>
+            <td>
+                @Model.Pof.SeismicScore().Item2
+            </td>
+        </tr>
+        <tr class="text-bold">
+                        <td colspan="4">
+                            Marine Growth
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                <tr>
+                    <td colspan="3"></td>
+                    <td>Category</td>
+                    <td>
+                        @Model.Pof.MarineGrowthScore().Item1
+                    </td>
+                    <td>
+                        @Model.Pof.MarineGrowthScore().Item2
+                    </td>
+                </tr>
+          
+
+        </tbody>
+    </table>
+
+    <table class="table table-bordered table-condensed table-striped">
+        <caption>
+            <h3>Operation Factor</h3>
+        </caption>
+        <thead>
+            <tr>
+                <th colspan="4"></th>
+                <th></th>
+                <th></th>
+                <th> Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Pressure Cycling
+                </td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Pressure Cycling</td>
+                <td>
+                    @Model.PressureCycling
+                </td>
+                <td rowspan="2">
+                    @Model.Pof.PressureCyclingScore().Item2
+                </td>
+                <td rowspan="17" class="text-bold text-center media-middle">@Model.Pof.OperationFactor.Item2</td>
+            </tr>
+        <tr>
+            <td colspan="3"></td>
+            <td>Category</td>
+            <td>
+                @Model.Pof.PressureCyclingScore().Item1
+            </td>
+        </tr>
+ 
+            <tr class="text-bold">
+                <td colspan="4">
+                    Cleaning Pigging
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Category</td>
+                <td>
+                    @Model.Pof.CleaningPiggingScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.CleaningPiggingScore().Item2
+                </td>
+            </tr>
+            <tr class="text-bold">
+                <td colspan="4">
+                    Leak History
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Category</td>
+                <td>
+                    @Model.Pof.LeakHistoryScore().Item1
+                </td>
+                <td>
+                    @Model.Pof.LeakHistoryScore().Item2
+                </td>
+            </tr>
+            <tr class="text-bold">
+                <td colspan="4">
+                    HSE Management System
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Total Score</td>
+                <td>
+                    @Model.HSEManagementSystem
+                </td>
+                <td rowspan="2">
+                    @Model.Pof.HseManagementSystemScore().Item2
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3"></td>
+                <td>Category</td>
+                <td>
+                    @Model.Pof.HseManagementSystemScore().Item1
+                </td>
+
+            </tr>
+        </tbody>
+
+            </table>
+
+</div>
+

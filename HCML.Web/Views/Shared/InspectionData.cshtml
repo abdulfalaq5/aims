@@ -1,0 +1,343 @@
+﻿
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Inspection </span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label class="control-label">Level</label>
+                <input id="InspectionLevel" type="text" class="form-control" />
+
+            </div>
+            <div class="form-group">
+                <label class="control-label">Year</label>
+                <input id="InspectionYear" type="number" class="form-control" />
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Marine Growth</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="inspectionMarineGrowth">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Elevation</th>
+                        <th colspan="4">Hard Marine Growth Thicknes (mm)</th>
+                        <th colspan="2">
+                            Elevation Thickness Average (mm)
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>3 O/C</th>
+                        <th>6 O/C</th>
+                        <th>9 O/C</th>
+                        <th>12 O/C</th>
+                        <th>Average Actual</th>
+                        <th>Allowable</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    @*@if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "InspectionMarineGrowth" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td colspan="6"></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+
+            <table class="table table-bordered" id="inspectionMarineGrowthRatios">
+                <thead>
+                    <tr>
+                        <td>Level</td>
+                        <td>Avg Actual(mm)</td>
+                        <td>
+                            Allowable (mm)
+                        </td>
+                        <td>Ratio (Actual/Allow)</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Cathodic Protection</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="inspectionCathodicProtection">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Component / Member ID</th>
+                        <th rowspan="2">Location </th>
+                        <th colspan="3">CP Reading (-mV)</th>
+                    </tr>
+                    <tr>
+                        <th>Minimum</th>
+                        <th>Maximum</th>
+                        <th>Component Average</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4"><label class="pull-right">Overall average</label></td>
+                        <td><label id="avgCathodicProtection"></label></td>
+                    </tr>
+                    @*@if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "inspectionCathodicProtection" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td colspan="4"></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Anode Survey</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="inspectionAnodeSurvey">
+                <thead>
+                    <tr>
+                        <th>
+                            Component/ Anode ID
+                        </th>
+                        <th>
+                            Location
+                        </th>
+                        <th>
+                            Condition
+                        </th>
+                        <th>
+                            Depletion (%)
+                        </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">
+                            <label class="pull-right">Average</label>
+                        </td>
+                        <td>
+                            <label id="avgAnodeSurvey"></label>
+                        </td>
+                    </tr>
+                    @*@if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "inspectionAnodeSurvey" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td colspan="3"></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Wall Thickness</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="inspectionWallThickness">
+                <thead>
+                    <tr>
+                        <th rowspan="2">
+                            Component/ Anode ID
+                        </th>
+
+                        <th rowspan="2">
+                            Location
+                        </th>
+                        <th colspan="3">
+                            Wall Thickness
+                        </th>
+                        <th rowspan="2">
+                            Ratio Measurement / Nominal
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>Measurement (mm)</th>
+                        <th>Position</th>
+                        <th>Nominal (mm)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5"> <label class="pull-right"> Average</label> </td>
+                        <td><label id="minWallThickness"></label></td>
+                    </tr>
+                    @*@if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "inspectionWallThickness" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td colspan="5"></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Scour Survey</span>
+        </div>
+        <div class="box-body">
+            <table class="table table-bordered" id="inspectionScourSurvey">
+                <thead>
+                    <tr>
+                        <th>Leg </th>
+                        <th>Scour Depth (ft)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                    <tr>
+                        <td><label class="pull-right">Maximum</label></td>
+                        <td><label id="maxScourSurvey"></label></td>
+                    </tr>
+                    @*@if (Model.IsEdit)
+                        {
+                            <tr>
+                                <td>
+                                    <button type="button" class="btn btn-primary popup" id="btnAddMarine"
+                                            data-url="@Url.Action("Create", "inspectionScourSurvey" ,new { platformId = Model.PlatformId })">
+                                        Add
+                                    </button>
+                                </td>
+                                <td ></td>
+                            </tr>
+                        }*@
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Mechanical Damage</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label>Number of Mechanical Damage</label>
+                <input type="number" id="numofmechanicaldamage" class="form-control" />
+            </div>
+            <div class="form-group">
+
+                <textarea id="txtMechDamage" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Crack Damage</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label>Number of Crack Damage</label>
+                <input type="number" id="numofcrackdamage" class="form-control" />
+            </div>
+            <div class="form-group">
+
+                <textarea id="txtCrackDamage" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Flooded Members</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label>Number of Flooded Members</label>
+                <input type="number" id="numoffloodedmembers" class="form-control" />
+            </div>
+            <div class="form-group">
+                <textarea id="txtFloodMembers" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-md-6">
+    <div class="panel box box-default">
+        <div class="box-header">
+            <span class="box-title">Remarks</span>
+        </div>
+        <div class="box-body">
+            <div class="form-group">
+                <label class="control-label">Inspection Remarks</label>
+                <textarea id="inspectionRemarks" class="form-control"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+

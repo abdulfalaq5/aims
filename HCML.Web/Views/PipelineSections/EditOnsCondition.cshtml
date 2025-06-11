@@ -1,0 +1,223 @@
+@model PipelineSectionConditionViewModel
+
+@{
+    ViewBag.Title = "Edit OnShore Condition";
+}
+
+<section class="content-header">
+    <h1>
+
+        <small></small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a asp-controller="AssetRegister" asp-action="Pipeline"><i class="fa fa-dashboard"></i> Pipeline </a>
+        </li>
+
+        <li class="active">Edit Section</li>
+    </ol>
+</section>
+
+
+<section class="content container-fluid">
+    <div class="box box-default">
+        <div class="box-header">
+            <h4> Edit Pipeline Section</h4>
+        </div>
+        <div class="box-body">
+
+            <div class="row">
+                <form asp-action="EditOnsCondition" asp-route-id="@Model.PipelineSectionID">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <input type="hidden" asp-for="PipelineSectionID"/>
+                    <input type="hidden" asp-for="PipelineId"/>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="AboveGroundFacility" class="control-label"></label>
+                            <select asp-for="AboveGroundFacility" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofAboveGroundFacility" >
+                            </select>
+                            <span asp-validation-for="AboveGroundFacility" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="AtmosphericExposure" class="control-label"></label>
+                            <select asp-for="AtmosphericExposure" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofAtmosphericExposure" >
+                            </select>
+                            <span asp-validation-for="AtmosphericExposure" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="CoatingCondition" class="control-label"></label>
+                            <select asp-for="CoatingCondition" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofCoatingCondition" >
+                            </select>
+                            <span asp-validation-for="CoatingCondition" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="SubSurfaceCotaingCondition" class="control-label"></label>
+                            <select asp-for="SubSurfaceCotaingCondition" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofSubSurfaceCoatingCondition" >
+                            </select>
+                            <span asp-validation-for="SubSurfaceCotaingCondition" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="RightOfWayCondition" class="control-label"></label>
+                            <select asp-for="RightOfWayCondition" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofRightOfWayCondition" >
+                            </select>
+                            <span asp-validation-for="RightOfWayCondition" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="ActivityLevel" class="control-label"></label>
+                            <select asp-for="ActivityLevel" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PipelinePofActivityLevelOnShore" >
+                            </select>
+                            <span asp-validation-for="ActivityLevel" class="text-danger"></span>
+                        </div>
+
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label asp-for="GroundMovement" class="control-label"></label>
+                            <select asp-for="GroundMovement" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofGroundMovement" >
+                            </select>
+                            <span asp-validation-for="GroundMovement" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Support" class="control-label"></label>
+                            <select asp-for="Support" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PofSupport" >
+                            </select>
+                            <span asp-validation-for="Support" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="PipelineCrossing" class="control-label"></label>
+                            <select asp-for="PipelineCrossing" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PipelinePofCrossing" >
+                            </select>
+                            <span asp-validation-for="PipelineCrossing" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="Seismic" class="control-label"></label>
+                            <input asp-for="Seismic" class="form-control" />
+                            <span asp-validation-for="Seismic" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="LeakHistory" class="control-label"></label>
+                            <select asp-for="LeakHistory" class="form-control"
+                                    asp-items="PipelineHtmlHelper.PipelinePofLeakHistory" >
+                            </select>
+                            <span asp-validation-for="LeakHistory" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="PipelineConditionRemarks" class="control-label"></label>
+                            <input asp-for="PipelineConditionRemarks" class="form-control" />
+                            <span asp-validation-for="PipelineConditionRemarks" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-12">
+                        <div class="input-group-btn">
+                            <a class="btn btn-default" asp-action="Details" asp-route-id="@Model.PipelineSectionID">Back</a>
+                            <input type="submit" class="btn btn-primary" value="Save" />
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+
+        </div>
+    </div>
+</section>
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script src="~/js/pipeline-asset.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            let p = new PipelineAsset();
+            p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+            $('html').on('click', 'button.popup', function (e) {
+                e.preventDefault();
+                OpenPopup($(this).data('url'), $(this).data('title'));
+            });
+
+            $('html').on('click', 'button.hapus', function (e) {
+                var _url = $(this).data('url');
+                console.log(_url);
+
+                $.ajax({
+                    url: _url,
+                    type: 'DELETE',
+                    contentType: 'application/json',
+                    success: function (d) {
+                        p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+                    },
+                    error: function (msg) {
+                        alert(msg.responseText);
+                    }
+                })
+
+            });
+
+
+            function OpenPopup(pageUrl, title) {
+                var $pageContent = $('<div/>');
+                $pageContent.load(pageUrl, function () {
+                    $('#popupForm', $pageContent).removeData('validator');
+                    $('#popupForm', $pageContent).removeData('unobtrusiveValidation');
+                    $.validator.unobtrusive.parse('form');
+                });
+
+                $dialog = $('<div class="popupWindow modal" title="' + title + '"></div>')
+                    .html($pageContent)
+                    .dialog({
+                        resizable: false,
+                        autoOpen: false,
+                        modal: true,
+                        effect: 'blind',
+                        buttons: {
+                            Cancel: function () {
+                                $dialog.dialog("close");
+                            }
+                        },
+                        close: function () {
+                            $dialog.dialog('destroy').remove();
+                        }
+                    })
+
+                $('.popupWindow').on('submit', '#popupForm', function (e) {
+                    var url = $('#popupForm')[0].action;
+                    $.ajax({
+                        type: "POST",
+                        url: url,
+                        data: $('#popupForm').serialize(),
+                        success: function (data) {
+                            if (data.status) {
+                                $dialog.dialog('close');
+                                p.LoadSectionConditionData(@Model.PipelineSectionID, true);
+                            }
+                        }
+                    })
+                    e.preventDefault();
+
+                });
+
+                $dialog.dialog('open');
+            }
+
+        });
+    </script>
+
+
+}

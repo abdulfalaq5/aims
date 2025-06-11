@@ -1,0 +1,224 @@
+@model PSVComponentViewModel
+<div class="col-md-4">
+    <div class="box box-default">
+        <div class="box-header">PRD Probability Of Failure On Deman</div>
+        <div class="box-body">
+
+            <div class="form-group">
+                <label asp-for="Calculation.PRDPOFOD" class="control-label"></label>
+                <input asp-for="Calculation.PRDPOFOD" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDPOFOD" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.PRDPOFODatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.PRDPOFODatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDPOFODatPlanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.POFODwithOverpressureFactor" class="control-label"></label>
+                <input asp-for="Calculation.POFODwithOverpressureFactor" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODwithOverpressureFactor" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.POFODwithOverpressureFactoratPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.POFODwithOverpressureFactoratPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODwithOverpressureFactoratPlanDate" class="text-danger"></span>
+            </div>
+
+
+
+
+
+
+
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header">Equipment Probability of Failure</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.ProtectedEquipmentPOF" class="control-label"></label>
+                <input asp-for="Calculation.ProtectedEquipmentPOF" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ProtectedEquipmentPOF" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="Calculation.ProtectedEquipmentPOFatOverpressure" class="control-label"></label>
+                <input asp-for="Calculation.ProtectedEquipmentPOFatOverpressure" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ProtectedEquipmentPOFatOverpressure" class="text-danger"></span>
+            </div>
+
+
+
+        </div>
+    </div>
+
+
+
+</div>
+
+<div class="col-md-4">
+
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.DemandRate" class="control-label"></label>
+                <input asp-for="Calculation.DemandRate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.DemandRate" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="Calculation.POFODatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.POFODatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODatRBIDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.POFODRating" class="control-label"></label>
+                <input asp-for="Calculation.POFODRating" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFODRating" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-group">
+                <label asp-for="Calculation.TotalPofoDatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.TotalPofoDatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.TotalPofoDatPlanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.PofodRatingatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.PofodRatingatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PofodRatingatPlanDate" class="text-danger"></span>
+            </div>
+
+
+        </div>
+    </div>
+    <div class="box box-default">
+        <div class="box-header">PRD Probability Of Leak</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.PrdProbabilityofLeakPrior" class="control-label"></label>
+                <input asp-for="Calculation.PrdProbabilityofLeakPrior" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PrdProbabilityofLeakPrior" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtest" class="control-label"></label>
+                <input asp-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtest" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtest" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.ConfidenceFactorCFofPOFODPOL" class="control-label"></label>
+                <input asp-for="Calculation.ConfidenceFactorCFofPOFODPOL" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ConfidenceFactorCFofPOFODPOL" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.PRDProbabilityofLeakConditional" class="control-label"></label>
+                <input asp-for="Calculation.PRDProbabilityofLeakConditional" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDProbabilityofLeakConditional" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Calculation.PrdProbabilityOfLeakWeighted" class="control-label"></label>
+                <input asp-for="Calculation.PrdProbabilityOfLeakWeighted" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PrdProbabilityOfLeakWeighted" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.PRDPOLatRBIDate" class="control-label"></label>
+                <input asp-for="Calculation.PRDPOLatRBIDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDPOLatRBIDate" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="Calculation.POLRating" class="control-label"></label>
+                <input asp-for="Calculation.POLRating" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POLRating" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-md-4">
+
+    
+
+<div class="box box-default">
+        <div class="box-header">PRD Probability Of Leak (at Plan Date)</div>
+        <div class="box-body">
+            <div class="form-group">
+                <label asp-for="Calculation.PRDProbabilityofLeakPrioratPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.PRDProbabilityofLeakPrioratPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDProbabilityofLeakPrioratPlanDate" class="text-danger"></span>
+            </div>
+
+             <div class="form-group">
+                <label asp-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtestatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtestatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ProbabilitythatPRDwillbenoleakatbenchtestatPlanDate" class="text-danger"></span>
+            </div>
+            
+             <div class="form-group">
+                <label asp-for="Calculation.ConfidenceFactorCFofPOFODatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.ConfidenceFactorCFofPOFODatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.ConfidenceFactorCFofPOFODatPlanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.PRDProbabilityofLeakConditionalatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.PRDProbabilityofLeakConditionalatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PRDProbabilityofLeakConditionalatPlanDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Calculation.PrdProbabilityOfLeakWeightedatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.PrdProbabilityOfLeakWeightedatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PrdProbabilityOfLeakWeightedatPlanDate" class="text-danger"></span>
+            </div>
+
+              <div class="form-group">
+                <label asp-for="Calculation.POLatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.POLatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POLatPlanDate" class="text-danger"></span>
+            </div>
+
+              <div class="form-group">
+                <label asp-for="Calculation.TotalPOLRatingatPlanDate" class="control-label"></label>
+                <input asp-for="Calculation.TotalPOLRatingatPlanDate" class="form-control" disabled />
+                <span asp-validation-for="Calculation.TotalPOLRatingatPlanDate" class="text-danger"></span>
+            </div>
+        </div>
+</div>
+
+    <div class="box box-default">
+        <div class="box-header"></div>
+        <div class="box-body">
+             <div class="form-group">
+                <label asp-for="Calculation.PolTarget" class="control-label"></label>
+                <input asp-for="Calculation.PolTarget" class="form-control" disabled />
+                <span asp-validation-for="Calculation.PolTarget" class="text-danger"></span>
+            </div>
+
+              <div class="form-group">
+                <label asp-for="Calculation.POFTarget" class="control-label"></label>
+                <input asp-for="Calculation.POFTarget" class="form-control" disabled />
+                <span asp-validation-for="Calculation.POFTarget" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+@*<div class="box box-default">
+    <div class="box-header"></div>
+    <div class="box-body">
+    </div>
+</div>*@
+

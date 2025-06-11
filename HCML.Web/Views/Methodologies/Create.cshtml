@@ -1,0 +1,71 @@
+﻿@model PlatformMethodology
+
+@{
+    ViewData["Title"] = "Create Methodology";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="Platform" asp-controller="Methodologies"><i class="fa fa-dashboard"></i>Methodology</a></li>
+
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+
+        </div>
+        <div class="box-body">
+
+            <div class="row">
+                <div class="col-md-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-group">
+                            <label asp-for="MethodologyName" class="control-label"></label>
+                            <input asp-for="MethodologyName" class="form-control" />
+                            <span asp-validation-for="MethodologyName" class="text-danger"></span>
+                        </div>
+                        @*<div class="form-group">
+                                <label asp-for="CreatedOn" class="control-label"></label>
+                                <input asp-for="CreatedOn" class="form-control" />
+                                <span asp-validation-for="CreatedOn" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="CreatedBy" class="control-label"></label>
+                                <input asp-for="CreatedBy" class="form-control" />
+                                <span asp-validation-for="CreatedBy" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="ModifiedOn" class="control-label"></label>
+                                <input asp-for="ModifiedOn" class="form-control" />
+                                <span asp-validation-for="ModifiedOn" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="ModifiedBy" class="control-label"></label>
+                                <input asp-for="ModifiedBy" class="form-control" />
+                                <span asp-validation-for="ModifiedBy" class="text-danger"></span>
+                            </div>*@
+                        <div class="form-group">
+                            <div class="input-group-btn">
+                                <a asp-action="Platform" class="btn btn-default">Back to List</a>
+                                <input type="submit" value="Create" class="btn btn-primary"/>    
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div>
+            </div>
+
+        </div>
+    </div>
+</section>

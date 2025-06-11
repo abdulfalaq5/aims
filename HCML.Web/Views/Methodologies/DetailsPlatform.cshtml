@@ -1,0 +1,77 @@
+﻿@model PlatformMethodology
+
+@{
+    ViewData["Title"] = " Platform Methodology";
+}
+
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active">
+            <a asp-action="Platform" asp-controller="Methodologies"><i class="fa fa-dashboard"></i>Methodology</a>
+        </li>
+
+        <li class="active">Here</li>
+    </ol>
+</section>
+
+<section class="content container-fluid">
+<div class="box box-default">
+<div class="box-header">
+
+</div>
+<div class="box-body">
+
+
+<div>
+
+    <hr/>
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.MethodologyName)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.MethodologyName)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedOn)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CreatedOn)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.CreatedBy)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CreatedBy)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ModifiedOn)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ModifiedOn)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.ModifiedBy)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ModifiedBy)
+        </dd>
+    </dl>
+</div>
+<partial name="_Details" data="@Model"/>
+
+<div class="col-md-12">
+    <div class="input-group-btn">
+        <a asp-action="Platform" class="btn btn-default">Back to List</a>
+        <a asp-action="Edit" asp-route-id="@Model.PlatformMethodologyID" class="btn btn-primary">Edit</a>
+    </div>
+</div>
+</div>
+
+</div>
+</section>

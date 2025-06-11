@@ -1,0 +1,54 @@
+﻿@model InspectionDataMarineGrowth
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>InspectionDataMarineGrowth</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Elevation)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Elevation)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.AllowableLevel)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.AllowableLevel)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OC9)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OC9)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OC6)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OC6)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OC3)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OC3)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.OC12)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.OC12)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ID">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
