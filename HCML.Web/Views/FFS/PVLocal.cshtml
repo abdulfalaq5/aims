@@ -351,8 +351,8 @@
                         type="number"
                         id="nominal_t"
                         class="form-control text-center"
-                        value="" step="any"
-                        oninput="" readonly
+                        value="" step="any" readonly
+                        oninput=""
                       />
                       <input
                         type="text"
@@ -595,7 +595,6 @@
                             id="fca"
                             class="form-control text-center"
                             value="" step="any"
-                            oninput="getTc()"
                           />
                           <input
                             type="text"
@@ -1036,14 +1035,14 @@
               </div>
           </div>
 
+          <div class="row" id="tableCTP" hidden>
               <div class="text-white p-2 fw-bold">
                 (a) STEP 1 - Determine the Critical Thickness Profile at
                 inspection data input
               </div>
-              <div class="row">
                 <div class="col-md-12">
                   <div class="table-responsive">
-                    <table
+                    <table 
                       class="table table-bordered text-center align-middle"
                     >
                       <thead>
@@ -3437,481 +3436,164 @@
             </div>
           </div>
 
-          <div class="text-white p-2 fw-bold">
-            (f)  STEP 6 - Establish the Critical Thickness Profiles (CTP's) from the thickness profile data. Determine the average measured thickness (tsam) based on the longitudinal CTP and the average measured thickness (tcam) based on the circumferential CTP.
-          </div>
-          <div class="container">
-            <div class="col-sm-12">
-              <canvas id="ctpChart" width="400" height="100"></canvas>
+          <div id="ptrG">
+            <div class="text-white p-2 fw-bold">
+              (f)  STEP 6 - Establish the Critical Thickness Profiles (CTP's) from the thickness profile data. Determine the average measured thickness (tsam) based on the longitudinal CTP and the average measured thickness (tcam) based on the circumferential CTP.
             </div>
+            <div class="container">
+              <div class="col-sm-12">
+                <canvas id="ctpChart" width="400" height="100"></canvas>
+              </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >Longitudinal grid spacing</label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA110"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >Longitudinal grid spacing</label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA110"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label">
-              tmm
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA111"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label">
+                tmm
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA111"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >tleft
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA112"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tleft
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA112"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >tright
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA113"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tright
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA113"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >L
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA114"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >L
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA114"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-
-          <div class="container">
-            <div class="col-sm-6">
-              <p>t1 =  tmm + (tleft - tmm)(0,5L/grid spacing)</p>
-              </div>
-    
-    
-              <div class="col-sm-6">
-                <p>t2 = tmm + (tright - tmm)(0,5L/grid spacing)</p>
-                </div>    
-          </div>
-
-          <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >t1
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA117"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >t2
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA118"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <p> The area method is used to determine the average thickness.</p>
-
-          <div class="container">
-            <div class="col-sm-6">
-              <img src="~/dist/img/image_pv_general/6.png" alt="Upload" style="width: 100px; cursor: pointer;">
-              </div>
-    
-    
-              <div class="col-sm-6">
-                <img src="~/dist/img/image_pv_general/7.png" alt="Upload" style="width: 100px; cursor: pointer;">
-                </div>    
-          </div>
-
-          <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >A1
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA125"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >A2
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA126"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >A1 + A2
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA127"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-
-           <img src="~/dist/img/image_pv_general/8.png" alt="Upload" style="width: 100%; max-width: 100px; cursor: pointer;">
-
-           <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >tsam
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="number"
-                  id="BAA131"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-
-
-          <div class="container">
-            <div class="col-sm-12">
-              <canvas id="ctpChart2" width="400" height="100"></canvas>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >Circumferential grid spacing
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA145"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >tmm
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA146"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >tleft
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA147"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >tright
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA148"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >L
-                </label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA149"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
 
             <div class="container">
               <div class="col-sm-6">
-                <p>t3 =  tmm + (tleft - tmm)(0,5L/grid spacing)</p>
+                <p>t1 =  tmm + (tleft - tmm)(0,5L/grid spacing)</p>
                 </div>
       
       
                 <div class="col-sm-6">
-                  <p>t3 = tmm + (tright - tmm)(0,5L/grid spacing)</p>
+                  <p>t2 = tmm + (tright - tmm)(0,5L/grid spacing)</p>
                   </div>    
             </div>
 
-
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >t3
+                >t1
                 </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA152"
+                    id="BAA117"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -3930,14 +3612,14 @@
 
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >t4
+                >t2
                 </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA153"
+                    id="BAA118"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -3953,31 +3635,29 @@
                 </div>
               </div>
             </div>
-
-
             <p> The area method is used to determine the average thickness.</p>
 
             <div class="container">
               <div class="col-sm-6">
-                <img src="~/dist/img/image_pv_general/9.png" alt="Upload" style="width: 100px; cursor: pointer;">
+                <img src="~/dist/img/image_pv_general/6.png" alt="Upload" style="width: 100px; cursor: pointer;">
                 </div>
       
       
                 <div class="col-sm-6">
-                  <img src="~/dist/img/image_pv_general/10.png" alt="Upload" style="width: 100px; cursor: pointer;">
+                  <img src="~/dist/img/image_pv_general/7.png" alt="Upload" style="width: 100px; cursor: pointer;">
                   </div>    
             </div>
 
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >A3
+                >A1
                 </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA159"
+                    id="BAA125"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -3996,14 +3676,14 @@
 
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >A4
+                >A2
                 </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA160"
+                    id="BAA126"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -4022,14 +3702,42 @@
 
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >A3 + A4
+                >A1 + A2
                 </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA161"
+                    id="BAA127"
+                    class="form-control text-center"
+                    style="width: 70%"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+
+            <img src="~/dist/img/image_pv_general/8.png" alt="Upload" style="width: 100%; max-width: 100px; cursor: pointer;">
+
+            <div class="form-group row mb-3 align-items-center">
+              <label for="componentType" class="col-sm-4 col-form-label"
+                >tsam
+                </label
+              >
+              <div class="col-sm-6">
+                <div style="display: flex; gap: 6px">
+                  <input
+                    type="number"
+                    id="BAA131"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -4047,350 +3755,310 @@
             </div>
 
 
-           <img src="~/dist/img/image_pv_general/11.png" alt="Upload" style="width: 100%; max-width: 100px; cursor: pointer;">
-
-           <div class="form-group row mb-3 align-items-center">
-            <label for="componentType" class="col-sm-4 col-form-label"
-              >tcam
-              </label
-            >
-            <div class="col-sm-6">
-              <div style="display: flex; gap: 6px">
-                <input
-                  type="text"
-                  id="BAA165"
-                  class="form-control text-center"
-                  style="width: 70%"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
+            <div class="container">
+              <div class="col-sm-12">
+                <canvas id="ctpChart2" width="400" height="100"></canvas>
               </div>
-            </div>
-          </div>
 
-        </div>
-
-          <div class="text-white p-2 fw-bold">
-            (g)  STEP 7 - Determine the acceptability for continued operation using Level 1 criteria in API 579-1, Table 4.4. The average measured thickness acceptance is used in this example.
-          </div>
-          <div class="container">
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡𝑎𝑚^𝑠 - 𝐹𝐶𝐴𝑚𝑙=
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA169"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >Circumferential grid spacing
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA145"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡^cmin=
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA171"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tmm
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA146"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡𝑎𝑚^𝑠 -𝐹𝐶𝐴𝑚𝑙≥𝑡𝑚𝑖𝑛^𝑐
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA173"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tleft
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA147"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Result</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                id="GresultLvl1"
-                value="" step="any" readonly
-              />
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡𝑎𝑚^𝑐 - 𝐹𝐶𝐴𝑚𝑙=
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA181"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tright
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA148"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡^Lmin=
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA183"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="inch"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >L
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA149"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡𝑎𝑚^𝑐- 𝐹𝐶𝐴𝑚𝑙≥𝑡𝑚𝑖𝑛^𝐿
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA185"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
+              <div class="container">
+                <div class="col-sm-6">
+                  <p>t3 =  tmm + (tleft - tmm)(0,5L/grid spacing)</p>
+                  </div>
+        
+        
+                  <div class="col-sm-6">
+                    <p>t3 = tmm + (tright - tmm)(0,5L/grid spacing)</p>
+                    </div>    
+              </div>
+
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >t3
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA152"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Result</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                id="GresultLvl12"
-                value="" step="any" readonly
-              />
-              </div>
-            </div>
-
-            <p> Check the MAWP</p>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPc
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA193"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >t4
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA153"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPL
 
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA194"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
+              <p> The area method is used to determine the average thickness.</p>
+
+              <div class="container">
+                <div class="col-sm-6">
+                  <img src="~/dist/img/image_pv_general/9.png" alt="Upload" style="width: 100px; cursor: pointer;">
+                  </div>
+        
+        
+                  <div class="col-sm-6">
+                    <img src="~/dist/img/image_pv_general/10.png" alt="Upload" style="width: 100px; cursor: pointer;">
+                    </div>    
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >A3
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA159"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPr
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA195"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >A4
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA160"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPr >= MAWP or DP
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA198"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >A3 + A4
+                  </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA161"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Result</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                id="GresultLvl13"
-                value="" step="any" readonly
-              />
-              </div>
-            </div>
 
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Level 1 Assessment Summary</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                value="" step="any" name="GresultLvl1Ass"
-                id="GresultLvl1Ass" readonly
-              />
-              </div>
-            </div>
-
-          </div>
-
-      <div class="box">
-        <div class="box-header">Level 2</div>
-
-        <div class="box-body">
-          <div class="text-white p-2 fw-bold">
-            Check the minimum thickness criteria in API 579-1, Table 4.4 based on level 1 assessment
-          </div>
-          <div class="container">
-            <img src="~/dist/img/image_pv_local/12.png" alt="Upload" style="width: 100px; cursor: pointer;">
-
+            <img src="~/dist/img/image_pv_general/11.png" alt="Upload" style="width: 100%; max-width: 100px; cursor: pointer;">
 
             <div class="form-group row mb-3 align-items-center">
               <label for="componentType" class="col-sm-4 col-form-label"
-                >tlim = </label
+                >tcam
+                </label
               >
               <div class="col-sm-6">
                 <div style="display: flex; gap: 6px">
                   <input
                     type="text"
-                    id="BAA212"
+                    id="BAA165"
                     class="form-control text-center"
                     style="width: 70%"
                     value="" step="any"
@@ -4404,353 +4072,688 @@
                     readonly
                   />
                 </div>
-              </div>
-            </div>
-
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >𝑡𝑚𝑚-𝐹𝐶𝐴𝑚𝑙 =</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA214"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > <img src="~/dist/img/image_pv_local/13.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA215"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > <img src="~/dist/img/image_pv_local/14.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA217"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Result</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                value="" step="any"
-                id="GresultLvl2" readonly
-              />
-              </div>
-            </div>
-
-
-            <p>Perform a Level 2 Assessment using API 579-1/ASME FFS-1, Part 4, Table 4.4</p>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > tCmin</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA224"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > tLmin</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA225"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > tmin</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA226"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > tam - FCAml</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA227"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                > tam - FCA ≥ tmin</label
-              >
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA229"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                    type="text"
-                    class="form-control text-center"
-                    style="width: 30%"
-                    value="inch"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <p> Check the MAWP</p>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPc
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA233"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPL
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA234"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPr
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA236"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                  <input
-                  type="text"
-                  class="form-control text-center"
-                  style="width: 30%"
-                  value="psig"
-                  readonly
-                />
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group row mb-3 align-items-center">
-              <label for="componentType" class="col-sm-4 col-form-label"
-                >MAWPr >= MAWP or DP
-
-              </label>
-              <div class="col-sm-6">
-                <div style="display: flex; gap: 6px">
-                  <input
-                    type="text"
-                    id="BAA238"
-                    class="form-control text-center"
-                    style="width: 70%"
-                    value="" step="any"
-                    readonly
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Result</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                id="GresultLvl23"
-                value="" step="any" readonly
-              />
-              </div>
-            </div>
-
-            <div class="col-md-12">
-              <div class="form-group">
-                <label>Level 2 Assessment Summary</label>
-                <input
-                type="text"
-                class="form-control text-center"
-                value=""  name="GresultLvl2Ass"
-                id="GresultLvl2Ass" readonly
-              />
               </div>
             </div>
 
           </div>
+
         </div>
       </div>
-    </div>
+
+            <div class="text-white p-2 fw-bold">
+              (g)  STEP 7 - Determine the acceptability for continued operation using Level 1 criteria in API 579-1, Table 4.4. The average measured thickness acceptance is used in this example.
+            </div>
+            <div class="container">
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡𝑎𝑚^𝑠 - 𝐹𝐶𝐴𝑚𝑙=
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA169"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="inch"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡^cmin=
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA171"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="inch"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡𝑎𝑚^𝑠 -𝐹𝐶𝐴𝑚𝑙≥𝑡𝑚𝑖𝑛^𝑐
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA173"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Result</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  id="GresultLvl1"
+                  value="" step="any" readonly
+                />
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡𝑎𝑚^𝑐 - 𝐹𝐶𝐴𝑚𝑙=
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA181"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="inch"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡^Lmin=
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA183"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="inch"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡𝑎𝑚^𝑐- 𝐹𝐶𝐴𝑚𝑙≥𝑡𝑚𝑖𝑛^𝐿
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA185"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Result</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  id="GresultLvl12"
+                  value="" step="any" readonly
+                />
+                </div>
+              </div>
+
+              <p> Check the MAWP</p>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPc
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA193"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPL
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA194"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPr
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA195"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPr >= MAWP or DP
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA198"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Result</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  id="GresultLvl13"
+                  value="" step="any" readonly
+                />
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Level 1 Assessment Summary</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  value="" step="any" name="GresultLvl1Ass"
+                  id="GresultLvl1Ass" readonly
+                />
+                </div>
+              </div>
+
+            </div>
+
+        <div class="box">
+          <div class="box-header">Level 2</div>
+
+          <div class="box-body">
+            <div class="text-white p-2 fw-bold">
+              Check the minimum thickness criteria in API 579-1, Table 4.4 based on level 1 assessment
+            </div>
+            <div class="container">
+              <img src="~/dist/img/image_pv_local/12.png" alt="Upload" style="width: 100px; cursor: pointer;">
+
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >tlim = </label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA212"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >𝑡𝑚𝑚-𝐹𝐶𝐴𝑚𝑙 =</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA214"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > <img src="~/dist/img/image_pv_local/13.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA215"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > <img src="~/dist/img/image_pv_local/14.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA217"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Result</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  value="" step="any"
+                  id="GresultLvl2" readonly
+                />
+                </div>
+              </div>
+
+
+              <p>Perform a Level 2 Assessment using API 579-1/ASME FFS-1, Part 4, Table 4.4</p>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > tCmin</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA224"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > tLmin</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA225"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > tmin</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA226"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > tam - FCAml</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA227"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  > tam - FCA ≥ tmin</label
+                >
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA229"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                      type="text"
+                      class="form-control text-center"
+                      style="width: 30%"
+                      value="inch"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <p> Check the MAWP</p>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPc
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA233"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPL
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA234"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPr
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA236"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                    <input
+                    type="text"
+                    class="form-control text-center"
+                    style="width: 30%"
+                    value="psig"
+                    readonly
+                  />
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group row mb-3 align-items-center">
+                <label for="componentType" class="col-sm-4 col-form-label"
+                  >MAWPr >= MAWP or DP
+
+                </label>
+                <div class="col-sm-6">
+                  <div style="display: flex; gap: 6px">
+                    <input
+                      type="text"
+                      id="BAA238"
+                      class="form-control text-center"
+                      style="width: 70%"
+                      value="" step="any"
+                      readonly
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Result</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  id="GresultLvl23"
+                  value="" step="any" readonly
+                />
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="form-group">
+                  <label>Level 2 Assessment Summary</label>
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  value=""  name="GresultLvl2Ass"
+                  id="GresultLvl2Ass" readonly
+                />
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+            </div>
       </div>
     </div>
   </div>
@@ -4858,14 +4861,16 @@
       val = $(this).val();
       var ctpVal = $('#ctpVal');
       var ptrVal = $('#ptrVal');
+      var tableCTP = $('#tableCTP');
       var tam = $('#tam');
-      var category = $('#category');
       if(val == 'ctp'){
         ctpVal.prop('hidden', false);
+        tableCTP.prop('hidden', false);
         ptrVal.prop('hidden', true);
         category = 'ctp';
       }else{
         ctpVal.prop('hidden', true);
+        tableCTP.prop('hidden', true);
         ptrVal.prop('hidden', false);
         category = 'ptr';
       }
@@ -4919,7 +4924,6 @@
     $('#fca').change(function() {
       val = $(this).val();
       $('#BAA49').val(val);
-      insideRadius();
       Tml();
       Dml();
       Gmt();
@@ -4927,6 +4931,7 @@
       AB1();
       GBtams();
       GBtamfcaml();
+      getTc();
     });
 
     $('#tnomB').change(function() {
@@ -5028,205 +5033,141 @@
 
   function getCTPAverage(category) {
     if(category == 'ctp'){
-      const inputs = document.querySelectorAll('input[name^="ctp"]');
-      let total = 0;
-      let count = 0;
-      let values = [];
-      const valuesCIP = Array.from({length: 12}, () => []);
-      const valuesLtdnl = Array.from({length: 12}, () => []);
+     const inputs = document.querySelectorAll('input[name^="ctp"]');
 
-      let lastM = null;
-      let lastC = null;
+    let total = 0;
+    let count = 0;
+    let values = [];
+    const valuesCIP = Array.from({ length: 12 }, () => []);
+    const valuesLtdnl = Array.from({ length: 12 }, () => []);
 
+    let lastM = null;
+    let lastC = null;
 
-      inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        if (!isNaN(value)) {
+    inputs.forEach((input) => {
+      const rawValue = input.value;
+      const value = parseFloat(rawValue);
+      const name = input.getAttribute("name");
+      const match = name.match(/M(\d+)]\[C(\d+)/);
 
-          values.push(value);
-          total += value;
-          count++;
-        }
+      if (!match) return;
 
-      const maxValue = Math.max(...values);
-      const minValue = Math.min(...values);
+      const m = parseInt(match[1]);
+      const c = parseInt(match[2]);
+      const selector = '#cip_M' + m + '_C' + c;
 
+      if (rawValue === "") {
+        // Kosong: disable target input dan reset warna
+        $(selector).val('').prop('disabled', true).css('background-color', '');
+      } else if (!isNaN(value)) {
+        // Valid angka: aktifkan dan beri warna
+        values.push(value);
+        total += value;
+        count++;
 
-      inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        const name = input.getAttribute("name");
-        const match = name.match(/M(\d+)]\[C(\d+)/);
+        $(selector).val(value).prop('disabled', false);
 
-        if (match && !isNaN(value)) {
-          const lastM = parseInt(match[1]);
-          const lastC = parseInt(match[2]);
-          const selector = '#cip_M' + lastM + '_C' + lastC;
-          const color = getColor(value, minValue, maxValue);
-          $(selector).css('background-color', color);
-        }
-      });
+        // Untuk pewarnaan nanti (dilakukan setelah loop)
+        lastM = m;
+        lastC = c;
 
-
-
-
-        //untuk cek data yang terkahir diisi
-        if (input.value.trim() !== "") {
-          const name = input.getAttribute("name");
-          const match = name.match(/M(\d+)]\[C(\d+)/);
-
-
-          
-          if (match) {
-            lastM = parseInt(match[1]);
-            lastC = parseInt(match[2]);
-
-
-            const selector = '#cip_M' + lastM + '_C' + lastC;
-            $(selector).val(value);
-
-            
-            if (lastM >= 1 && lastM <= 12) {
-              valuesCIP[lastM-1].push(value); // M1 disimpan di index 0
-            }
-
-            if (lastC >= 1 && lastC <= 12) {
-              valuesLtdnl[lastC-1].push(value); // M1 disimpan di index 0
-            }
-
-          }
-        }
-      });
-
-
-      labelsData2 = [];
-      newData2 = [];
-
-      for (let i = 0; i < 12; i++) {
-        // Find minimum value for current row (M1-M12)
-        minValueM = Math.min(...valuesCIP[i]);
-        const selectorM = `#ctp_M${i+1}`;
-        const selectorGridS = `#gridS_M${i+1}`;
-        if(minValueM === 0 || minValueM === Infinity){
-          gridS = '-';
-        }else{
-          gridS = minValueM + 1;
-        }
-
-
-        if(minValueM != Infinity){
-          labelsData2.push(minValueM);
-          newData2.push(gridS);
-        }
-
-        if(i === 0){
-          gridS = 0;
-        }else if(i === 1){
-          gridS = 1;
-        }
-
-        if(gridS >= 0){
-          gridSmin = gridS;
-        }
-
-        if(selectorM === '#gridS_M2'){
-         $('#BAA110').val(gridS);
-        }
-
-
-        if(selectorM === '#ctp_M3'){
-          if(minValueM === Infinity){
-            minValueMSec = 0
-          }else{
-            minValueMSec = MinValueM
-          }
-         $('#BAA147').val(minValueMSec);
-        }
-
-        if(selectorM === '#ctp_M5'){
-           if(minValueM === Infinity){
-            minValueMSec = 0
-          }else{
-            minValueMSec = MinValueM
-          }
-         $('#BAA148').val(minValueMSec);
-        }
-        
-        $(selectorM).val(minValueM);
-        $(selectorGridS).val(gridS);
+        if (m >= 1 && m <= 12) valuesCIP[m - 1].push(value);
+        if (c >= 1 && c <= 12) valuesLtdnl[c - 1].push(value);
       }
+    });
+
+    maxValue = Math.max(...values);
+    minValue = Math.min(...values);
+
+    // Ulangi loop untuk beri warna yang sesuai berdasarkan min/max
+    inputs.forEach((input) => {
+      const rawValue = input.value;
+      const value = parseFloat(rawValue);
+      const name = input.getAttribute("name");
+      const match = name.match(/M(\d+)]\[C(\d+)/);
+
+      if (!match || isNaN(value)) return;
+
+      const m = parseInt(match[1]);
+      const c = parseInt(match[2]);
+      const selector = '#cip_M' + m + '_C' + c;
+
+      const color = getColor(value, minValue, maxValue);
+      $(selector).css('background-color', color);
+    });
+
+    // Update grid data berdasarkan nilai minimum tiap baris/kolom
+    labelsData2 = [];
+    newData2 = [];
+
+    for (let i = 0; i < 12; i++) {
+      const minValueM = Math.min(...valuesCIP[i]);
+      const selectorM = `#ctp_M${i + 1}`;
+      const selectorGridS = `#gridS_M${i + 1}`;
+      let gridS = (minValueM === 0 || minValueM === Infinity || minValueM === "") ? '-' : minValueM + 1;
+
+      if (minValueM !== Infinity) {
+        labelsData2.push(minValueM);
+        newData2.push(gridS);
+      }
+
+      if (i === 0) gridS = 0;
+      else if (i === 1) gridS = 1;
+
+      if (gridS >= 0) gridSmin = gridS;
+
+      if (selectorM === '#gridS_M2') $('#BAA110').val(gridS);
+      if (selectorM === '#ctp_M3') $('#BAA147').val(minValueM === Infinity ? 0 : minValueM);
+      if (selectorM === '#ctp_M5') $('#BAA148').val(minValueM === Infinity ? 0 : minValueM);
+      $(selectorM).val(minValueM);
+      $(selectorGridS).val(gridS);
+    }
+
+    labelsData = [];
+    newData = [];
+
+    gridCmin = 0;
+    for (let i = 0; i < 12; i++) {
+      const minValueC = Math.min(...valuesLtdnl[i]);
+      const selectorC = `#ctp_C${i + 1}`;
+      const selectorGridL = `#gridL_C${i + 1}`;
       
-        
-      labelsData = [];
-      newData = [];
-      for (let i = 0; i < 12; i++) {
-        // Find minimum value for current row (M1-M12)
-        const minValueC = Math.min(...valuesLtdnl[i]);
-        const selectorC = `#ctp_C${i+1}`;
-        const selectorGridL = `#gridL_C${i+1}`;
-        if(minValueC === 0 || minValueC === Infinity){
+      if(minValueC === 0 || minValueC === Infinity){
           gridL = '-';
-        }else{
-          gridL = minValueC + 0.50;
-        }
-
-
-        if(minValueC != Infinity){
-          labelsData.push(minValueC);
-          newData.push(gridL);
-        }
-        
-
-        if(selectorGridL === '#gridL_C4'){
-          if(gridL === '-'){
-            gridLRes = 0
-          }else{
-            gridLRes = gridL
-          }
-         $('#BAA112').val(gridLRes);
-        }
-
-
-        if(selectorGridL === '#gridL_C6'){
-          if(gridL === '-'){
-            gridLRes = 0
-          }else{
-            gridLRes = gridL
-          }
-         $('#BAA113').val(gridLRes);
-        }
-
-        if(selectorGridL === '#gridL_C2'){
-          if(gridL === '-'){
-            gridLRes = 0
-          }else{
-            gridLRes = gridL
-          }
-         $('#BAA145').val(gridLRes);
-        }
-
-        if(i === 0){
-          gridL = 0;
-        }else if(i === 1){
-          gridL = 0.50;
-        }
-
-
-        if(gridL >= 0){
-          gridCmin = gridS;
-        }
-
-
-        $(selectorC).val(minValueC);
-        $(selectorGridL).val(gridL);
+      }else{
+        gridL = minValueC + 0.50;
+        gridCmin = minValueC + 0.50;
       }
+
+      if (minValueC !== Infinity) {
+        labelsData.push(minValueC);
+        newData.push(gridL);
+      }
+
+      if (selectorGridL === '#gridL_C4') $('#BAA112').val(gridL === '-' ? 0 : gridL);
+      if (selectorGridL === '#gridL_C6') $('#BAA113').val(gridL === '-' ? 0 : gridL);
+      if (selectorGridL === '#gridL_C2') $('#BAA145').val(gridL === '-' ? 0 : gridL);
+
+      if (i === 0) gridL = 0;
+      else if (i === 1) gridL = 0.50;
+
+      if(i === 0){
+        gridL = 0;
+        gridCmin = 0;
+      }else if(i === 1){
+        gridL = 0.50;
+        gridCmin = 0.50;
+      }
+
+
+      $(selectorC).val(minValueC);
+      $(selectorGridL).val(gridL);
+    }
 
     average = count > 0 ? total / count : 0;
 
-    minValue = Math.min(...values);
-
-
-    updatectpChart(labelsData,newData)
-    updatectpChart2(labelsData2,newData2)
+    updatectpChart(labelsData, newData);
+    updatectpChart2(labelsData2, newData2);
 
     }else{
       const inputs = document.querySelectorAll('input[name^="ptr"]');
@@ -5235,8 +5176,12 @@
       let values = [];
 
       inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        if (!isNaN(value)) {
+        const value = parseFloat((input.value / 25.4));
+        const name = input.getAttribute("name");
+        const match = name.match(/M(\d+)]\[C(\d+)/);
+
+        if (!match) return;
+        if (!isNaN(value) && value !== 0) {
           values.push(value);
           total += value;
           count++;
@@ -5279,9 +5224,10 @@
 
       var localMetalLoss = $('#localMetalLoss');
       var generalMetalLoss = $('#generalMetalLoss');
+      var ptrG = $('#ptrG');
       // untuk mendapatkan category
-      if (minValue >= 0.9 * average) {
-        var category = "General Metal Loss";
+      if (minValue >= (0.9 * average)) {
+        var category2 = "General Metal Loss";
         metalLossCategory = "G";
         $('#lamda').val('-');
         localMetalLoss.prop('hidden', true);
@@ -5289,7 +5235,8 @@
         $('#resultLabel2').text("Circumferential CTP Result");
         generalMetalLoss.prop('hidden', false);
       } else {
-        var category = "Local Metal Loss";
+        var category2 = "Local Metal Loss";
+        ctpVal.prop('hidden', false);
         metalLossCategory = "L";
         $('#resultLabel1').text("Longitudinal Ext. Result");
         $('#resultLabel2').text("Circumferential Ext. Result");
@@ -5297,10 +5244,16 @@
         generalMetalLoss.prop('hidden', true);
       }
 
+      if(metalLossCategory == 'G' && category == 'ptr'){
+        ptrG.prop('hidden', true);
+      }else{
+        ptrG.prop('hidden', false);
+      }
+
 
       // Tampilkan hasil di elemen tertentu, misalnya span
       document.getElementById("tam").value = average;
-      document.getElementById("category").value = category;
+      document.getElementById("category").value = category2;
       document.getElementById("tmm").value = minValue;
       document.getElementById("tmmB").value = minValue;
 
@@ -5314,6 +5267,7 @@
       $('#tmm').val(minValue);
       Gmt();
       GBt1();
+      GBt2();
       GBt3();
       GBt4();
       thicknessRead();
@@ -5354,7 +5308,6 @@
       } else {
           rTB4 = 0;  // Atau berikan pesan error
       }
-
       $('#rTB4').val(rTB4);
 
       if(metalLossCategory === "L"){
@@ -5384,29 +5337,9 @@
 
     return `rgb(${red}, ${green}, 0)`;
 }
-  
-
-  function getPTRAverage() {
-      const inputs = document.querySelectorAll('input[name^="ptr"]');
-      let total = 0;
-      let count = 0;
-      let values = [];
-
-      inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        if (!isNaN(value)) {
-          values.push(value);
-          total += value;
-          count++;
-        }
-      });
-      const average = count > 0 ? total / count : 0;
-      const minValue = Math.min(...values);
-
-  }
 
   function getTc() {
-    nominal_t = document.getElementById("nominal_t").value;
+    nominal_t = parseFloat(document.getElementById("nominal_t").value);
     uniform_loss = document.getElementById("uniform_loss").value;
     fca = document.getElementById("fca").value;
     fcaL = document.getElementById("fcaL").value;
@@ -5417,24 +5350,38 @@
 
     min = $('#tmmB').val();
     tmmFB = (min - fcaL);
-    document.getElementById("tmmFB").textContent = tmmFB; 
 
-    if(tmmFB > 0.1){
-        $('#tmmFCAB').val('TRUE');
-    }else{
-        $('#tmmFCAB').val('FALSE');
+    if ([min, fcaL].every(val => !isNaN(val) && val >= 0)) {
+
+      if(metalLossCategory === "L"){
+        checkValue('tmmFB',tmmFB)
+        document.getElementById("tmmFB").textContent = tmmFB; 
+        if(tmmFB > 0.1){
+          $('#tmmFCAB').val('TRUE');
+        }else{
+            $('#tmmFCAB').val('FALSE');
+        }
+      }
     }
+
+   
 
 
     thickness_reading = nominal_t - uniform_loss;
     future_corroded = nominal_t - uniform_loss - fca;
-    document.getElementById("tc").value = future_corroded;
-    $('#trdB').val(thickness_reading);
-    $('#tcB').val(future_corroded);
+
+    if ([nominal_t, uniform_loss, fca].every(val => !isNaN(val) && val >= 0)) {
+
+      if(metalLossCategory === "L"){
+        checkValue('thickness_reading',thickness_reading)
+        checkValue('future_corroded',future_corroded)
+        $('#trdB').val(thickness_reading);
+        $('#tcB').val(future_corroded);
+      }
+    }
 
     $('#Bw159').val(fca);
     RtB2();
-    $('#tc').val(future_corroded);
     $('#Bw146').val(fca);
     $('#Bw147').val(nominal_t);
 
@@ -5452,7 +5399,12 @@
     fcaB = fca;
 
     rTB4 = (tmmB -  fcaB) / future_corroded;
-    $('#rTB4').val(rTB4);
+    if ([tmmB, fcaB, future_corroded].every(val => !isNaN(val) && val >= 0)) {
+      if(metalLossCategory === "L"){
+        checkValue('rTB4',rTB4)
+        $('#rTB4').val(rTB4);
+      }
+    }
     
 
     // untuk mendapatkan u75
@@ -5476,10 +5428,15 @@
   function getRT() {
     inside_diameter = document.getElementById("inside_diameter").value;
 
-    rt = (min - inside_diameter) / d;
 
-    document.getElementById("rt").value = rt;
-    document.getElementById("rtB1").value = rt;
+    if ([min, inside_diameter, d].every(val => !isNaN(val) && val >= 0)) {
+
+      if(metalLossCategory === "L"){
+        rt = (min - inside_diameter) / d;
+        checkValue('rt',rt)
+        document.getElementById("rtB1").value = rt;
+      }
+    }
   }
 
   function getComponent(){
@@ -5508,17 +5465,20 @@
     let inside_diameter = parseFloat($('#inside_diameter').val());
     let uniform_loss = parseFloat($('#uniform_loss').val());
     let fca = parseFloat($('#fca').val());
+    if ([inside_diameter, uniform_loss, fca].every(val => !isNaN(val) && val >= 0)) {
 
-    let v69 = inside_diameter + 2 * (uniform_loss + fca);
-    
-
-    $('#v69').val(v69);
-    if(metalLossCategory === "L"){
-      $('#dL').val(v69);
+      if(metalLossCategory === "L"){
+        let v69 = inside_diameter + 2 * (uniform_loss + fca);
+        checkValue('v69',v69)
+        $('#v69').val(v69);
+        Rd6(v69);
+        if(metalLossCategory === "L"){
+          $('#dL').val(v69);
+        }
+      }
     }
     getDTCStep5Lvl1();
     
-    Rd6(v69);
 
   }
 
@@ -5527,8 +5487,12 @@
     v69 = $('#v69').val();
     tcB = $('#tcB').val();
     dTC = Math.sqrt(v69 * tcB);
-
-    $('#dTC').val(dTC);
+    if ([v69, tcB].every(val => !isNaN(val) && val >= 0)) {
+      if(metalLossCategory === "L"){
+        checkValue('dTC',dTC)
+        $('#dTC').val(dTC);
+      }
+    }
   }
 
   function AB1(){
@@ -5539,10 +5503,17 @@
     //mendapatkan angka dari lamda c
     aB1 = (1.285*sB )/ Math.sqrt(v69 * tcB);
 
-    $('#v70').val(aB1);
-    if(metalLossCategory === "L"){
-      $('#lamda').val(aB1);
+    if ([sB, v69,tcB].every(val => !isNaN(val) && val >= 0)) {
+
+      if(metalLossCategory === "L"){
+        checkValue('aB1',aB1)
+        $('#v70').val(aB1);
+        if(metalLossCategory === "L"){
+          $('#lamda').val(aB1);
+        }
+      }
     }
+
     TminMAWPLvl1()
   }
 
@@ -5554,6 +5525,12 @@
 
     if (localMetal === "Groove-Like Flaw") {
       grB = grooveR / ((1 - rTB4) * tcB);
+      if ([grooveR, rTB4,tcB].every(val => !isNaN(val) && val >= 0)) {
+
+        if(metalLossCategory === "L"){
+          checkValue('grB',grB)
+        }
+      }
     } else {
       grB = "-";
     }
@@ -5591,8 +5568,13 @@
   }
 
   function Rd6(val){
-    rd6 = val/2;
-    $('#v91').val(rd6);
+    rd6 = parseFloat(val) / 2;
+    if(val >= 0){
+      if(metalLossCategory === "L"){
+        checkValue('rd6',rd6)
+        $('#v91').val(rd6);
+      }
+    }
     MawpC6();
     MawpL6();
   }
@@ -5605,20 +5587,34 @@
 
     let Bv93 = (AllSa * Ac19 * tcB) / (v91 + 0.6 * tcB);
 
-    $('#Bv93').val(Bv93); 
+    if ([AllSa, Ac19,tcB,v91,tcB].every(val => !isNaN(val) && val >= 0)) {
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bv93',Bv93)
+        $('#Bv93').val(Bv93); 
+      }
+    }
     Mawp6()
   }
 
-  function MawpL6(){
-    AllSa =  $('#AllSa').val();
-    Ac19 =  $('#Ac19').val();
-    Ay13 =  $('#Ay13').val();
-    tcB =  $('#tcB').val();
-    v91 =  $('#v91').val();
-    Bv95 = (2*AllSa*Ac19*(tcB-Ay13))/(v91-0.4*(tcB-Ay13))
-    $('#Bv95').val(Bv95);
-    Mawp6()
+  function MawpL6() {
+    const AllSa = parseFloat($('#AllSa').val());
+    const Ac19 = parseFloat($('#Ac19').val());
+    const Ay13 = parseFloat($('#Ay13').val());
+    const tcB = parseFloat($('#tcB').val());
+    const v91 = parseFloat($('#v91').val());
+
+    if ([AllSa, Ac19, Ay13, tcB, v91].every(val => !isNaN(val) && val >= 0)) {
+      
+      if(metalLossCategory === "L"){
+        const Bv95 = (2 * AllSa * Ac19 * (tcB - Ay13)) / (v91 - 0.4 * (tcB - Ay13));
+        checkValue('Bv95', Bv95);
+        $('#Bv95').val(Bv95);
+      }
+    }
+    Mawp6();
   }
+
 
   function Mawp6(){
     Bv93 =  $('#Bv93').val();
@@ -5637,7 +5633,14 @@
     let v70 = parseFloat($('#v70').val()) || 0;
 
     // Menentukan kolom berdasarkan nilai v70
-    let plot_kol = v70 <= 0 ? 1 : Math.min(Math.ceil(v70 * 2), 41);
+    let plot_kol;
+    if (v70 <= 0) {
+      plot_kol = 1;
+    } else if (v70 > 20) {
+      plot_kol = 41;
+    } else {
+      plot_kol = Math.floor((v70 - 0.01) / 0.5) + 2;
+    }
     let next_kol = plot_kol === 41 ? 41 : plot_kol + 1;
 
     // Data baris untuk nilai lambda
@@ -5664,10 +5667,13 @@
     let nilai;
     if (lamda2 !== lamda1 && hasil1 !== null && hasil2 !== null) {
         nilai = hasil1 + (v70 - lamda1) * (hasil2 - hasil1) / (lamda2 - lamda1);
+
+      if ([hasil1, v70, lamda1, hasil2, lamda2].every(val => !isNaN(val) && val >= 0)) {
+          checkValue('nilai',nilai)
+      }
     } else {
         nilai = hasil1; // fallback
     }
-
     // Tampilkan hasil ke input
     $('#Bv101').val(nilai ? nilai : '-');
 
@@ -5677,12 +5683,18 @@
 
   function rsf(){
 
-    let rtB1 = parseFloat($('#rTB4').val());
+    let rTB4 = parseFloat($('#rTB4').val());
     let Bv101 = parseFloat($('#Bv101').val());
-
     let Bv103 = Bv101 / (1 - 1 / Bv101 * (1 - rTB4));
-    $('#Bv103').val(Bv103);
-    $('#rsf').val(Bv103);
+
+    if ([Bv101, rTB4].every(val => !isNaN(val) && val >= 0)) {
+
+      if(metalLossCategory === "L"){
+        checkValue('Bv103',Bv103)
+        $('#Bv103').val(Bv103);
+        $('#rsf').val(Bv103);
+      }
+    }
 
     rsfa();
   }
@@ -5769,6 +5781,12 @@
 
     if (Bv118 === "FALSE") {
       Bv124 = Bv122 / (AllSa * Ac19 * 3.14 * AllSa * 1);
+      if ([Bv122, AllSa,Ac19].every(val => !isNaN(val) && val >= 0)) {
+
+        if(metalLossCategory === "L"){
+          checkValue('Bv124',Bv124)
+        }
+      }
     } else {
       Bv124 = "-";
     }
@@ -5859,23 +5877,34 @@
   }
 
   function thicknessRead(){
-    Bw145 = $('#Bw145').val();
-    Bw147 = $('#Bw147').val();
+    Bw145 = parseFloat($('#Bw145').val());
+    Bw147 = parseFloat($('#Bw147').val());
 
     Bw148 = (Bw147 - Bw145);
+    if ([Bw147, Bw145].every(val => !isNaN(val) && val >= 0)) {
 
-    $('#Bw148').val(Bw148);
+      if(metalLossCategory === "L"){
+        checkValue('Bw148',Bw148)
+        $('#Bw148').val(Bw148);
+      }
+    }
     futureCorr();
   }
 
   function futureCorr(){
-    Bw145 = $('#Bw145').val();
-    Bw146 = $('#Bw146').val();
-    Bw147 = $('#Bw147').val();
+    Bw145 = parseFloat($('#Bw145').val());
+    Bw146 = parseFloat($('#Bw146').val());
+    Bw147 = parseFloat($('#Bw147').val());
 
     Bw149 = (Bw147 - Bw145 - Bw146);
 
-    $('#Bw149').val(Bw149);
+    if ([Bw147, Bw145,Bw146].every(val => !isNaN(val) && val >= 0)) {
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bw149',Bw149)
+        $('#Bw149').val(Bw149);
+      }
+    }
     RtB2();
     DStep4Lvl2();
     mawpcStep5Lvl2();
@@ -5887,8 +5916,15 @@
     Bw149 = $('#Bw149').val();
 
     Bw161 = (Bw153-Bw159)/Bw149
-    $('#Bw161').val(Bw161);
-    $('#rtA').val(Bw161);
+    
+    if ([Bw153, Bw159, Bw149].every(val => !isNaN(val) && val >= 0)) {
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bw161',Bw161)
+        $('#Bw161').val(Bw161);
+        $('#rtA').val(Bw161);
+      }
+    }
     LamdaStep4Lvl2();
     tmmStep5Lvl2();
     rsfStep7Lvl2();
@@ -5900,13 +5936,26 @@
     Bw146 = parseFloat($('#Bw146').val());
     inside_diameter = parseFloat($('#inside_diameter').val());
     Bw162 = inside_diameter +2*(Bw145+Bw146)
-    $('#Bw162').val(Bw162);
+
+    if ([inside_diameter, Bw145, Bw146].every(val => !isNaN(val) && val >= 0)){ 
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bw162',Bw162)
+        $('#Bw162').val(Bw162);
+      }
+    }
 
     Bw177 = Bw162/2;
+
+    if(Bw162 >= 0){
+      if(metalLossCategory === "L"){
+        checkValue('Bw177',Bw177)
+      }
+    }
     $('#Bw177').val(Bw177);
     mawpcStep5Lvl2();
     LamdaStep4Lvl2();
-    tslStep8Lvl2;
+    tslStep8Lvl2();
   }
 
   function LamdaStep4Lvl2(){
@@ -5914,9 +5963,15 @@
     Bw162 = $('#Bw162').val();
     Bw149 = $('#Bw149').val();
   
-    Bw163 = (1.285 * Bw155) / Math.sqrt(Bw162 * Bw149);
-    $('#Bw163').val(Bw163);
-    $('#lamdaA').val(Bw163);
+    if ([Bw155, Bw162, Bw149].every(val => !isNaN(val) && val >= 0)){ 
+      
+      if(metalLossCategory === "L"){
+        Bw163 = (1.285 * Bw155) / Math.sqrt(Bw162 * Bw149);
+        checkValue('Bw163',Bw163)
+        $('#Bw163').val(Bw163);
+        $('#lamdaA').val(Bw163);
+      }
+    }
     dtcStep5Lvl2();
     TminMAWPLvl2();
   }
@@ -5935,7 +5990,13 @@
     Bw153 = $('#Bw153').val();
     Bw159 = $('#Bw159').val();
     Bi169 = Bw153 - Bw159;
-    $('#Bi169').val(Bi169);
+    if ([Bw153, Bw159].every(val => !isNaN(val) && val >= 0)){
+
+      if(metalLossCategory === "L"){
+        checkValue('Bi169',Bi169)
+        $('#Bi169').val(Bi169);
+      }
+    }
     if(metalLossCategory === "L"){
       $('#tmmFCA').val(Bi169);
     }
@@ -5973,7 +6034,13 @@
 
     Bw173 = Math.sqrt(Bw162 * Bw149);
 
-    $('#Bw173').val(Bw173);
+    if ([Bw162, Bw149].every(val => !isNaN(val) && val >= 0)){
+
+      if(metalLossCategory === "L"){
+        checkValue('Bw173',Bw173)
+        $('#Bw173').val(Bw173);
+      }
+    }
   }
 
   function mawpcStep5Lvl2(){
@@ -5983,19 +6050,33 @@
     Bw177 = parseFloat($('#Bw177').val());
 
     Bw179 = (AllSa*Ac19*Bw149)/(Bw177+0.6*Bw149);
-    $('#Bw179').val(Bw179);
+
+    if ([AllSa, Ac19,Bw149,Bw177].every(val => !isNaN(val) && val >= 0)){
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bw179',Bw179)
+        $('#Bw179').val(Bw179);
+      }
+    }
     mawplStep5Lvl2();
   }
 
   function mawplStep5Lvl2(){
-    AllSa = $('#AllSa').val();
-    Ac19 = $('#Ac19').val();
-    Bw149 = $('#Bw149').val();
-    Bw177 = $('#Bw177').val();
-    Ay13 = $('#Ay13').val();
+    AllSa = parseFloat($('#AllSa').val());
+    Ac19 = parseFloat($('#Ac19').val());
+    Bw149 = parseFloat($('#Bw149').val());
+    Bw177 = parseFloat($('#Bw177').val());
+    Ay13 = parseFloat($('#Ay13').val());
 
     Bw181 = (2*AllSa*Ac19)*(Bw149-Ay13)/(Bw177-0.4*(Bw149-Ay13));
-    $('#Bw181').val(Bw181);
+
+    if ([AllSa, Ac19,Bw149,Ay13,Bw177].every(val => !isNaN(val) && val >= 0)){
+      
+      if(metalLossCategory === "L"){
+        checkValue('Bw181',Bw181)
+        $('#Bw181').val(Bw181);
+      }
+    }
     mawppStep5Lvl2();
   }
 
@@ -6016,7 +6097,14 @@
     let pvtype = $('#pvtype').val();
     let Bw163 = parseFloat($('#Bw163').val()) || 0;
 
-    let plot_kol = Bw163 <= 0 ? 1 : Math.min(Math.ceil(Bw163 * 2), 41);
+    let plot_kol;
+    if (Bw163 <= 0) {
+      plot_kol = 1;
+    } else if (Bw163 > 20) {
+      plot_kol = 41;
+    } else {
+      plot_kol = Math.floor((Bw163 - 0.01) / 0.5) + 2;
+    }
     let next_kol = plot_kol === 41 ? 41 : plot_kol + 1;
     let dataBaris55 = [
         0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10,
@@ -6040,7 +6128,9 @@
      let hasil2 = vlookupExact(pvtype, data, colIndex);
 
      let nilai = hasil1+(Bw163-lamda1)*(hasil2-hasil1)/(lamda2-lamda1)
-
+    if ([hasil1, Bw163,lamda1,hasil2,lamda2].every(val => !isNaN(val) && val >= 0)){
+        checkValue('nilai',nilai)
+      }
       $('#Bw186').val(nilai);
       rsfStep7Lvl2();
   }
@@ -6050,7 +6140,14 @@
     Bw186 =  $('#Bw186').val();
 
     Bw188 = Bw161/(1-1/Bw186*(1-Bw161));
-    $('#Bw188').val(Bw188);
+
+    if ([Bw161, Bw186].every(val => !isNaN(val) && val >= 0)){
+
+      if(metalLossCategory === "L"){
+        checkValue('Bw188',Bw188)
+        $('#Bw188').val(Bw188);
+      }
+    }
     rsfaStep7Lvl2();
   }
 
@@ -6127,6 +6224,12 @@
 
     if (Bw203 === "FALSE") {
       Bw209 = Bw207 / (AllSa * Ac19 * 3.14 * AllSa *  Bw162 * 1);
+    if ([Bw207, AllSa,Ac19,Bw162].every(val => !isNaN(val) && val >= 0)){
+
+      if(metalLossCategory === "L"){
+        checkValue('Bw209',Bw209)
+      }
+    }
     } else {
       Bw209 = "-";
     }
@@ -6289,12 +6392,17 @@
 // data general metal loss
 
 function insideRadius(){
-    inside_diameter =  $('#inside_diameter').val();
-    BAA50 =  parseInt($('#BAA50').val());
-    BAA131 =  $('#BAA131').val();
-    BAA49 =  $('#BAA49').val();
-    BAA46 = (inside_diameter/2) + (BAA50 - BAA131) + BAA49;
-   $('#BAA46').val(BAA46);
+    inside_diameter =  parseFloat($('#inside_diameter').val());
+    BAA50 =  parseFloat($('#BAA50').val());
+    BAA49 =  parseFloat($('#BAA49').val());
+    BAA46 = (inside_diameter / 2) + (BAA50 - BAA131) + BAA49;
+
+    if ([inside_diameter, BAA50,BAA131,BAA49].every(val => !isNaN(val) && val >= 0)){
+      if(metalLossCategory === "G"){
+        checkValue('BAA46',BAA46)
+        $('#BAA46').val(BAA46);
+      }
+    }
    Gtcmin2();
 }
 
@@ -6345,7 +6453,12 @@ function Tml(){
   BAA49 =  $('#BAA49').val();
 
   BAA62 = (BAA60 - BAA49);
-  $('#BAA62').val(BAA62);
+  if ([BAA60, BAA49].every(val => !isNaN(val) && val >= 0)){
+    if(metalLossCategory === "G"){
+      checkValue('BAA62',BAA62)
+      $('#BAA62').val(BAA62);
+    }
+  }
   Gmt();
 }
 
@@ -6354,7 +6467,12 @@ function Dml(){
   BAA49 =  $('#BAA49').val();
 
   BAA63 = inside_diameter + 2 * BAA49
-  $('#BAA63').val(BAA63);
+  if ([inside_diameter, BAA49].every(val => !isNaN(val) && val >= 0)){
+    if(metalLossCategory === "G"){
+      checkValue('BAA63',BAA63)
+      $('#BAA63').val(BAA63);
+    }
+  }
   if(metalLossCategory === "G"){
     $('#dL').val(BAA63);
   }
@@ -6367,12 +6485,20 @@ function Gmt(){
   BAA62 =  $('#BAA62').val();
 
   BAA67 = (BAA57 - BAA49) / BAA62;
-  $('#BAA67').val(BAA67);
-  $('#BAA72').val(BAA67);
 
-  if(metalLossCategory === "G"){
-    $('#rtS').val(BAA67);
+  if ([BAA57, BAA49].every(val => !isNaN(val) && val >= 0)){
+
+    if(metalLossCategory === "G"){
+      checkValue('BAA67',BAA67)
+      $('#BAA67').val(BAA67);
+      $('#BAA72').val(BAA67);
+    }
+
+    if(metalLossCategory === "G"){
+      $('#rtS').val(BAA67);
+    }
   }
+
   Grt();
   GL();
 
@@ -6417,6 +6543,11 @@ function GQ(){
     const denominator = 1 - (BAA72 / BAA73);
     const inner = Math.pow(numerator / denominator, 2) - 1;
     const BAA82 = 1.123 * Math.sqrt(inner);
+    if(inner >= 0){
+      if(metalLossCategory === "G"){
+        checkValue('BAA82',BAA82)
+      }
+    }
   }
 
   $('#BAA82').val(BAA82);
@@ -6424,17 +6555,25 @@ function GQ(){
 }
 
 function GL(){
-  BAA82 =  $('#BAA82').val();
-  BAA63 =  $('#BAA63').val();
-  BAA62 =  $('#BAA62').val();
+  BAA82 =  parseFloat($('#BAA82').val());
+  BAA63 =  parseFloat($('#BAA63').val());
+  BAA62 =  parseFloat($('#BAA62').val());
   BAA84 = BAA82 * Math.sqrt(BAA63 * BAA62);
+  if ([BAA82, BAA63,BAA62].every(val => !isNaN(val) && val >= 0)){
 
-  $('#BAA84').val(BAA84);
-  $('#BAA114').val(BAA84);
-  $('#BAA149').val(BAA84);
+    if(metalLossCategory === "G"){
+      checkValue('BAA84',BAA84)
+      $('#BAA84').val(BAA84);
+      $('#BAA114').val(BAA84);
+      $('#BAA149').val(BAA84);
+    }
+  }
+
   GBt1();
+  GBt2();
   GBt3();
   GBt4();
+  GBtsam();
 }
 
   const ctx = document.getElementById('ctpChart').getContext('2d');
@@ -6587,20 +6726,25 @@ function GBt1(){
     BAA117 = 0; // atau tampilkan pesan error / kosong
   } else {
     BAA117 = BAA111 + (BAA112 - BAA111) * (0.5 * BAA114 / BAA110);
+
+    if ([BAA111, BAA112, BAA110, BAA114].every(val => !isNaN(val) && val >= 0)) {
+     
+      if(metalLossCategory === "G"){
+        checkValue('BAA117',BAA117)
+      }
+    }
   }
 
   $('#BAA117').val(BAA117);
-
-  GBt2();
   GBA1();
 }
 
 function GBt2(){
 
-  let BAA111 = parseInt($('#BAA111').val()) || 0;
-  let BAA113 = parseInt($('#BAA113').val()) || 0;
-  let BAA114 = parseInt($('#BAA114').val()) || 0;
-  let BAA110 = parseInt($('#BAA110').val());
+  let BAA111 = parseFloat($('#BAA111').val()) || 0;
+  let BAA113 = parseFloat($('#BAA113').val()) || 0;
+  let BAA114 = parseFloat($('#BAA114').val()) || 0;
+  let BAA110 = parseFloat($('#BAA110').val());
 
   if (isNaN(BAA110) || BAA110 === 0) {
     BAA118 = 0; // atau tampilkan pesan error / kosong
@@ -6608,8 +6752,13 @@ function GBt2(){
     BAA118 =(BAA111+(BAA113-BAA111)*(0.5*BAA114/BAA110));
   }
 
-  
-  $('#BAA118').val(BAA118);
+
+  if ([BAA111, BAA113, BAA114].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA118',BAA118)
+      $('#BAA118').val(BAA118);
+    }
+  }
   GBA1();
 }
 
@@ -6619,19 +6768,29 @@ function GBA1(){
   BAA114 = $('#BAA114').val();
 
   BAA125 = ((BAA117+BAA111)/2)*(BAA114/2);
-  $('#BAA125').val(BAA125);
+  if ([BAA117, BAA111, BAA114].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA125',BAA125)
+      $('#BAA125').val(BAA125);
+    }
+  }
   GBA2();
 }
 
 function GBA2(){
-  BAA118 = $('#BAA118').val();
-  BAA111 = $('#BAA111').val();
-  BAA114 = $('#BAA114').val();
-  BAA125 = $('#BAA125').val();
+  BAA118 = parseFloat($('#BAA118').val());
+  BAA111 = parseFloat($('#BAA111').val());
+  BAA114 = parseFloat($('#BAA114').val());
+  BAA125 = parseFloat($('#BAA125').val());
 
   BAA126 = ((BAA118+BAA111)/2)*(BAA114/2);
-  $('#BAA126').val(BAA126);
 
+  if ([BAA118, BAA111, BAA114].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA126',BAA126)
+      $('#BAA126').val(BAA126);
+    }
+  }
   BAA127 = (BAA125 + BAA126);
   $('#BAA127').val(BAA127);
   GBtsam();
@@ -6640,15 +6799,17 @@ function GBA2(){
 function GBtsam(){
   BAA127 = parseFloat($('#BAA127').val()) || 0;
   BAA114 = parseFloat($('#BAA114').val()) || 0;
-
-  BAA131 = BAA127 / BAA114;
+  if(metalLossCategory == 'G' && category == 'ptr'){
+      BAA131 =  parseFloat($('#tam').val());
+    }else{
+      BAA131 = BAA127 / BAA114;
+    }
   if(metalLossCategory === "G"){
     $('#tsam').val(BAA131);
   }else{
     $('#tsam').val('-');
   }
   $('#BAA131').val(BAA131);
-  GBtams();
   insideRadius();
 }
 
@@ -6666,7 +6827,14 @@ function GBt3(){
     BAA152 = BAA146 + (BAA147 - BAA146) * (0.5 * BAA149 / BAA145);
   }
 
-  $('#BAA152').val(BAA152);
+  if ([BAA146, BAA147, BAA149,BAA145].every(val => !isNaN(val) && val >= 0)) {
+    
+    if(metalLossCategory === "G"){
+      checkValue('BAA152',BAA152)
+      $('#BAA152').val(BAA152);
+    }
+  }
+
   GBA3();
 }
 
@@ -6684,7 +6852,15 @@ function GBt4(){
   } else {
     BAA153 = BAA146 + (BAA148 - BAA146) * (0.5 * BAA149 / BAA145);
   }
-  $('#BAA153').val(BAA153);
+
+  if ([BAA146, BAA148, BAA149,BAA145].every(val => !isNaN(val) && val >= 0)) {
+    
+    if(metalLossCategory === "G"){
+      checkValue('BAA153',BAA153)
+      $('#BAA153').val(BAA153);
+    }
+  }
+
   GBA4();
 }
 
@@ -6694,7 +6870,13 @@ function GBA3(){
   BAA149 = $('#BAA149').val();
 
   BAA159 =((BAA152+BAA146)/2)*(BAA149/2);
-  $('#BAA159').val(BAA159);
+  
+  if ([BAA152, BAA146, BAA149].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA159',BAA159)
+      $('#BAA159').val(BAA159);
+    }
+  }
 
   GBA4();
 }
@@ -6718,8 +6900,17 @@ function GBA4(){
 
   BAA161 = BAA159 + BAA160;
 
+
+  if ([BAA159, BAA160, BAA149].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA161',BAA161)
+      $('#BAA161').val(BAA161.toFixed(2));
+    }
+  }
+
+
+
   $('#BAA160').val(BAA160.toFixed(2));
-  $('#BAA161').val(BAA161.toFixed(2));
   $('#BAA165').val(BAA165.toFixed(2));
 
 
@@ -6733,12 +6924,17 @@ function GBA4(){
 }
 
 function GBtams(){
-  BAA131 = $('#BAA131').val();
-  BAA49 = $('#BAA49').val();
+  BAA131 = parseFloat($('#BAA131').val());
+  BAA49 = parseFloat($('#BAA49').val());
 
 
   BAA169 =(BAA131 - BAA49);
-  $('#BAA169').val(BAA169);
+  if ([BAA131, BAA49].every(val => !isNaN(val) && val >= 0)) {
+    if(metalLossCategory === "G"){
+      checkValue('BAA169',BAA169)
+      $('#BAA169').val(BAA169);
+    }
+  }
   GBtamsfca();
   Gtamfcaml2();
 }
@@ -6768,7 +6964,13 @@ function GBtamfcaml(){
 
 
   BAA181 =(BAA165 - BAA49);
-  $('#BAA181').val(BAA181);
+  if ([BAA165, BAA49].every(val => !isNaN(val) && val >= 0)) {
+
+    if(metalLossCategory === "G"){
+      checkValue('BAA181',BAA181)
+      $('#BAA181').val(BAA181);
+    }
+  }
   Gtamfcaml2();
   GBtamcfca();
 }
@@ -6915,7 +7117,12 @@ function Gtcmin2(){
   BAA48 =  $('#BAA48').val();
   
   BAA224 = (BAA45*BAA46*BAA73)/((BAA47*BAA48)-(0.6*BAA45*BAA73))
-  $('#BAA224').val(BAA224);
+  if(BAA45 >= 0 && BAA46 >= 0 && BAA73 >= 0 && BAA47 >= 0 && BAA48 >= 0){
+    if(metalLossCategory === "G"){
+      checkValue('BAA224',BAA224)
+      $('#BAA224').val(BAA224);
+    }
+  }
   Gtlmin2();
 }
 
@@ -6927,26 +7134,32 @@ function Gtlmin2(){
   BAA48 =  $('#BAA48').val();
   
   BAA225 = (BAA45*BAA46*BAA73)/((2*BAA47*BAA48)+(0.4*BAA45*BAA73))
-  $('#BAA225').val(BAA225);
+
+  if(BAA45 >= 0 && BAA46 >= 0 && BAA73 >= 0 && BAA47 >= 0 && BAA48 >= 0){
+    if(metalLossCategory === "G"){
+      checkValue('BAA225',BAA225)
+      $('#BAA225').val(BAA225);
+    }
+  }
   Gtmin2();
 }
 
 function Gtmin2(){
-  BAAA24 =  $('#BAAA24').val();
-  BAAA25 =  $('#BAAA25').val();
+  BAA224 =  $('#BAA224').val();
+  BAA225 =  $('#BAA225').val();
   
-  const maxValue = Math.max(BAAA24,BAAA25);
+  const maxValue = Math.max(BAA224,BAA225);
   $('#BAA226').val(maxValue);
   Gtamfcam2();
 }
 
 function Gtamfcaml2(){
-  BAAA24 =  $('#BAAA24').val();
-  BAAA25 =  $('#BAAA25').val();
+  BAA224 =  $('#BAA224').val();
+  BAA225 =  $('#BAA225').val();
   BAA169 =  $('#BAA169').val();
   BAA181 =  $('#BAA181').val();
 
-  if(BAAA24 > BAAA25){
+  if(BAA224 > BAA225){
     result = BAA169
   }else{
     result = BAA181
@@ -7058,6 +7271,14 @@ function GresultLvl2Ass(){
         $('#lvl2asses').val(lvl2asses);
       }
     recommendation();
+  }
+
+  function checkValue(id,val){
+    if (val < 0) {
+      console.log(id)
+      alert("Some values entered are negative. Please check your input again.");
+    }
+
   }
 
 
