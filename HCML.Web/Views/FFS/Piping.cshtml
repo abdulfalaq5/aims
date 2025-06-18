@@ -467,7 +467,7 @@
                         >
                           <input
                             type="text"
-                            id="lmsd"
+                            id="corrosion_rate"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -596,7 +596,7 @@
                           <input
                             type="text"
                             class="form-control text-center"
-                            value="inch/year"
+                            value="inch"
                             readonly
                           />
                         </div>
@@ -936,7 +936,7 @@
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Component Type</label>
-                    <select class="form-control" id="componentT" oninput="getComponent(this)">
+                    <select class="form-control" id="componentT">
                       <option value="Type A">Type A</option>
                       <option value="Type B Class 1">Type B Class 1</option>
                       <option value="Type B Class 2">Type B Class 2</option>
@@ -990,6 +990,7 @@
                 </div>
                 </div>
 
+              <div id="tableCTP">
               <div class="text-white p-2 fw-bold">
                 (a) STEP 1 - Determine the Critical Thickness Profile at
                 inspection data input
@@ -1073,6 +1074,7 @@
                   </div>
                 </div>
               </div>
+            </div>
               <div id="localMetalLoss" hidden>
               <div class="text-white p-2 fw-bold">
                 (a) STEP 1 - Determine the Critical Thickness Profile at
@@ -1404,13 +1406,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1453,13 +1448,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1481,13 +1469,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -1518,13 +1499,6 @@
                               value="" step="any"
                               readonly
                           />
-                          <input
-                              type="text"
-                              class="form-control text-center"
-                              style="width: 30%"
-                              value="inch"
-                              readonly
-                          />
                       </div>
                   </div>
               </div>
@@ -1541,13 +1515,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -1672,13 +1639,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1750,20 +1710,13 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
 
                 <div class="form-group row mb-3 align-items-center">
                   <label for="componentType" class="col-sm-4 col-form-label"
-                    >〖<img src="~/dist/img/image_piping_local/7.png" alt="Upload" style="width: 100px; cursor: pointer;">
+                    ><img src="~/dist/img/image_piping_local/7.png" alt="Upload" style="width: 100px; cursor: pointer;">
                     </label>
                   <div class="col-sm-6">
                     <div style="display: flex; gap: 6px">
@@ -1779,7 +1732,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -1804,7 +1757,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -1829,7 +1782,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -1855,13 +1808,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1879,13 +1825,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -1907,13 +1846,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1931,13 +1863,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -1961,13 +1886,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -1984,13 +1902,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2032,13 +1943,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2064,7 +1968,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="lbs"
                         readonly
                       />
                     </div>
@@ -2091,7 +1995,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="in"
                         readonly
                       />
                     </div>
@@ -2113,13 +2017,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2149,7 +2046,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="in"
                         readonly
                       />
                     </div>
@@ -2169,13 +2066,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2470,13 +2360,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2521,13 +2404,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2549,13 +2425,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2585,13 +2454,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2608,13 +2470,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2690,13 +2545,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2768,13 +2616,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2798,7 +2639,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -2824,7 +2665,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -2850,7 +2691,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -2876,13 +2717,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2900,13 +2734,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2928,13 +2755,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -2952,13 +2772,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2982,13 +2795,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -3005,13 +2811,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -3049,13 +2848,6 @@
                         value="" step="any"
                         readonly
                       />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
-                        readonly
-                      />
                     </div>
                   </div>
                 </div>
@@ -3081,7 +2873,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="lbs"
                         readonly
                       />
                     </div>
@@ -3108,7 +2900,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="in"
                         readonly
                       />
                     </div>
@@ -3129,13 +2921,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -3167,7 +2952,7 @@
                         type="text"
                         class="form-control text-center"
                         style="width: 30%"
-                        value="inch"
+                        value="psi"
                         readonly
                       />
                     </div>
@@ -3187,13 +2972,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -3721,6 +3499,7 @@
               </div>
             </div>
   
+            <div id="ptrG">
             <div class="text-white p-2 fw-bold">
               (f)  STEP 6 - Establish the Critical Thickness Profiles (CTP's) from the thickness profile data. Determine the average measured thickness (tsam) based on the longitudinal CTP and the average measured thickness (tcam) based on the circumferential CTP.
             </div>
@@ -4359,6 +4138,8 @@
               </div>
             </div>
   
+          </div>
+          </div>
           </div>
   
             <div class="text-white p-2 fw-bold">
@@ -5075,11 +4856,11 @@
       </div>
     </div>
   </div>
-</div>
   <div class="form-group">
     <div class="input-group-btn">
         <a asp-action="Platform" class="btn btn-default">Back to List</a>
         <input type="submit" value="Create" class="btn btn-primary"/>    
+    </div>
     </div>
   </form>
 </section>
@@ -5122,15 +4903,18 @@
       val = $(this).val();
       var ctpVal = $('#ctpVal');
       var ptrVal = $('#ptrVal');
+      var tableCTP = $('#tableCTP');
       var tam = $('#tam');
       var category = $('#category');
       if(val == 'ctp'){
         ctpVal.prop('hidden', false);
         ptrVal.prop('hidden', true);
+        tableCTP.prop('hidden', false);
         category = 'ctp';
       }else{
         ctpVal.prop('hidden', true);
         ptrVal.prop('hidden', false);
+        tableCTP.prop('hidden', true);
         category = 'ptr';
       }
     });
@@ -5418,6 +5202,7 @@
 
       labelsData2 = [];
       newData2 = [];
+      gridSmin = 0;
       for (let i = 0; i < 12; i++) {
         // Find minimum value for current row (M1-M12)
         minValueM = Math.min(...valuesCIP[i]);
@@ -5427,6 +5212,7 @@
           gridS = '-';
         }else{
           gridS = minValueM + 1;
+          gridSmin = minValueM + 1;
         }
 
 
@@ -5439,10 +5225,6 @@
           gridS = 0;
         }else if(i === 1){
           gridS = 1;
-        }
-
-        if(gridS >= 0){
-          gridSmin = gridS;
         }
 
         if(selectorM === '#gridS_M2'){
@@ -5475,6 +5257,7 @@
         
       labelsData = [];
       newData = [];
+      gridCmin = 0;
       for (let i = 0; i < 12; i++) {
         // Find minimum value for current row (M1-M12)
         const minValueC = Math.min(...valuesLtdnl[i]);
@@ -5484,6 +5267,7 @@
           gridL = '-';
         }else{
           gridL = minValueC + 0.50;
+          gridCmin = minValueC + 0.50;
         }
 
 
@@ -5523,15 +5307,11 @@
 
         if(i === 0){
           gridL = 0;
+          gridCmin = 0;
         }else if(i === 1){
           gridL = 0.50;
+          gridCmin = 0.50;
         }
-
-
-        if(gridL >= 0){
-          gridCmin = gridS;
-        }
-
 
         $(selectorC).val(minValueC);
         $(selectorGridL).val(gridL);
@@ -5551,8 +5331,12 @@
       let values = [];
 
       inputs.forEach((input) => {
-        const value = parseFloat(input.value);
-        if (!isNaN(value)) {
+        const value = parseFloat((input.value / 25.4));
+        const name = input.getAttribute("name");
+        const match = name.match(/M(\d+)]\[C(\d+)/);
+
+        if (!match) return;
+        if (!isNaN(value) && value !== 0) {
           values.push(value);
           total += value;
           count++;
@@ -5560,16 +5344,17 @@
       });
       average = count > 0 ? total / count : 0;
       minValue = Math.min(...values);
-      gridSmin = $("#grid").val();
-      gridCmin = $("#gridSpacing").val();
+      gridSmin = $('#grid').val();
+      gridCmin = $('#gridSpacing').val();
     }
 
     // untuk mendapatkan category
     var localMetalLoss = $('#localMetalLoss');
     var generalMetalLoss = $('#generalMetalLoss');
+      var ptrG = $('#ptrG');
       // untuk mendapatkan category
     if (minValue >= 0.9 * average) {
-        var category = "General Metal Loss";
+        var category2 = "General Metal Loss";
         metalLossCategory = "G";
         $('#lamda').val('-');
         localMetalLoss.prop('hidden', true);
@@ -5577,13 +5362,20 @@
         $('#resultLabel2').text("Circumferential CTP Result");
         generalMetalLoss.prop('hidden', false);
     } else {
-        var category = "Local Metal Loss";
+        var category2 = "Local Metal Loss";
         metalLossCategory = "L";
         $('#resultLabel1').text("Longitudinal Ext. Result");
         $('#resultLabel2').text("Circumferential Ext. Result");
         localMetalLoss.prop('hidden', false);
         generalMetalLoss.prop('hidden', true);
     }
+
+
+    if(metalLossCategory == 'G' && category == 'ptr'){
+        ptrG.prop('hidden', true);
+      }else{
+        ptrG.prop('hidden', false);
+      }
 
     groove = $('#groove').val();
     localMetal = $('#localMetal').val();
@@ -5601,7 +5393,7 @@
 
     
 
-    $('#category').val(category);
+    $('#category').val(category2);
     $('#tam').val(average);
     $('#Lv150').val(average);
     trd();
@@ -5627,8 +5419,14 @@
   function thick_read(){
     Lu49 = $('#Lu49').val();
     Lu51 = $('#Lu51').val();
-    Lu52 = (Lu51-Lu49);
-    $('#Lu52').val(Lu52);
+
+    if ([Lu49, Lu51].every(val => !isNaN(val) && val >= 0)) {
+      if(metalLossCategory === "L"){
+        Lu52 = (Lu51-Lu49);
+        checkValue('Lu52',Lu52)
+        $('#Lu52').val(Lu52);
+      }
+    }
 
   }
 
@@ -5637,9 +5435,13 @@
     Lu51 = $('#Lu51').val();
     Lu50 = $('#Lu50').val();
 
-    Lu53 = (Lu51-Lu49-Lu50);
-
-    $('#Lu53').val(Lu53);
+    if ([Lu49, Lu51,Lu50].every(val => !isNaN(val) && val >= 0)) {
+      if(metalLossCategory === "L"){
+        Lu53 = (Lu51-Lu49-Lu50);
+        checkValue('Lu53',Lu53)
+        $('#Lu53').val(Lu53);
+      }
+    }
     rtB();
     dB();
 
@@ -5649,14 +5451,16 @@
   function longitudinal_ex(){
     localMetal = $('#localMetal').val();
 
-    if(localMetal === 'Local Thin Area'){
-      Lu59 = gridSmin
-    }else{
-      Lu59 = localMetal
-    }
+    if(metalLossCategory === "L"){
+      if(localMetal === 'Local Thin Area'){
+        Lu59 = gridSmin
+      }else{
+        Lu59 = localMetal
+      }
 
-    $('#Lu59').val(Lu59);
-    $('#Lv160').val(Lu59);
+      $('#Lu59').val(Lu59);
+      $('#Lv160').val(Lu59);
+    }
     lamda();
     cEc();
     cEcLv2();
@@ -5664,93 +5468,113 @@
   }
 
   function rtB(){
-    Lu57 = $('#Lu57').val();
-    Lu64 = $('#Lu64').val();
-    Lu53 = $('#Lu53').val();
-
-    Lu66 = ( (Lu57-Lu64) / Lu53);
-    $('#Lu66').val(Lu66);
+    Lu57 = parseFloat($('#Lu57').val());
+    Lu64 = parseFloat($('#Lu64').val());
+    Lu53 = parseFloat($('#Lu53').val());
 
     if(metalLossCategory === "L"){
-      $('#rt').val(Lu66);
-    }
+      if ([Lu57, Lu64,Lu53].every(val => !isNaN(val) && val >= 0)) {
+        Lu66 = ((Lu57-Lu64) / Lu53);
+        checkValue('Lu66',Lu66)
+        $('#Lu66').val(Lu66);
+
+        if(metalLossCategory === "L"){
+          $('#rt').val(Lu66);
+        }
+
+
+        if(Lu66 >= 0.2){
+          Lu73 = 'TRUE';
+        }else{
+          Lu73 = 'FALSE';
+        }
+
+        $('#Lu73').val(Lu73);
+      }
+
+      if ([Lu57, Lu64].every(val => !isNaN(val) && val >= 0)) {
+        // tmm - fca 
+        Lh74 = Lu57 - Lu64;
+        checkValue('Lh74',Lh74)
+        $('#Lh74').val(Lh74);
+        if(metalLossCategory === "L"){
+          $('#tmmFCA').val(Lh74);
+        }
+
+        if(Lh74 > 0.05){
+          Lu74 = 'TRUE';
+        }else{
+          Lu74 = 'FALSE';
+        }
+        $('#Lu74').val(Lu74);
+      }
+    } 
+
+  
 
     rsf();
-
-    if(Lu66 >= 0.2){
-      Lu73 = 'TRUE';
-    }else{
-      Lu73 = 'FALSE';
-    }
-
-    $('#Lu73').val(Lu73);
-
-    // tmm - fca 
-    Lh74 = Lu57 - Lu64;
-    $('#Lh74').val(Lh74);
-    if(metalLossCategory === "L"){
-      $('#tmmFCA').val(Lh74);
-    }
-
-    if(Lh74 > 0.05){
-      Lu74 = 'TRUE';
-    }else{
-      Lu74 = 'FALSE';
-    }
-  
-    $('#Lu74').val(Lu74);
     gr();
     tLmin();
 
   }
 
   function dB(){
-    Lu51 = $('#Lu51').val();
-    Lu50 = $('#Lu50').val();
-    Lu49 = $('#Lu49').val();
-    outside_d = $('#outside_d').val();
-    Lu67 = (outside_d - 2 * Lu51 + 2 * (Lu49 + Lu50));
-    $('#Lu67').val(Lu67);
+    Lu51 = parseFloat($('#Lu51').val());
+    Lu50 = parseFloat($('#Lu50').val());
+    Lu49 = parseFloat($('#Lu49').val());
+    outside_d = parseFloat($('#outside_d').val());
 
     if(metalLossCategory === "L"){
-      $('#dml').val(Lu67);
+
+      if ([Lu51, Lu50,Lu49,outside_d].every(val => !isNaN(val) && val >= 0)) {
+        Lu67 = (outside_d - 2 * Lu51 + 2 * (Lu49 + Lu50));
+        checkValue('Lu67',Lu67)
+        $('#Lu67').val(Lu67);
+        $('#dml').val(Lu67);
+
+        Lu92 = (Lu67 + outside_d) / 4
+        checkValue('Lu92',Lu92)
+        $('#Lu92').val(Lu92);
+      }
     }
+
     lamda();
     tsl();
-
-    Lu92 = ((Number(Lu67) + Number(outside_d)) / 4)
-    $('#Lu92').val(Lu92);
     lf();
     mawpC();
   }
 
   function lamda(){
-    Lu59 = $('#Lu59').val();
-    Lu67 = $('#Lu67').val();
-    Lu53 = $('#Lu53').val();
-
-    Lu68 = (1.285 * Lu59) / Math.sqrt(Lu67 * Lu53);
-    $('#Lu68').val(Lu68);
-
+    Lu59 = parseFloat($('#Lu59').val());
+    Lu67 = parseFloat($('#Lu67').val());
+    Lu53 = parseFloat($('#Lu53').val());
 
     if(metalLossCategory === "L"){
-      $('#lamda').val(Lu68);
+      if ([Lu59, Lu67,Lu53].every(val => !isNaN(val) && val >= 0)) {
+        Lu68 = (1.285 * Lu59) / Math.sqrt(Lu67 * Lu53);
+        checkValue('Lu68',Lu68)
+        $('#Lu68').val(Lu68);
+        $('#lamda').val(Lu68);
+      }
+
+      //d tc
+      if ([Lu67,Lu53].every(val => !isNaN(val) && val >= 0)) {
+        Lu78 = Math.sqrt(Lu67 * Lu53);
+        checkValue('Lu78',Lu78)
+        $('#Lu78').val(Lu78);
+        $('#lamda').val(Lu68);
+      }
     }else{
       $('#lamda').val('-');
     }
 
-
-
-    //d tc
-    Lu78 = Math.sqrt(Lu67 * Lu53);
-    $('#Lu78').val(Lu78);
     Ldtc();
     Mt();
   }
 
   function Ldtc(){
-    Lu77 = $('#Lu77').val();
-    Lu78 = $('#Lu78').val();
+    Lu77 = parseFloat($('#Lu77').val());
+    Lu78 = parseFloat($('#Lu78').val());
 
     if(Lu77 >= (1.8 * Lu78)){
       Lu75 = 'TRUE';
@@ -5762,19 +5586,29 @@
 
   function gr(){
     localMetal = $('#localMetal').val();
-    Lu60 = $('#Lu60').val();
-    Lu53 = $('#Lu53').val();
-    Lu66 = $('#Lu66').val();
+    Lu60 = parseFloat($('#Lu60').val());
+    Lu53 = parseFloat($('#Lu53').val());
+    Lu66 = parseFloat($('#Lu66').val());
 
-    Lg83 = (localMetal === "Groove-Like Flaw" ? (Lu60 / (1 - Lu66)) * Lu53 : "-");
-    $('#Lg83').val(Lg83);
+    if(metalLossCategory === "L"){
+      if(localMetal === "Groove-Like Flaw"){
+        if ([Lu60, Lu66,Lu53].every(val => !isNaN(val) && val >= 0)) {
+          Lg83 = (Lu60 / (1 - Lu66)) * Lu53
+          checkValue('Bv103',Bv103)
+        }
+      }else{
+        Lg83 = '-'
+      }
+
+      $('#Lg83').val(Lg83);
+    }
     grtc();
   }
 
   function grtc(){
 
     localMetal = $('#localMetal').val();
-    Lg83 = $('#Lg83').val();
+    Lg83 = parseFloat($('#Lg83').val());
 
     if (localMetal === "Groove-Like Flaw") {
         Lu83 =  Lg83 >= 0.5 ? "TRUE" : "FALSE";
@@ -5837,7 +5671,11 @@
     } else if (suhu <= 482) {
       nilai =  0.4;
     } else {
-      nilai =  hasil + (suhu - suhu1) * (hasil2 - hasil1) / (suhu2 - suhu1);
+
+      if ([hasil, suhu,suhu1,hasil2,hasil1,suhu2,suhu1].every(val => !isNaN(val) && val >= 0)) {
+        nilai =  hasil + (suhu - suhu1) * (hasil2 - hasil1) / (suhu2 - suhu1);
+        checkValue('nilai',nilai)
+      }
     }
 
     $('#Lu90').val(nilai);
@@ -5851,26 +5689,39 @@
 
 function lf(){
   assessment = $('#assessment').val();
-  Lu91 = $('#Lu91').val();
-  Lu92 = $('#Lu92').val();
+  Lu91 = parseFloat($('#Lu91').val());
+  Lu92 = parseFloat($('#Lu92').val());
 
-  Lu95 = (assessment === "Pipe Bends" ? (Lu91 / Lu92 + 0.5) / (Lu91 / Lu92 + 1) : 1);
-
-  $('#Lu95').val(Lu95);
+  if(metalLossCategory === "L"){
+    if(assessment === "Pipe Bends"){
+      if ([Lu91, Lu92].every(val => !isNaN(val) && val >= 0)) {
+        Lu95 =  (Lu91 / Lu92 + 0.5) / (Lu91 / Lu92 + 1)
+        checkValue('Lu95',Lu95)
+      }
+    }else{
+      Lu95 = 1
+    }
+    $('#Lu95').val(Lu95);
+  }
   mawpC();
 }
 
 function mawpC(){
-  allow_stress = Number($('#allow_stress').val());
-  joint_e = Number($('#joint_e').val());
-  outside_d = Number($('#outside_d').val());
-  Lu95 = Number($('#Lu95').val());
-  Lu53 = Number($('#Lu53').val());
-  Lu90 = Number($('#Lu90').val());
+  allow_stress = parseFloat($('#allow_stress').val());
+  joint_e = parseFloat($('#joint_e').val());
+  outside_d = parseFloat($('#outside_d').val());
+  Lu95 = parseFloat($('#Lu95').val());
+  Lu53 = parseFloat($('#Lu53').val());
+  Lu90 = parseFloat($('#Lu90').val());
 
 
-  Lu98 = (2*(allow_stress*joint_e/Lu95)*Lu53)/(outside_d - 2*Lu90*Lu53);
-  $('#Lu98').val(Lu98);
+  if(metalLossCategory === "L"){
+    if ([allow_stress, joint_e,Lu95,Lu53,outside_d,Lu90].every(val => !isNaN(val) && val >= 0)) {
+      Lu98 = (2*(allow_stress*joint_e/Lu95)*Lu53)/(outside_d - 2*Lu90*Lu53);
+      checkValue('Lu98',Lu98)
+      $('#Lu98').val(Lu98);
+    }
+  }
 
   tsl();
   mawpClV2();
@@ -5880,16 +5731,21 @@ function mawpC(){
 
 
 function mawpL(){
-  allow_stress = $('#allow_stress').val();
-  supplementl_loads = $('#supplementl_loads').val();
-  joint_e = $('#joint_e').val();
-  outside_d = $('#outside_d').val();
-  Lu95 = $('#Lu95').val();
-  Lu53 = $('#Lu53').val();
-  Lu90 = $('#Lu90').val();
+  allow_stress = parseFloat($('#allow_stress').val());
+  supplementl_loads = parseFloat($('#supplementl_loads').val());
+  joint_e = parseFloat($('#joint_e').val());
+  outside_d = parseFloat($('#outside_d').val());
+  Lu95 = parseFloat($('#Lu95').val());
+  Lu53 = parseFloat($('#Lu53').val());
+  Lu90 = parseFloat($('#Lu90').val());
 
-  Lu100 = (4*(allow_stress*joint_e/Lu95)*(Lu53-supplementl_loads))/(outside_d - 4 * Lu90*(Lu53 -supplementl_loads));
-  $('#Lu100').val(Lu100);
+  if(metalLossCategory === "L"){
+    if ([allow_stress, joint_e,Lu95,Lu53,supplementl_loads,outside_d,Lu90].every(val => !isNaN(val) && val >= 0)) {
+      Lu100 = (4*(allow_stress*joint_e/Lu95)*(Lu53-supplementl_loads))/(outside_d - 4 * Lu90*(Lu53 -supplementl_loads));
+      checkValue('Lu100',Lu100)
+      $('#Lu100').val(Lu100);
+    }
+  }
 
   mawpLLv2();
   mawpMin();
@@ -5900,10 +5756,12 @@ function mawpMin(){
   Lu100 = $('#Lu100').val();
 
 
-  Lu102 = Math.min(Lu98, Lu100);
-  $('#Lu102').val(Lu102);
   if(metalLossCategory === "L"){
-    $('#mawpr').val(Lu102);
+    if ([Lu98, Lu100].every(val => !isNaN(val) && val >= 0)) {
+      Lu102 = Math.min(Lu98, Lu100);
+      $('#Lu102').val(Lu102);
+      $('#mawpr').val(Lu102);
+    }
   }
   mawpR();
   mawp_R();
@@ -5943,6 +5801,7 @@ function Mt(){
     let nilai;
     if (lamda2 !== lamda1 && hasil1 !== null && hasil2 !== null) {
         nilai = hasil1 + (Lu68 - lamda1) * (hasil2 - hasil1) / (lamda2 - lamda1);
+        checkValue('nilai',nilai)
     } else {
         nilai = hasil1; // fallback
     }
@@ -5954,18 +5813,22 @@ function Mt(){
 }
 
 function rsf(){
-  Lu66 = $('#Lu66').val();
-  Lu106 = $('#Lu106').val();
+  Lu66 = parseFloat($('#Lu66').val());
+  Lu106 = parseFloat($('#Lu106').val());
 
-  let Lu108 = Lu66 / (1 - 1 / Lu106 * (1 - Lu66));
-  $('#Lu108').val(Lu108);
+  if(metalLossCategory === "L"){
+    if ([Lu66, Lu106].every(val => !isNaN(val) && val >= 0)) {
+      let Lu108 = Lu66 / (1 - 1 / Lu106 * (1 - Lu66));
+      $('#Lu108').val(Lu108);
+    }
+  }
   rsfbanding();
 }
 
 function rsfbanding(){
 
-  Lu108 = $('#Lu108').val();
-  Lu110 = $('#Lu110').val();
+  Lu108 = parseFloat($('#Lu108').val());
+  Lu110 = parseFloat($('#Lu110').val());
   if(Lu108 >= Lu110){
     Lu111 = 'TRUE';
   }else{
@@ -5979,19 +5842,28 @@ function rsfbanding(){
 
 function mawpR(){
   Lu111 = $('#Lu111').val();
-  Lu102 = $('#Lu102').val();
-  Lu108 = $('#Lu108').val();
-  Lu110 = $('#Lu110').val();
+  Lu102 = parseFloat($('#Lu102').val());
+  Lu108 = parseFloat($('#Lu108').val());
+  Lu110 = parseFloat($('#Lu110').val());
 
-  Lu115 = (Lu111 === "FALSE" ? (Lu102 * Lu108) / Lu110 : "-");
-  $('#Lu115').val(Lu115);
+  if(metalLossCategory === "L"){
+    if(Lu111 === "FALSE"){
+      if ([Lu102, Lu108,Lu110].every(val => !isNaN(val) && val >= 0)) {
+        Lu115 = (Lu102 * Lu108) / Lu110;
+        checkValue('Lu115',Lu115)
+      }
+    }else{
+      Lu115 = '-';
+    }
+    $('#Lu115').val(Lu115);
+  }
   mawpDesign();
 }
 
 function mawpDesign(){
   Lu111 = $('#Lu111').val();
-  Lu115 = $('#Lu115').val();
-  design_p = $('#design_p').val();
+  Lu115 = parseFloat($('#Lu115').val());
+  design_p = parseFloat($('#design_p').val());
 
   if (Lu111 === "FALSE") {
         Lu116 =  Lu115 > design_p ? "TRUE" : "FALSE";
@@ -6021,34 +5893,51 @@ function resultLvl1(){
 }
 
 function cEc(){
-  Lu58 =  $('#Lu58').val();
-  Lu59 =  $('#Lu59').val();
-  joint_e =  $('#joint_e').val();
+  Lu58 =  parseFloat($('#Lu58').val());
+  Lu59 =  parseFloat($('#Lu59').val());
+  joint_e =  parseFloat($('#joint_e').val());
 
-  Lu123 = (Lu58 <= 2 * Lu59 * joint_e ? "TRUE" : "FALSE");
-  $('#Lu123').val(Lu123);
+  if(metalLossCategory === "L"){
+    if ([Lu58, Lu59,joint_e].every(val => !isNaN(val) && val >= 0)) {
+      if(Lu58 <= (2 * Lu59 * joint_e)){
+        Lu123 =  "TRUE" 
+      }else{
+        Lu123 =  "FALSE" 
+      }
+      $('#Lu123').val(Lu123);
+    }
+  }
   tsl();
   resultLvl12();
 }
 
 function tsl(){
   Lu123 =  $('#Lu123').val();
-  Lu127 =  $('#Lu127').val();
-  Lu67 =  $('#Lu67').val();
-  allow_stress =  $('#allow_stress').val();
-  joint_e =  $('#joint_e').val();
+  Lu127 =  parseFloat($('#Lu127').val());
+  Lu67 = parseFloat( $('#Lu67').val());
+  allow_stress =  parseFloat($('#allow_stress').val());
+  joint_e =  parseFloat($('#joint_e').val());
 
+  if(metalLossCategory === "L"){
+    if(Lu123 === "FALSE"){
+      if ([Lu127, allow_stress,joint_e,Lu67].every(val => !isNaN(val) && val >= 0)) {
+        Lu129 = Lu127 / (allow_stress * joint_e * 3.14 * Lu67)
+        checkValue('Lu129',Lu129)
+      }
+    }else{
+      Lu129 = '-';
+    }
+    $('#Lu129').val(Lu129);
+  }
 
-  Lu129 = (Lu123 === "FALSE" ? Lu127 / (allow_stress * joint_e * 3.14 * Lu67) : "-");
-  $('#Lu129').val(Lu129);
   tLmin();
 
 }
 
 function tLmin(){
   Lu123 =  $('#Lu123').val();
-  Lu129 =  $('#Lu129').val();
-  Lh74 =  $('#Lh74').val();
+  Lu129 =  parseFloat($('#Lu129').val());
+  Lh74 =  parseFloat($('#Lh74').val());
 
   if (Lu123 === "FALSE") {
     Lu131 =  Lu129 < Lh74 ? "TRUE" : "FALSE";
@@ -6063,13 +5952,22 @@ function tLmin(){
 
 function mawp_R(){
   Lu131 =  $('#Lu131').val();
-  Lu102 =  $('#Lu102').val();
-  Lh74 =  $('#Lh74').val();
-  Lu129 =  $('#Lu129').val();
+  Lu102 =  parseFloat($('#Lu102').val());
+  Lh74 =  parseFloat($('#Lh74').val());
+  Lu129 =  parseFloat($('#Lu129').val());
 
-  Lu135 = (Lu131 === "FALSE" ? Lu102 * (Lh74 / Lu129) : "-");
+  if(metalLossCategory === "L"){
+    if(Lu131 === "FALSE"){
+      if ([Lu102, Lh74,Lu129].every(val => !isNaN(val) && val >= 0)) {
+        Lu135 = Lu102 * (Lh74 / Lu129) ;
+        checkValue('Lu135',Lu135)
+      }
+    }else{
+      Lu135 = "-" ;
+    }
 
-  $('#Lu135').val(Lu135);
+    $('#Lu135').val(Lu135);
+  }
   mawp_design();
 }
 
@@ -6151,73 +6049,97 @@ function resultLvl12(){
   }
 
   function trd(){
-    Lv150 = Number($("#Lv150").val());
-    Lv152 = Number($("#Lv152").val());
+    Lv150 = parseFloat($("#Lv150").val());
+    Lv152 = parseFloat($("#Lv152").val());
 
-    Lv153 = Lv152 - Lv150;
-    $("#Lv153").val(Lv153);
+    if(metalLossCategory === "L"){
+      if ([Lv152, Lv150].every(val => !isNaN(val) && val >= 0)) {
+        Lv153 = Lv152 - Lv150;
+        checkValue('Lv153',Lv153)
+        $("#Lv153").val(Lv153);
+      }
+    }
     tc();
 
   }
 
   function tc(){
-    Lv151 = $("#Lv151").val();
-    Lv150 = $("#Lv150").val();
-    Lv152 = $("#Lv152").val();
+    Lv151 = parseFloat($("#Lv151").val());
+    Lv150 = parseFloat($("#Lv150").val());
+    Lv152 = parseFloat($("#Lv152").val());
 
 
-    Lv154 = Lv152 - Lv150 - Lv151;
-    $("#Lv154").val(Lv154);
+    if(metalLossCategory === "L"){
+      if ([Lv152, Lv150,Lv151].every(val => !isNaN(val) && val >= 0)) {
+        Lv154 = Lv152 - Lv150 - Lv151;
+        $("#Lv154").val(Lv154);
+      }
+    }
     RtLv2();
     DLv2();
     mawpClV2();
   }
 
   function RtLv2(){
-    Lv158 = $("#Lv158").val();
-    Lv154 = $("#Lv154").val();
-    Lv164 = $("#Lv164").val();
+    Lv158 = parseFloat($("#Lv158").val());
+    Lv154 = parseFloat($("#Lv154").val());
+    Lv164 = parseFloat($("#Lv164").val());
 
-    Lv166 = (Lv158-Lv164) / Lv154
-    $("#Lv166").val(Lv166);
-    rsfLv2();
+    if(metalLossCategory === "L"){
+      if ([Lv158, Lv154,Lv164].every(val => !isNaN(val) && val >= 0)) {
+        Lv166 = (Lv158-Lv164) / Lv154
+        checkValue('Lv166',Lv166)
+        $("#Lv166").val(Lv166);
 
-    if(Lv166 >= 0.2){
-      Lv174 = 'TRUE';
-    }else{
-      Lv174 = 'FALSE';
+        if(Lv166 >= 0.2){
+          Lv174 = 'TRUE';
+        }else{
+          Lv174 = 'FALSE';
+        }
+
+        $("#Lv174").val(Lv174);
+
+
+        if(Li175 > 0.05){
+          Lv175 = 'TRUE';
+        }else{
+          Lv175 = 'FALSE';
+        }
+
+        $("#Lv175").val(Lv175);
+
+      }
     }
 
-    $("#Lv174").val(Lv174);
+    if ([Lv158,Lv164].every(val => !isNaN(val) && val >= 0)) {
+      Li175 = (Lv158 - Lv164);
+      checkValue('Li175',Li175)
+      $("#Li175").val(Li175);
 
-    Li175 = (Lv158 - Lv164);
-
-    $("#Li175").val(Li175);
-    if(metalLossCategory === "G"){
-      $("#tmmFC").val(Li175);
-    }
-    tLminLv2();
-
-    if(Li175 > 0.05){
-      Lv175 = 'TRUE';
-    }else{
-      Lv175 = 'FALSE';
+      if(metalLossCategory === "G"){
+          $("#tmmFC").val(Li175);
+      }
     }
 
-    $("#Lv175").val(Lv175);
-
-    lamdaLv2();
+        rsfLv2();
+        tLminLv2();
+        lamdaLv2();
 
   }
 
   function DLv2(){
-    Lv152 = Number($("#Lv152").val());
-    Lv150 = Number($("#Lv150").val());
-    Lv151 = Number($("#Lv151").val());
-    outside_d = Number($("#outside_d").val());
+    Lv152 = parseFloat($("#Lv152").val());
+    Lv150 = parseFloat($("#Lv150").val());
+    Lv151 = parseFloat($("#Lv151").val());
+    outside_d = parseFloat($("#outside_d").val());
 
-    Lv167 = (outside_d - 2 * Lv152 + 2 * (Lv150 + Lv151));
-    $("#Lv167").val(Lv167);
+    if(metalLossCategory === "L"){
+      if ([Lv152, Lv150,Lv151,outside_d].every(val => !isNaN(val) && val >= 0)) {
+        Lv167 = (outside_d - 2 * Lv152 + 2 * (Lv150 + Lv151));
+        checkValue('Lv167',Lv167)
+        $("#Lv167").val(Lv167);
+      }
+    }
     lamdaLv2();
     mawpLLvl2();
     tslLv2();
@@ -6225,10 +6147,15 @@ function resultLvl12(){
 
   function lamdaLv2(){
 
-    Lv160 = Number($("#Lv160").val());
-    Lv167 = Number($("#Lv167").val());
-    Lv154 = Number($("#Lv154").val());
-    Lv168 = (1.285 * Lv160) / Math.sqrt(Lv167 * Lv154);
+    Lv160 = parseFloat($("#Lv160").val());
+    Lv167 = parseFloat($("#Lv167").val());
+    Lv154 = parseFloat($("#Lv154").val());
+    if(metalLossCategory === "L"){
+      if ([Lv160, Lv167,Lv154].every(val => !isNaN(val) && val >= 0)) {
+        Lv168 = (1.285 * Lv160) / Math.sqrt(Lv167 * Lv154);
+        checkValue('Lv168',Lv168)
+      }
+    }
     $("#Lv168").val(Lv168);
     dtcLv2();
     MtLvl2();
@@ -6236,17 +6163,22 @@ function resultLvl12(){
   }
 
   function dtcLv2(){
-    Lv167 = $("#Lv167").val();
-    Lv154 = $("#Lv154").val();
+    Lv167 = parseFloat($("#Lv167").val());
+    Lv154 = parseFloat($("#Lv154").val());
 
-    Lv179 = Math.sqrt(Lv167 * Lv154);
-    $("#Lv179").val(Lv179);
+    if(metalLossCategory === "L"){
+      if ([Lv167, Lv154].every(val => !isNaN(val) && val >= 0)) {
+        Lv179 = Math.sqrt(Lv167 * Lv154);
+        checkValue('Lv179',Lv179)
+        $("#Lv179").val(Lv179);
+      }
+    }
     lmsdLv2();
   }
 
   function lmsdLv2(){
-    Lv178 = $("#Lv178").val();
-    Lv179 = $("#Lv179").val();
+    Lv178 = parseFloat($("#Lv178").val());
+    Lv179 = parseFloat($("#Lv179").val());
 
     if(Lv178 >= 1.8 * Lv179){
       Lv176 = 'TRUE';
@@ -6259,49 +6191,73 @@ function resultLvl12(){
 
 
 function mawpLLvl2(){
-    Lv167 = Number($("#Lv167").val());
-    outside_d = Number($("#outside_d").val());
+    Lv167 = parseFloat($("#Lv167").val());
+    outside_d = parseFloat($("#outside_d").val());
 
-    Lv185 = (Lv167 + outside_d) / 4;
-    $("#Lv185").val(Lv185);
+    if(metalLossCategory === "L"){
+      if ([Lv167, outside_d].every(val => !isNaN(val) && val >= 0)) {
+        Lv185 = (Lv167 + outside_d) / 4;
+        checkValue('Lv185',Lv185)
+        $("#Lv185").val(Lv185);
+      }
+    }
     lfLv2();
 }
 
 function lfLv2(){
   assessment = $('#assessment').val();
-  Lv184 = $("#Lv184").val();
-  Lv185 = $("#Lv185").val();
-  Lv187 = (assessment === "Pipe Bends" ? (Lv184 / Lv185 + 0.5) / (Lv184 / Lv185 + 1) : 1);
+  Lv184 = parseFloat($("#Lv184").val());
+  Lv185 = parseFloat($("#Lv185").val());
+    if(metalLossCategory === "L"){
+      if ([Lv184, Lv185].every(val => !isNaN(val) && val >= 0)) {
+        if(assessment === "Pipe Bends" ){
+          Lv187 = (Lv184 / Lv185 + 0.5) / (Lv184 / Lv185 + 1)
+        }else{
+          Lv187 = 1;
+        }
+      }
+    }
+
   $("#Lv187").val(Lv187);
   mawpClV2();
   
 }
 
 function mawpClV2(){
-  allow_stress = $('#allow_stress').val();
-  joint_e = $('#joint_e').val();
-  outside_d = $('#outside_d').val();
-  Lv187 = $("#Lv187").val();
-  Lv154 = $("#Lv154").val();
-  Lv183 = $("#Lv183").val();
+  allow_stress = parseFloat($('#allow_stress').val());
+  joint_e = parseFloat($('#joint_e').val());
+  outside_d = parseFloat($('#outside_d').val());
+  Lv187 = parseFloat($("#Lv187").val());
+  Lv154 = parseFloat($("#Lv154").val());
+  Lv183 = parseFloat($("#Lv183").val());
 
-  Lv191 = (2 * (allow_stress * joint_e / Lv187) * Lv154) / (outside_d - 2 * Lv183 * Lv154);
-  $("#Lv191").val(Lv191);
+  if(metalLossCategory === "L"){
+    if ([allow_stress, joint_e,Lv187,Lv154,outside_d,Lv183].every(val => !isNaN(val) && val >= 0)) {
+      Lv191 = (2 * (allow_stress * joint_e / Lv187) * Lv154) / (outside_d - 2 * Lv183 * Lv154);
+      checkValue('Lv191',Lv191)
+      $("#Lv191").val(Lv191);
+    }
+  }
   mawpLLv2();
   mawpMinLv2();
 }
 
 function mawpLLv2(){
-  allow_stress = $('#allow_stress').val();
-  supplementl_loads = $('#supplementl_loads').val();
-  joint_e = $('#joint_e').val();
-  outside_d = $('#outside_d').val();
-  Lv187 = $('#Lv187').val();
-  Lv183 = $('#Lv183').val();
-  Lv154 = $('#Lu90').val();
+  allow_stress = parseFloat($('#allow_stress').val());
+  supplementl_loads = parseFloat($('#supplementl_loads').val());
+  joint_e = parseFloat($('#joint_e').val());
+  outside_d = parseFloat($('#outside_d').val());
+  Lv187 = parseFloat($('#Lv187').val());
+  Lv183 = parseFloat($('#Lv183').val());
+  Lv154 = parseFloat($('#Lu90').val());
 
-  Lv193 = (4*(allow_stress*joint_e/Lv187)*(Lv154-supplementl_loads))/(outside_d - 4 * Lv183*(Lv154 -supplementl_loads));
-  $('#Lv193').val(Lv193);
+  if(metalLossCategory === "L"){
+    if ([allow_stress, supplementl_loads,joint_e,outside_d,Lv187,Lv183,Lv154].every(val => !isNaN(val) && val >= 0)) {
+      Lv193 = (4*(allow_stress*joint_e/Lv187)*(Lv154-supplementl_loads))/(outside_d - 4 * Lv183*(Lv154 -supplementl_loads));
+      checkValue('Lv193',Lv193)
+      $('#Lv193').val(Lv193);
+    }
+  }
   mawpMinLv2();
 }
 
@@ -6353,6 +6309,7 @@ function MtLvl2(){
     let nilai;
     if (lamda2 !== lamda1 && hasil1 !== null && hasil2 !== null) {
         nilai = hasil1 + (Lv168 - lamda1) * (hasil2 - hasil1) / (lamda2 - lamda1);
+        checkValue('nilai',nilai)
     } else {
         nilai = hasil1; // fallback
     }
@@ -6363,11 +6320,15 @@ function MtLvl2(){
 }
 
 function rsfLv2(){
-  Lv166 = $('#Lv166').val();
-  Lv198 = $('#Lv198').val();
+  Lv166 = parseFloat($('#Lv166').val());
+  Lv198 = parseFloat($('#Lv198').val());
 
-  let Lv200 = Lv166 / (1 - 1 / Lv198 * (1 - Lv166));
-  $('#Lv200').val(Lv200);
+  if(metalLossCategory === "L"){
+    if ([Lv166, Lv198].every(val => !isNaN(val) && val >= 0)) {
+      let Lv200 = Lv166 / (1 - 1 / Lv198 * (1 - Lv166));
+      $('#Lv200').val(Lv200);
+    }
+  }
   rsfbandingLv2();
   mawpRLv2();
 }
@@ -6389,12 +6350,20 @@ function rsfbandingLv2(){
 
 function mawpRLv2(){
   Lv203 = $('#Lv203').val();
-  Lv195 = $('#Lv195').val();
-  Lv200 = $('#Lv200').val();
-  Lv202 = $('#Lv202').val();
+  Lv195 = parseFloat($('#Lv195').val());
+  Lv200 = parseFloat($('#Lv200').val());
+  Lv202 = parseFloat($('#Lv202').val());
 
-  Lv207 = (Lv203 === "FALSE" ? (Lv195 * Lv200) / Lv202 : "-");
-  $('#Lv207').val(Lv207);
+  if(metalLossCategory === "L"){
+    if ([Lv195, Lv200,Lv202].every(val => !isNaN(val) && val >= 0)) {
+      if(Lv203 === "FALSE"){
+        Lv207 = (Lv195 * Lv200) / Lv202;
+      }else{
+        Lv207 = '-'
+      }
+      $('#Lv207').val(Lv207);
+    }
+  }
   mawpDesignLv2();
 }
 
@@ -6430,9 +6399,9 @@ function resultLvl2(){
   
 
 function cEcLv2(){
-  Lv159 =  $('#Lv159').val();
-  Lv160 =  $('#Lv160').val();
-  joint_e =  $('#joint_e').val();
+  Lv159 =  parseFloat($('#Lv159').val());
+  Lv160 =  parseFloat($('#Lv160').val());
+  joint_e =  parseFloat($('#joint_e').val());
 
   Lv215 = (Lv159 <= 2 * Lv160 * joint_e ? "TRUE" : "FALSE");
   $('#Lv215').val(Lv215);
@@ -6442,14 +6411,24 @@ function cEcLv2(){
 
 function tslLv2(){
   Lv215 =  $('#Lv215').val();
-  Lv219 =  $('#Lv219').val();
-  Lv167 =  $('#Lv167').val();
-  allow_stress =  $('#allow_stress').val();
-  joint_e =  $('#joint_e').val();
+  Lv219 =  parseFloat($('#Lv219').val());
+  Lv167 =  parseFloat($('#Lv167').val());
+  allow_stress =  parseFloat($('#allow_stress').val());
+  joint_e =  parseFloat($('#joint_e').val());
 
 
-  Lv221 = (Lv215 === "FALSE" ? Lv219 / (allow_stress * joint_e * 3.14 * Lv167) : "-");
-  $('#Lv221').val(Lu129);
+  if(Lv215 === "FALSE"){
+      if(metalLossCategory === "L"){
+        if ([Lv219, allow_stress,joint_e,Lv167].every(val => !isNaN(val) && val >= 0)) {
+          Lv221 = Lv219 / (allow_stress * joint_e * 3.14 * Lv167)
+          checkValue('Lv221',Lv221)
+        }
+      }
+  }else{
+    Lv221 = '-';
+  }
+
+  $('#Lv221').val(Lv221);
   tLminLv2();
 
 }
@@ -6472,11 +6451,18 @@ function tLminLv2(){
 
 function mawp_RLv2(){
   Lv223 =  $('#Lv223').val();
-  Lv195 =  $('#Lv195').val();
-  Li175 =  $('#Li175').val();
-  Lv221 =  $('#Lv221').val();
+  Lv195 =  parseFloat($('#Lv195').val());
+  Li175 =  parseFloat($('#Li175').val());
+  Lv221 =  parseFloat($('#Lv221').val());
 
-  Lv227 = (Lv223 === "FALSE" ? Lv195 * (Li175 / Lv221) : "-");
+  if(Lv223 === "FALSE"){
+    if ([Lv195, Li175,Lv221].every(val => !isNaN(val) && val >= 0)) {
+      Lv227 = Lv195 * (Li175 / Lv221)
+      checkValue('Lv227',Lv227)
+    }
+  }else{
+    Lv227 = '-'
+  }
 
   $('#Lv227').val(Lv227);
   mawp_designLv2();
@@ -6574,35 +6560,49 @@ function resultLvl22(){
   }
 
   function GtcminD(){
-    GK49 = $('#GK49').val();
-    GK50 = $('#GK50').val();
-    GK51 = $('#GK51').val();
-    GK52 = $('#GK52').val();
-    GK53 = $('#GK53').val();
-    GK55 = $('#GK55').val();
-    GAL55 = $('#GAL55').val();
+    GK49 = parseFloat($('#GK49').val());
+    GK50 = parseFloat($('#GK50').val());
+    GK51 = parseFloat($('#GK51').val());
+    GK52 = parseFloat($('#GK52').val());
+    GK53 = parseFloat($('#GK53').val());
+    GK55 = parseFloat($('#GK55').val());
+    GAL55 = parseFloat($('#GAL55').val());
 
-    GK57 = ((GK49*GK50)/(2*((GK51*GK52)+(GK49*GK53)))+GK55)
-    $('#GK57').val(GK57);
-
-
-    GK58 = ((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
-    $('#GK58').val(GK58);
-
-
-    GAL56 =((GK49*GK50)/(2*(((GK51*GK52)/GAL55)+(GK49*GK53)))+GK55)
-    $('#GAL56').val(GAL56);
+    if(metalLossCategory === "G"){
+      if ([GK49, GK50,GK51,GK52,GK53,GK55].every(val => !isNaN(val) && val >= 0)){
+        GK57 = ((GK49*GK50)/(2*((GK51*GK52)+(GK49*GK53)))+GK55)
+        checkValue('GK57',GK57)
+        $('#GK57').val(GK57);
+      }
 
 
-    GAL57 =((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
-    $('#GAL57').val(GAL57);
+      if ([GK49, GK50,GK51,GK52,GK53,GK55].every(val => !isNaN(val) && val >= 0)){
+        GK58 = ((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
+        checkValue('GK58',GK58)
+        $('#GK58').val(GK58);
+      }
 
 
-    GK59 = Math.max(GK57,GK58);
-    $('#GK59').val(GK59);
+      if ([GK49, GK50,GK51,GK52,GK53,GK55].every(val => !isNaN(val) && val >= 0)){
+        GAL56 =((GK49*GK50)/(2*(((GK51*GK52)/GAL55)+(GK49*GK53)))+GK55)
+        checkValue('GAL56',GAL56)
+        $('#GAL56').val(GAL56);
+      }
 
-    GAL58 = Math.max(GAL56,GAL57);
-    $('#GAL58').val(GAL58);
+
+      if ([GK49, GK50,GK51,GK52,GK53,GK55].every(val => !isNaN(val) && val >= 0)){
+        GAL57 =((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
+        checkValue('GAL57',GAL57)
+        $('#GAL57').val(GAL57);
+      }
+
+
+      GK59 = Math.max(GK57,GK58);
+      $('#GK59').val(GK59);
+
+      GAL58 = Math.max(GAL56,GAL57);
+      $('#GAL58').val(GAL58);
+    }
     GMawpc();
     GMawpl();
     Gtmin3();
@@ -6611,36 +6611,48 @@ function resultLvl22(){
   }
 
   function GLoren(){
-    GAL53 = $('#GAL53').val();
-    GAL54 = $('#GAL54').val();
-    GAL52 = $('#GAL52').val();
-    GAL53 = $('#GAL53').val();
+    GAL53 = parseFloat($('#GAL53').val());
+    GAL54 = parseFloat($('#GAL54').val());
+    GAL52 = parseFloat($('#GAL52').val());
+    GAL53 = parseFloat($('#GAL53').val());
 
-    GAL55 = (((GAL53/GAL54)+(GAL52/2))/((GAL53/GAL54)+GAL52))
-    $('#GAL55').val(GAL55);
+    if(metalLossCategory === "G"){
+      if ([GAL53, GAL54,GAL52].every(val => !isNaN(val) && val >= 0)){
+        GAL55 = (((GAL53/GAL54)+(GAL52/2))/((GAL53/GAL54)+GAL52))
+        checkValue('GAL55',GAL55)
+        $('#GAL55').val(GAL55);
+      }
+    }
     GtcminD();
   }
 
   function Gtml(){
-    GAA66 = $('#GAA66').val();
-    GAA67 = $('#GAA67').val();
+    GAA66 = parseFloat($('#GAA66').val());
+    GAA67 = parseFloat($('#GAA67').val());
     
-    GAA69 = GAA66-GAA67
-    $('#GAA69').val(GAA69);
+    if(metalLossCategory === "G"){
+      if ([GAA66, GAA67].every(val => !isNaN(val) && val >= 0)){
+        GAA69 = GAA66-GAA67
+        checkValue('GAA69',GAA69)
+        $('#GAA69').val(GAA69);
+      }
+    }
     Grt();
     GL();
     GtmmFcam();
   }
 
   function Gdml(){
-    GK50 = $('#GK50').val();
-    GK56 = $('#GK56').val();
-    GAA67 = $('#GAA67').val();
+    GK50 = parseFloat($('#GK50').val());
+    GK56 = parseFloat($('#GK56').val());
+    GAA67 = parseFloat($('#GAA67').val());
     
-    GAA70 = GK50-2*(GK56-GAA67)
-    $('#GAA70').val(GAA70);
-
     if(metalLossCategory === "G"){
+      if ([GK50, GK56,GAA67].every(val => !isNaN(val) && val >= 0)){
+        GAA70 = GK50-2*(GK56-GAA67)
+        checkValue('GAA70',GAA70)
+        $('#GAA70').val(GAA70);
+      }
       $('#dml').val(GAA70);
     }
     GL();
@@ -6651,20 +6663,23 @@ function resultLvl22(){
     let GAA67 = parseFloat($('#GAA67').val()) || 0;
     let GAA69 = parseFloat($('#GAA69').val()) || 1; // Hindari pembagian dengan 0
 
-    let GAA78 = (GAA63 - GAA67) / GAA69;
-    GAA78 = isFinite(GAA78) ? GAA78.toFixed(4) : 0; // Pastikan hasilnya valid dan dibulatkan 4 angka di belakang koma
-
     if(metalLossCategory === "G"){
-      $('#rt').val(GAA78);
+      if ([GAA63, GAA67,GAA69].every(val => !isNaN(val) && val >= 0)){
+        let GAA78 = (GAA63 - GAA67) / GAA69;
+        GAA78 = isFinite(GAA78) ? GAA78.toFixed(4) : 0; // Pastikan hasilnya valid dan dibulatkan 4 angka di belakang koma
+
+        checkValue('GAA78',GAA78)
+        $('#rt').val(GAA78);
+        $('#GAA78').val(GAA78);
+        $('#GAA83').val(GAA78);
+      }
     }
-    $('#GAA78').val(GAA78);
-    $('#GAA83').val(GAA78);
     GrtRSFA();
   }
 
   function GrtRSFA(){
-    GAA83 = $('#GAA83').val();
-    GAA84 = $('#GAA84').val();
+    GAA83 = parseFloat($('#GAA83').val());
+    GAA84 = parseFloat($('#GAA84').val());
     
     if(GAA83 < GAA84){
       GAA92 = 'Yes'
@@ -6681,93 +6696,122 @@ function resultLvl22(){
     let GAA84 = parseFloat($('#GAA84').val()) || 1; // Hindari pembagian dengan nol
 
     let GAA93;
+    
+    if(metalLossCategory === "G"){
+      if (GAA92 === "No") {
+        GAA93 = 50;
+      } else {
+        const numerator = 1 - GAA83;
+        const denominator = 1 - (GAA83 / GAA84);
+        const inner = Math.pow(numerator / denominator, 2) - 1;
 
-    if (GAA92 === "No") {
-      GAA93 = 50;
-    } else {
-      const numerator = 1 - GAA83;
-      const denominator = 1 - (GAA83 / GAA84);
-      const inner = Math.pow(numerator / denominator, 2) - 1;
-
-      GAA93 = isFinite(inner) && inner > 0 ? (1.123 * Math.sqrt(inner)) : 0;
+        GAA93 = isFinite(inner) && inner > 0 ? (1.123 * Math.sqrt(inner)) : 0;
+        checkValue('GAA93',GAA93)
+      }
+      $('#GAA93').val(GAA93.toFixed(4)); // Format hasil
     }
-
-    $('#GAA93').val(GAA93.toFixed(4)); // Format hasil
     GL();
 
   }
 
   function GL(){
-    GAA93 =  $('#GAA93').val();
-    GAA70 =  $('#GAA70').val();
-    GAA69 =  $('#GAA69').val();
-    GAA94 = GAA93 * Math.sqrt(GAA70 * GAA69);
+    GAA93 =  parseFloat($('#GAA93').val());
+    GAA70 =  parseFloat($('#GAA70').val());
+    GAA69 =  parseFloat($('#GAA69').val());
 
-    $('#GAA94').val(GAA94);
-    $('#GAA121').val(GAA94);
-    $('#GAA161').val(GAA94);
+    if ([GAA93, GAA70,GAA69].every(val => !isNaN(val) && val >= 0)){
+      GAA94 = GAA93 * Math.sqrt(GAA70 * GAA69);
+      checkValue('GAA94',GAA94)
+      $('#GAA94').val(GAA94);
+      $('#GAA121').val(GAA94);
+      $('#GAA161').val(GAA94);
+    }
     GBt3();
     GBt1();
     GBtsam();
   } 
 
   function GBt1(){
-    let GAA118 = parseInt($('#GAA118').val()) || 0;
-    let GAA119 = parseInt($('#GAA119').val()) || 0;
-    let GAA121 = parseInt($('#GAA121').val()) || 0;
-    let GAA117 = parseInt($('#GAA117').val());
+    let GAA118 = parseFloat($('#GAA118').val()) || 0;
+    let GAA119 = parseFloat($('#GAA119').val()) || 0;
+    let GAA121 = parseFloat($('#GAA121').val()) || 0;
+    let GAA117 = parseFloat($('#GAA117').val());
 
     let GAA126;
 
-    if (isNaN(GAA117) || GAA117 === 0) {
-      GAA126 = 0; // atau tampilkan pesan error / kosong
-    } else {
-      GAA126 = GAA118 + (GAA119 - GAA118) * (0.5 * GAA121 / GAA117);
-    }
+    if(metalLossCategory === "G"){
+        if ([GAA118, GAA119,GAA118,GAA121].every(val => !isNaN(val) && val >= 0)){
+          if (isNaN(GAA117) || GAA117 === 0) {
+            GAA126 = 0; // atau tampilkan pesan error / kosong
+          } else {
+            GAA126 = GAA118 + (GAA119 - GAA118) * (0.5 * GAA121 / GAA117);
+            checkValue('GAA126',GAA126)
+          }
+        }
+        
+       $('#GAA126').val(GAA126); 
+      }
 
-    $('#GAA126').val(GAA126);
     GBt2();
     GBA1();
   }
 
   function GBt2(){
 
-    let GAA118 = parseInt($('#GAA118').val()) || 0;
-    let GAA120 = parseInt($('#GAA120').val()) || 0;
-    let GAA121 = parseInt($('#GAA121').val()) || 0;
-    let GAA117 = parseInt($('#GAA117').val());
+    let GAA118 = parseFloat($('#GAA118').val()) || 0;
+    let GAA120 = parseFloat($('#GAA120').val()) || 0;
+    let GAA121 = parseFloat($('#GAA121').val()) || 0;
+    let GAA117 = parseFloat($('#GAA117').val());
 
-    if (isNaN(GAA117) || GAA117 === 0) {
-      GAA127 = 0; // atau tampilkan pesan error / kosong
-    } else {
-      GAA127 =(GAA118+(GAA120-GAA118)*(0.5*GAA121/GAA117));
+    if(metalLossCategory === "G"){
+        if ([GAA118, GAA120,GAA118,GAA121].every(val => !isNaN(val) && val >= 0)){
+          if (isNaN(GAA117) || GAA117 === 0) {
+            GAA127 = 0; // atau tampilkan pesan error / kosong
+          } else {
+            GAA127 =(GAA118+(GAA120-GAA118)*(0.5*GAA121/GAA117));
+            checkValue('GAA127',GAA127)
+          }
+
+          $('#GAA127').val(GAA127);
+      }
     }
 
 
-    $('#GAA127').val(GAA127);
     GBA2();
   }
 
   function GBA1(){
-    GAA126 = $('#GAA126').val();
-    GAA118 = $('#GAA118').val();
-    GAA121 = $('#GAA121').val();
+    GAA126 = parseFloat($('#GAA126').val());
+    GAA118 = parseFloat($('#GAA118').val());
+    GAA121 = parseFloat($('#GAA121').val());
 
-    GAA134 = ((GAA126+GAA118)/2)*(GAA121/2);
-    $('#GAA134').val(GAA134);
+    if(metalLossCategory === "G"){
+        if ([GAA126, GAA118,GAA121].every(val => !isNaN(val) && val >= 0)){
+          GAA134 = ((GAA126+GAA118)/2)*(GAA121/2);
+          checkValue('GAA134',GAA134)
+          $('#GAA134').val(GAA134);
+        }
+    }
     GBA2();
   }
 
   function GBA2(){
-    GAA127 = $('#GAA127').val();
-    GAA118 = $('#GAA118').val();
-    GAA121 = $('#GAA121').val();
+    GAA127 = parseFloat($('#GAA127').val());
+    GAA118 = parseFloat($('#GAA118').val());
+    GAA121 = parseFloat($('#GAA121').val());
+    GAA134 = parseFloat($('#GAA134').val());
 
-    GAA135 = ((GAA127+GAA118)/2)*(GAA121/2);
-    $('#GAA135').val(GAA135);
+    if(metalLossCategory === "G"){
+      if ([GAA127, GAA118,GAA121,GAA134].every(val => !isNaN(val) && val >= 0)){
+      GAA135 = ((GAA127+GAA118)/2)*(GAA121/2);
+      checkValue('GAA135',GAA135)
+      $('#GAA135').val(GAA135);
 
-    GAA136 = (GAA135 + GAA134);
-    $('#GAA136').val(GAA136);
+      GAA136 = (GAA135 + GAA134);
+      checkValue('GAA136',GAA136)
+      $('#GAA136').val(GAA136);
+      }
+    }
     GBtsam();
 }
 
@@ -6775,13 +6819,16 @@ function GBtsam(){
   GAA136 = parseFloat($('#GAA136').val()) || 0;
   GAA121 = parseFloat($('#GAA121').val()) || 0;
 
-  GAA141 = GAA136 / GAA121;
   if(metalLossCategory === "G"){
-    $('#tsam').val(GAA141);
+      if ([GAA127, GAA118,GAA121,GAA134].every(val => !isNaN(val) && val >= 0)){
+      GAA141 = GAA136 / GAA121;
+      checkValue('GAA141',GAA141)
+      $('#tsam').val(GAA141);
+      $('#GAA141').val(GAA141);
+    }
   }else{
-    $('#tsam').val('-');
+        $('#tsam').val('-');
   }
-  $('#GAA141').val(GAA141);
   GBtams();
 }
 
@@ -6793,13 +6840,17 @@ function GBt3(){
 
   let GAA166;
 
-  if (isNaN(GAA157) || GAA157 === 0) {
-    GAA166 = 0; // atau bisa dijadikan kosong: ""
-  } else {
-    GAA166 = GAA158 + (GAA159 - GAA158) * (0.5 * GAA161 / GAA157);
-  }
+  if(metalLossCategory === "G"){
+    if (isNaN(GAA157) || GAA157 === 0) {
+      GAA166 = 0; // atau bisa dijadikan kosong: ""
+    } else {
+      if ([GAA158, GAA159,GAA158,GAA161,GAA157].every(val => !isNaN(val) && val >= 0)){
+        GAA166 = GAA158 + (GAA159 - GAA158) * (0.5 * GAA161 / GAA157);
+      }
+    }
 
-  $('#GAA166').val(GAA166);
+    $('#GAA166').val(GAA166);
+  }
   GBA3();
   GBt4();
 }
@@ -6813,22 +6864,30 @@ function GBt4(){
 
   let GAA167;
 
-  if (isNaN(GAA157) || GAA157 === 0) {
-    GAA167 = 0; // atau bisa set ke "" untuk kosong
-  } else {
-    GAA167 = GAA158 + (GAA160 - GAA158) * (0.5 * GAA161 / GAA157);
+  if(metalLossCategory === "G"){
+    if (isNaN(GAA157) || GAA157 === 0) {
+      GAA167 = 0; // atau bisa set ke "" untuk kosong
+    } else {
+      if ([GAA158, GAA160,GAA161,GAA157].every(val => !isNaN(val) && val >= 0)){
+        GAA167 = GAA158 + (GAA160 - GAA158) * (0.5 * GAA161 / GAA157);
+      }
+    }
+    $('#GAA167').val(GAA167);
   }
-  $('#GAA167').val(GAA167);
   GBA4();
 }
 
 function GBA3(){
-  GAA166 = $('#GAA166').val();
-  GAA158 = $('#GAA158').val();
-  GAA161 = $('#GAA161').val();
+  GAA166 = parseFloat($('#GAA166').val());
+  GAA158 = parseFloat($('#GAA158').val());
+  GAA161 = parseFloat($('#GAA161').val());
 
-  GAA173 =((GAA166+GAA158)/2)*(GAA161/2);
-  $('#GAA173').val(GAA173);
+    if(metalLossCategory === "G"){
+      if ([GAA166, GAA158,GAA161].every(val => !isNaN(val) && val >= 0)){
+        GAA173 =((GAA166+GAA158)/2)*(GAA161/2);
+        $('#GAA173').val(GAA173);
+      }
+    }
 
   GBA4();
 }
@@ -6840,31 +6899,43 @@ function GBA4(){
   let GAA173 = parseFloat($('#GAA173').val()) || 0;
 
   let GAA174;
-    
-  GAA174 = ((GAA167 + GAA158) / 2) * (GAA161 / 2);
-
-  GAA175 = GAA173 + GAA174;
-  GAA180 = GAA175 / GAA161
-
-
+   
   if(metalLossCategory === "G"){
-    $('#tcam').val(GAA180);
-  }
+      if ([GAA167, GAA158,GAA161].every(val => !isNaN(val) && val >= 0)){ 
+        GAA174 = ((GAA167 + GAA158) / 2) * (GAA161 / 2);
 
-  $('#GAA174').val(GAA174.toFixed(2));
-  $('#GAA175').val(GAA175.toFixed(2));
-  $('#GAA180').val(GAA180.toFixed(2));
+        checkValue('GAA174',GAA174)
+        GAA175 = GAA173 + GAA174;
+        if(metalLossCategory == 'G' && category == 'ptr'){
+          GAA180 =  parseFloat($('#tam').val());
+        }else{
+          GAA180 = GAA175 / GAA161
+        }
+
+        checkValue('GAA180',GAA180)
+
+        $('#tcam').val(GAA180);
+        $('#GAA174').val(GAA174.toFixed(2));
+        $('#GAA175').val(GAA175.toFixed(2));
+        $('#GAA180').val(GAA180.toFixed(2));
+      }
+    }
+
 
   GBtamfcaml();
 }
 
 function GBtams(){
-  GAA141 = $('#GAA141').val();
-  GAA67 = $('#GAA67').val();
+  GAA141 = parseFloat($('#GAA141').val());
+  GAA67 = parseFloat($('#GAA67').val());
 
 
-  GAA185 =(GAA141 - GAA67);
-  $('#GAA185').val(GAA185);
+    if(metalLossCategory === "G"){
+      if ([GAA141, GAA67].every(val => !isNaN(val) && val >= 0)){ 
+        GAA185 =(GAA141 - GAA67);
+        $('#GAA185').val(GAA185);
+      }
+    }
   GBtamsfca();
   Gtcmin2();
   GMawpc();
@@ -6906,12 +6977,17 @@ function GBtamsfca(){
 }
 
 function GBtamfcaml(){
-  GAA180 = $('#GAA180').val();
-  GAA67 = $('#GAA67').val();
+  GAA180 = parseFloat($('#GAA180').val());
+  GAA67 = parseFloat($('#GAA67').val());
 
 
-  GAA197 =(GAA180 - GAA67);
-  $('#GAA197').val(GAA197);
+  if(metalLossCategory === "G"){
+    if ([GAA180, GAA67].every(val => !isNaN(val) && val >= 0)){
+      GAA197 =(GAA180 - GAA67);
+      checkValue('GAA197',GAA197)
+      $('#GAA197').val(GAA197);
+    }
+  }
   GBtamcfca();
   GMawpl();
   Gtcmin2();
@@ -6955,34 +7031,42 @@ function GBtamcfca(){
 }
 
 function GMawpc(){
-  GK51 = $('#GK51').val();
-  GK52 = $('#GK52').val();
-  GAA185 = $('#GAA185').val();
-  GK55 = $('#GK55').val();
-  GK50 = $('#GK50').val();
-  GK53 = $('#GK53').val();
+  GK51 = parseFloat($('#GK51').val());
+  GK52 = parseFloat($('#GK52').val());
+  GAA185 = parseFloat($('#GAA185').val());
+  GK55 = parseFloat($('#GK55').val());
+  GK50 = parseFloat($('#GK50').val());
+  GK53 = parseFloat($('#GK53').val());
 
-  GAA212 = (2*GK51*GK52*(GAA185-GK55))/(GK50-2*GK53*(GAA185-GK55))
-  $('#GAA212').val(GAA212);
+  if(metalLossCategory === "G"){
+    if ([GK51, GK52,GAA185,GK55,GK50,GK53].every(val => !isNaN(val) && val >= 0)){
+      GAA212 = (2*GK51*GK52*(GAA185-GK55))/(GK50-2*GK53*(GAA185-GK55))
+      $('#GAA212').val(GAA212);
+    }
+  }
   GMawpr();
 }
 
 function GMawpl(){
-  GK51 = $('#GK51').val();
-  GK52 = $('#GK52').val();
-  GAA197 = $('#GAA197').val();
-  GK55 = $('#GK55').val();
-  GK50 = $('#GK50').val();
-  GK53 = $('#GK53').val();
+  GK51 = parseFloat($('#GK51').val());
+  GK52 = parseFloat($('#GK52').val());
+  GAA197 = parseFloat($('#GAA197').val());
+  GK55 = parseFloat($('#GK55').val());
+  GK50 = parseFloat($('#GK50').val());
+  GK53 = parseFloat($('#GK53').val());
 
-  GAA213 = (4*GK51*GK52*(GAA197-GK55))/(GK50-4*GK53*(GAA197-GK55))
-  $('#GAA213').val(GAA213);
+  if(metalLossCategory === "G"){
+    if ([GK51, GK52,GAA197,GK55,GK50,GK53].every(val => !isNaN(val) && val >= 0)){
+      GAA213 = (4*GK51*GK52*(GAA197-GK55))/(GK50-4*GK53*(GAA197-GK55))
+      $('#GAA213').val(GAA213);
+    }
+  }
   GMawpr();
 }
 
 function GMawpr(){
-  GAA212 = $('#GAA212').val();
-  GAA213 = $('#GAA213').val();
+  GAA212 = parseFloat($('#GAA212').val());
+  GAA213 = parseFloat($('#GAA213').val());
 
   GAA215 = Math.min(GAA212,GAA213)
   $('#GAA215').val(GAA215);
@@ -7060,14 +7144,16 @@ function GMAWPr2(){
   }
 
   function GtmmFcam(){
-    GAA63 = $('#GAA63').val();
-    GAA67 = $('#GAA67').val();
-
-    GAA233 = GAA63 - GAA67
-    $('#GAA233').val(GAA233);
+    GAA63 = parseFloat($('#GAA63').val());
+    GAA67 = parseFloat($('#GAA67').val());
 
     if(metalLossCategory === "G"){
+    if ([GAA63, GAA67].every(val => !isNaN(val) && val >= 0)){
+      GAA233 = GAA63 - GAA67
+      checkValue('GAA233',GAA233)
+      $('#GAA233').val(GAA233);
       $('#tmmFCA').val(GAA233);
+    }
     }
   }
 
@@ -7096,32 +7182,36 @@ function GMAWPr2(){
 }
 
   function Gtcmin2(){
-    GAA84 =  $('#GAA84').val();
-    GK50 =  $('#GK50').val();
-    GK51 =  $('#GK51').val();
-    GK52 =  $('#GK52').val();
-    GK49 =  $('#GK49').val();
-    GK53 =  $('#GK53').val();
-    GK55 =  $('#GK55').val();
-    GAA185 =  $('#GAA185').val();
-    GAA197 =  $('#GAA197').val();
+    GAA84 =  parseFloat($('#GAA84').val());
+    GK50 =  parseFloat($('#GK50').val());
+    GK51 =  parseFloat($('#GK51').val());
+    GK52 =  parseFloat($('#GK52').val());
+    GK49 =  parseFloat($('#GK49').val());
+    GK53 =  parseFloat($('#GK53').val());
+    GK55 =  parseFloat($('#GK55').val());
+    GAA185 =  parseFloat($('#GAA185').val());
+    GAA197 =  parseFloat($('#GAA197').val());
     
-    GAA243 =((GAA84*GK49*GK50)/(2*(GK51*GK52+GK49*GK53)))+GK55
-    $('#GAA243').val(GAA243);
+    if(metalLossCategory === "G"){
+      if ([GAA84, GK49,GK50,GK51,GK52,GK53,GK55].every(val => !isNaN(val) && val >= 0)){
+        GAA243 =((GAA84*GK49*GK50)/(2*(GK51*GK52+GK49*GK53)))+GK55
+        $('#GAA243').val(GAA243);
 
 
-    GAA244 =((GAA84*GK49*GK50)/(4*(GK51*GK52+GK49*GK53)))+GK55
-    $('#GAA244').val(GAA243);
+        GAA244 =((GAA84*GK49*GK50)/(4*(GK51*GK52+GK49*GK53)))+GK55
+        $('#GAA244').val(GAA243);
 
-    GAA245 = Math.max(GAA243,GAA243)
-    $('#GAA245').val(GAA245);
+        GAA245 = Math.max(GAA243,GAA243)
+        $('#GAA245').val(GAA245);
 
-    if(GAA243 > GAA244){
-      GAA246 = GAA185;
-    }else{
-      GAA246 = GAA197;
+        if(GAA243 > GAA244){
+          GAA246 = GAA185;
+        }else{
+          GAA246 = GAA197;
+        }
+        $('#GAA246').val(GAA246);
+      }
     }
-    $('#GAA246').val(GAA246);
     Gtamfcam2();
   }
 
@@ -7142,19 +7232,22 @@ function GMAWPr2(){
   }
 
   function GMawpc3(){
-    GK51 = $('#GK51').val();
-    GK52 = $('#GK52').val();
-    GAA185 = $('#GAA185').val();
-    GK55 = $('#GK55').val();
-    GK50 = $('#GK50').val();
-    GK53 = $('#GK53').val();
+    GK51 = parseFloat($('#GK51').val());
+    GK52 = parseFloat($('#GK52').val());
+    GAA185 = parseFloat($('#GAA185').val());
+    GK55 = parseFloat($('#GK55').val());
+    GK50 = parseFloat($('#GK50').val());
+    GK53 = parseFloat($('#GK53').val());
 
-    GAA252 = ((2*GK51*GK52*(GAA185-GK55))/(GK50-2*GK53*(GAA185-GK55)))
-    $('#GAA252').val(GAA252);
+    if(metalLossCategory === "G"){
+      if ([GK51, GK52,GAA185,GK55,GK50,GK53].every(val => !isNaN(val) && val >= 0)){
+        GAA252 = ((2*GK51*GK52*(GAA185-GK55))/(GK50-2*GK53*(GAA185-GK55)))
+        $('#GAA252').val(GAA252);
 
-
-    GAA213 =((4*GK52*GK52*(GAA185-GK55))/(GK50-4*GK53*(GAA185-GK55)))
-    $('#GAA253').val(GAA213);
+        GAA213 =((4*GK52*GK52*(GAA185-GK55))/(GK50-4*GK53*(GAA185-GK55)))
+        $('#GAA253').val(GAA213);
+      }
+    }
     GMawpr3();
   }
 
@@ -7399,6 +7492,14 @@ function vlookupExact(lookupValue, table, colIndex) {
     }
 
     return null; // tidak ditemukan
+  }
+
+  function checkValue(id,val){
+    if (val < 0) {
+      console.log(id)
+      alert("Some values entered are negative. Please check your input again.");
+    }
+
   }
 </script>
 }
