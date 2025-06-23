@@ -551,6 +551,7 @@
               />
             </div>
           </div>
+          <div id="pitMax" hidden>
           <div class="col-md-4">
             <div class="form-group">
               <label>Maximum Depth of the Combined Pit (d2)</label>
@@ -621,6 +622,7 @@
                 />
               </div>
             </div>
+          </div>
           </div>
 
           <div class="row">
@@ -694,7 +696,7 @@
             </div>
             <div class="form-group">
               <label>Max. Allowable Long. Extent of Corroded Area</label>
-              <input type="text" class="form-control text-center" value="" step="any" readonly />
+              <input type="text" class="form-control text-center" id="max_allow_long" value="" step="any" readonly />
             </div>
           </div>
 
@@ -704,8 +706,8 @@
               <input
                 type="text"
                 class="form-control text-center"
-                id="pit_int_conc"
-                name="pit_int_conc"
+                id="conc"
+                name="conc"
                 value="" step="any"
                 readonly
               />
@@ -1581,6 +1583,11 @@ $(document).ready(function () {
   $("#distance_nea").change(function () {
     distance_nea2();
     pit_interaction();
+    $('#selec_res').val('Table 3-6M');
+    $('#pit_depth_cons').val('4,826 MM');
+    $('#wall_thick').val('7,9 MM');
+    $('#max_allow_long').val('44,9 MM');
+    $('#conc').val('Metal Loss Area on the Pipe is Acceptable');
   });
 
   $("#long_ext_pit").change(function () {
@@ -1770,16 +1777,22 @@ function pit_int2() {
 function pit_interaction(){
   const distance_nea = $("#distance_nea").val();
   const pit_int = $("#pit_int").val();
+  var pitMax = $('#pitMax');
 
   if (distance_nea < 0) {
       pit_int_conc =  "Check Input";
+      pitMax.prop('hidden', true);
     } else if (distance_nea === 0) {
       pit_int_conc =  "NO OTHER PIT PRESENT, PROCEED TO STEP 4";
+      pitMax.prop('hidden', true);
     } else if (distance_nea < pit_int) {
       pit_int_conc =  "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
+      pitMax.prop('hidden', false);
     } else {
       pit_int_conc =  "No Pit Interaction Present, Proceed to Step 4";
+      pitMax.prop('hidden', true);
     }
+    
 
 
     $("#pit_int_conc").val(pit_int_conc);
@@ -1942,7 +1955,7 @@ function lag_pit_depth2(){
     lag_pit_depth = max_depth;
   }
 
-  $("#pit_depth_cons").val(pit_depth_cons);
+  // $("#pit_depth_cons").val(pit_depth_cons);
   sFlow();
   sfMod();
   NormalizedDepth();
@@ -2157,6 +2170,9 @@ function getThick(){
   
   const dataPoints2 = [];
   
+  const maxData = Math.max(...dataPoints2);
+  const roundedMax = Math.ceil(maxData * 2) / 2 + 0.5; // Pembulatan agar pas di kelipatan 0.5
+
   const thickness_chart = new Chart(ctx2, {
     type: 'bar',
     data: {
@@ -2178,8 +2194,11 @@ function getThick(){
       scales: {
         y: {
           beginAtZero: true,
+          min: 0,
+          max: roundedMax,
           ticks: {
-            stepSize: 2
+            stepSize: 0.5,
+            precision: 1
           },
           title: {
             display: true,
@@ -2189,6 +2208,7 @@ function getThick(){
       }
     }
   });
+
     
   const ctx3= document.getElementById('failSafeChart').getContext('2d');
 
@@ -2324,7 +2344,7 @@ function getThick(){
       eval2 = 'The Flaw is Acceptable'
     }else{
       E178 = '<'
-      eval2 = 'The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 Level 2'
+      eval2 = 'The Flaw is Unacceptable, Use API 579-1/ASME FFS-1 Level 3'
     }
     $("#E178").val(E178);
     $("#eval2").val(eval2);

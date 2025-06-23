@@ -33,11 +33,11 @@ namespace HCML.Structure.Models
         }
         private Matrix[] Risk = new Matrix[]
           {
-                new Matrix("E",1,"L"),new Matrix("E",2,"L"),new Matrix("E",3,"L"),new Matrix("E",4,"M"),new Matrix("E",5,"M"),
-                new Matrix("D",1,"L"),new Matrix("D",2,"M"),new Matrix("D",3,"M"),new Matrix("D",4,"M"),new Matrix("D",5,"H"),
-                new Matrix("C",1,"L"),new Matrix("C",2,"M"),new Matrix("C",3,"H"),new Matrix("C",4,"H"),new Matrix("C",5,"H"),
-                new Matrix("B",1,"M"),new Matrix("B",2,"M"),new Matrix("B",3,"H"),new Matrix("B",4,"I"),new Matrix("B",5,"I"),
-                new Matrix("A",1,"M"),new Matrix("A",2,"H"),new Matrix("A",3,"H"),new Matrix("A",4,"I"),new Matrix("A",5,"I"),
+                new Matrix("E",1,"L"),new Matrix("E",2,"L"),new Matrix("E",3,"L"),new Matrix("E",4,"L"),new Matrix("E",5,"L"),
+                new Matrix("D",1,"L"),new Matrix("D",2,"L"),new Matrix("D",3,"L"),new Matrix("D",4,"M"),new Matrix("D",5,"M"),
+                new Matrix("C",1,"L"),new Matrix("C",2,"L"),new Matrix("C",3,"M"),new Matrix("C",4,"M"),new Matrix("C",5,"H"),
+                new Matrix("B",1,"M"),new Matrix("B",2,"M"),new Matrix("B",3,"M"),new Matrix("B",4,"H"),new Matrix("B",5,"H"),
+                new Matrix("A",1,"M"),new Matrix("A",2,"M"),new Matrix("A",3,"H"),new Matrix("A",4,"H"),new Matrix("A",5,"H"),
           };
 
         private Matrix[] Interval = new Matrix[]

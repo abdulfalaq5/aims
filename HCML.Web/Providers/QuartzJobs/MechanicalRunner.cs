@@ -11,47 +11,56 @@ namespace HCML.Web.Providers.QuartzJobs;
 
 public class MechanicalRunner : IJob
 {
-    private ILogger  _logger;
+    private ILogger _logger;
     private readonly IMechanicalStaticRepository _mechanicalStaticRepository;
 
-    public MechanicalRunner( IMechanicalStaticRepository mechanicalStaticRepository )
+    public MechanicalRunner(IMechanicalStaticRepository mechanicalStaticRepository)
     {
         _logger = Log.ForContext<MechanicalRunner>();
-        _mechanicalStaticRepository=mechanicalStaticRepository;
+        _mechanicalStaticRepository = mechanicalStaticRepository;
     }
+
     public Task Execute(IJobExecutionContext context)
     {
+        var dataMap = context.MergedJobDataMap;
+        var componentIds = dataMap.Get("componentIds") as int[] ?? Array.Empty<int>();
 
-        JobDataMap dataMap = context.MergedJobDataMap;
+        IEnumerable<MechanicalComponentViewModel> mechanicalData;
 
-        var componentIds = (int[])dataMap.Get("componentIds");
-
-        IEnumerable<MechanicalComponentViewModel> mechanicalData = new List<MechanicalComponentViewModel>();
         if (componentIds.Contains(0))
         {
-            _logger.Debug($"Run Mechanical components risk analysis on All components.");
+            _logger.Debug("Run Mechanical components risk analysis on All components.");
             mechanicalData = _mechanicalStaticRepository.Get().ToList();
         }
         else
         {
-            _logger.Debug($"Run Mechanical components risk analysis on {string.Join(',',componentIds)}.");
-            mechanicalData = _mechanicalStaticRepository.Get(componentIds.ToArray()).ToList();
+            _logger.Debug($"Run Mechanical components risk analysis on {string.Join(',', componentIds)}.");
+            mechanicalData = _mechanicalStaticRepository.Get(componentIds).ToList();
         }
+
+        _logger.Debug("Memanggil _mechanicalStaticRepository.Get()");
+
+
+        _logger.Debug("Jumlah data hasil Get(): {Count}", mechanicalData.Count());
+
+
 
         var fluidHmb = _mechanicalStaticRepository.GetFluidHmbData().ToList();
-        foreach (var mechanicalStatic in mechanicalData.ToList())
+        foreach (var mechanicalStatic in mechanicalData)
         {
-           var fluid = fluidHmb.FirstOrDefault(d => d.StreamNo == mechanicalStatic.HMB);
-           if (fluid != null)
-           {
-               var hcFluidPropertyData = HcFluidPropertiesTable.Properties.FirstOrDefault(d => d.Component == fluid.RepFluid);
-               mechanicalStatic.HcFluidProperty = hcFluidPropertyData;
-               mechanicalStatic.FluidHmbData = fluid;
-           }
-           mechanicalStatic.RiskResult = new MechanicalStaticCalculator(mechanicalStatic, _logger).GetResult();
+            var fluid = fluidHmb.FirstOrDefault(d => d.StreamNo == mechanicalStatic.HMB);
+            if (fluid != null)
+            {
+                mechanicalStatic.HcFluidProperty = HcFluidPropertiesTable.Properties
+                    .FirstOrDefault(d => d.Component == fluid.RepFluid);
+                mechanicalStatic.FluidHmbData = fluid;
+            }
 
+            mechanicalStatic.RiskResult = new MechanicalStaticCalculator(mechanicalStatic, _logger).GetResult();
+            _logger.Debug($"mechanicalStatic: {string.Join(',', mechanicalStatic.RiskResult)}.");
         }
-        int res= _mechanicalStaticRepository.Update(mechanicalData.ToArray());
+
+        int res = _mechanicalStaticRepository.Update(mechanicalData.ToArray());
         _logger.Debug($"{res} components risk result updated.");
         return Task.CompletedTask;
     }
