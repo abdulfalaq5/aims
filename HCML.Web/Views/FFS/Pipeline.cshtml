@@ -1,4 +1,4 @@
-@model PipelineRbiRunViewModel
+@model PipelineFFSViewModel
 @{ ViewData["Title"] = "FFS Calculator Pipeline"; }
 
 <section class="content-header">
@@ -27,1282 +27,1084 @@
             >
           </div>
           <div class="col-md-12">
-          <div class="form-group">
-            <label>Pipeline</label>
-            <select class="form-control" asp-items="ViewBag.Pipelines" asp-for="PipelineId" name="pipeline"></select>
-        </div>
-        </div>
-          <div class="col-md-4">
             <div class="form-group">
-              <label>Nominal Pipe Size</label>
-              <select class="form-control" id="nominal_pipe">
-                <option value="">Select</option>
-                <option value="2">2</option>
-                <option value="2-1/2">2-1/2</option>
-                <option value="3">3</option>
-                <option value="3-1/2">3-1/2</option>
-                <option value="4">4</option>
-                <option value="4-1/2">4-1/2</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-                <option value="11">11</option>
-                <option value="12">12</option>
-                <option value="14">14</option>
-                <option value="16">16</option>
-                <option value="18">18</option>
-                <option value="20">20</option>
-                <option value="24">24</option>
-                <option value="26">26</option>
-                <option value="28">28</option>
-                <option value="30">30</option>
-                <option value="32">32</option>
-                <option value="34">34</option>
-                <option value="36">36</option>
-                <option value="38">38</option>
-                <option value="40">40</option>
-                <option value="42">42</option>
-                <option value="44">44</option>
-                <option value="46">46</option>
-                <option value="48">48</option>
-                <option value="50">50</option>
-                <option value="52">52</option>
-                <option value="54">54</option>
-                <option value="56">56</option>
-                <option value="60">60</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Material Yield Strength (SMYS)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="material_yield"
-                  value="" step="any"
-
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="material_yield2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="Psi"
-                  readonly
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Outside Diameter (OD)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="od"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-              </div>
-            </div>
+              <label>Pipeline</label>
+              <select class="form-control" asp-items="ViewBag.Pipelines" asp-for="PipelineId"></select>
           </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Nominal Pipe Thickness</label>
-
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <select class="form-control" id="nominal_pipe_th">
+          </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Nominal Pipe Size</label>
+                <select class="form-control" id="nominal_pipe" asp-for="nominal_pipe">
                   <option value="">Select</option>
-                  <option value="5s">5s</option>
+                  <option value="2">2</option>
+                  <option value="2-1/2">2-1/2</option>
+                  <option value="3">3</option>
+                  <option value="3-1/2">3-1/2</option>
+                  <option value="4">4</option>
+                  <option value="4-1/2">4-1/2</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
                   <option value="10">10</option>
-                  <option value="10s">10s</option>
+                  <option value="11">11</option>
+                  <option value="12">12</option>
+                  <option value="14">14</option>
+                  <option value="16">16</option>
+                  <option value="18">18</option>
                   <option value="20">20</option>
+                  <option value="24">24</option>
+                  <option value="26">26</option>
+                  <option value="28">28</option>
                   <option value="30">30</option>
-                  <option value="40s">40s</option>
+                  <option value="32">32</option>
+                  <option value="34">34</option>
+                  <option value="36">36</option>
+                  <option value="38">38</option>
                   <option value="40">40</option>
+                  <option value="42">42</option>
+                  <option value="44">44</option>
+                  <option value="46">46</option>
+                  <option value="48">48</option>
+                  <option value="50">50</option>
+                  <option value="52">52</option>
+                  <option value="54">54</option>
+                  <option value="56">56</option>
                   <option value="60">60</option>
-                  <option value="80s">80s</option>
-                  <option value="XS">XS</option>
-                  <option value="100">100</option>
-                  <option value="120">120</option>
-                  <option value="140">140</option>
-                  <option value="160">160</option>
                 </select>
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="SCH"
-                  readonly
-                />
+              </div>
+              <div class="form-group">
+                <label>Material Yield Strength (SMYS)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="material_yield" asp-for="material_yield"
+                    value="" step="any"
+  
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <span asp-validation-for="material_yield" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="material_yield2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="Psi"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Outside Diameter (OD)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="od"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                </div>
               </div>
             </div>
-            <div class="form-group">
-              <label>Material Ultimate Tensile Strength (SUT)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Schedule</label>
+  
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <select class="form-control" id="nominal_pipe_th" asp-for="nominal_pipe_th">
+                    <option value="">Select</option>
+                    <option value="5s">5s</option>
+                    <option value="10">10</option>
+                    <option value="10s">10s</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40s">40s</option>
+                    <option value="40">40</option>
+                    <option value="60">60</option>
+                    <option value="80s">80s</option>
+                    <option value="XS">XS</option>
+                    <option value="100">100</option>
+                    <option value="120">120</option>
+                    <option value="140">140</option>
+                    <option value="160">160</option>
+                  </select>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="SCH"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Material Ultimate Tensile Strength (SUT)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="material_ultimate" asp-for="material_ultimate"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <span asp-validation-for="material_ultimate" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="material_ultimate2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="Psi"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Standard Thickness</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="standard_tc" asp-for="standard_tc"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <span asp-validation-for="material_ultimate" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="standard_tc2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Pipe Max. Allowable Operating Pressure (MAOP)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="pipeMax" asp-for="pipeMax"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <span asp-validation-for="pipeMax" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="" step="any"
+                    id="pipeMax2"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="Psi"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Maximum Operating Temperature</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="max_oper" asp-for="max_oper"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="C"
+                    readonly
+                  />
+                  <span asp-validation-for="max_oper" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="max_oper2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="F"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Safety Factor</label>
+                <input type="number" id="safety_factor" asp-for="safety_factor" class="form-control" value="" step="any" />
+                  <span asp-validation-for="safety_factor" class="text-danger"></span>
+              </div>
+            </div>
+  
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Pipe Material Category</label>
+                <select class="form-control" id="pipe_material_cat" asp-for="pipe_material_cat">
+                  <option value="1. Plain Carbon Steel">1. Plain Carbon Steel</option>
+                  <option value="2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa">
+                    2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa
+                  </option>
+                  <option value="3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa">
+                    3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa
+                  </option>
+                </select>
+  
+                  <span asp-validation-for="pipe_material_cat" class="text-danger"></span>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-2</strong></h4>
+              <span class="pb-3"
+                >Determine Actual Site Thickness and applicable pipe material
+                properties</span
               >
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Actual Pipe Thickness as per TML</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="actual_pipe" asp-for="actual_pipe"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <span asp-validation-for="actual_pipe" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="actual_pipe2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 offset-md-4">
+              <div class="form-group">
+                <label>Thickness difference between actual and spec</label>
                 <input
-                  type="text"
-                  class="form-control text-center"
-                  id="material_ultimate"
+                  type="number"
+                  class="form-control text-warning"
+                  id="thick_diff" asp-for="thick_diff"
                   value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="material_ultimate2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="Psi"
                   readonly
                 />
               </div>
-            </div>
-            <div class="form-group">
-              <label>Standard Thickness</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="standard_tc"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="standard_tc2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Pipe Max. Allowable Operating Pressure (MAOP)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pipeMax"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="" step="any"
-                  id="pipeMax2"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="Psi"
-                  readonly
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Maximum Operating Temperature</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="max_oper"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="C"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="max_oper2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="F"
-                  readonly
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Safety Factor</label>
-              <input type="text" id="safety_factor" class="form-control" value="" step="any" />
-            </div>
-          </div>
-
-          <div class="col-md-12">
-            <div class="form-group">
-              <label>Pipe Material Category</label>
-              <select class="form-control" id="pipe_material_cat">
-                <option value="1. Plain Carbon Steel">1. Plain Carbon Steel</option>
-                <option value="2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa">
-                  2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa
-                </option>
-                <option value="3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa">
-                  3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa
-                </option>
-              </select>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-2</strong></h4>
-            <span class="pb-3"
-              >Determine Actual Site Thickness and applicable pipe material
-              properties</span
-            >
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Actual Pipe Thickness as per TML</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="actual_pipe"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="actual_pipe2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 offset-md-4">
-            <div class="form-group">
-              <label>Thickness difference between actual and spec</label>
-              <input
-                type="text"
-                class="form-control text-warning"
-                id="thick_diff"
-                value="" step="any"
-                readonly
-              />
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="box">
-      <div class="box-header">LEVEL 0 ASSESSMENT</div>
-      <div class="box-body">
-        <!-- Row 1 -->
-        <div class="row">
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-3</strong></h4>
-            <span class="pb-3"
-              >Measure the maximum depth of the corroded area, d, and
-              longitudinal extent of the corroded area, L, as shown in Fig.
-              2.1-1.</span
-            >
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Maximum Depth of the Corroded Area (d)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="max_depth"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="max_depth2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Thickness Loss from Corrosion</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="thick_loss"
-                value="" step="any"
-                readonly
-              />
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Longitudinal Extent of the Corroded Area (L)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="long_ex"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="long_ex2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Pit Interaction Criteria (3t)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pit_int"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pit_int2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Distance of Nearest Pit (Edge-to-Edge)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="distance_nea"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="distance_nea2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="form-group">
-              <label>Pit Interaction Conclusion</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="pit_int_conc"
-                name="pit_int_conc"
-                value="" step="any"
-                readonly
-              />
-            </div>
-          </div>
-          <div id="pitMax" hidden>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Maximum Depth of the Combined Pit (d2)</label>
-
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="maximum_depth"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="maximum_depth2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 offset-md-4">
-            <div class="form-group">
-              <label>Longitudinal Extent of the Combined Pit</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  id="long_ext_pit"
-                  class="form-control text-center"
-                  value="" step="any"
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="long_ext_pit2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="inch"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          </div>
-
+      <div class="box">
+        <div class="box-header">LEVEL 0 ASSESSMENT</div>
+        <div class="box-body">
+          <!-- Row 1 -->
           <div class="row">
-            <div class="col-sm-6 text-center">
-              <img src="~/dist/img/pipeline/1.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-3</strong></h4>
+              <span class="pb-3"
+                >Measure the maximum depth of the corroded area, d, and
+                longitudinal extent of the corroded area, L, as shown in Fig.
+                2.1-1.</span
+              >
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Maximum Depth of the Corroded Area (d)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="max_depth" asp-for="max_depth"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <span asp-validation-for="max_depth" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="max_depth2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Thickness Loss from Corrosion</label>
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  id="thick_loss" asp-for="thick_loss"
+                  value="" step="any"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Longitudinal Extent of the Corroded Area (L)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="long_ex" asp-for="long_ex"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <span asp-validation-for="long_ex" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="long_ex2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Pit Interaction Criteria (3t)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="pit_int"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="pit_int2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Distance of Nearest Pit (Edge-to-Edge)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="distance_nea" asp-for="distance_nea"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <span asp-validation-for="long_ex" class="text-danger"></span>
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="distance_nea2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Pit Interaction Conclusion</label>
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="pit_int_conc" 
+                  asp-for="pit_int_conc"
+                  value="" step="any"
+                  readonly
+                />
+              </div>
+            </div>
+            <div id="pitMax" hidden>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Maximum Depth of the Combined Pit (d2)</label>
+  
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="maximum_depth" asp-for="maximum_depth"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="maximum_depth2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 offset-md-4">
+              <div class="form-group">
+                <label>Longitudinal Extent of the Combined Pit</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    id="long_ext_pit" asp-for="long_ext_pit"
+                    class="form-control text-center"
+                    value="" step="any"
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="long_ext_pit2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="inch"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
             </div>
   
-            <!-- Gambar 2 -->
-            <div class="col-sm-6 text-center">
-              <img src="~/dist/img/pipeline/2.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            <div class="row">
+              <div class="col-sm-6 text-center">
+                <img src="~/dist/img/pipeline/1.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+              </div>
+    
+              <!-- Gambar 2 -->
+              <div class="col-sm-6 text-center">
+                <img src="~/dist/img/pipeline/2.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+              </div>
             </div>
-          </div>
-          
-
-          <br>
-          <div class="row">
-            <div class="col-sm-6 text-center">
-              <img src="~/dist/img/pipeline/3.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+            
+  
+            <br>
+            <div class="row">
+              <div class="col-sm-6 text-center">
+                <img src="~/dist/img/pipeline/3.png" alt="Upload" style="width: 100%; max-width: 500px; cursor: pointer;">
+              </div>
+    
+              <!-- Gambar 2 -->
+              <div class="col-sm-6 text-center">
+                <canvas id="thicknessChart" width="400" height="200"></canvas>
+              </div>
             </div>
   
-            <!-- Gambar 2 -->
-            <div class="col-sm-6 text-center">
-              <canvas id="thicknessChart" width="400" height="200"></canvas>
-            </div>
-          </div>
-
-
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-4</strong></h4>
-            <span class="pb-3"
-              >Locate the table corresponding to the size of the pipe, D.</span
-            >
-          </div>
-          <div class="col-md-4">
-            <div class="form-group">
-              <label>Selection of Respective Table:</label>
-              <input
-                type="text"
-                id="selec_res"
-                class="form-control text-center"
-                value="" step="any"
-                readonly
-              />
-            </div>
-            <div class="form-group">
-              <label>Pit Depth Considered</label>
-              <input type="text" class="form-control text-center" id="pit_depth_cons" value="" step="any" readonly />
-            </div>
-          </div>
-          <div class="col-md-4 offset-md-4">
-            <div class="form-group">
-              <label>Wall Thickness Considered</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
+  
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-4</strong></h4>
+              <span class="pb-3"
+                >Locate the table corresponding to the size of the pipe, D.</span
               >
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Selection of Respective Table:</label>
                 <input
                   type="text"
+                  id="selec_res" asp-for="selec_res"
                   class="form-control text-center"
-                  id="wall_thick"
                   value="" step="any"
                   readonly
                 />
+              </div>
+              <div class="form-group">
+                <label>Pit Depth Considered</label>
+                <input type="text" class="form-control text-center" id="pit_depth_cons" asp-for="pit_depth_cons" value="" step="any" readonly />
+              </div>
+            </div>
+            <div class="col-md-4 offset-md-4">
+              <div class="form-group">
+                <label>Wall Thickness Considered</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="wall_thick" asp-for="wall_thick"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm"
+                    readonly
+                  />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Max. Allowable Long. Extent of Corroded Area</label>
+                <input type="text" class="form-control text-center" id="max_allow_long" asp-for="max_allow_long" value="" step="any" readonly />
+              </div>
+            </div>
+  
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Conclusion</label>
                 <input
                   type="text"
                   class="form-control text-center"
-                  value="mm"
+                  id="conc"
+                  asp-for="conc"
+                  value="" step="any"
                   readonly
                 />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Max. Allowable Long. Extent of Corroded Area</label>
-              <input type="text" class="form-control text-center" id="max_allow_long" value="" step="any" readonly />
-            </div>
+              </div
           </div>
-
-          <div class="col-md-12">
-            <div class="form-group">
-              <label>Conclusion</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="conc"
-                name="conc"
-                value="" step="any"
-                readonly
-              />
-            </div
         </div>
       </div>
-    </div>
-    <div class="box">
-      <div class="box-header">LEVEL 1 ASSESSMENT</div>
-      <div class="box-body">
-        <h4><strong class="bg-primary">STEP-3</strong></h4>
-        <p>
-          Determine applicable pipe material properties from appropriate
-          records.
-        </p>
-
-        <div class="row">
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Local Original Metal Area (Ao)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
+      <div class="box">
+        <div class="box-header">LEVEL 1 ASSESSMENT</div>
+        <div class="box-body">
+          <h4><strong class="bg-primary">STEP-3</strong></h4>
+          <p>
+            Determine applicable pipe material properties from appropriate
+            records.
+          </p>
+  
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Local Original Metal Area (Ao)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="ao" asp-for="ao"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm2"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Z factor for Original and Modified B31G</label>
                 <input
-                  type="text"
+                  type="number"
                   class="form-control text-center"
-                  id="ao"
+                  id="z_factor_ori" asp-for="z_factor_ori"
                   value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm2"
                   readonly
                 />
               </div>
             </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Z factor for Original and Modified B31G</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="z_factor_ori"
-                value="" step="any"
-                readonly
-              />
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Hoop Stress at the Operating Pressure (So)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="so" asp-for="so"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="so2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Flow Stress for T < 120 C (Sflow)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="sflow" asp-for="sflow"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="sflow2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label
+                  >Estimated Failure Pressure, Original B31G
+                  (P<sub>F1</sub>)</label
+                >
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="pf1" asp-for="pf1"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="pf12"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label
+                  >Estimated Failure Pressure, Original B31G
+                  (P<sub>F2</sub>)</label
+                >
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="pf2" asp-for="pf2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="pf22"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Hoop Stress at the Operating Pressure (So)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
+  
+          <h4><strong class="bg-primary">STEP-4</strong></h4>
+          <p>
+            Select Evaluation Method and Calculate the Estimated Failure Stress
+            (Sf).
+          </p>
+  
+          <div class="row">
+            <div class="col-md-6">
+              <h5>(a) Evaluate with Original B31G Method</h5>
+              <div class="form-group">
+                <label>Bulging Stress Magnification Factor (M)</label>
                 <input
-                  type="text"
+                  type="number"
                   class="form-control text-center"
-                  id="so"
+                  value="" step="any"
+                  id="bulg_m" asp-for="bulg_m"
+                  readonly
+                />
+              </div>
+  
+              <div class="form-group">
+                <label>Original B31G Failure Stress Level (Sf)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="sf" asp-for="sf"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="sf2"
+                    value="" step="any" readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <h5>(b) Evaluate with Modified B31G Method</h5>
+              <div class="form-group">
+                <label>Bulging Stress Magnification Factor (M)</label>
+                <input
+                  type="number"
+                  class="form-control text-center"
+                  id="bulg_stress_m" asp-for="bulg_stress_m"
                   value="" step="any"
                   readonly
                 />
+              </div>
+  
+              <div class="form-group">
+                <label>Modified B31G Failure Stress Level (Sf)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="number"
+                    class="form-control text-center"
+                    id="sf_mod" asp-for="sf_mod"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="sf_mod2"
+                    value="" step="any"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <h4>Flaw Evaluation Using Level 1 B31G Method</h4>
+            </div>
+                <p>(a) Evaluate with Original B31G Method</p>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>SF 
+                <input
+                            type="text"
+                            id="D113"
+                            class="form-control text-center"
+                            style="width: 10%; display: inline-block;"
+                            value="" step="any"
+                            readonly
+                        /> 
+                SF X SO</label>
                 <input
                   type="text"
                   class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="so2"
+                  id="eval_ori_b31g" asp-for="eval_ori_b31g"
                   value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
                   readonly
                 />
               </div>
             </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Flow Stress for T < 120 C (Sflow)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sflow"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sflow2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label
-                >Estimated Failure Pressure, Original B31G
-                (P<sub>F1</sub>)</label
-              >
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pf1"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pf12"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label
-                >Estimated Failure Pressure, Original B31G
-                (P<sub>F2</sub>)</label
-              >
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pf2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="pf22"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h4><strong class="bg-primary">STEP-4</strong></h4>
-        <p>
-          Select Evaluation Method and Calculate the Estimated Failure Stress
-          (Sf).
-        </p>
-
-        <div class="row">
-          <div class="col-md-6">
-            <h5>(a) Evaluate with Original B31G Method</h5>
-            <div class="form-group">
-              <label>Bulging Stress Magnification Factor (M)</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                value="" step="any"
-                id="bulg_m"
-                readonly
-              />
-            </div>
-
-            <div class="form-group">
-              <label>Original B31G Failure Stress Level (Sf)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sf"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sf2"
-                  value="" step="any" readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <h5>(b) Evaluate with Modified B31G Method</h5>
-            <div class="form-group">
-              <label>Bulging Stress Magnification Factor (M)</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="bulg_stress_m"
-                value="" step="any"
-                readonly
-              />
-            </div>
-
-            <div class="form-group">
-              <label>Modified B31G Failure Stress Level (Sf)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sf_mod"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="MPa"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  id="sf_mod2"
-                  value="" step="any"
-                  readonly
-                />
-                <input
-                  type="text"
-                  class="form-control text-center"
-                  value="psi"
-                  readonly
-                />
-              </div>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <h4>Flaw Evaluation Using Level 1 B31G Method</h4>
-          </div>
-              <p>(a) Evaluate with Original B31G Method</p>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>SF 
-              <input
-                          type="text"
-                          id="D113"
-                          class="form-control text-center"
-                          style="width: 10%; display: inline-block;"
-                          value="" step="any"
-                          readonly
-                      /> 
-              SF X SO</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="eval_ori_b31g"
-                value="" step="any"
-                readonly
-              />
-            </div>
-          </div>
-          <p>(b) Evaluate with Modified B31G Method</p>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>SF 
-              <input
-                          type="text"
-                          id="K113"
-                          class="form-control text-center"
-                          style="width: 10%; display: inline-block;"
-                          value="" step="any"
-                          readonly
-                      /> 
-              SF X SO</label>
-              <input
-                type="text"
-                class="form-control text-center"
-                id="eval_mod_b31g"
-                value="" step="any"
-                readonly
-              />
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="form-group">
-              <input
-                type="text"
-                id="C117"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-            </div>
-          </div>
-        </div>
-
-        <h4><strong class="bg-primary">STEP-5</strong></h4>
-        <p>Reduce Pressure by using ASME B31G Methods.</p>
-        <div class="row">
-          <div class="col-md-6">
-            <div class="form-group">
-              <label
-                >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
-              >
-              <div
-              class="d-grid gap-1"
-              style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-              <input
-                type="text"
-                class="form-control text-center"
-                id="safe_opert"
-                value="" step="any"
-                readonly
-              />
-                <input
-                type="text"
-                class="form-control text-center"
-                value="MPa"
-                readonly
-              />
-              <input
-                type="text"
-                class="form-control text-center"
-                id="safe_opert2"
-                value="" step="any"
-                readonly
-              />
-              <input
-                type="text"
-                class="form-control text-center"
-                value="Psi"
-                readonly
-              />
-            </div>
-          </div>
-            <p>Final Check SF  
-              <input
-              type="text"
-              id="E124"
-              class="form-control text-center"
-              style="width: 10%; display: inline-block;"
-              value="" step="any"
-              readonly
-          />  SF X SO</p>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label
-                >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
-              >
-              <div
-              class="d-grid gap-1"
-              style="display: grid; grid-template-columns: 4fr 1fr"
-              >
-              <input
-                type="text"
-                class="form-control text-center"
-                id="safe_rev_b31g"
-                value="" step="any"
-                readonly
-              />
-                <input
-                type="text"
-                class="form-control text-center"
-                value="MPa"
-                readonly
-              />
-              <input
-                type="text"
-                class="form-control text-center"
-                id="safe_rev_b31g2"
-                value="" step="any"
-                readonly
-              />
-              <input
-                type="text"
-                class="form-control text-center"
-                value="Psi"
-                readonly
-              />
-            </div>
-          </div>
-          <div class="col-md-12">
-            <h4><strong>CONCLUSION</strong></h4>
-          </div>
-          <div class="col-md-6">
-            <p>(a) Evaluate with Original B31G Method</p>
-            <input
-              type="text"
-              class="form-control text-center"
-              id="eval_w_ori"
-              name="eval_w_ori"
-              value="" step="any"
-              readonly
-            />
-          </div>
-          <div class="col-md-6">
             <p>(b) Evaluate with Modified B31G Method</p>
-            <input
-              type="text"
-              class="form-control text-center"
-              id="eval_w_mod"
-              name="eval_w_mod"
-              value="" step="any"
-              readonly
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="box">
-      <div class="box-header">LEVEL 2 ASSESSMENT</div>
-      <div class="box-body">
-        <!-- Row 1 -->
-        <div class="row">
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-4</strong></h4>
-            <p class="pb-3">Evaluations as per Effective Area Methodologies</p>
-          </div>
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-4A</strong></h4>
-            <p class="pb-3">Register the profile of metal loss area</p>
-          </div>
-          <div class="col-md-6">
-            <table class="table table-bordered table-striped">
-              <thead class="table-dark">
-                <tr>
-                  <th>Distance (mm)</th>
-                  <th>Pit Depth (mm)</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (int m = 1; m <= 26; m++) {
-                <tr>
-                  @for (int c = 1; c <= 1; c++) {
-                    <td>
-                      <input type="text"
-                      name="distance[@($"M{m}")][@($"C{c}")]"
-                      class="form-control" oninput="getProfile()" />
-                    </td>
-                  }
-                  @for (int c = 1; c <= 1; c++) {
-                  <td>
-                    <input type="number"
-                    name="pit_depth[@($"M{m}")][@($"C{c}")]"
-                    class="form-control" oninput="getProfile()"/>
-                  </td>
-                  }
-                </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-
-
-          <div class="col-sm-6">
-            <canvas id="profileChart" width="400" height="100"></canvas>
-          </div>
-
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Local Original Metal Area (Ao)</label>
-              <input
-                type="text"
-                id="local_original"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-              <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm2"
-                  readonly
-                />
-            </div>
-          </div>
-
-
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Local Metal Loss Area (A)</label>
-              <input
-                type="text"
-                id="local_metal"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-              <input
-                  type="text"
-                  class="form-control text-center"
-                  value="mm2"
-                  readonly
-                />
-            </div>
-          </div>
-          
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-4B</strong></h4>
-            <p class="pb-3">Evaluate with Modified B31G Method</p>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Bulging Stress Magnification factor (M)</label>
-              <input
-                type="text"
-                id="bulging_m"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Modified B31G Failure Stress Level (Sf)</label>
-              <div
-                class="d-grid gap-1"
-                style="display: grid; grid-template-columns: 4fr 1fr"
-              >
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>SF 
+                <input
+                            type="text"
+                            id="K113"
+                            class="form-control text-center"
+                            style="width: 10%; display: inline-block;"
+                            value="" step="any"
+                            readonly
+                        /> 
+                SF X SO</label>
                 <input
                   type="text"
-                  id="mod_sf"
+                  class="form-control text-center"
+                  id="eval_mod_b31g" asp-for="eval_mod_b31g"
+                  value="" step="any"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <input
+                  type="text"
+                  id="C117"
                   class="form-control text-center"
                   value="" step="any" readonly
                 />
+              </div>
+            </div>
+          </div>
+  
+          <h4><strong class="bg-primary">STEP-5</strong></h4>
+          <p>Reduce Pressure by using ASME B31G Methods.</p>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label
+                  >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
+                >
+                <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+                >
                 <input
+                  type="number"
+                  class="form-control text-center"
+                  id="safe_opert" asp-for="safe_opert"
+                  value="" step="any"
+                  readonly
+                />
+                  <input
                   type="text"
                   class="form-control text-center"
                   value="MPa"
@@ -1311,8 +1113,9 @@
                 <input
                   type="text"
                   class="form-control text-center"
-                  id="mod_sf2"
-                  value="" step="any" readonly
+                  id="safe_opert2"
+                  value="" step="any"
+                  readonly
                 />
                 <input
                   type="text"
@@ -1322,116 +1125,337 @@
                 />
               </div>
             </div>
-          </div>
-
-          <div class="col-md-12">
-            <h4><strong class="bg-primary">STEP-5</strong></h4>
-            <p class="pb-3">Conclusion</p>
-          </div>
-
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>SF 
-              <input
-                          type="text"
-                          id="E178"
-                          class="form-control text-center"
-                          style="width: 10%; display: inline-block;"
-                          value="" step="any"
-                          readonly
-                      /> 
-              SF X SO</label>
-            </div>
-          </div>
-          <div class="col-md-12">
-            <h4><strong class="text-primary">CONCLUSION</strong></h4>
-          </div>
-          <div class="col-md-12">
-            <div class="form-group">
-              <label>Evaluate with B31G Method Level 2</label>
-              <input
-                type="text"
-                id="eval2"
-                name="eval2"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-            </div>
-          </div>
-
-          <div class="col-md-12">
-            <h4>
-              <strong class="text-primary">Fail Safe Criterion</strong>
-            </h4>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Normalized Defect Depth (d/t)</label>
-              <input
-                type="text"
-                id="normalized"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label>Normalized Defect Length (2c/Rt^0.5)</label>
-              <input
-                type="text"
-                id="normalized_defect"
-                class="form-control text-center"
-                value="" step="any" readonly
-              />
-            </div>
-          </div>
-          <div class="col-sm-12">
-            <canvas id="failSafeChart" width="400" height="200"></canvas>
-          </div>
-          <div class="col-md-12">
-            <div class="card">
-              <div class="card-header bg-dark text-white">Notes</div>
-              <div class="card-body">
-                <ul class="list-group list-group-flush">
-                  <li class="list-group-item">
-                    1. Please input values in input
-                  </li>
-                  <li class="list-group-item">
-                    2. Please refer to the ASME B 31G Code (Year 2023) for
-                    Eligibility Criteria and Limitations.
-                  </li>
-                  <li class="list-group-item">
-                    3. This spreadsheet covers pipe sizes up to NPS 60" only.
-                    All units are in millimeters.
-                  </li>
-                  <li class="list-group-item">
-                    4. For revisions in pipe schedule thickness, update the Pipe
-                    Data Sheet.
-                  </li>
-                </ul>
+        </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label
+                  >Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label
+                >
+                <div
+                class="d-grid gap-1"
+                style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="safe_rev_b31g" asp-for="safe_rev_b31g"
+                  value="" step="any"
+                  readonly
+                />
+                  <input
+                  type="text"
+                  class="form-control text-center"
+                  value="MPa"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  id="safe_rev_b31g2"
+                  value="" step="any"
+                  readonly
+                />
+                <input
+                  type="text"
+                  class="form-control text-center"
+                  value="Psi"
+                  readonly
+                />
               </div>
             </div>
+            </div>
+
+
+          <p>Final Check SF  
+            <input
+            type="text"
+            id="E124"
+            class="form-control text-center"
+            style="width: 10%; display: inline-block;"
+            value="" step="any"
+            readonly
+        />  SF X SO</p>
+
+          </div>
+
+        
+          <div class="row">
+            <div class="col-md-12">
+              <h4><strong>CONCLUSION</strong></h4>
+            </div>
+            <div class="col-md-6">
+              <p>(a) Evaluate with Original B31G Method</p>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="eval_w_ori"
+                asp-for="eval_w_ori"
+                value="" step="any"
+                readonly
+              />
+            </div>
+            <div class="col-md-6">
+              <p>(b) Evaluate with Modified B31G Method</p>
+              <input
+                type="text"
+                class="form-control text-center"
+                id="eval_w_mod"
+                asp-for="eval_w_mod"
+                value="" step="any"
+                readonly
+              />
+            </div>
+          </div>
+  
+      <div class="box">
+        <div class="box-header">LEVEL 2 ASSESSMENT</div>
+        <div class="box-body">
+          <!-- Row 1 -->
+          <div class="row">
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-4</strong></h4>
+              <p class="pb-3">Evaluations as per Effective Area Methodologies</p>
+            </div>
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-4A</strong></h4>
+              <p class="pb-3">Register the profile of metal loss area</p>
+            </div>
+            <div class="col-md-6">
+              <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                  <tr>
+                    <th>Distance (mm)</th>
+                    <th>Pit Depth (mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (int m = 1; m <= 26; m++) {
+                  <tr>
+                    @for (int c = 1; c <= 1; c++) {
+                      <td>
+                        <input type="text"
+                        name="distance[@($"M{m}")][@($"C{c}")]"
+                        class="form-control" oninput="getProfile()" />
+                      </td>
+                    }
+                    @for (int c = 1; c <= 1; c++) {
+                    <td>
+                      <input type="number"
+                      name="pit_depth[@($"M{m}")][@($"C{c}")]"
+                      class="form-control" oninput="getProfile()"/>
+                    </td>
+                    }
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+  
+  
+            <div class="col-sm-6">
+              <canvas id="profileChart" width="400" height="100"></canvas>
+            </div>
+  
           </div>
         </div>
       </div>
+
+      <div class="box">
+        <div class="box-body">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Local Original Metal Area (Ao)</label>
+                <input
+                  type="number"
+                  id="local_original" asp-for="local_original"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+                <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm2"
+                    readonly
+                  />
+              </div>
+            </div>
+  
+  
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Local Metal Loss Area (A)</label>
+                <input
+                  type="number"
+                  id="local_metal" asp-for="local_original"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+                <input
+                    type="text"
+                    class="form-control text-center"
+                    value="mm2"
+                    readonly
+                  />
+              </div>
+            </div>
+            
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-4B</strong></h4>
+              <p class="pb-3">Evaluate with Modified B31G Method</p>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Bulging Stress Magnification factor (M)</label>
+                <input
+                  type="number"
+                  id="bulging_m"  asp-for="bulging_m"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Modified B31G Failure Stress Level (Sf)</label>
+                <div
+                  class="d-grid gap-1"
+                  style="display: grid; grid-template-columns: 4fr 1fr"
+                >
+                  <input
+                    type="text"
+                    id="mod_sf" asp-for="mod_sf"
+                    class="form-control text-center"
+                    value="" step="any" readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="MPa"
+                    readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    id="mod_sf2"
+                    value="" step="any" readonly
+                  />
+                  <input
+                    type="text"
+                    class="form-control text-center"
+                    value="Psi"
+                    readonly
+                  />
+                </div>
+              </div>
+            </div>
+  
+            <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-5</strong></h4>
+              <p class="pb-3">Conclusion</p>
+            </div>
+  
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>SF 
+                <input
+                            type="text"
+                            id="E178"
+                            class="form-control text-center"
+                            style="width: 10%; display: inline-block;"
+                            value="" step="any"
+                            readonly
+                        /> 
+                SF X SO</label>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <h4><strong class="text-primary">CONCLUSION</strong></h4>
+            </div>
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Evaluate with B31G Method Level 2</label>
+                <input
+                  type="text"
+                  id="eval2"
+                  asp-for="eval2"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+              </div>
+            </div>
+  
+            <div class="col-md-12">
+              <h4>
+                <strong class="text-primary">Fail Safe Criterion</strong>
+              </h4>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Normalized Defect Depth (d/t)</label>
+                <input
+                  type="number"
+                  id="normalized" asp-for="normalized"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                <label>Normalized Defect Length (2c/Rt^0.5)</label>
+                <input
+                  type="number"
+                  id="normalized_defect" asp-for="normalized_defect"
+                  class="form-control text-center"
+                  value="" step="any" readonly
+                />
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <canvas id="failSafeChart" width="400" height="200"></canvas>
+            </div>
+            </div>
+          </div>
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header bg-dark text-white">Notes</div>
+                <div class="card-body">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                      1. Please input values in input
+                    </li>
+                    <li class="list-group-item">
+                      2. Please refer to the ASME B 31G Code (Year 2023) for
+                      Eligibility Criteria and Limitations.
+                    </li>
+                    <li class="list-group-item">
+                      3. This spreadsheet covers pipe sizes up to NPS 60" only.
+                      All units are in millimeters.
+                    </li>
+                    <li class="list-group-item">
+                      4. For revisions in pipe schedule thickness, update the Pipe
+                      Data Sheet.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+    </div>
     </div>
   </div>
-  </div>
-
-  </div>
-</div>
-</div>
-
-<div class="form-group">
-  <div class="input-group-btn">
-      <a asp-action="Platform" class="btn btn-default">Back to List</a>
-      <input type="submit" value="Save" class="btn btn-primary"/>    
-  </div>
-</form>
-</section>
+  
+  <div class="form-group">
+    <div class="input-group-btn">
+        <a asp-action="Platform" class="btn btn-default">Back to List</a>
+        <input type="submit" value="Save" class="btn btn-primary"/>    
+    </div>
+  </form>
+  </section>
 
 @section Scripts{
+
+  @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 <!-- CSS -->
 <link
   href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css"

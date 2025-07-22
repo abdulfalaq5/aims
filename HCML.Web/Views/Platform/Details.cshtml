@@ -243,6 +243,7 @@
                     url: '/assesment/result?assesmentid=' + val,
                     method: 'GET',
                     success: function (d) {
+                        console.log(d)
                         $('#assesmentdata').html(d);
                         loadMatrix(val);
                     },

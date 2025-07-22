@@ -1,4 +1,4 @@
-@model MechanicalAssesmentFss 
+@model PvViewModel 
 @{ ViewData["Title"] = "Pressure Vessel";
 }
 <section class="content-header">
@@ -12,7 +12,7 @@
 </section>
 <section class="content container-fluid">
 
-  <form novalidate asp-action="CreatePV">
+  <form asp-action="CreatePV" method="post">
   <div class="box-body">
     <div class="text-center">
       <h1 class="display-4">Pressure Vessel</h1>
@@ -70,7 +70,8 @@
                           <td>
                             <input type="number"
                             name="ctp[@($"M{m}")][@($"C{c}")]"
-                            class="form-control" oninput="getCTPAverage('ctp')"/>
+                            class="form-control" oninput="getCTPAverage('ctp'); removeMinus(this);"
+                            onkeydown="if(event.key === '-') { event.preventDefault(); }" min="0" step="any"/>
                           </td>
                           }
                         </tr>
@@ -83,37 +84,20 @@
 
                 <div id="ptrVal" hidden>
                   <div class="col-md-12">
+
+                    <div class="form-group row">
+                      <label for="rowCount" class="col-sm-2 col-form-label">Number of Rows:</label>
+                      <div class="col-sm-2">
+                        <input type="number" id="rowCount" class="form-control" min="1" value="1" />
+                      </div>
+                    </div>
+                    
                     <div class="table-responsive">
-                      <table class="table table-default">
-                        <thead>
-                          <tr>
-                            <th>Location</th>
-                            <th>Thickness measurement
-                              (mm)</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          @for (int m = 1; m <= 6; m++) {
-                          <tr>
-                            @for (int c = 1; c <= 1; c++) {
-                              <td>
-                                <input type="text"
-                                name="location[@($"M{m}")][@($"C{c}")]"
-                                class="form-control"/>
-                              </td>
-                            }
-                            @for (int c = 1; c <= 1; c++) {
-                            <td>
-                              <input type="number"
-                              name="ptr[@($"M{m}")][@($"C{c}")]"
-                              class="form-control" oninput="getCTPAverage('ptr')"/>
-                            </td>
-                            }
-                          </tr>
-                          }
-                        </tbody>
+                      <table class="table table-bordered" id="dynamicTable">
+                        <!-- Tabel akan dibuat di sini -->
                       </table>
                     </div>
+
                   </div>
                   <div class="col-md-4">
                     <div class="form-group">
@@ -164,7 +148,7 @@
                     <select
                       asp-items="@ViewBag.MechanicalComponents"
                       asp-for="ComponentIds"
-                      class="form-control select2" id="tag_number" name="tag_number"
+                      class="form-control select2" id="tag_number"
                     ></select>
                   </div>
                 </div>
@@ -172,16 +156,17 @@
                   <div class="form-group">
                     <label>Item Description</label>
                     <input
-                      type="text"
+                      type="text" asp-for="item_desc"
                       class="form-control text-center"
                       value="" step="any"
                     />
+                    <span asp-validation-for="item_desc" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Pressure Vessel Type</label>
-                    <select class="form-control" id="pvtype">
+                    <select class="form-control" id="pvtype" asp-for="pvtype" >
                       <option value="Cylindrical">Cylindrical</option>
                       <option value="Spherical">Spherical</option>
                     </select>
@@ -190,7 +175,7 @@
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Type of Head</label>
-                    <select class="form-control">
+                    <select class="form-control" asp-for="type_head" >
                       <option value="Elipsoidal Head">
                         2:1 Elipsoidal Head
                       </option>
@@ -209,7 +194,7 @@
                     >
                       <input
                         type="number"
-                        id="designP"
+                        id="designP" asp-for="designP"
                         class="form-control text-center"
                         value="" step="any" readonly
                       />
@@ -231,7 +216,7 @@
                     >
                       <input
                         type="number"
-                        id="Ay13"
+                        id="Ay13" asp-for="supplementl_loads"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -241,13 +226,14 @@
                         value="Psi"
                         readonly
                       />
+                    <span asp-validation-for="supplementl_loads" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Pressure Vessel Component</label>
-                    <select class="form-control">
+                    <select class="form-control" asp-for="press_vesel">
                       <option value="HEAD">HEAD</option>
                       <option value="SHELL">SHELL</option>
                       <option value="NOZZLE">NOZZLE</option>
@@ -263,7 +249,7 @@
                     >
                       <input
                         type="number"
-                        id="AN16"
+                        id="AN16" asp-for="designT"
                         class="form-control text-center"
                         value="" step="any" readonly
                       />
@@ -273,6 +259,7 @@
                         value="F"
                         readonly
                       />
+                    <span asp-validation-for="designT" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -284,7 +271,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="number" id="vh" oninput="getComponent(this)"
+                        type="number" id="vh" asp-for="vh" oninput="getComponent(this)"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -294,6 +281,7 @@
                         value="F"
                         readonly
                       />
+                    <span asp-validation-for="vh" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -303,8 +291,9 @@
                     <input
                       type="number"
                       class="form-control text-center"
-                      id="Ac19" value="" step="any"
+                      id="Ac19" asp-for="joint_e" value="" step="any"
                     />
+                    <span asp-validation-for="joint_e" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-4">
@@ -316,7 +305,7 @@
                     >
                       <input
                         type="number"
-                        id="VWF"
+                        id="VWF" asp-for="VWF"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -326,6 +315,7 @@
                         value="lbs"
                         readonly
                       />
+                    <span asp-validation-for="VWF" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -334,7 +324,7 @@
                     <label>Material</label>
                     <input
                       type="text"
-                      id="material"
+                      id="material" asp-for="material"
                       class="form-control text-center"
                       value="" step="any" readonly
                     />
@@ -349,7 +339,7 @@
                     >
                       <input
                         type="number"
-                        id="nominal_t"
+                        id="nominal_t" asp-for="nominal_t"
                         class="form-control text-center"
                         value="" step="any" readonly
                         oninput=""
@@ -372,7 +362,7 @@
                     >
                       <input
                         type="number"
-                        id="AllSa"
+                        id="AllSa" asp-for="allow_stress"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -382,6 +372,7 @@
                         value="psi"
                         readonly
                       />
+                    <span asp-validation-for="allow_stress" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -394,7 +385,7 @@
                     >
                       <input
                         type="number"
-                        id="inside_diameter"
+                        id="inside_diameter" asp-for="inside_diameter"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -404,6 +395,7 @@
                         value="inch"
                         readonly
                       />
+                    <span asp-validation-for="inside_diameter" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -415,7 +407,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="number" id="groove"
+                        type="number" id="groove" asp-for="groove"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -425,6 +417,7 @@
                         value="inch"
                         readonly
                       />
+                    <span asp-validation-for="groove" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -436,7 +429,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="number" id="grooveRa"
+                        type="number" id="grooveRa" asp-for="grooveR"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -446,6 +439,7 @@
                         value="inch"
                         readonly
                       />
+                    <span asp-validation-for="grooveR" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -457,7 +451,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="number" id="grooveL"
+                        type="number" id="grooveL" asp-for="groove_length"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -467,6 +461,7 @@
                         value="inch"
                         readonly
                       />
+                    <span asp-validation-for="groove_length" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -480,7 +475,7 @@
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Component Type Classification</label>
-                    <select class="form-control" onchange="ctClas(this)">
+                    <select class="form-control" onchange="ctClas(this)" asp-for="component_type"> 
                       <option value="Type A">Type A</option>
                       <option value="Type B Class 1">Type B Class 1</option>
                       <option value="Type B Class 2">Type B Class 2</option>
@@ -492,11 +487,11 @@
                       rows="5"
                       readonly
                     >
-  - Pressure vessel cylindrical and conical with dimentions that satisfy criteria
-  - Spherical pressure vessel and storage spheres
-  - Spherical, elliptical, and torispherical formed heads
-  - Straight sections of piping systems and elbows or pipe bends that satisfy the criteria
-  - Cylindrical atmospheric storage tank shell courses</textarea
+                  - Pressure vessel cylindrical and conical with dimentions that satisfy criteria
+                  - Spherical pressure vessel and storage spheres
+                  - Spherical, elliptical, and torispherical formed heads
+                  - Straight sections of piping systems and elbows or pipe bends that satisfy the criteria
+                  - Cylindrical atmospheric storage tank shell courses</textarea
                     >
                   </div>
                 </div>
@@ -512,7 +507,7 @@
                         >
                           <input
                             type="number"
-                            id="cor_rate"
+                            id="cor_rate" asp-for="corrosion_rate"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -522,6 +517,7 @@
                             value="inch"
                             readonly
                           />
+                        <span asp-validation-for="groove_length" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -536,7 +532,7 @@
                         >
                           <input
                             type="number"
-                            id="uniform_loss"
+                            id="uniform_loss" asp-for="loss"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -546,6 +542,7 @@
                             value="inch"
                             readonly
                           />
+                        <span asp-validation-for="loss" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -558,7 +555,7 @@
                         >
                           <input
                             type="number"
-                            id="tam"
+                            id="tam" asp-for="tam"
                             class="form-control text-center bg-warning text-dark"
                             value="" step="any"
                             readonly
@@ -578,9 +575,10 @@
                         <input
                           type="number"
                           class="form-control text-center"
-                          id="rsfa"
+                          id="rsfa" asp-for="remaining_s"
                           value="" step="any"
                         />
+                        <span asp-validation-for="remaining_s" class="text-danger"></span>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -592,7 +590,7 @@
                         >
                           <input
                             type="number"
-                            id="fca"
+                            id="fca" asp-for="fca"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -602,6 +600,7 @@
                             value="inch"
                             readonly
                           />
+                        <span asp-validation-for="fca" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -614,7 +613,7 @@
                         >
                           <input
                             type="number"
-                            id="fcaL"
+                            id="fcaL" asp-for="fca_local"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -624,6 +623,7 @@
                             value="inch"
                             readonly
                           />
+                        <span asp-validation-for="fca_local" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -637,7 +637,7 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            id="lmsd"
+                            id="lmsd" asp-for="lmsd"
                             type="number"
                             class="form-control text-center"
                             value="" step="any"
@@ -648,6 +648,7 @@
                             value="inch"
                             readonly
                           />
+                        <span asp-validation-for="fca_local" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -656,7 +657,7 @@
                         <label>Metal Loss Category</label>
                         <input
                           type="text"
-                          id="category"
+                          id="category" asp-for="category"
                           class="form-control text-center bg-warning text-dark fw-bold"
                           value="" step="any"
                           readonly
@@ -877,7 +878,7 @@
                   <input
                     type="text"
                     class="form-control bg-warning text-dark fw-bold"
-                    value="" step="any"
+                    value="" step="any" 
                     id="lvl1asses" readonly
                   />
                 </div>
@@ -4366,7 +4367,7 @@
                   <input
                   type="text"
                   class="form-control text-center"
-                  value="" step="any" name="GresultLvl1Ass"
+                  value="" step="any" asp-for="GresultLvl1Ass"
                   id="GresultLvl1Ass" readonly
                 />
                 </div>
@@ -4382,7 +4383,7 @@
               Check the minimum thickness criteria in API 579-1, Table 4.4 based on level 1 assessment
             </div>
             <div class="container">
-              <img src="~/dist/img/image_pv_local/12.png" alt="Upload" style="width: 100px; cursor: pointer;">
+              <img src="~/dist/img/image_pv_general/12.png" alt="Upload" style="width: 100px; cursor: pointer;">
 
 
               <div class="form-group row mb-3 align-items-center">
@@ -4438,7 +4439,7 @@
 
               <div class="form-group row mb-3 align-items-center">
                 <label for="componentType" class="col-sm-4 col-form-label"
-                  > <img src="~/dist/img/image_pv_local/13.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
+                  > <img src="~/dist/img/image_pv_general/13.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
                 >
                 <div class="col-sm-6">
                   <div style="display: flex; gap: 6px">
@@ -4463,7 +4464,7 @@
 
               <div class="form-group row mb-3 align-items-center">
                 <label for="componentType" class="col-sm-4 col-form-label"
-                  > <img src="~/dist/img/image_pv_local/14.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
+                  > <img src="~/dist/img/image_pv_general/14.png" alt="Upload" style="width: 100px; cursor: pointer;"></label
                 >
                 <div class="col-sm-6">
                   <div style="display: flex; gap: 6px">
@@ -4473,13 +4474,6 @@
                       class="form-control text-center"
                       style="width: 70%"
                       value="" step="any"
-                      readonly
-                    />
-                    <input
-                      type="text"
-                      class="form-control text-center"
-                      style="width: 30%"
-                      value="inch"
                       readonly
                     />
                   </div>
@@ -4744,7 +4738,7 @@
                   <input
                   type="text"
                   class="form-control text-center"
-                  value=""  name="GresultLvl2Ass"
+                  value=""  asp-for="GresultLvl2Ass"
                   id="GresultLvl2Ass" readonly
                 />
                 </div>
@@ -4757,6 +4751,8 @@
       </div>
     </div>
   </div>
+</div>
+</div>
 </div>
 <div class="form-group">
                             <div class="input-group-btn">
@@ -4783,6 +4779,8 @@
 
 
 @section Scripts{
+
+  @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 <!-- CSS -->
 <link
   href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css"
@@ -4795,11 +4793,56 @@
 
 <script type="text/javascript">
 
+
+  
   var category = '';
   var metalLossCategory = '';
-  $(document).ready(function () {
+  var tableData = [];
+  var designPT = 0;
+  var InsideRT = 0;
+  var mawsT = 0;
+  var joint_eT = 0;
+  var fcaMLT= 0;
+  var tsamFCA = 0;
+  var rsfaCom = 0;
+
+
+
+  $.validator.setDefaults({
+            ignore: []
+  });
+
+  $(function () {
     // GTcmin();
     // GTLmin();
+
+    $('form[action*="CreatePV"]').on('submit', function (e) {
+                var form = $(this);
+
+                console.log('test');
+                console.log(!form.valid());
+                // Cek apakah validasi gagal
+                if (!form.valid()) {
+                    e.preventDefault(); // Stop submit
+
+                    // Cari input error pertama
+                    var firstInvalid = form.find('.input-validation-error').first();
+
+                    console.log(firstInvalid.length);
+                    if (firstInvalid.length) {
+
+                        var invalidInputId = firstInvalid.attr('id');
+                        console.log('ID elemen input yang tidak valid:', invalidInputId);
+                        var tabPane = firstInvalid.closest('.tab-pane');
+                        var tabId = tabPane.attr('id');
+                        console.log(tabId)
+
+                        // Aktifkan tab tempat field error ditemukan
+                        $('a[href="#' + tabId + '"][data-toggle="tab"]').tab('show');
+                    }
+                }
+    });
+
 
     $(".select2").select2({
       width: "100%", // agar lebar penuh
@@ -4827,6 +4870,7 @@
                     $('#AN16').val(d[0].designTemperature);
                     $('#material').val(d[0].materialSpec);
                     $('#nominal_t').val(d[0].furnishedThickness);
+                    designPT = d[0].designPressure;
 
 
                     $('#BAA45').val(d[0].designPressure);
@@ -4876,6 +4920,8 @@
       }
     });
 
+   
+
     $('#grid').change(function() {
       getCTPAverage('ptr')
     });
@@ -4924,6 +4970,7 @@
     $('#fca').change(function() {
       val = $(this).val();
       $('#BAA49').val(val);
+      fcaMLT = parseFloat(val);
       Tml();
       Dml();
       Gmt();
@@ -4941,6 +4988,7 @@
     $('#Ac19').change(function() {
       val = $(this).val();
       $('#BAA48').val(val);
+      joint_eT = parseFloat(val);
       MawpC6();
       MawpL6();
       cBStep8();
@@ -4963,6 +5011,7 @@
       $('#Bv105').val(val);
       $('#Bw190').val(val);
       $('#BAA73').val(val);
+      rsfaCom = val
       Grt();
       rsfa();
       rsfaStep7Lvl2();
@@ -4984,6 +5033,7 @@
       MawpC6();
       MawpL6();
       $('#BAA47').val(val);
+      mawsT = parseFloat(val);
       Gtcmin2();
     });
 
@@ -4996,6 +5046,7 @@
     });
 
     $('#component').change(function() {
+      getComponentData();
       GTcmin();
       GTLmin();
       GMAWPc();
@@ -5003,6 +5054,13 @@
       GMAWPc2();
       GMAWPL2();
     });
+
+    $('#rowCount').change(function() {
+      generateTable(); 
+    });
+
+
+    generateTable(); 
    
   });
 
@@ -5013,6 +5071,36 @@
   let gridSmin = 0;
   let sB = 0;
   let cB = 0;
+
+  const rowCount= 6;
+
+  function generateTable() {
+    const rowCount = parseFloat($('#rowCount').val());
+    const $table = $('#dynamicTable');
+
+
+    // Kosongkan tabel
+    $table.empty();
+
+    // Buat thead (kolom tetap)
+    const $thead = $('<thead><tr><th>Location</th><th>Thickness Measurement (mm)</th></tr></thead>');
+    $table.append($thead);
+
+    // Buat tbody berdasarkan jumlah baris
+    const $tbody = $('<tbody></tbody>');
+    for (let m = 1; m <= rowCount; m++) {
+      const $row = $('<tr></tr>');
+
+      $row.append(`
+        <td><input type="text" name="location[M${m}]" class="form-control" /></td>
+        <td><input type="number" name="ptr[M${m}][C1]" class="form-control" min="0" oninput="getCTPAverage('ptr'); removeMinus(this);" /></td>
+      `);
+
+      $tbody.append($row);
+    }
+
+    $table.append($tbody);
+  }
 
   function ctClas(element) {
     var selectedValue = element.value;
@@ -5236,7 +5324,6 @@
         generalMetalLoss.prop('hidden', false);
       } else {
         var category2 = "Local Metal Loss";
-        ctpVal.prop('hidden', false);
         metalLossCategory = "L";
         $('#resultLabel1').text("Longitudinal Ext. Result");
         $('#resultLabel2').text("Circumferential Ext. Result");
@@ -5438,6 +5525,12 @@
       }
     }
   }
+
+   function removeMinus(inputElement) {
+      if (parseFloat(inputElement.value) < 0) {
+          inputElement.value = Math.abs(parseFloat(inputElement.value));
+      }
+    }
 
   function getComponent(){
     vh =  $('#vh').val();
@@ -6401,6 +6494,7 @@ function insideRadius(){
       if(metalLossCategory === "G"){
         checkValue('BAA46',BAA46)
         $('#BAA46').val(BAA46);
+        InsideRT = BAA46;
       }
     }
    Gtcmin2();
@@ -6409,13 +6503,7 @@ function insideRadius(){
 function GTcmin(){
 
   component =  $('#component').val();
-  const tableData = [
-    ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-    ["elliptical head", null, null, null, null, null, null, null, null],
-    ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-  ];
-
+  console.log(tableData);
   let result = vlookupExact(component, tableData, 2);
   $('#BAA51').val(result);
   $('#BAA171').val(result);
@@ -6426,13 +6514,6 @@ function GTcmin(){
 function GTLmin(){
 
 component =  $('#component').val();
-const tableData = [
-  ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-  ["elliptical head", null, null, null, null, null, null, null, null],
-  ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-  ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-];
-
 let result = vlookupExact(component, tableData, 3);
 $('#BAA52').val(result);
 $('#BAA183').val(result);
@@ -6466,7 +6547,7 @@ function Dml(){
   inside_diameter =  $('#inside_diameter').val();
   BAA49 =  $('#BAA49').val();
 
-  BAA63 = inside_diameter + 2 * BAA49
+  BAA63 = inside_diameter + (2 * BAA49)
   if ([inside_diameter, BAA49].every(val => !isNaN(val) && val >= 0)){
     if(metalLossCategory === "G"){
       checkValue('BAA63',BAA63)
@@ -6933,6 +7014,7 @@ function GBtams(){
     if(metalLossCategory === "G"){
       checkValue('BAA169',BAA169)
       $('#BAA169').val(BAA169);
+      tsamFCA = BAA169;
     }
   }
   GBtamsfca();
@@ -6969,6 +7051,7 @@ function GBtamfcaml(){
     if(metalLossCategory === "G"){
       checkValue('BAA181',BAA181)
       $('#BAA181').val(BAA181);
+      tcamFCA = BAA181;
     }
   }
   Gtamfcaml2();
@@ -6999,12 +7082,6 @@ function GBtamcfca(){
 
 function GMAWPc(){
     component =  $('#component').val();
-    const tableData = [
-      ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-      ["elliptical head", null, null, null, null, null, null, null, null],
-      ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-      ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ];
 
     let result = vlookupExact(component, tableData, 5);
     $('#BAA193').val(result);
@@ -7013,12 +7090,6 @@ function GMAWPc(){
 
 function GMAWPL(){
     component =  $('#component').val();
-    const tableData = [
-      ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-      ["elliptical head", null, null, null, null, null, null, null, null],
-      ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-      ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ];
 
     let result = vlookupExact(component, tableData, 6);
     $('#BAA194').val(result);
@@ -7187,12 +7258,6 @@ function Gtamfcam2(){
 
 function GMAWPc2(){
     component =  $('#component').val();
-    const tableData = [
-      ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-      ["elliptical head", null, null, null, null, null, null, null, null],
-      ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-      ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ];
 
     let result = vlookupExact(component, tableData, 8);
     $('#BAA233').val(result);
@@ -7201,12 +7266,6 @@ function GMAWPc2(){
 
 function GMAWPL2(){
     component =  $('#component').val();
-    const tableData = [
-      ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-      ["elliptical head", null, null, null, null, null, null, null, null],
-      ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-      ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ];
 
     let result = vlookupExact(component, tableData, 9);
     $('#BAA234').val(result);
@@ -7280,6 +7339,41 @@ function GresultLvl2Ass(){
     }
 
   }
+
+  function getComponentData() {
+    // Cylindrical shells
+    console.log("designPT =", designPT, typeof designPT, isNaN(designPT));
+console.log("InsideRT =", InsideRT, typeof InsideRT, isNaN(InsideRT));
+console.log("fcaMLT =", fcaMLT, typeof fcaMLT, isNaN(fcaMLT));
+console.log("mawsT =", mawsT, typeof mawsT, isNaN(mawsT));
+console.log("joint_eT =", joint_eT, typeof joint_eT, isNaN(joint_eT));
+    var tcminC = (designPT * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
+    var tlminC = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT));
+    var tminC = Math.max(tcminC, tlminC);
+    var mawpcC = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
+    var mawplC = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT - (0.4 * tcamFCA));
+    var mawprC = Math.min(mawpcC, mawplC);
+    var mawpcl2C = mawpcC / rsfaCom;
+    var mawpll2C = mawplC / rsfaCom;
+
+    // Spherical shells 
+    var tcminS = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) - (0.2 * designPT));
+    var tlminS = tcminS; // Sama
+    var tminS = Math.max(tcminS, tlminS);
+    var mawpcS = (2 * mawsT * joint_eT * tsamFCA) / (InsideRT + (0.2 * tsamFCA));
+    var mawplS = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT + (0.2 * tcamFCA));
+    var mawprS = Math.min(mawpcS, mawplS);
+    var mawpcl2S = mawpcS / rsfaCom;
+    var mawpll2S = mawplS / rsfaCom;
+
+    tableData = [
+        ['Cylindrical shells', tcminC, tlminC, tminC, mawpcC, mawplC, mawprC, mawpcl2C, mawpll2C],
+        ['Elliptical head', null, null, null, null, null, null, null, null],
+        ['Spherical shells', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S],
+        ['Hemispherical Head', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S]
+    ];
+}
+
 
 
 </script>

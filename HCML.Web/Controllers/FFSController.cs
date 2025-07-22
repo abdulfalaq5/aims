@@ -20,8 +20,10 @@ namespace HCML.Web.Controllers;
 public class FFSController : BaseController
 {
     
+    private readonly ILogger logger;
     public FFSController(IUnitOfWork work, IMapper mapper) : base(work, mapper)
     {
+        logger = Log.ForContext<FFSController>();
     }
 
     public IActionResult Pipeline()
@@ -54,15 +56,6 @@ public class FFSController : BaseController
         return View();
     }
 
-    public IActionResult PipingLocal()
-    {
-        return View();
-    }
-
-    public IActionResult PVGeneral()
-    {
-        return View();
-    }
 
     public IActionResult PVLocal()
     {
@@ -102,65 +95,90 @@ public class FFSController : BaseController
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult CreatePV(int tag_number, string GresultLvl1Ass, string GresultLvl2Ass)
+    public IActionResult CreatePV(PvViewModel model,string GresultLvl1Ass, string GresultLvl2Ass)
     {
-        var summary = $"Level 1: {GresultLvl1Ass} \n Level 2: {GresultLvl2Ass}";
-        _unitofwork.MechanicalStaticRepository.UpdateFssSummary(tag_number, summary);
-        int affectedRows = _unitofwork.Save();
-        if (affectedRows > 0)
-        {
-            // Berhasil update, redirect atau berikan respon sukses
-            return RedirectToAction(nameof(PVLocal));
+
+    logger.Information("Attempting to create/update Piping entry. TagNumber: {TagNumber}", model.ComponentIds);
+        if (ModelState.IsValid)
+        { 
+           var summary = $"Level 1: {model.GresultLvl1Ass} \n Level 2: {model.GresultLvl2Ass}";
+            logger.Information(summary);
+            _unitofwork.MechanicalStaticRepository.UpdateFssSummary(model.ComponentIds, summary); // Use model.TagNumber
+            int affectedRows = _unitofwork.Save();
+            if (affectedRows > 0)
+            {
+                // Berhasil update, redirect atau berikan respon sukses
+                return RedirectToAction(nameof(Piping));
+            }
+            else
+            {
+                // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
+                ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
+                
+                return RedirectToAction(nameof(Piping));// atau Redirect ke halaman error dll
+            }
         }
-        else
-        {
-            // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
-            ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
-            return View(); // atau Redirect ke halaman error dll
-        }
+
+        return RedirectToAction(nameof(PVLocal));
     }
 
-      [HttpPost]
+    [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult CreatePiping(int tag_number, string GresultLvl1Ass, string GresultLvl2Ass)
+    public IActionResult CreatePiping(PipingViewModel model)
     {
-        var summary = $"Level 1: {GresultLvl1Ass} \n Level 2: {GresultLvl2Ass}";
-        _unitofwork.MechanicalStaticRepository.UpdateFssSummary(tag_number, summary);
-        int affectedRows = _unitofwork.Save();
-        if (affectedRows > 0)
-        {
-            // Berhasil update, redirect atau berikan respon sukses
-            return RedirectToAction(nameof(Piping));
+    logger.Information("Attempting to create/update Piping entry. TagNumber: {TagNumber}", model.ComponentIds);
+    logger.Information("Received model: {@Model}", model);
+        if (ModelState.IsValid)
+        { 
+              var summary = $"Level 1: {model.GresultLvl1Ass} \n Level 2: {model.GresultLvl2Ass}";
+
+            logger.Information(summary);
+            _unitofwork.MechanicalStaticRepository.UpdateFssSummary(model.ComponentIds, summary); // Use model.TagNumber
+            int affectedRows = _unitofwork.Save();
+            if (affectedRows > 0)
+            {
+                // Berhasil update, redirect atau berikan respon sukses
+                return RedirectToAction(nameof(Piping));
+            }
+            else
+            {
+                // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
+                ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
+                
+                return RedirectToAction(nameof(Piping));// atau Redirect ke halaman error dll
+            }
         }
-        else
-        {
-            // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
-            ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
-            return View(); // atau Redirect ke halaman error dll
-        }
+
+        return RedirectToAction(nameof(Piping));
     }
 
 
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult CreatePipeline(int pipeline, string pit_int_conc, string eval_w_ori, string eval_w_mod,string eval2)
+    public IActionResult CreatePipeline(PipelineFFSViewModel model)
     {
-        var summary = $"Level 0: {pit_int_conc} \n Level 1: {eval_w_ori},{eval_w_mod} \n Level 2: {eval2}";
-        int latestId =  _unitofwork.PipelineRbiRunRepository.GetLatestIdByPipelineMethodologyId(pipeline);
-        _unitofwork.PipelineRbiRunRepository.UpdateFssSummary(latestId, summary);
-        int affectedRows = _unitofwork.Save();
-        if (affectedRows > 0)
-        {
-            // Berhasil update, redirect atau berikan respon sukses
-            return RedirectToAction(nameof(Pipeline));
+        if (ModelState.IsValid)
+        { 
+            var summary = $"Level 0: {model.pit_int_conc} \n Level 1: {model.eval_w_ori},{model.eval_w_mod} \n Level 2: {model.eval2}";
+            int latestId =  _unitofwork.PipelineRbiRunRepository.GetLatestIdByPipelineMethodologyId(model.PipelineId);
+            _unitofwork.PipelineRbiRunRepository.UpdateFssSummary(latestId, summary);
+            int affectedRows = _unitofwork.Save();
+            if (affectedRows > 0)
+            {
+                // Berhasil update, redirect atau berikan respon sukses
+                return RedirectToAction(nameof(Pipeline));
+            }
+            else
+            {
+                // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
+                ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
+                
+                return RedirectToAction(nameof(Pipeline)); // atau Redirect ke halaman error dll
+            }
         }
-        else
-        {
-            // Gagal update, bisa tampilkan pesan error atau kembali ke view dengan error
-            ModelState.AddModelError("", "Update gagal, tidak ada perubahan yang disimpan.");
-            return View(); // atau Redirect ke halaman error dll
-        }
+
+        return RedirectToAction(nameof(Pipeline));
     }
 
 

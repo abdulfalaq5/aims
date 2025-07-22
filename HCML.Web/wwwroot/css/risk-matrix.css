@@ -17,6 +17,11 @@ textarea.impact {
     height: auto;
 }
 
+
+.text-white {
+     color: #ffffff;
+}
+
 .extreme_red {
     background-color: #e40000;
 }

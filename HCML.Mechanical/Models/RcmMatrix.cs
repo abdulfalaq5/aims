@@ -1,5 +1,6 @@
 ﻿using HCML.Proto;
 using System.Linq;
+using System;
 
 namespace HCML.Mechanical.Models
 {
@@ -44,20 +45,24 @@ namespace HCML.Mechanical.Models
                 res = 5;
             return res;
         }
-        public static Matrix GetMatrix(int lof, string sev)
+        public static Matrix GetMatrix(string lof, int sev)
         {
-            Matrix x = Risk.FirstOrDefault(d => d.COF == sev && d.POF == lof);
+            Matrix x = Risk.FirstOrDefault(d => d.COF == lof && d.POF == sev);
             if (x != null)
+            {
                 return x;
+            }
+
             return Risk[0];
         }
         private static Matrix[] Risk = new Matrix[] {
-            new Matrix("E",1,RiskRanking.Low), new Matrix("E",2,RiskRanking.Low), new Matrix("E",3,RiskRanking.Low), new Matrix("E",4,RiskRanking.Low),new Matrix("E",5,RiskRanking.Low),
-            new Matrix("D",1,RiskRanking.Low), new Matrix("D",2,RiskRanking.Low), new Matrix("D",3,RiskRanking.Low), new Matrix("D",4,RiskRanking.Medium),new Matrix("D",5,RiskRanking.Medium),
-            new Matrix("C",1,RiskRanking.Low), new Matrix("C",2,RiskRanking.Low), new Matrix("C",3,RiskRanking.Medium), new Matrix("C",4,RiskRanking.Medium),new Matrix("C",5,RiskRanking.High),
-            new Matrix("B",1,RiskRanking.Medium), new Matrix("B",2,RiskRanking.Medium), new Matrix("B",3,RiskRanking.Medium), new Matrix("B",4,RiskRanking.High),new Matrix("B",5,RiskRanking.High),
-            new Matrix("A",1,RiskRanking.Medium), new Matrix("A",2,RiskRanking.Medium), new Matrix("A",3,RiskRanking.High), new Matrix("A",4,RiskRanking.High),new Matrix("A",5,RiskRanking.High),
-
-            };
+            new Matrix("A",1,RiskRanking.Low), new Matrix("B",1,RiskRanking.Low), new Matrix("C",1,RiskRanking.Low), new Matrix("D",1,RiskRanking.Low),new Matrix("E",1,RiskRanking.Low),
+            new Matrix("A",2,RiskRanking.Low), new Matrix("B",2,RiskRanking.Low), new Matrix("C",2,RiskRanking.Low), new Matrix("D",2,RiskRanking.Medium),new Matrix("E",2,RiskRanking.Medium),
+            new Matrix("A",3,RiskRanking.Low), new Matrix("B",3,RiskRanking.Low), new Matrix("C",3,RiskRanking.Medium), new Matrix("D",3,RiskRanking.Medium),new Matrix("E",3,RiskRanking.High),
+            new Matrix("A",4,RiskRanking.Medium), new Matrix("B",4,RiskRanking.Medium), new Matrix("C",4,RiskRanking.Medium), new Matrix("D",4,RiskRanking.High),new Matrix("E",4,RiskRanking.High),
+            new Matrix("A",5,RiskRanking.Medium), new Matrix("B",5,RiskRanking.Medium), new Matrix("C",5,RiskRanking.High), new Matrix("D",5,RiskRanking.High),new Matrix("E",5,RiskRanking.High),
+        };
     }
+
+    
 }

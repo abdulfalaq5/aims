@@ -1,60 +1,69 @@
 ﻿@model DashboardBoxesViewModel
 @using HCML.Utility
+
 <div class="col-lg-4 col-xs-6">
-    <div class="small-box bg-gray">
-        <div class="inner">
-            <h3 title="All entry this month.">@Model.IntegrityStatus</h3>
-            <p>Integrity Status</p>
-
-            <small title="All that open until @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>Open:</i></b> @Model.IntegrityStatusOpenStr</small>&nbsp;
-            <small title="InProgress until @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>InProgress:</i></b> @Model.IntegrityStatusInProgressStr</small>&nbsp;
-            <small title="Closed from @DateTimeUtil.CurrentMonthStartDate.AddMonths(-1).ToString("yyyy-MM-dd") to @DateTimeUtil.CurrentMonthEndDate.ToString("yyyy-MM-dd")."><b><i>Closed:</i></b> @Model.IntegrityStatusClosedStr</small>&nbsp;
-
+    <div class="small-box bg-putih">
+      <div class="inner">
+        <div class="box-number">
+          <h2> @Model.IntegrityStatus</h2>
         </div>
-        <div class="icon">
-            <span class="glyphicon glyphicon-briefcase" aria-hidden="false"></span>
-
+        <div class="box-text">
+          <p>Integrity Status</p>
+          <div class="small">
+            <strong>Open:</strong> @Model.IntegrityStatusOpenStr &nbsp;
+            <strong>In Progress:</strong> @Model.IntegrityStatusInProgressStr &nbsp;
+            <strong>Closed:</strong> @Model.IntegrityStatusClosedStr
+          </div>
         </div>
-        <a class="small-box-footer" asp-action="AssetIntegrity" asp-controller="Report">
-            Details
-            <i class="fa fa-arrow-circle-right"></i>
+      </div>
+  
+      <!-- Bawah: link -->
+      <div class="mt-2 mb-1">
+        <a asp-action="AssetIntegrity" asp-controller="Report" class="details-link-black">
+          Details <span>&#8250;</span>
         </a>
+      </div>
     </div>
-</div>
+  </div>
 
-<div class="col-lg-4 col-xs-6">
+  <div class="col-lg-4 col-xs-6">
     <div class="small-box bg-blue">
-        <div class="inner">
-            <h3 title="Open anomalies.">@Model.Anomalies</h3>
-            <p>Anomalies Registered</p>
-        
-            <small>&nbsp;</small>
+      <div class="inner">
+        <div class="box-number">
+          <h2>@Model.Anomalies</h2>
         </div>
-        <div class="icon">
-            <i class="glyphicon glyphicon-alert"></i>
+        <div class="box-text">
+          <p>Anomalies Registered</p>
         </div>
-        <a class="small-box-footer" asp-action="Index" asp-controller="AnomalyRegisters">
-            Details
-            <i class="fa fa-arrow-circle-right"></i>
+      </div>
+  
+      <!-- Bawah: link -->
+      <div class="mt-2 mb-1">
+        <a asp-action="Index" asp-controller="AnomalyRegisters" class="details-link">
+          Details <span>&#8250;</span>
         </a>
+      </div>
     </div>
+  </div>
 
-</div>
-<div class="col-lg-4 col-xs-6">
+  <div class="col-lg-4 col-xs-6">
     <div class="small-box bg-maroon">
-        <div class="inner">
-            <h3>@Model.WellIntegrity</h3>
-            <p>Well Integrity</p>
-
-            <small>&nbsp;</small>
+      <div class="inner">
+        <div class="box-number">
+          <h2>@Model.WellIntegrity</h2>
         </div>
-        <div class="icon">
-            <i class="glyphicon glyphicon-screenshot"></i>
+        <div class="box-text">
+          <p>Well Integrity</p>
         </div>
-        <a class="small-box-footer" asp-action="WellIntegrity" asp-controller="Report">
-            Details
-            <i class="fa fa-arrow-circle-right"></i>
+      </div>
+  
+      <!-- Bawah: link -->
+      <div class="mt-2 mb-1">
+        <a asp-action="WellIntegrity" asp-controller="Report" class="details-link">
+          Details <span>&#8250;</span>
         </a>
+      </div>
     </div>
+  </div>
 
 </div>

@@ -34,7 +34,6 @@ namespace HCML.Pipeline.ViewModels
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank, Interval=8, TimeUnit=TimeUnit.Year },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank, Interval=6      , TimeUnit=TimeUnit.Year    },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank, Interval=4        , TimeUnit=TimeUnit.Year    },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank, Interval=2 , TimeUnit=TimeUnit.Year },
                 }
                 },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="UT Thickness (Riser & Onshore)"     ,InspectionScope="I-2" ,     PipelineMethodologyInspectionIntervals = new[]
@@ -42,42 +41,36 @@ new PipelineMethodologyInspectionViewModel{InspectionMethod="UT Thickness (Riser
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank, Interval=4         , TimeUnit=TimeUnit.Year    },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank, Interval=3      , TimeUnit=TimeUnit.Year    },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank, Interval=2        , TimeUnit=TimeUnit.Year    },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank, Interval=1 , TimeUnit=TimeUnit.Year },
                 }       },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="CP Survey (Onshore)",InspectionScope="I-3"   ,     PipelineMethodologyInspectionIntervals = new[]
                 {
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank, Interval=3, TimeUnit=TimeUnit.Monthly },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank, Interval=3     , TimeUnit=TimeUnit.Monthly},
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank, Interval=3       , TimeUnit=TimeUnit.Monthly},
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank, Interval=3, TimeUnit=TimeUnit.Monthly },
                 }                    },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="Patrol (Onshore)",InspectionScope="I-4"      ,     PipelineMethodologyInspectionIntervals = new[]
                 {
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank, TimeUnit=TimeUnit.SemiAnnual},
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank, TimeUnit = TimeUnit.Quarterly },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank, TimeUnit = TimeUnit.Monthly },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank, TimeUnit = TimeUnit.Weekly},
                 }                 },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="Patrol (Offshore)",InspectionScope="I-5"      ,     PipelineMethodologyInspectionIntervals = new[]
                 {
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank, TimeUnit=TimeUnit.Annualy },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank, Interval=6, TimeUnit= TimeUnit.Monthly },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank, Interval=3,TimeUnit=TimeUnit.Monthly },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank, TimeUnit= TimeUnit.Monthly },
                 }                 },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="ROV/Visual/Geophysical Survey (include CP reading)"    ,InspectionScope="I-6" ,     PipelineMethodologyInspectionIntervals = new[]
                 {
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank,           Interval=8, TimeUnit=TimeUnit.Year },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank,        Interval=6, TimeUnit=TimeUnit.Year },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank,          Interval=4, TimeUnit=TimeUnit.Year },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank,   Interval=2, TimeUnit=TimeUnit.Year },
                 }    },
 new PipelineMethodologyInspectionViewModel{InspectionMethod="In-Line Inspection",InspectionScope="I-7" ,     PipelineMethodologyInspectionIntervals = new[]
                 {
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Low.Rank,           Interval=8, TimeUnit= TimeUnit.Year },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Medium.Rank,        Interval=6, TimeUnit= TimeUnit.Year },
                     new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.High.Rank,          Interval=4, TimeUnit= TimeUnit.Year },
-                    new PipelineMethodologyInspectionIntervalViewModel{ MaximumRisk=RiskRanking.Intolerable.Rank,   Interval=2, TimeUnit= TimeUnit.Year },
                 }     }
 
             };

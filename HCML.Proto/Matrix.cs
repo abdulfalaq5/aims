@@ -75,6 +75,7 @@ namespace HCML.Proto
             get
             {
                 if (Ranking is null)
+
                     return _val;
                 return Ranking.Code;
 
@@ -118,6 +119,7 @@ namespace HCML.Proto
                   //  throw new System.Exception("Category not found for Matrix Ranking.");
             }
             _val = categoryValue;
+
         }
         public Matrix(string cof, int lof, string value)
         {
@@ -127,7 +129,7 @@ namespace HCML.Proto
         }
 
 
-        public static Matrix Default = new Matrix("E",1,RiskRanking.Low);
+        public static Matrix Default = new Matrix("E",1,RiskRanking.High);
 
         public int CompareTo(Matrix obj)
         {
@@ -191,8 +193,8 @@ namespace HCML.Proto
             Color = r.Color;
         }
         public static readonly RiskRanking Low = new RiskRanking("L", "Low", "low_green");
-        public static readonly RiskRanking Medium = new RiskRanking("M", "Medium", "medium_blue");
-        public static readonly RiskRanking High = new RiskRanking("H", "High", "high_yellow");
+        public static readonly RiskRanking Medium = new RiskRanking("M", "Medium", "high_yellow");
+        public static readonly RiskRanking High = new RiskRanking("H", "High", "extreme_red");
         public static readonly RiskRanking Intolerable = new RiskRanking("I", "Intolerable", "extreme_red");
 
         /// <summary>

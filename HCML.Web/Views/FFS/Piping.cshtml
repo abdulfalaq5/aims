@@ -1,4 +1,4 @@
-@model MechanicalAssesmentFss 
+@model PipingViewModel 
 @{ ViewData["Title"] = "Piping";
 }
 
@@ -13,7 +13,7 @@
 </section>
 <section class="content container-fluid">
 
-  <form novalidate asp-action="CreatePiping">
+  <form asp-action="CreatePiping" method="post">
   <div class="box-body">
     <div class="text-center">
       <h1 class="display-4">Piping</h1>
@@ -71,7 +71,8 @@
                           <td>
                             <input type="number"
                             name="ctp[@($"M{m}")][@($"C{c}")]"
-                            class="form-control" oninput="getCTPAverage('ctp')"/>
+                            class="form-control" oninput="getCTPAverage('ctp'); removeMinus(this);"
+                            onkeydown="if(event.key === '-') { event.preventDefault(); }" min="0" step="any"/>
                           </td>
                           }
                         </tr>
@@ -80,45 +81,61 @@
                     </table>
                   </div>
                 </div>
+
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label>Long. Grid Spacing</label>
+                    <div
+                      class="d-grid gap-1"
+                      style="display: grid; grid-template-columns: 4fr 1fr"
+                    >
+                      <input
+                        type="number"
+                        id="grid"
+                        class="form-control text-center"
+                        value="" step="any"
+                      />
+                    </div>
+                    </div>
+                  </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label>Circ. Grid Spacing</label>
+                        <div
+                          class="d-grid gap-1"
+                          style="display: grid; grid-template-columns: 4fr 1fr"
+                        >
+                          <input
+                            type="number"
+                            id="gridSpacing"
+                            class="form-control text-center"
+                            value="" step="any"
+                          />
+                        </div>
+                      </div>
+                    </div>
                 </div>
 
-                <div id="ptrVal" hidden>
+                 <div id="ptrVal" hidden>
                   <div class="col-md-12">
+
+                    <div class="form-group row">
+                      <label for="rowCount" class="col-sm-2 col-form-label">Number of Rows:</label>
+                      <div class="col-sm-2">
+                        <input type="number" id="rowCount" class="form-control" min="1" value="1" />
+                      </div>
+                    </div>
+                    
                     <div class="table-responsive">
-                      <table class="table table-default">
-                        <thead>
-                          <tr>
-                            <th>Location</th>
-                            <th>Thickness measurement
-                              (mm)</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          @for (int m = 1; m <= 6; m++) {
-                          <tr>
-                            @for (int c = 1; c <= 1; c++) {
-                              <td>
-                                <input type="text"
-                                name="location[@($"M{m}")][@($"C{c}")]"
-                                class="form-control"/>
-                              </td>
-                            }
-                            @for (int c = 1; c <= 1; c++) {
-                            <td>
-                              <input type="number"
-                              name="ptr[@($"M{m}")][@($"C{c}")]"
-                              class="form-control" oninput="getCTPAverage('ptr')"/>
-                            </td>
-                            }
-                          </tr>
-                          }
-                        </tbody>
+                      <table class="table table-bordered" id="dynamicTable">
+                        <!-- Tabel akan dibuat di sini -->
                       </table>
                     </div>
+
                   </div>
                   <div class="col-md-4">
                     <div class="form-group">
-                      <label>Grid</label>
+                      <label>Long. Grid Spacing</label>
                       <div
                         class="d-grid gap-1"
                         style="display: grid; grid-template-columns: 4fr 1fr"
@@ -134,7 +151,7 @@
                     </div>
                       <div class="col-md-6">
                         <div class="form-group">
-                          <label>Grid Spacing</label>
+                          <label>Circ. Grid Spacing</label>
                           <div
                             class="d-grid gap-1"
                             style="display: grid; grid-template-columns: 4fr 1fr"
@@ -164,8 +181,7 @@
                   <select
                   asp-items="@ViewBag.MechanicalComponents"
                   asp-for="ComponentIds"
-                  class="form-control select2" id="tag_number" name="tag_number"
-                ></select>
+                  class="form-control select2" id="tag_number"></select>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
@@ -183,7 +199,7 @@
                       type="text"
                       class="form-control text-center"
                       id="material"
-                      value="" step="any"
+                      asp-for="material"
                       readonly
                     />
                   </div>
@@ -195,8 +211,10 @@
                       type="text"
                       class="form-control text-center"
                       id="year_built"
+                      asp-for="year_built"
                       value="" step="any"
                     />
+                    <span asp-validation-for="year_built" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-4">
@@ -207,8 +225,9 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
+                        type="number"
                         id="design_p"
+                        asp-for="design_p"
                         class="form-control text-center"
                         value="" step="any"
                         readonly
@@ -229,13 +248,15 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" id="supplementl_loads" class="form-control text-center" value="" step="any" />
+                      <input type="number" id="supplementl_loads" 
+                        asp-for="supplementl_loads" class="form-control text-center" value="" step="any" />
                       <input
-                        type=" text"
+                        type="number"
                         class="form-control text-center"
                         value="Psi"
                         readonly
                       />
+                      <span asp-validation-for="supplementl_loads" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -247,9 +268,9 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
+                        type="number"
                         class="form-control text-center"
-                        id="ma"
+                        id="ma" asp-for="ma"
                         value="" step="any"
                       />
                       <input
@@ -258,6 +279,7 @@
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="ma" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -269,8 +291,9 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
+                        type="number"
                         id="designT"
+                        asp-for="designT"
                         class="form-control text-center"
                         value="" step="any"
                         readonly
@@ -292,9 +315,10 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
+                        type="number"
                         class="form-control text-center"
                         id="rb"
+                        asp-for="rb"
                         value="" step="any"
                       />
                       <input
@@ -303,13 +327,16 @@
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="rb" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Joint Efficiency (E)</label>
-                    <input type="text" id="joint_e" class="form-control text-center" value="" step="any" />
+                    <input type="number" id="joint_e" 
+                        asp-for="joint_e" class="form-control text-center" value="" step="any" />
+                      <span asp-validation-for="joint_e" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-4">
@@ -319,13 +346,14 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" class="form-control text-center" id="weight" value="" step="any" />
+                      <input type="number" class="form-control text-center" id="weight" asp-for="weight" value="" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
                         value="lbs"
                         readonly
                       />
+                      <span asp-validation-for="weight" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -337,8 +365,8 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
-                        id="outside_d"
+                        type="number"
+                        id="outside_d" asp-for="outside_d"
                         class="form-control text-center"
                         value="" step="any"
                       />
@@ -348,6 +376,7 @@
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="outside_d" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -359,8 +388,9 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input
-                        type="text"
+                        type="number"
                         id="nominal_t"
+                        asp-for="nominal_t"
                         class="form-control text-center"
                         value="" step="any"
                         readonly
@@ -378,11 +408,13 @@
                   <div class="form-group">
                     <label>Allowable Stress (S)</label>
                     <input
-                      type="text"
+                      type="number"
                       id="allow_stress"
+                      asp-for="allow_stress"
                       class="form-control text-center"
                       value="" step="any"
                     />
+                    <span asp-validation-for="allow_stress" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-4">
@@ -392,13 +424,15 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" class="form-control text-center" id="groove" value="" step="any" />
+                      <input type="number" class="form-control text-center" id="groove" 
+                      asp-for="groove" value="" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="groove" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -409,13 +443,14 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" class="form-control text-center" id="grooveR" value="" step="any"  />
+                      <input type="number" class="form-control text-center" id="grooveR"  asp-for="grooveR" value="" step="any"  />
                       <input
                         type="text"
                         class="form-control text-center"
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="grooveR" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -426,13 +461,14 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" class="form-control text-center" value="" step="any" />
+                      <input type="number" class="form-control text-center" id="groove_length" asp-for="groove_length" value="" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
                         value="inch"
                         readonly
                       />
+                      <span asp-validation-for="groove_length" class="text-danger"></span>
                     </div>
                   </div>
                 </div>
@@ -446,14 +482,16 @@
                 <div class="col-md-4">
                   <div class="form-group">
                     <label>Component Type Classification</label>
-                    <select class="form-control">
-                      <option selected>Type A</option>
+                    <select class="form-control" asp-for="component_type">
+                      <option>Select</option>
+                      <option>Type A</option>
                       <option>Type B Class 1</option>
                       <option>Type B Class 2</option>
                     </select>
                     <textarea class="form-control" rows="5" readonly>
       - Straight sections of piping systems and elbows or pipe bends that satisfy the criteria</textarea
                     >
+                    <span asp-validation-for="component_type" class="text-danger"></span>
                   </div>
                 </div>
                 <div class="col-md-8">
@@ -466,8 +504,8 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
-                            id="corrosion_rate"
+                            type="number"
+                            id="corrosion_rate" asp-for="corrosion_rate"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -477,6 +515,7 @@
                             value="inch/year"
                             readonly
                           />
+                          <span asp-validation-for="corrosion_rate" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -488,8 +527,9 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
+                            type="number"
                             id="loss"
+                            asp-for="loss"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -499,6 +539,7 @@
                             value="inch"
                             readonly
                           />
+                          <span asp-validation-for="loss" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -510,10 +551,11 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
+                            type="number"
                             class="form-control text-center bg-warning text-dark"
                             value="" step="any"
                             id="tam"
+                            asp-for="tam"
                             readonly
                           />
                           <input
@@ -529,11 +571,13 @@
                       <div class="form-group">
                         <label>Remaining Strength Factor (RSFa)</label>
                         <input
-                          type="text"
+                          type="number"
                           class="form-control text-center"
-                          id="remaining_s"
+                          id="remaining_s" 
+                          asp-for="remaining_s"
                           value="" step="any"
                         />
+                        <span asp-validation-for="remaining_s" class="text-danger"></span>
                       </div>
                     </div>
                     <div class="col-md-6">
@@ -544,10 +588,11 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
+                            type="number"
                             class="form-control text-center"
                             value="" step="any"
                             id="fca"
+                            asp-for="fca"
                           />
                           <input
                             type="text"
@@ -555,6 +600,7 @@
                             value="inch"
                             readonly
                           />
+                          <span asp-validation-for="fca" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -566,9 +612,10 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
+                            type="number"
                             class="form-control text-center"
                             id="fca_local"
+                            asp-for="fca_local"
                             value="" step="any"
                           />
                           <input
@@ -577,6 +624,7 @@
                             value="inch"
                             readonly
                           />
+                          <span asp-validation-for="fca_local" class="text-danger"></span>
                         </div>
                       </div>
                     </div>
@@ -588,8 +636,9 @@
                           style="display: grid; grid-template-columns: 4fr 1fr"
                         >
                           <input
-                            type="text"
+                            type="number"
                             id="lmsd"
+                            asp-for="lmsd"
                             class="form-control text-center"
                             value="" step="any"
                           />
@@ -609,6 +658,7 @@
                           type="text"
                           class="form-control text-center bg-warning text-dark fw-bold"
                           id="category"
+                            asp-for="category"
                           value="" step="any"
                           readonly
                         />
@@ -954,28 +1004,6 @@
             <div class="box-body">
 
               <div class="row">
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label>Assessment Location</label>
-                    <select class="form-control" id="ass_loc">
-                      <option value="SHELL">SHELL</option>
-                      <option value="HEAD">HEAD</option>
-                    </select>
-                  </div>
-                </div>
-  
-                <div class="col-md-12">
-                  <div class="form-group">
-                    <label>Component</label>
-                    <select class="form-control" id="component">
-                      <option value="" step="any">Select</option>
-                      <option value="Cylindrical shells">Cylindrical shells</option>
-                      <option value="Spherical shells">Spherical shells</option>
-                      <option value="Elliptical head">Elliptical head</option>
-                      <option value="Hemispherical Head">Hemispherical Head</option>
-                    </select>
-                  </div>
-                </div>
 
                  <!-- Gambar 1 -->
                  <div class="col-sm-6 text-center">
@@ -3006,6 +3034,17 @@
             </div>
           </div>
           <div id="generalMetalLoss" hidden>
+
+            <div class="col-md-12">
+              <div class="form-group">
+                <label>Assessment Location</label>
+                <select class="form-control" id="ass_loc">
+                  <option value="Straight Pipe">Straight Pipe</option>
+                  <option value="Pipe Bends">Pipe Bends</option>
+                </select>
+              </div>
+            </div>
+
             <div class="text-white p-2 fw-bold">
               (a)  STEP 1 - Calculate the minimum required thickness.
             </div>
@@ -4438,8 +4477,8 @@
                   <input
                   type="text"
                   class="form-control text-center"
-                  value="" step="any"
-                  id="GresultLvl1Ass" name="GresultLvl1Ass" readonly
+                  value="" step="any" asp-for="GresultLvl1Ass"
+                  id="GresultLvl1Ass" readonly
                 />
                 </div>
               </div>
@@ -4840,8 +4879,8 @@
                   <input
                   type="text"
                   class="form-control text-center"
-                  value="" step="any"
-                  id="GresultLvl2Ass" name="GresultLvl2Ass" readonly
+                  value="" step="any" asp-for="GresultLvl2Ass"
+                  id="GresultLvl2Ass" readonly
                 />
                 </div>
               </div>
@@ -4881,6 +4920,7 @@
 
 
 @section Scripts{
+  @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 <!-- CSS -->
 <link
   href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css"
@@ -4894,10 +4934,43 @@
 
   var category = '';
   var metalLossCategory = '';
-  $(document).ready(function () {
+
+
+  $.validator.setDefaults({
+            ignore: []
+  });
+
+  
+  $(function () {
+
+
+
+    $('form[action*="CreatePiping"]').on('submit', function (e) {
+                var form = $(this);
+
+                // Cek apakah validasi gagal
+                if (!form.valid()) {
+                    e.preventDefault(); // Stop submit
+
+                    // Cari input error pertama
+                    var firstInvalid = form.find('.input-validation-error').first();
+                    if (firstInvalid.length) {
+
+                        var invalidInputId = firstInvalid.attr('id');
+                        var tabPane = firstInvalid.closest('.tab-pane');
+                        var tabId = tabPane.attr('id');
+
+                        // Aktifkan tab tempat field error ditemukan
+                        $('a[href="#' + tabId + '"][data-toggle="tab"]').tab('show');
+                    }
+                }
+    });
+
+
     $(".select2").select2({
       width: "100%", // agar lebar penuh
     });
+
 
     $('#inspectionInput').change(function() {
       val = $(this).val();
@@ -4977,6 +5050,11 @@
       val = $(this).val();
       $("#Lu60").val(val);
       gr();
+    });
+
+    $("#ass_loc").change(function () {
+      GTcmin();
+      GTLmin();
     });
 
     $("#fca_local").change(function () {
@@ -5068,6 +5146,12 @@
       GtcminD();
     });
 
+    generateTable(); 
+
+    $('#rowCount').change(function() {
+      generateTable(); 
+    });
+
 
     $('#GAL52').change(function() {
       GLoren();
@@ -5135,6 +5219,38 @@
       })        
     });
   });
+
+
+const rowCount= 6;
+
+  function generateTable() {
+    const rowCount = parseInt($('#rowCount').val());
+    const $table = $('#dynamicTable');
+
+
+    // Kosongkan tabel
+    $table.empty();
+
+    // Buat thead (kolom tetap)
+    const $thead = $('<thead><tr><th>Location</th><th>Thickness Measurement (mm)</th></tr></thead>');
+    $table.append($thead);
+
+    // Buat tbody berdasarkan jumlah baris
+    const $tbody = $('<tbody></tbody>');
+    for (let m = 1; m <= rowCount; m++) {
+      const $row = $('<tr></tr>');
+
+      $row.append(`
+        <td><input type="text" name="location[M${m}]" class="form-control" /></td>
+        <td><input type="number" name="ptr[M${m}][C1]" class="form-control" min="0" oninput="getCTPAverage('ptr'); removeMinus(this);" /></td>
+      `);
+
+      $tbody.append($row);
+    }
+
+    $table.append($tbody);
+  }
+
 
   var gridCmin = 0;
   var gridSmin = 0;
@@ -5446,6 +5562,15 @@
     dB();
 
   }
+
+
+    function removeMinus(inputElement) {
+      // Ini akan menghapus karakter minus jika sudah terlanjur diketik
+      // dan angka yang dihasilkan menjadi negatif
+      if (parseFloat(inputElement.value) < 0) {
+          inputElement.value = Math.abs(parseFloat(inputElement.value));
+      }
+    }
 
 
   function longitudinal_ex(){
@@ -6030,8 +6155,8 @@ function resultLvl12(){
       if (Lu83 === "FALSE") {
         lvl1asses = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment";
         input.value = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment";
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       } else if( (Lu111 === "TRUE" || Lu116 === "TRUE") && (Lu123 === "TRUE" || Lu131 === "TRUE" || Lu137 === "TRUE")){
         lvl1asses = "The Level 1 criteria are satisfy";
         input.value = "The Level 1 criteria are satisfy";
@@ -6040,8 +6165,8 @@ function resultLvl12(){
       }else{
         lvl1asses = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment";
         input.value = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment";
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       }
 
     $('#lvl1asses').val(lvl1asses);
@@ -6524,8 +6649,8 @@ function resultLvl22(){
       if (Lu85 === "FALSE") {
         lvl2asses = "The Level 2 criteria are not satisfy,Perform assessment using Crack-Like Flow Assessment";
         input.value = "The Level 2 criteria are not satisfy,Perform assessment using Crack-Like Flow Assessment";
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       } else if( (Lv203 === "TRUE" || Lv208 === "TRUE") && (Lv215 === "TRUE" || Lv223 === "TRUE" || Lv229 === "TRUE")){  
         lvl2asses = "The Level 2 criteria are satisfy";
         input.value = "The Level 2 criteria are satisfy";
@@ -6534,8 +6659,8 @@ function resultLvl22(){
       }else{
         lvl2asses = "The Level 2 criteria are not satisfy";
         input.value = "The Level 2 criteria are not satisfy";
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       }
 
       $('#lvl2asses').val(lvl2asses);
@@ -6573,6 +6698,7 @@ function resultLvl22(){
         GK57 = ((GK49*GK50)/(2*((GK51*GK52)+(GK49*GK53)))+GK55)
         checkValue('GK57',GK57)
         $('#GK57').val(GK57);
+        GTcmin();
       }
 
 
@@ -6580,6 +6706,7 @@ function resultLvl22(){
         GK58 = ((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
         checkValue('GK58',GK58)
         $('#GK58').val(GK58);
+        GTLmin();
       }
 
 
@@ -6587,6 +6714,7 @@ function resultLvl22(){
         GAL56 =((GK49*GK50)/(2*(((GK51*GK52)/GAL55)+(GK49*GK53)))+GK55)
         checkValue('GAL56',GAL56)
         $('#GAL56').val(GAL56);
+        GTcmin();
       }
 
 
@@ -6594,6 +6722,7 @@ function resultLvl22(){
         GAL57 =((GK49*GK50)/(4*((GK51*GK52)+(GK49*GK53)))+GK55)
         checkValue('GAL57',GAL57)
         $('#GAL57').val(GAL57);
+        GTLmin();
       }
 
 
@@ -6944,16 +7073,19 @@ function GBtams(){
 
 function GTcmin(){
 
-  component =  $('#component').val();
-  const tableData = [
-    ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-    ["elliptical head", null, null, null, null, null, null, null, null],
-    ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-  ];
+  ass_loc =  $('#ass_loc').val();
+  GK57 =  $('#GK57').val();
+  GAL56 =  $('#GAL56').val();
 
-  let result = vlookupExact(component, tableData, 2);
-  $('#GAA187').val(result);
+  if(ass_loc === 'Straight Pipe'){
+    GAA187 = GK57
+  }else{
+    GAA187 = GAL56
+  }
+
+  console.log(GAA187)
+
+  $('#GAA187').val(GAA187);
   GBtamsfca();
 }
 
@@ -6995,16 +7127,17 @@ function GBtamfcaml(){
 
 function GTLmin(){
 
-  component =  $('#component').val();
-  const tableData = [
-    ["Cylindrical shells", 0.437, 0.216, 0.437, 225.27, 456.59, 225.27, 250.30, 507.33],
-    ["elliptical head", null, null, null, null, null, null, null, null],
-    ["Spherical shells", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-    ["Hemispherical Head", 0.217, 0.217, 0.217, 452.94, 452.94, 452.94, 503.27, 503.27],
-  ];
+  ass_loc =  $('#ass_loc').val();
+  GK58 =  $('#GK58').val();
+  GAL57 =  $('#GAL57').val();
 
-  let result = vlookupExact(component, tableData, 3);
-  $('#GAA199').val(result);
+  if(ass_loc === 'Straight Pipe'){
+    GAA199 = GK58
+  }else{
+    GAA199 = GAL57
+  }
+
+  $('#GAA199').val(GAA199);
   GBtamcfca();
 }
 
@@ -7118,8 +7251,8 @@ function GMAWPr2(){
       if (GAA189 === "NO" || GAA201 === "NO" || GAA217 === "NO") {
         lvl1asses = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment using API 579-1, Table 4.4";
         input.value = "The Level 1 criteria are not satisfy, perform a Level 2 Assessment using API 579-1, Table 4.4"; 
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       }else{
         lvl1asses = "The Level 1 criteria are satisfy";
         input.value = "The Level 1 criteria are satisfy";
@@ -7300,13 +7433,13 @@ function GresultLvl2Ass(){
       if (GAA248 === "NO" || GAA258 === "NO" ) {
         lvl2asses = "The Level 2 criteria are not satisfy";
         input.value = "The Level 2 criteria are not satisfy"; 
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       }else{
         lvl1asses = "The Level 2 criteria are satisfy";
         input.value = "The Level 2 criteria are satisfy";
-        input.classList.add("bg-green");
-        input.classList.remove("bg-red");
+        input.classList.add("bg-red");
+        input.classList.remove("bg-green");
       }
       // if(metalLossCategory === "G"){
       //   $('#lvl2asses').val(lvl2asses);
