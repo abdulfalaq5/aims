@@ -112,6 +112,53 @@ public class PvViewModel
     [Range(0.0, double.MaxValue, ErrorMessage = "Groove length must be a non-negative number.")]
     public double groove_length { get; set; }
 
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Supplemental Loads (F) for vertical component")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Supplemental Loads (F) for vertical component must be a non-negative number.")]
+    public double sup_load { get; set; }
+
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Moment loading (M) for vertical component")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Moment loading (M) for vertical component must be a non-negative number.")]
+    public double moment_load { get; set; }
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Half apex angle of conical section")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Half apex angle of conical section must be a non-negative number.")]
+    public double half_apex { get; set; }
+
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Load Controlled Allow. Stress")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Load Controlled Allow. Stress must be a non-negative number.")]
+    public double load_con { get; set; }
+
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Strain Controlled Allow. Stress")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Strain Controlled Allow. Stress must be a non-negative number.")]
+    public double strain_con { get; set; }
+
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "SElliptical Head Height (If applicable)")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Elliptical Head Height (If applicable) must be a non-negative number.")]
+    public double ellip_head { get; set; }
+
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Metal Loss Location")]
+    public string metal_loss_loc { get; set; }
+
+
+
     [MaxLength(100)] // Valid for string
     [Display(Name = "Component Type Classification")]
     public string component_type { get; set; }
