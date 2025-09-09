@@ -234,6 +234,11 @@
                 </div>
                 <span asp-validation-for="material_ultimate" class="text-danger"></span>
               </div>
+              <div class="form-group">
+                <label>Spec. Pipe Thickness (If nominal thickness not conform to standard schedule)</label>
+                <input type="number" id="spec_pipe" asp-for="spec_pipe" class="form-control" value="" step="any" />
+                  <span asp-validation-for="spec_pipe" class="text-danger"></span>
+              </div>
             </div>
             <div class="col-md-4">
               <div class="form-group">
@@ -1176,6 +1181,11 @@
             readonly
         />  SF X SO</p>
 
+
+        <div class="col-sm-12">
+          <canvas id="failSafeChart" width="400" height="200"></canvas>
+        </div>
+
           </div>
 
         
@@ -1384,7 +1394,7 @@
               </div>
             </div>
   
-            <div class="col-md-12">
+            <!-- <div class="col-md-12">
               <h4>
                 <strong class="text-primary">Fail Safe Criterion</strong>
               </h4>
@@ -1410,10 +1420,7 @@
                   value="" step="any" readonly
                 />
               </div>
-            </div>
-            <div class="col-sm-12">
-              <canvas id="failSafeChart" width="400" height="200"></canvas>
-            </div>
+            </div> -->
             </div>
           </div>
             <div class="col-md-12">
@@ -1469,8 +1476,40 @@
 <script type="text/javascript">
 
 let pipeData3 = [];
+let pipeDataNew = [];
 
-const pipeData = [["2", 60.325, 1.7, 1.7, 2.8, 2.8, 0.0, "", 3.9, 3.9, "", 5.5, 5.5, "", "", "", 8.7, 11.1, "Table 3-1M"], ["2-1/2", 73.025, 2.1, 2.1, 3.0, 3.0, 0.0, "", 5.2, 5.2, "", 7.0, 7.0, "", "", "", 9.5, 14.0, "Table 3-1M"], ["3", 88.9, 2.1, 2.1, 3.0, 3.0, 0.0, "", 5.5, 5.5, "", 7.6, 7.6, "", "", "", 11.1, 15.2, "Table 3-1M"], ["3-1/2", 101.6, 2.1, 2.1, 3.0, 3.0, 0.0, "", 5.7, 5.7, "", 8.1, 8.1, "", "", "", "", 16.2, "Table 3-1M"], ["4", 114.3, 2.1, 2.1, 3.0, 3.0, 0.0, "", 6.0, 6.0, 7.1, 8.6, 8.6, "", 11.1, "", 13.5, 17.1, "Table 3-1M"], ["4-1/2", 127.0, "", "", "", "", 0.0, "", 6.3, "", "", 9.0, "", "", "", "", 18.0, "Table 3-1M", ""], ["5", 141.3002, 2.8, 2.8, 3.4, 3.4, 0.0, "", 6.6, 6.6, "", 9.5, 9.5, "", 12.7, "", 15.9, 19.1, "Table 3-1M"], ["6", 168.275, 2.8, 2.8, 3.4, 3.4, 0.0, "", 7.1, 7.1, "", 11.0, 11.0, "", 14.3, "", 18.3, 21.9, "Table 3-2M"], ["7", 193.675, "", "", "", "", 0.0, "", 7.6, "", "", 12.7, "", "", "", "", "", 22.2, "Table 3-2M"], ["8", 219.075, 2.8, 2.8, 3.8, 3.8, 6.4, 7.0, 8.2, 8.2, 10.3, 12.7, 12.7, 15.1, 18.3, 20.6, 23.0, 22.2, "Table 3-2M"], ["9", 244.475, "", "", "", "", "", "", 8.7, "", "", 12.7, "", "", "", "", "", "", "Table 3-2M"], ["10", 273.05, 3.4, 3.4, 4.2, 4.2, 6.4, 7.8, 9.3, 9.3, 12.7, 12.7, 15.1, 18.3, 21.4, 25.4, 28.6, 25.4, "Table 3-3M"], ["11", 298.45, "", "", "", "", "", "", 9.5, "", "", 12.7, "", "", "", "", "", "", "Table 3-3M"], ["12", 323.85, 4.0, 4.2, 4.6, 4.6, 6.4, 8.4, 9.5, 10.3, 14.3, 12.7, 17.5, 21.4, 25.4, 28.6, 33.3, "", "Table 3-3M"], ["14", 355.6, 4.0, "", 6.4, 4.8, 7.9, 9.5, 9.5, 11.1, 15.1, 12.7, 19.1, 23.8, 27.8, 31.8, 35.7, "", "Table 3-3M"], ["16", 406.4, 4.2, "", 6.4, 4.8, 7.9, 9.5, 9.5, 12.7, 16.7, 12.7, 21.4, 26.2, 30.9, 36.5, 40.5, "", "Table 3-4M"], ["18", 457.2, 4.2, "", 6.4, 4.8, 7.9, 11.1, 9.5, 14.3, 19.1, 12.7, 23.8, 29.4, 34.9, 39.7, 45.2, "", "Table 3-4M"], ["20", 508.0, 4.8, "", 6.4, 5.5, 9.5, 12.7, 9.5, 15.1, 20.6, 12.7, 26.2, 32.5, 38.1, 44.5, 50.0, "", "Table 3-5M"], ["24", 609.6, 5.5, "", 6.4, 6.4, 9.5, 14.3, 9.5, 17.5, 24.6, 12.7, 31.0, 38.9, 46.0, 52.4, 59.5, "", "Table 3-6M"], ["26", 660.4, "", "", "", "", 7.9, 12.7, "", 9.5, "", 12.7, "", "", "", "", "", "", "Table 3-6M"], ["28", 711.2, "", "", "", "", 7.9, 12.7, 15.9, 9.5, "", "", "", "", "", "", "", "", "Table 3-6M"], ["30", 762.0, 0.3, "", 7.9, 7.9, 12.7, 15.9, 9.5, "", "", 12.7, "", "", "", "", "", "", "Table 3-7M"], ["32", 812.8, "", "", "", "", 7.9, 12.7, 15.9, 9.5, 17.5, "", 12.7, "", "", "", "", "", "Table 3-7M"], ["34", 863.6, "", "", "", "", 7.9, 12.7, 15.9, 9.5, 17.5, "", "", "", "", "", "", "", "Table 3-7M"], ["36", 914.4, "", "", "", "", 7.9, "", 15.9, 9.5, 19.1, "", 12.7, "", "", "", "", "", "Table 3-7M"], ["38", 965.0, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", "", "", "", "", "Table 3-8M"], ["40", 1016.0, "", "", "", "", "", "", 9.5, 12.7, "", "", "", "", "", 25.4, "", "", "Table 3-8M"], ["42", 1067.0, "", "", "", "", 12.7, 15.9, 9.5, 19.1, "", 12.7, "", "", "", 25.4, "", "", "Table 3-8M"], ["44", 1118.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-9M", ""], ["46", 1168.0, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-9M", ""], ["48", 1219.0, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-9M", ""], ["50", 1320.8, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-10M", ""], ["52", 1422.4, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-10M", ""], ["54", 1524.0, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-11M", ""], ["56", 1625.6, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-11M", ""], ["60", 1727.2, "", "", "", "", "", "", 9.5, "", 12.7, "", "", "", 25.4, "", "", "Table 3-12M", ""]];
+const pipeData = [
+  [2, 60.3, 1.65, 2.77, "", 3.18, 3.91, 3.91, "", 5.54, 5.54, "", "", 8.74, 11.07, "Table 3-1M"],
+  ["2-1/2", 73.0, 2.11, 3.05, "", 4.78, 5.16, 5.16, "", 7.01, 7.01, "", "", 9.53, 14.02, "Table 3-1M"],
+  [3, 88.9, 2.11, 3.05, "", 4.78, 5.49, 5.49, "", 7.62, 7.62, "", "", 11.13, 15.24, "Table 3-1M"],
+  ["3-1/2", 101.6, 2.11, 3.05, "", 4.78, 5.74, 5.74, "", 8.08, 8.08, "", "", "", "", "Table 3-1M"],
+  [4, 114.3, 2.11, 3.05, "", 4.78, 6.02, 6.02, "", 8.56, 8.56, 11.13, "", 13.49, 17.12, "Table 3-1M"],
+  [5, 141.3, 2.77, 3.40, "", "", 6.55, 6.55, "", 9.53, 9.53, 12.70, "", 15.88, 19.05, "Table 3-1M"],
+  [6, 168.3, 2.77, 3.40, "", "", 7.11, 7.11, "", 10.97, 10.97, 14.27, "", 18.26, 21.95, "Table 3-2M"],
+  [8, 219.1, 2.77, 3.76, 6.35, 7.04, 8.18, 8.18, 10.31, 12.70, 12.70, 15.09, 18.26, 20.62, 23.01, 22.23, "Table 3-2M"],
+  [10, 273.1, 3.40, 4.19, 6.35, 7.80, 9.27, 9.27, 12.70, 12.70, 15.09, 18.26, 21.44, 25.40, 28.58, 25.40, "Table 3-3M"],
+  [12, 323.9, 3.96, 4.57, 6.35, 8.38, 9.53, 10.31, 14.27, 17.48, 12.70, 21.44, 25.40, 28.58, 33.32, 25.40, "Table 3-3M"],
+  [14, 355.6, 3.96, 6.35, 7.92, 9.53, 9.53, 11.13, 15.09, 19.05, 12.70, 23.83, 27.79, 31.75, 35.71, "", "Table 3-3M"],
+  [16, 406.4, 4.19, 6.35, 7.92, 9.53, 9.53, 12.70, 16.66, 21.44, 12.70, 26.19, 30.96, 36.53, 40.49, "", "Table 3-4M"],
+  [18, 457.0, 4.19, 6.35, 7.92, 11.13, 9.53, 14.27, 19.05, 23.83, 12.70, 29.36, 34.93, 39.67, 45.24, "", "Table 3-4M"],
+  [20, 508.0, 4.78, 6.35, 9.53, 12.70, 9.53, 15.09, 20.62, 26.19, 12.70, 32.54, 38.10, 44.45, 50.01, "", "Table 3-5M"],
+  [22, 559.0, 4.78, 6.35, 9.53, 12.70, 9.53, "", 22.23, 28.58, 12.70, 34.93, 41.28, 47.63, 53.98, "", "Table 3-5M"],
+  [24, 610.0, 5.54, 6.35, 9.53, 14.27, 9.53, 17.48, 24.61, 30.96, 12.70, 38.89, 46.02, 52.37, 59.54, "", "Table 3-6M"],
+  [26, 660.0, "", 7.92, 12.70, "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-6M"],
+  [28, 711.0, "", 7.92, 12.70, 15.88, 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-6M"],
+  [30, 762.0, 6.35, 7.92, 12.70, 15.88, 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-7M"],
+  [32, 813.0, "", 7.92, 12.70, 15.88, 9.53, 17.48, "", "", 12.70, "", "", "", "", "", "Table 3-7M"],
+  [34, 864.0, "", 7.92, 12.70, 15.88, 9.53, 17.48, "", "", 12.70, "", "", "", "", "", "Table 3-7M"],
+  [36, 914.0, "", 7.92, 12.70, 15.88, 9.53, 19.05, "", "", 12.70, "", "", "", "", "", "Table 3-7M"],
+  [38, 965.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-8M"],
+  [40, 1016.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-8M"],
+  [42, 1067.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-8M"],
+  [44, 1118.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-9M"],
+  [46, 1168.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-9M"],
+  [48, 1219.0, "", "", "", "", 9.53, "", "", "", 12.70, "", "", "", "", "", "Table 3-9M"]
+];
+
+
 
 let thk = 0;
 let lag_pit_lenght = 0;
@@ -1510,6 +1549,11 @@ $(document).ready(function () {
 
   });
 
+  $("#spec_pipe").change(function () {
+    standard_thickness();
+
+  });
+
   $("#material_yield").change(function () {
         val = $(this).val();
         material_yield2 = val * 145.038
@@ -1525,7 +1569,7 @@ $(document).ready(function () {
         material_ultimate2 = val * 145.038
         $("#material_ultimate2").val(material_ultimate2);
         plain_carbon();
-
+        getNormalized();
   });
 
   $("#max_oper").change(function () {
@@ -1544,7 +1588,7 @@ $(document).ready(function () {
     pipeDataNB();
     thick_loss();
     outside_diameter();
-    selec_res = vlookup(val, pipeData, 19)
+    selec_res = vlookup(val, pipeData, 17)
     $("#selec_res").val(selec_res);
     lag_pit_depth2();
     
@@ -1556,8 +1600,8 @@ $(document).ready(function () {
     actual_pipe2();
     thick_loss();
     // sf_asme();
-    NormalizedDepth();
-    NormalizedDefect();
+    // NormalizedDepth();
+    // NormalizedDefect();
     getThick();
     lag_pit_depth2();
   });
@@ -1584,6 +1628,7 @@ $(document).ready(function () {
   $("#long_ex").change(function () {
     long_ex2();
     ao();
+    getNormalized();
   });
 
   $("#distance_nea").change(function () {
@@ -1608,6 +1653,7 @@ $(document).ready(function () {
     modSF();
     safeRev();
     evalWOri();
+    getNormalized();
   });
 
   $("#nominal_pipe_th").change(function () {
@@ -1628,7 +1674,7 @@ function outside_diameter(){
   $("#od").val(outside_d);
   zFactorOri();
   pF1();
-  NormalizedDefect();
+  // NormalizedDefect();
   pF2();
 }
 
@@ -1657,13 +1703,75 @@ function pipeDataNB(){
 
 function standard_thickness(){
   nominal_pipe_th = $('#nominal_pipe_th').val();
-  const val = hlookup(nominal_pipe_th, pipeData3, 3); // Ambil dari baris ke-3 (index = 2)
-  const rounded = val !== null ? roundUp(val, 1) : ''; 
-  $("#standard_tc").val(rounded);
+  spec_pipe = $('#spec_pipe').val();
+  pipeDataSheet();
+  if (!spec_pipe) {
+    const nominal_pipe_th = $('#nominal_pipe_th').val();
+
+    const lookupValue = pipeData[nominal_pipe_th];
+    if (lookupValue !== undefined) {
+      result = Math.ceil(lookupValue * 100) / 100; // ROUNDUP ke 2 desimal
+    } else {
+      result = null; // Tidak ditemukan
+    }
+  } else {
+    result = parseFloat(spec_pipe);
+  }
+  $("#standard_tc").val(result);
   standard_thickness2();
   getThick();
   lag_pit_depth2();
+
+
 }
+
+function pipeDataSheet(){
+  nominal_pipe = $('#nominal_pipe').val();
+  pipe1 = vlookup(nominal_pipe, pipeData, 3);
+  pipe2 = vlookup(nominal_pipe, pipeData, 4);
+  pipe3 = vlookup(nominal_pipe, pipeData, 5);
+  pipe4 = vlookup(nominal_pipe, pipeData, 6);
+  pipe5 = vlookup(nominal_pipe, pipeData, 7);
+  pipe6 = vlookup(nominal_pipe, pipeData, 8);
+  pipe7 = vlookup(nominal_pipe, pipeData, 9);
+  pipe8 = vlookup(nominal_pipe, pipeData, 10);
+  pipe9 = vlookup(nominal_pipe, pipeData, 11);
+  pipe10 = vlookup(nominal_pipe, pipeData, 12);
+  pipe11 = vlookup(nominal_pipe, pipeData, 13);
+  pipe12 = vlookup(nominal_pipe, pipeData, 14);
+  pipe13 = vlookup(nominal_pipe, pipeData, 15);
+  pipe14 = vlookup(nominal_pipe, pipeData, 16);
+  pipe15 = vlookup(nominal_pipe, pipeData, 17);
+
+  pipeSched = [5,10,20,30,'Std',40,60,80,'XS',100,120,140,160,'XXS','ASME B31G'];
+
+  if(pipe1 > 0){
+    pipe1new = pipeSched[0];
+  }else{
+    pipe1new = '';
+  }
+  pipe1new  = pipe1  > 0 ? pipeSched[0]  : '';
+  pipe2new  = pipe2  > 0 ? pipeSched[1]  : '';
+  pipe3new  = pipe3  > 0 ? pipeSched[2]  : '';
+  pipe4new  = pipe4  > 0 ? pipeSched[3]  : '';
+  pipe5new  = pipe5  > 0 ? pipeSched[4]  : '';
+  pipe6new  = pipe6  > 0 ? pipeSched[5]  : '';
+  pipe7new  = pipe7  > 0 ? pipeSched[6]  : '';
+  pipe8new  = pipe8  > 0 ? pipeSched[7]  : '';
+  pipe9new  = pipe9  > 0 ? pipeSched[8]  : '';
+  pipe10new = pipe10 > 0 ? pipeSched[9]  : '';
+  pipe11new = pipe11 > 0 ? pipeSched[10] : '';
+  pipe12new = pipe12 > 0 ? pipeSched[11] : '';
+  pipe13new = pipe13 > 0 ? pipeSched[12] : '';
+  pipe14new = pipe14 > 0 ? pipeSched[13] : '';
+  pipe15new = pipeSched[14];
+
+  pipeDataNew = [pipe1new,pipe2new,pipe3new,pipe4new,pipe5new,pipe6new,pipe7new,pipe8new,pipe9new,pipe10new,pipe11new,pipe12new,pipe13new,pipe14new,pipe15new];
+
+  console.log(pipeDataNew)
+
+}
+
 
 
 function standard_thickness2() {
@@ -1686,6 +1794,7 @@ function actual_pipe2() {
     const con = convert(value, fromUnit, toUnit);
     $("#actual_pipe2").val(con);
     thick_diff();
+    getNormalized();
 }
 
 function thick_diff() {
@@ -1730,6 +1839,7 @@ function distance_nea2() {
 
     const con = convert(value, fromUnit, toUnit);
     $("#distance_nea2").val(con);
+    getNormalized();
 }
 
 function thick_loss(){
@@ -1761,6 +1871,7 @@ function thick_loss(){
     sFlow();
     sfMod();
     lag_pit_depth2();
+    getNormalized();
 }
 
 function pit_int2() {
@@ -1821,9 +1932,8 @@ function ao(){
   const long_ex = $("#long_ex").val();
   const pit_int_conc = $("#pit_int_conc").val();
   const long_ext_pit = $("#long_ext_pit").val();
-  const kondisi = "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
-  
-  if (pit_int_conc === kondisi) {
+
+  if (pit_int_conc === "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1") {
     lag_pit_lenght =  Math.max(long_ex, long_ext_pit); // LARGE(..., 1) = nilai terbesar
   } else {
     lag_pit_lenght =  long_ex;
@@ -1835,11 +1945,12 @@ function ao(){
   $("#local_original").val(ao2);
   zFactorOri();
   modSF();
+  getNormalized();
 }
 
 function zFactorOri(){
   const od = $("#od").val();
-  z_factor_ori =  (lag_pit_lenght ** 2) / (od * thk);
+  z_factor_ori =  (lag_pit_lenght ** 2) / (od * lag_pit_depth);
   $("#z_factor_ori").val(z_factor_ori);
   so();
 
@@ -1906,6 +2017,7 @@ function sFlow(){
   sf();
   sfMod();
   modSF();
+  getNormalized();
 }
 
 function pF1(){
@@ -1952,17 +2064,19 @@ function lag_pit_depth2(){
   
   const kondisi = "Pit Interaction Present, Insert Parameter of Combined Pit As Per Figure 1.12-1";
 
-  if (pit_int_conc === kondisi) {
+  
+  if (pit_int_conc == kondisi) {
     lag_pit_depth =  Math.max(max_depth, maximum_depth); // LARGE(...,1)
   } else {
     lag_pit_depth = max_depth;
   }
 
+
   $("#pit_depth_cons").val(lag_pit_depth + ' MM');
   sFlow();
   sfMod();
-  NormalizedDepth();
-  NormalizedDefect();
+  // NormalizedDepth();
+  // NormalizedDefect();
   get3oneM();
   get3twoM();
   get3threeM();
@@ -2003,6 +2117,7 @@ function lag_pit_depth2(){
       data3twelveM
   ]
 
+
   dataFor = [
     ['Table 3-1M', 'A'],
     ['Table 3-2M', 'B'],
@@ -2031,6 +2146,7 @@ function lag_pit_depth2(){
   getWall8 = vlookup(getFor, datathickness, 10);
 
   arrWall = [getWall1,getWall2,getWall3,getWall4,getWall5,getWall6,getWall7,getWall8];
+
 
 
   getFor2 = getFor + '1';
@@ -2238,24 +2354,23 @@ function getProfile(){
   const distanceInputs = Array.from(document.querySelectorAll('input[name^="distanceRow"]'));
   const pitDepthInputs = Array.from(document.querySelectorAll('input[name^="pit_depthRow"]'));
 
-  // Urutkan berdasarkan angka di nama input: distance1, distance2, ...
-  distanceInputs.sort((a, b) => {
-    const numA = parseInt(a.name.replace("distance", ""));
-    const numB = parseInt(b.name.replace("distance", ""));
-    return numA - numB;
-  });
+  // urutkan berdasarkan nomor
+  distanceInputs.sort((a,b) => parseInt(a.name.replace("distanceRow","")) - parseInt(b.name.replace("distanceRow","")));
+  pitDepthInputs.sort((a,b) => parseInt(a.name.replace("pit_depthRow","")) - parseInt(b.name.replace("pit_depthRow","")));
 
-  pitDepthInputs.sort((a, b) => {
-    const numA = parseInt(a.name.replace("pit_depth", ""));
-    const numB = parseInt(b.name.replace("pit_depth", ""));
-    return numA - numB;
-  });
+  // gabungkan pasangan distance & depth
+  const pairs = distanceInputs.map((dist, i) => ({
+    distance: parseFloat(dist.value),
+    depth: parseFloat(pitDepthInputs[i].value)
+  }));
 
-  // Isi array labels dan dataPoints
-  const labels = distanceInputs.map(input => parseFloat(input.value) || 0);
-  const dataPoints = pitDepthInputs.map(input => parseFloat(input.value) || 0);
+  // hanya ambil baris yang sudah diisi keduanya
+  const validPairs = pairs.filter(p => !isNaN(p.distance) && !isNaN(p.depth));
 
-  // Hitung hasilnya
+  const labels = validPairs.map(p => p.distance);
+  const dataPoints = validPairs.map(p => p.depth);
+
+  // Hitung hasil trapezoidal
   const result = [];
   for (let i = 1; i < labels.length; i++) {
     const aPrev = labels[i - 1];
@@ -2265,6 +2380,8 @@ function getProfile(){
     const value = (bPrev + bCurr) * (aCurr - aPrev) / 2;
     result.push(value);
   }
+
+
 
   const total = result.reduce((sum, value) => sum + value, 0);
   $("#local_metal").val(total);
@@ -2284,97 +2401,309 @@ function getThick(){
 }
 
 
+
+  // function getNormalized(){
+
+  //   const normalized = $("#normalized").val();
+  //   const normalized_defect = $("#normalized_defect").val();
+
+  //   const asme_x = [0, 0.12, 0.224, 0.344, 0.464, 0.576, 0.704, 0.728, 0.752, 0.784, 0.808, 0.84, 0.88, 0.904, 0.952, 0.976, 1.024, 1.064, 1.12, 1.184, 1.224, 1.296, 1.36, 1.424, 1.496, 1.576, 1.648, 1.736, 1.84, 1.904, 1.976, 2.08, 2.152, 2.248, 2.352, 2.432, 2.528, 2.632, 2.728, 2.84, 2.984, 3.128, 3.272, 3.416, 3.528, 3.656, 3.776, 3.888, 4.008, 4.12, 4.24, 4.36, 4.496, 4.632, 4.744, 4.88, 5.016, 5.16, 5.288, 5.4, 5.544, 5.68, 5.784, 5.888, 6.008, 6.104, 6.216, 6.312, 6.32, 6.32, 6.32, 6.336, 6.448, 6.544, 6.648, 6.728, 6.832, 6.912, 7.024, 7.128, 7.24, 7.344, 7.456, 7.584, 7.68, 7.808, 7.888, 7.992];
+  //   const asme_y = [0.798, 0.798, 0.798, 0.798, 0.798, 0.796, 0.798, 0.783, 0.756, 0.738, 0.715, 0.69, 0.669, 0.644, 0.623, 0.598, 0.576, 0.553, 0.526, 0.501, 0.476, 0.456, 0.436, 0.411, 0.393, 0.378, 0.363, 0.343, 0.331, 0.319, 0.309, 0.301, 0.289, 0.279, 0.274, 0.263, 0.258, 0.251, 0.244, 0.238, 0.233, 0.224, 0.221, 0.216, 0.211, 0.209, 0.204, 0.203, 0.201, 0.198, 0.193, 0.191, 0.191, 0.189, 0.184, 0.184, 0.184, 0.183, 0.179, 0.176, 0.174, 0.176, 0.173, 0.171, 0.169, 0.171, 0.171, 0.171, 0.151, 0.132, 0.116, 0.096, 0.094, 0.096, 0.097, 0.096, 0.096, 0.096, 0.097, 0.096, 0.096, 0.096, 0.096, 0.096, 0.096, 0.094, 0.096, 0.096];
+
+  //   const modifiedx = [
+  //   0, 0.12, 0.232, 0.336, 0.44, 0.528, 0.632, 0.744, 0.824, 0.896,
+  //   0.952, 0.984, 1.032, 1.064, 1.104, 1.16, 1.2, 1.248, 1.312, 1.376,
+  //   1.448, 1.512, 1.584, 1.664, 1.744, 1.816, 1.912, 1.984, 2.088, 2.176,
+  //   2.28, 2.392, 2.496, 2.6, 2.712, 2.824, 2.944, 3.088, 3.2, 3.368,
+  //   3.52, 3.64, 3.768, 3.928, 4.056, 4.176, 4.336, 4.488, 4.672, 4.808,
+  //   4.952, 5.096, 5.24, 5.408, 5.56, 5.712, 5.896, 6.088, 6.256, 6.432,
+  //   6.616, 6.744, 6.88, 7, 7.136, 7.304, 7.456, 7.6, 7.72, 7.848, 7.992
+  // ];
+
+  // const modifiedy = [
+  //   0.794, 0.796, 0.796, 0.796, 0.794, 0.796, 0.794, 0.794, 0.794, 0.794,
+  //   0.779, 0.766, 0.748, 0.731, 0.716, 0.696, 0.68, 0.662, 0.64, 0.62,
+  //   0.604, 0.587, 0.567, 0.549, 0.534, 0.518, 0.503, 0.49, 0.475, 0.46,
+  //   0.447, 0.437, 0.422, 0.415, 0.404, 0.395, 0.387, 0.377, 0.369, 0.361,
+  //   0.354, 0.347, 0.344, 0.339, 0.336, 0.331, 0.328, 0.321, 0.316, 0.313,
+  //   0.309, 0.309, 0.308, 0.303, 0.303, 0.3, 0.296, 0.295, 0.295, 0.291,
+  //   0.288, 0.288, 0.286, 0.283, 0.283, 0.283, 0.28, 0.281, 0.28, 0.28, 0.276
+  // ];
+
+  // const modifiedenamx = [
+  //   0, 0.08, 0.176, 0.28, 0.368, 0.456, 0.544, 0.624, 0.712, 0.744,
+  //   0.768, 0.792, 0.84, 0.88, 0.92, 0.96, 0.968, 1.016, 1.048, 1.096,
+  //   1.128, 1.168, 1.2, 1.248, 1.288, 1.36, 1.4, 1.456, 1.52, 1.568,
+  //   1.608, 1.68, 1.736, 1.8, 1.88, 1.928, 1.992, 2.048, 2.096, 2.168,
+  //   2.232, 2.312, 2.384, 2.448, 2.52, 2.584, 2.648, 2.744, 2.808, 2.912,
+  //   2.976, 3.064, 3.152, 3.232, 3.304, 3.376, 3.456, 3.544, 3.632, 3.712,
+  //   3.776, 3.832, 3.912, 3.992, 4.088, 4.192, 4.288, 4.384, 4.52, 4.568,
+  //   4.72, 4.816, 4.912, 5.008, 5.12, 5.24, 5.336, 5.456, 5.584, 5.712,
+  //   5.808, 5.92, 6.016, 6.16, 6.28, 6.464, 6.56, 6.672, 6.776, 6.904,
+  //   6.992, 7.128, 7.216, 7.36, 7.472, 7.552, 7.656, 7.744, 7.864, 7.936
+  // ];
+
+  // const modifiedenamy = [
+  //   0.797, 0.797, 0.798, 0.798, 0.798, 0.798, 0.798, 0.799, 0.798, 0.779,
+  //   0.76, 0.742, 0.725, 0.707, 0.685, 0.667, 0.649, 0.635, 0.618, 0.598,
+  //   0.584, 0.568, 0.552, 0.538, 0.522, 0.502, 0.492, 0.477, 0.458, 0.449,
+  //   0.436, 0.42, 0.409, 0.398, 0.388, 0.376, 0.367, 0.358, 0.353, 0.345,
+  //   0.338, 0.331, 0.323, 0.315, 0.308, 0.305, 0.299, 0.294, 0.29, 0.285,
+  //   0.28, 0.277, 0.272, 0.27, 0.265, 0.262, 0.258, 0.254, 0.253, 0.248,
+  //   0.247, 0.245, 0.243, 0.241, 0.24, 0.238, 0.233, 0.233, 0.228, 0.228,
+  //   0.226, 0.225, 0.219, 0.222, 0.219, 0.219, 0.216, 0.215, 0.213, 0.212,
+  //   0.21, 0.21, 0.21, 0.208, 0.205, 0.205, 0.205, 0.203, 0.203, 0.202,
+  //   0.201, 0.201, 0.201, 0.198, 0.196, 0.196, 0.193, 0.192, 0.194, 0.196
+  // ];
+  
+
+  //     for (let i = 0; i < modifiedx.length; i++) {
+  //       if (modifiedx[i] != null && modifiedy[i] != null) {
+  //         failSafeChart.data.datasets[0].data.push({
+  //           x: modifiedx[i],
+  //           y: modifiedy[i],
+  //         });
+  //       }
+  //     }
+
+
+
+  //     for (let i = 0; i < modifiedenamx.length; i++) {
+  //       if (modifiedenamx[i] != null && modifiedenamy[i] != null) {
+  //         failSafeChart.data.datasets[1].data.push({
+  //           x: modifiedenamx[i],
+  //           y: modifiedenamy[i],
+  //         });
+  //       }
+  //     }
+      
+
+  //     for (let i = 0; i < asme_x.length; i++) {
+  //       if (asme_x[i] != null && asme_y[i] != null) {
+  //         failSafeChart.data.datasets[2].data.push({
+  //           x: asme_x[i],
+  //           y: asme_y[i],
+  //         });
+  //       }
+  //     }
+      
+
+
+  //     failSafeChart.data.datasets[3].data = [{x: normalized, y: normalized_defect}];
+
+  //     // Update chart
+  //     failSafeChart.update();
+  // }
+
   function getNormalized(){
 
-  const normalized = $("#normalized").val();
-  const normalized_defect = $("#normalized_defect").val();
-
-  const asme_x = [0, 0.12, 0.224, 0.344, 0.464, 0.576, 0.704, 0.728, 0.752, 0.784, 0.808, 0.84, 0.88, 0.904, 0.952, 0.976, 1.024, 1.064, 1.12, 1.184, 1.224, 1.296, 1.36, 1.424, 1.496, 1.576, 1.648, 1.736, 1.84, 1.904, 1.976, 2.08, 2.152, 2.248, 2.352, 2.432, 2.528, 2.632, 2.728, 2.84, 2.984, 3.128, 3.272, 3.416, 3.528, 3.656, 3.776, 3.888, 4.008, 4.12, 4.24, 4.36, 4.496, 4.632, 4.744, 4.88, 5.016, 5.16, 5.288, 5.4, 5.544, 5.68, 5.784, 5.888, 6.008, 6.104, 6.216, 6.312, 6.32, 6.32, 6.32, 6.336, 6.448, 6.544, 6.648, 6.728, 6.832, 6.912, 7.024, 7.128, 7.24, 7.344, 7.456, 7.584, 7.68, 7.808, 7.888, 7.992];
-  const asme_y = [0.798, 0.798, 0.798, 0.798, 0.798, 0.796, 0.798, 0.783, 0.756, 0.738, 0.715, 0.69, 0.669, 0.644, 0.623, 0.598, 0.576, 0.553, 0.526, 0.501, 0.476, 0.456, 0.436, 0.411, 0.393, 0.378, 0.363, 0.343, 0.331, 0.319, 0.309, 0.301, 0.289, 0.279, 0.274, 0.263, 0.258, 0.251, 0.244, 0.238, 0.233, 0.224, 0.221, 0.216, 0.211, 0.209, 0.204, 0.203, 0.201, 0.198, 0.193, 0.191, 0.191, 0.189, 0.184, 0.184, 0.184, 0.183, 0.179, 0.176, 0.174, 0.176, 0.173, 0.171, 0.169, 0.171, 0.171, 0.171, 0.151, 0.132, 0.116, 0.096, 0.094, 0.096, 0.097, 0.096, 0.096, 0.096, 0.097, 0.096, 0.096, 0.096, 0.096, 0.096, 0.096, 0.094, 0.096, 0.096];
-
-  const modifiedx = [
-  0, 0.12, 0.232, 0.336, 0.44, 0.528, 0.632, 0.744, 0.824, 0.896,
-  0.952, 0.984, 1.032, 1.064, 1.104, 1.16, 1.2, 1.248, 1.312, 1.376,
-  1.448, 1.512, 1.584, 1.664, 1.744, 1.816, 1.912, 1.984, 2.088, 2.176,
-  2.28, 2.392, 2.496, 2.6, 2.712, 2.824, 2.944, 3.088, 3.2, 3.368,
-  3.52, 3.64, 3.768, 3.928, 4.056, 4.176, 4.336, 4.488, 4.672, 4.808,
-  4.952, 5.096, 5.24, 5.408, 5.56, 5.712, 5.896, 6.088, 6.256, 6.432,
-  6.616, 6.744, 6.88, 7, 7.136, 7.304, 7.456, 7.6, 7.72, 7.848, 7.992
-];
-
-const modifiedy = [
-  0.794, 0.796, 0.796, 0.796, 0.794, 0.796, 0.794, 0.794, 0.794, 0.794,
-  0.779, 0.766, 0.748, 0.731, 0.716, 0.696, 0.68, 0.662, 0.64, 0.62,
-  0.604, 0.587, 0.567, 0.549, 0.534, 0.518, 0.503, 0.49, 0.475, 0.46,
-  0.447, 0.437, 0.422, 0.415, 0.404, 0.395, 0.387, 0.377, 0.369, 0.361,
-  0.354, 0.347, 0.344, 0.339, 0.336, 0.331, 0.328, 0.321, 0.316, 0.313,
-  0.309, 0.309, 0.308, 0.303, 0.303, 0.3, 0.296, 0.295, 0.295, 0.291,
-  0.288, 0.288, 0.286, 0.283, 0.283, 0.283, 0.28, 0.281, 0.28, 0.28, 0.276
-];
-
-const modifiedenamx = [
-  0, 0.08, 0.176, 0.28, 0.368, 0.456, 0.544, 0.624, 0.712, 0.744,
-  0.768, 0.792, 0.84, 0.88, 0.92, 0.96, 0.968, 1.016, 1.048, 1.096,
-  1.128, 1.168, 1.2, 1.248, 1.288, 1.36, 1.4, 1.456, 1.52, 1.568,
-  1.608, 1.68, 1.736, 1.8, 1.88, 1.928, 1.992, 2.048, 2.096, 2.168,
-  2.232, 2.312, 2.384, 2.448, 2.52, 2.584, 2.648, 2.744, 2.808, 2.912,
-  2.976, 3.064, 3.152, 3.232, 3.304, 3.376, 3.456, 3.544, 3.632, 3.712,
-  3.776, 3.832, 3.912, 3.992, 4.088, 4.192, 4.288, 4.384, 4.52, 4.568,
-  4.72, 4.816, 4.912, 5.008, 5.12, 5.24, 5.336, 5.456, 5.584, 5.712,
-  5.808, 5.92, 6.016, 6.16, 6.28, 6.464, 6.56, 6.672, 6.776, 6.904,
-  6.992, 7.128, 7.216, 7.36, 7.472, 7.552, 7.656, 7.744, 7.864, 7.936
-];
-
-const modifiedenamy = [
-  0.797, 0.797, 0.798, 0.798, 0.798, 0.798, 0.798, 0.799, 0.798, 0.779,
-  0.76, 0.742, 0.725, 0.707, 0.685, 0.667, 0.649, 0.635, 0.618, 0.598,
-  0.584, 0.568, 0.552, 0.538, 0.522, 0.502, 0.492, 0.477, 0.458, 0.449,
-  0.436, 0.42, 0.409, 0.398, 0.388, 0.376, 0.367, 0.358, 0.353, 0.345,
-  0.338, 0.331, 0.323, 0.315, 0.308, 0.305, 0.299, 0.294, 0.29, 0.285,
-  0.28, 0.277, 0.272, 0.27, 0.265, 0.262, 0.258, 0.254, 0.253, 0.248,
-  0.247, 0.245, 0.243, 0.241, 0.24, 0.238, 0.233, 0.233, 0.228, 0.228,
-  0.226, 0.225, 0.219, 0.222, 0.219, 0.219, 0.216, 0.215, 0.213, 0.212,
-  0.21, 0.21, 0.21, 0.208, 0.205, 0.205, 0.205, 0.203, 0.203, 0.202,
-  0.201, 0.201, 0.201, 0.198, 0.196, 0.196, 0.193, 0.192, 0.194, 0.196
-];
- 
-
-    for (let i = 0; i < modifiedx.length; i++) {
-      if (modifiedx[i] != null && modifiedy[i] != null) {
-        failSafeChart.data.datasets[0].data.push({
-          x: modifiedx[i],
-          y: modifiedy[i],
-        });
-      }
-    }
-
-
-
-    for (let i = 0; i < modifiedenamx.length; i++) {
-      if (modifiedenamx[i] != null && modifiedenamy[i] != null) {
-        failSafeChart.data.datasets[1].data.push({
-          x: modifiedenamx[i],
-          y: modifiedenamy[i],
-        });
-      }
-    }
+    const od = parseFloat($("#od").val());
+    const actual_pipe = parseFloat($("#actual_pipe").val());
+    const sflow = parseFloat($("#sflow").val());
+    const material_ultimate = parseFloat($("#material_ultimate").val());
+    const so = parseFloat($("#so").val());
+    const safety_factor = parseFloat($("#safety_factor").val());
+    const distance_nea = parseFloat($("#distance_nea").val());
+    const pit_int = parseFloat($("#pit_int").val());
+    const long_ex = parseFloat($("#long_ex").val());
     
+    const results = {};
+    const originalx = [];   // ori1..oriN (= ln / sqrt(actual_pipe*od))
+    const ls = [];          // l1..lN (kita isi mulai l1=null, l2..)
+    const z = [];           // z_n = (ln^2)/(actual_pipe*od)
+    const m_ori = [];       // m_ori_n = sqrt(1 + 0.8*z_n)
+    const originaly = []; 
+    const m_modified = [];   // hasil IF(...)/material_ultimate per n
+    const revb3ig = [];
+    const actual_orix = [];
+    const actual_oriy = [];
+    const actual_pitx = [];
+    const actual_pity = [];
 
-    for (let i = 0; i < asme_x.length; i++) {
-      if (asme_x[i] != null && asme_y[i] != null) {
-        failSafeChart.data.datasets[2].data.push({
-          x: asme_x[i],
-          y: asme_y[i],
-        });
+    // guard dasar
+    if (!isFinite(od) || !isFinite(actual_pipe) || !isFinite(sflow) || !isFinite(material_ultimate) || od === 0 || actual_pipe === 0) {
+      console.error("Input tidak valid");
+    } else {
+      const root = Math.sqrt(actual_pipe * od);
+
+      // l1 tidak terdefinisi — biarkan kosong agar indeks sesuai penomoran
+      ls[1] = 0.000001; // dari rumus kamu untuk ori1
+      const ori1 = 0.000001 / root;
+      z[1] = (ls[1] ** 2) / (actual_pipe * od);
+      m_ori[1] = Math.sqrt(1 + 0.8 * z[1]);
+      originalx.push(ori1);
+
+      // l2 & ori2
+      const l2 = od / 32;
+      ls[2] = l2;
+      const ori2 = l2 / root;
+      z[2] = (l2 ** 2) / (actual_pipe * od);
+      m_ori[2] = Math.sqrt(1 + 0.8 * z[2]);
+      originalx.push(ori2);
+
+      // l3 & ori3
+      let l3 = l2 * 2;
+      ls[3] = l3;
+      const ori3 = l3 / root;
+      z[3] = (l3 ** 2) / (actual_pipe * od);
+      m_ori[3] = Math.sqrt(1 + 0.8 * z[3]);
+      originalx.push(ori3);
+
+      let prev = l3;
+      const max = 33;
+
+      for (let n = 4; n <= max; n++) {
+        const ln = l2 + prev;
+        const orin = ln / root;
+
+        ls[n] = ln;
+        z[n] = (ln ** 2) / (actual_pipe * od);
+        m_ori[n] = Math.sqrt(1 + 0.8 * z[n]);
+        originalx.push(orin);
+
+        results[`l${n}`] = ln;
+        results[`ori${n}`] = orin;
+
+        prev = ln;
       }
+
+      // Hitung originaly (IF Excel yang kamu kasih sebelumnya):
+      // =IF(z_n>20; sflow*(1-(lag_pit_depth/actual_pipe)); sflow*((1-(2/3)*(lag_pit_depth/actual_pipe))/(1-(2/3)*((lag_pit_depth/actual_pipe)/m_ori_n)))) / material_ultimate
+      for (let i = 1; i <= max; i++) {
+        if (!isFinite(z[i]) || !isFinite(m_ori[i])) continue;
+
+        let result;
+        const ratio = lag_pit_depth / actual_pipe;
+
+        if (z[i] > 20) {
+          result = sflow * (1 - ratio);
+        } else {
+          const top = 1 - (2 / 3) * ratio;
+          const bottom = 1 - (2 / 3) * (ratio / m_ori[i]);
+          // hindari pembagian 0
+          result = sflow * (bottom === 0 ? NaN : (top / bottom));
+        }
+
+        const orin = result / material_ultimate;
+        originaly.push(orin);
+      }
+
+      // data m_modified
+
+
+      for (let i = 1; i <= max; i++) {
+        if (z[i] > 50) {
+        modi =  0.032 * z[i] + 3.3;
+      } else {
+        modi =  Math.sqrt(1 + 0.6275 * z[i] - 0.003375 * (z[i] ** 2));
+      }
+        m_modified.push(modi);
+      }
+
+      for (let i = 0; i < max; i++) {
+        const top = 1 - (0.85 * (lag_pit_depth / actual_pipe));
+        const bottom = 1 - (0.85 * ((lag_pit_depth / actual_pipe) / m_modified[i]));
+
+        if (bottom === 0) return null; // untuk menghindari error
+
+        const result2 = (sflow * (top / bottom)) / material_ultimate;
+        revb3ig.push(result2);
+      }
+
+
+      actual_orix[0] = 0;
+      actual_orix[1] = lag_pit_lenght / Math.sqrt(lag_pit_depth * od);
+      actual_orix[2] = lag_pit_lenght / Math.sqrt(lag_pit_depth * od);
+
+
+      actual_oriy[0] = (so * safety_factor) / material_ultimate;
+      actual_oriy[1] = (so * safety_factor) / material_ultimate;
+      actual_oriy[2] = 0;
+
+
+      actual_pitx[0] = 0;
+      if(distance_nea < pit_int){
+        actual_pitx[1] = long_ex / Math.sqrt(actual_pipe * od);
+      }else{
+        actual_pitx[1] = 0;
+      }
+
+      if(distance_nea < pit_int){
+        actual_pitx[2] = long_ex / Math.sqrt(actual_pipe * od);
+      }else{
+        actual_pitx[2] = 0;
+      }
+      actual_pitx[3] = 0;
+
+
+      actual_pity[0] = 0;
+      if(distance_nea < pit_int){
+        actual_pity[1] = so * safety_factor / material_ultimate;
+      }else{
+        actual_pity[1] = 0;
+      }
+
+      if(distance_nea < pit_int){
+        actual_pity[2] = so * safety_factor / material_ultimate;
+      }else{
+        actual_pity[2] = 0;
+      }
+
+      actual_pity[3] = 0;
+      
+      
+
     }
-    
 
 
-    failSafeChart.data.datasets[3].data = [{x: normalized, y: normalized_defect}];
+    // === Render ke Chart ===
+    // Bersihkan dataset dulu biar tidak menumpuk
+    failSafeChart.data.datasets.forEach(ds => { ds.data = []; });
 
-    // Update chart
-    failSafeChart.update();
+      for (let i = 0; i < originalx.length; i++) {
+        if (originalx[i] != null && originaly[i] != null) {
+          failSafeChart.data.datasets[0].data.push({
+            x: originalx[i],
+            y: originaly[i],
+          });
+        }
+      }
+
+
+
+      for (let i = 0; i < originalx.length; i++) {
+        if (originalx[i] != null && revb3ig[i] != null) {
+          failSafeChart.data.datasets[1].data.push({
+            x: originalx[i],
+            y: revb3ig[i],
+          });
+        }
+      }
+      
+
+      for (let i = 0; i < actual_orix.length; i++) {
+        if (actual_orix[i] != null && actual_oriy[i] != null) {
+          failSafeChart.data.datasets[2].data.push({
+            x: actual_orix[i],
+            y: actual_oriy[i],
+          });
+        }
+      }
+
+
+      for (let i = 0; i < actual_pitx.length; i++) {
+        if (actual_pitx[i] != null && actual_pity[i] != null) {
+          failSafeChart.data.datasets[3].data.push({
+            x: actual_pitx[i],
+            y: actual_pity[i],
+          });
+        }
+      }
+      
+      
+
+      // Update chart
+      failSafeChart.update();
   }
 
 
@@ -2482,7 +2811,7 @@ const modifiedenamy = [
       labels: [],
       datasets: [
         {
-          label: 'Modified B31G X42',
+          label: 'Original B31G',
           data: [],
           borderColor: '#7FB800', // green
           backgroundColor: 'transparent',
@@ -2490,7 +2819,7 @@ const modifiedenamy = [
           tension: 0.3,
         },
         {
-          label: 'Modified B31G X65',
+          label: 'Modified B31G',
           data: [],
           borderColor: '#8E44AD', // purple
           backgroundColor: 'transparent',
@@ -2498,7 +2827,7 @@ const modifiedenamy = [
           tension: 0.3,
         },
         {
-          label: 'B31G Original',
+          label: 'Combined Pit-Original B31G',
           data: [],
           borderColor: '#00BFFF', // light blue
           backgroundColor: 'transparent',
@@ -2506,7 +2835,7 @@ const modifiedenamy = [
           tension: 0.3,
         },
         {
-          label: 'Defect Point',
+          label: 'Pit 1-Interection Only-Original B31G',
           data: [],
           pointBackgroundColor: 'red',
           pointRadius: 6,
@@ -2611,20 +2940,20 @@ const modifiedenamy = [
     $("#eval2").val(eval2);
   }
 
-  function NormalizedDepth(){
-    const actual_pipe = $("#actual_pipe").val();
-    normalized = parseFloat(lag_pit_depth) / parseFloat(actual_pipe);
-    $("#normalized").val(normalized);
-    getNormalized();
-  }
+  // function NormalizedDepth(){
+  //   const actual_pipe = $("#actual_pipe").val();
+  //   normalized = parseFloat(lag_pit_depth) / parseFloat(actual_pipe);
+  //   $("#normalized").val(normalized);
+  //   getNormalized();
+  // }
 
-  function NormalizedDefect(){
-    const od = $("#od").val();
-    const actual_pipe = $("#actual_pipe").val();
-    normalized_defect = parseFloat(lag_pit_lenght) / Math.sqrt(parseFloat(od) * parseFloat(actual_pipe) * 0.5);
-    $("#normalized_defect").val(normalized_defect);
-    getNormalized();
-  }
+  // function NormalizedDefect(){
+  //   const od = $("#od").val();
+  //   const actual_pipe = $("#actual_pipe").val();
+  //   normalized_defect = parseFloat(lag_pit_lenght) / Math.sqrt(parseFloat(od) * parseFloat(actual_pipe) * 0.5);
+  //   $("#normalized_defect").val(normalized_defect);
+  //   getNormalized();
+  // }
 
   //3-1M
   function get3oneM(){
@@ -2862,100 +3191,6 @@ function get3fourM(){
     }
 
     const limitTable = [
-      [0.8, 238.1, 254.4, "No limit", "No limit", "No limit", "No limit", "No limit", "No limit"],
-      [1.0, 205.1, 254.4, 298.5, "No limit", "No limit", "No limit", "No limit", "No limit"],
-      [1.3, 120.5, 170.3, 298.5, 324.3, 348.5, 359.8, "No limit", "No limit"],
-      [1.5, 89.8, 117.8, 298.5, 324.3, 348.5, 359.8, 381.5, "No limit"],
-      [1.8, 73.3, 93.1, 191.6, 324.3, 348.5, 359.8, 381.5, 402.3],
-      [2.0, 62.6, 78.2, 146.0, 225.2, 348.5, 359.8, 381.5, 402.3],
-      [2.3, 54.9, 68.0, 120.4, 173.5, 259.5, 325.1, 381.5, 402.3],
-      [2.5, 49.1, 60.4, 103.7, 143.8, 201.7, 240.8, 358.6, 402.3],
-      [2.8, 44.4, 54.6, 91.8, 124.3, 168.0, 195.4, 269.5, 393.4],
-      [3.0, 40.6, 49.8, 82.7, 110.2, 145.5, 166.7, 220.2, 299.1],
-      [3.3, 37.3, 45.8, 75.5, 99.5, 129.3, 146.6, 188.5, 245.7],
-      [3.6, 34.5, 42.4, 69.6, 91.0, 116.9, 131.6, 166.1, 211.0],
-      [3.8, 32.0, 39.4, 64.6, 84.1, 107.1, 119.9, 149.4, 186.3],
-      [4.1, 29.7, 36.8, 60.4, 78.3, 99.1, 110.5, 136.4, 167.8],
-      [4.3, 27.7, 34.4, 56.6, 73.3, 92.4, 102.7, 125.8, 153.3],
-      [4.6, 0.0, 32.3, 53.4, 69.0, 86.6, 96.1, 117.1, 141.6],
-      [4.8, 0.0, 30.3, 50.5, 65.1, 81.6, 90.4, 109.6, 131.8],
-      [5.1, 0.0, 28.5, 47.8, 61.7, 77.2, 85.5, 103.3, 123.6],
-      [5.3, 0.0, 0.0, 45.4, 58.7, 73.3, 81.1, 97.7, 116.5],
-      [5.6, 0.0, 0.0, 43.2, 55.9, 69.8, 77.1, 92.8, 110.3],
-      [5.8, 0.0, 0.0, 41.2, 53.4, 66.7, 73.6, 88.4, 104.8],
-      [6.1, 0.0, 0.0, 39.3, 51.0, 63.8, 70.4, 84.4, 99.9],
-      [6.4, 0.0, 0.0, 37.5, 48.9, 61.1, 67.5, 80.9, 95.5],
-      [6.6, 0.0, 0.0, 35.8, 46.9, 58.7, 64.8, 77.6, 91.6],
-      [6.9, 0.0, 0.0, 34.2, 45.0, 56.4, 62.3, 74.6, 88.0],
-      [7.1, 0.0, 0.0, 0.0, 43.2, 54.3, 60.0, 71.8, 84.6],
-      [7.4, 0.0, 0.0, 0.0, 41.5, 52.3, 57.8, 69.2, 81.6],
-      [7.6, 0.0, 0.0, 0.0, 39.9, 50.4, 55.8, 66.8, 78.7],
-      [7.9, 0.0, 0.0, 0.0, 38.4, 48.7, 53.8, 64.6, 76.1],
-      [8.1, 0.0, 0.0, 0.0, 37.0, 47.0, 52.0, 62.5, 73.6],
-      [8.4, 0.0, 0.0, 0.0, 0.0, 45.4, 50.3, 60.5, 71.3],
-      [8.6, 0.0, 0.0, 0.0, 0.0, 43.9, 48.7, 58.6, 69.1],
-      [8.9, 0.0, 0.0, 0.0, 0.0, 42.4, 47.2, 56.8, 67.0],
-      [9.1, 0.0, 0.0, 0.0, 0.0, 41.1, 45.7, 55.1, 65.1],
-      [9.4, 0.0, 0.0, 0.0, 0.0, 39.7, 44.3, 53.5, 63.2],
-      [9.7, 0.0, 0.0, 0.0, 0.0, 0.0, 42.9, 52.0, 61.5],
-      [9.9, 0.0, 0.0, 0.0, 0.0, 0.0, 41.6, 50.5, 59.8],
-      [10.2, 0.0, 0.0, 0.0, 0.0, 0.0, 40.3, 49.1, 58.2],
-      [10.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 47.7, 56.6],
-      [10.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 46.4, 55.2],
-      [10.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 45.1, 53.7],
-      [11.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 43.9, 52.4],
-      [11.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 51.1],
-      [11.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 49.8],
-      [11.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 48.6],
-      [12.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 47.4],
-      [12.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 46.2],
-      [12.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 45.1],
-    ];
-
-
-
-
-
-   fourMb4 = vlookup(fourMa4, limitTable, 2);
-   fourMc4 = vlookup(fourMa4, limitTable, 3);
-   fourMd4 = vlookup(fourMa4, limitTable, 4);
-   fourMe4 = vlookup(fourMa4, limitTable, 5);
-   fourMf4 = vlookup(fourMa4, limitTable, 6);
-   fourMg4 = vlookup(fourMa4, limitTable, 7);
-   fourMh4 = vlookup(fourMa4, limitTable, 8);
-   fourMi4 = vlookup(fourMa4, limitTable, 9);
-
-   data3fourM = ['D1',fourMa4,fourMb4,fourMc4,fourMd4,fourMe4,fourMf4,fourMg4,fourMh4,fourMi4]
-}
-
-//3-5M
-function get3fiveM(){
-    let depth_3fiveM = [0.8,1.0,1.3,1.5,1.8,2.0,2.3,2.5,2.8,3.0,3.3,3.6,3.8,4.1,4.3,4.6,4.8,5.1,5.3,5.6,5.8,6.1,6.4,6.6,6.9,7.1,
-                        7.4,7.6,7.9,8.1,8.4,8.6,8.9,9.1,9.4,9.7,9.9,10.2,10.4,10.7,10.9,11.2,11.4,11.7,11.9,12.2,12.4,12.7];
-
-    fiveMm3 = vlookupApprox(lag_pit_depth,depth_3fiveM)
-
-    // Hitung nilai yang lebih besar dari input
-    const greater = depth_3fiveM.filter(v => v > lag_pit_depth);
-    const count = greater.length;
-
-    let result;
-    if (count > 0) {
-      // Sort descending and get the N-th largest
-      const sorted = [...depth_3fiveM].sort((a, b) => b - a);
-      result = sorted[count - 1];
-    } else {
-      result = "Max Depth Exceeded";
-    }
-
-
-    if(lag_pit_depth == fiveMm3){
-      fiveMa4 = lag_pit_depth;
-    }else{
-      fiveMa4 = result;
-    }
-
-    const limitTable = [
       [0.5, 197.4, "No limit", "No limit", "No limit", "No limit", "No limit", "No limit", "No limit"],
       [0.8, 197.4, 227.6, "No limit", "No limit", "No limit", "No limit", "No limit", "No limit"],
       [1.0, 114.8, 227.6, 254.2, 267.0, 278.7, "No limit", "No limit", "No limit"],
@@ -3007,6 +3242,104 @@ function get3fiveM(){
       [12.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 40.3],
     ];
 
+
+    
+
+
+
+
+
+   fourMb4 = vlookup(fourMa4, limitTable, 2);
+   fourMc4 = vlookup(fourMa4, limitTable, 3);
+   fourMd4 = vlookup(fourMa4, limitTable, 4);
+   fourMe4 = vlookup(fourMa4, limitTable, 5);
+   fourMf4 = vlookup(fourMa4, limitTable, 6);
+   fourMg4 = vlookup(fourMa4, limitTable, 7);
+   fourMh4 = vlookup(fourMa4, limitTable, 8);
+   fourMi4 = vlookup(fourMa4, limitTable, 9);
+
+   data3fourM = ['D1',fourMa4,fourMb4,fourMc4,fourMd4,fourMe4,fourMf4,fourMg4,fourMh4,fourMi4]
+}
+
+//3-5M
+function get3fiveM(){
+    let depth_3fiveM = [0.8,1.0,1.3,1.5,1.8,2.0,2.3,2.5,2.8,3.0,3.3,3.6,3.8,4.1,4.3,4.6,4.8,5.1,5.3,5.6,5.8,6.1,6.4,6.6,6.9,7.1,
+                        7.4,7.6,7.9,8.1,8.4,8.6,8.9,9.1,9.4,9.7,9.9,10.2,10.4,10.7,10.9,11.2,11.4,11.7,11.9,12.2,12.4,12.7];
+
+    fiveMm3 = vlookupApprox(lag_pit_depth,depth_3fiveM)
+
+    // Hitung nilai yang lebih besar dari input
+    const greater = depth_3fiveM.filter(v => v > lag_pit_depth);
+    const count = greater.length;
+
+    let result;
+    if (count > 0) {
+      // Sort descending and get the N-th largest
+      const sorted = [...depth_3fiveM].sort((a, b) => b - a);
+      result = sorted[count - 1];
+    } else {
+      result = "Max Depth Exceeded";
+    }
+
+
+    if(lag_pit_depth == fiveMm3){
+      fiveMa4 = lag_pit_depth;
+    }else{
+      fiveMa4 = result;
+    }
+
+    
+
+    const limitTable = [
+      [0.8, 238.1, 254.4, "No limit", "No limit", "No limit", "No limit", "No limit", "No limit"],
+      [1.0, 205.1, 254.4, 298.5, "No limit", "No limit", "No limit", "No limit", "No limit"],
+      [1.3, 120.5, 170.3, 298.5, 324.3, 348.5, 359.8, "No limit", "No limit"],
+      [1.5, 89.8, 117.8, 298.5, 324.3, 348.5, 359.8, 381.5, "No limit"],
+      [1.8, 73.3, 93.1, 191.6, 324.3, 348.5, 359.8, 381.5, 402.3],
+      [2.0, 62.6, 78.2, 146.0, 225.2, 348.5, 359.8, 381.5, 402.3],
+      [2.3, 54.9, 68.0, 120.4, 173.5, 259.5, 325.1, 381.5, 402.3],
+      [2.5, 49.1, 60.4, 103.7, 143.8, 201.7, 240.8, 358.6, 402.3],
+      [2.8, 44.4, 54.6, 91.8, 124.3, 168.0, 195.4, 269.5, 393.4],
+      [3.0, 40.6, 49.8, 82.7, 110.2, 145.5, 166.7, 220.2, 299.1],
+      [3.3, 37.3, 45.8, 75.5, 99.5, 129.3, 146.6, 188.5, 245.7],
+      [3.6, 34.5, 42.4, 69.6, 91.0, 116.9, 131.6, 166.1, 211.0],
+      [3.8, 32.0, 39.4, 64.6, 84.1, 107.1, 119.9, 149.4, 186.3],
+      [4.1, 29.7, 36.8, 60.4, 78.3, 99.1, 110.5, 136.4, 167.8],
+      [4.3, 27.7, 34.4, 56.6, 73.3, 92.4, 102.7, 125.8, 153.3],
+      [4.6, 0.0, 32.3, 53.4, 69.0, 86.6, 96.1, 117.1, 141.6],
+      [4.8, 0.0, 30.3, 50.5, 65.1, 81.6, 90.4, 109.6, 131.8],
+      [5.1, 0.0, 28.5, 47.8, 61.7, 77.2, 85.5, 103.3, 123.6],
+      [5.3, 0.0, 0.0, 45.4, 58.7, 73.3, 81.1, 97.7, 116.5],
+      [5.6, 0.0, 0.0, 43.2, 55.9, 69.8, 77.1, 92.8, 110.3],
+      [5.8, 0.0, 0.0, 41.2, 53.4, 66.7, 73.6, 88.4, 104.8],
+      [6.1, 0.0, 0.0, 39.3, 51.0, 63.8, 70.4, 84.4, 99.9],
+      [6.4, 0.0, 0.0, 37.5, 48.9, 61.1, 67.5, 80.9, 95.5],
+      [6.6, 0.0, 0.0, 35.8, 46.9, 58.7, 64.8, 77.6, 91.6],
+      [6.9, 0.0, 0.0, 34.2, 45.0, 56.4, 62.3, 74.6, 88.0],
+      [7.1, 0.0, 0.0, 0.0, 43.2, 54.3, 60.0, 71.8, 84.6],
+      [7.4, 0.0, 0.0, 0.0, 41.5, 52.3, 57.8, 69.2, 81.6],
+      [7.6, 0.0, 0.0, 0.0, 39.9, 50.4, 55.8, 66.8, 78.7],
+      [7.9, 0.0, 0.0, 0.0, 38.4, 48.7, 53.8, 64.6, 76.1],
+      [8.1, 0.0, 0.0, 0.0, 37.0, 47.0, 52.0, 62.5, 73.6],
+      [8.4, 0.0, 0.0, 0.0, 0.0, 45.4, 50.3, 60.5, 71.3],
+      [8.6, 0.0, 0.0, 0.0, 0.0, 43.9, 48.7, 58.6, 69.1],
+      [8.9, 0.0, 0.0, 0.0, 0.0, 42.4, 47.2, 56.8, 67.0],
+      [9.1, 0.0, 0.0, 0.0, 0.0, 41.1, 45.7, 55.1, 65.1],
+      [9.4, 0.0, 0.0, 0.0, 0.0, 39.7, 44.3, 53.5, 63.2],
+      [9.7, 0.0, 0.0, 0.0, 0.0, 0.0, 42.9, 52.0, 61.5],
+      [9.9, 0.0, 0.0, 0.0, 0.0, 0.0, 41.6, 50.5, 59.8],
+      [10.2, 0.0, 0.0, 0.0, 0.0, 0.0, 40.3, 49.1, 58.2],
+      [10.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 47.7, 56.6],
+      [10.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 46.4, 55.2],
+      [10.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 45.1, 53.7],
+      [11.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 43.9, 52.4],
+      [11.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 51.1],
+      [11.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 49.8],
+      [11.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 48.6],
+      [12.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 47.4],
+      [12.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 46.2],
+      [12.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 45.1],
+    ];
 
 
 

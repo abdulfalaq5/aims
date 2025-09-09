@@ -1356,7 +1356,8 @@
                     >Local Metal Loss Type</label
                   >
                   <div class="col-sm-6">
-                    <select class="form-control" id="localMetal">
+                    <select class="form-control" id="localMetalType">
+                      <option value="">Select</option>
                       <option value="Local Thin Area">Local Thin Area</option>
                       <option value="Groove-Like Flaw">Groove-Like Flaw</option>
                     </select>
@@ -1709,7 +1710,7 @@
                           value="" step="any"
                           readonly
                       />
-                      ≥0,10
+                      ≥0,05
                   </label>
               
                   <div class="col-sm-6">
@@ -1813,13 +1814,6 @@
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
-                        readonly
-                      />
-                      <input
-                        type="text"
-                        class="form-control text-center"
-                        style="width: 30%"
-                        value="inch"
                         readonly
                       />
                     </div>
@@ -2001,7 +1995,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="text"
-                        id="Lu101"
+                        id="Lu103"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -2026,7 +2020,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="text"
-                        id="Lu101"
+                        id="Lu105"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -2971,7 +2965,7 @@
                   </div>
                 </div>
 
-                <div class="col-md-8">
+                <div class="col-md-12">
                   <div class="form-group">
                     <label>Decision</label>
                     <input
@@ -3714,7 +3708,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="number"
-                        id="LV322"
+                        id="LV325"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -3772,7 +3766,7 @@
                   <div class="form-group row mb-3 align-items-center">
                     <label class="col-sm-5 col-form-label"><img src="~/dist/img/image_pv_local/59.png" alt="Upload" style="width: 100px; cursor: pointer;"></label>
                     <div class="col-sm-7 d-flex gap-2">
-                      <input type="number" class="form-control text-center" id="LL347" placeholder="" style="width: 70%;" readonly/>
+                      <input type="number" class="form-control text-center" id="LL347" value="0" placeholder="" style="width: 70%;" readonly/>
                     </div>
                   </div>
             
@@ -3804,7 +3798,6 @@
                     </div>
                   </div>
                 </div>
-            
                 <div class="col-md-3">
 
                   <p>For External Defect</p>
@@ -3991,7 +3984,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="number"
-                        id="LV336"
+                        id="LV366"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -4199,7 +4192,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="number"
-                        id="LV339"
+                        id="LV399"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -4228,7 +4221,7 @@
                     <div style="display: flex; gap: 6px">
                       <input
                         type="number"
-                        id="LU237"
+                        id="LV405"
                         class="form-control text-center"
                         style="width: 70%"
                         value="" step="any"
@@ -6485,6 +6478,7 @@
   var category = '';
   var metalLossCategory = '';
   var tableData = [];
+  var tableDataLocal = [];
   var designPT = 0;
   var InsideRT = 0;
   var mawsT = 0;
@@ -6494,7 +6488,8 @@
   var rsfaCom = 0;
   var tcamFCA = 0;
   var tamFCAmlPTR = 0;
-
+  var tcbComponent = 0;
+  var InsideDiameterCom = 0;
 
 
   $.validator.setDefaults({
@@ -6540,8 +6535,9 @@
     $('#grooveRa').change(function() {
       val = $(this).val();
       $('#grooveR').val(val);
-      // getCTPAverage(category)
-      ;
+      $('#LV187').val(val);
+      Lgr();
+      Lgrlvl2();
     });
 
     $('#tag_number').change(function() {
@@ -6554,8 +6550,15 @@
                     $('#AN16').val(d[0].designTemperature);
                     $('#material').val(d[0].materialSpec);
                     $('#nominal_t').val(d[0].furnishedThickness);
+                    $('#tnomB').val(d[0].furnishedThickness);
+                    $('#Bw147').val(d[0].furnishedThickness);
                     designPT = d[0].designPressure;
-
+                    Lthick();
+                    Ldo();
+                    LmawprDesign();
+                    Ldlvl2();
+                    Lpsllvl2();
+                    Lslvl2();
 
                     $('#GJ46').val(d[0].designPressure);
                     $('#GJ51').val(d[0].furnishedThickness);
@@ -6622,9 +6625,22 @@
       getCTPAverage('ptr')
     });
 
-    // $('#groove').change(function() {
-    //   getCTPAverage(category)
-    // });
+
+    $('#localMetalType').change(function() {
+      val = $(this).val();
+      console.log(val)
+      if(val === 'Groove-Like Flaw'){
+        LU83 = 'TRUE';
+      }else{
+        LU83 = 'FALSE';
+      }
+      $('#LU83').val(LU83);
+      $('#LV212').val(LU83);
+      LgrVal();
+      Lresultlvl13();
+      Lgrlvl22();
+    });
+
 
 
     $('#lmsd').change(function() {
@@ -6639,13 +6655,15 @@
       }else{
         $('#u75').val('FALSE');
       }
+      Lresultlvl13();
+      Llmsdlvl2();
     });
 
     $('#inside_diameter').change(function() {
       val = $(this).val();
       $('#GJ67').val(val);
       OutsideDiameter();
-      
+      Ldo();
       // getD();
       getDml();
     });
@@ -6654,29 +6672,43 @@
     $('#uniform_loss').change(function() {
       val = $(this).val();
       $('#BAA61').val(val);
-      
+      $('#loss').val(val);
+      $('#LV176').val(val);
+      Lthick();
+      LdoIn();
+      Ldlvl2();
     });
 
 
     $('#fca').change(function() {
       val = $(this).val();
       $('#BAA49').val(val);
+      $('#fcaB').val(val);
+      $('#Bw146').val(val);
       fcaMLT = parseFloat(val);
       Tml();
-      
+      LFuture();
+      LdoIn();
+      Ldlvl2();
     });
 
     $('#Ac19').change(function() {
       val = $(this).val();
       $('#GJ49').val(val);
       joint_eT = parseFloat(val);
+      Lcequ();
+      Ltsl();
+      Lc2slvl2();
+      LlongAstreslvl2();
     });
 
     $('#metal_loss_loc').change(function() {
       val = $(this).val();
       $('#GJ50').val(val);
+      $('#LV266').val(val);
       $('#GG68').val(val);
       getDml();
+      LInternal();
     });
 
     $('#pvtype').change(function() {
@@ -6690,12 +6722,55 @@
       $('#BAA73').val(val);
       $('#GJ52').val(val);
       rsfaCom = val
+      Lrsf2();
     });
 
     $('#item_desc').change(function() {
       val = $(this).val();
       $('#component_tipe').val(val);
+      $('#ass_loc').val(val);
+      $('#LU91').val(val);
     });
+
+    $('#component').change(function() {
+      val = $(this).val();
+      $('#Lu101').val(val);
+      getComponentDataLocal();
+      GmawpCL();
+      GmawplL();
+      Ltlmin();
+    });
+
+    $('#half_apex').change(function() {
+      val = $(this).val();
+      $('#LU146').val(val);
+      Ltsl();
+      LlongAstreslvl2();
+    });
+
+
+    $('#sup_load').change(function() {
+      val = $(this).val();
+      $('#LU148').val(val);
+      Ltsl();
+    });
+
+
+    $('#moment_load').change(function() {
+      val = $(this).val();
+      $('#LU150').val(val);
+      Ltsl();
+    });
+
+    $('#load_con').change(function() {
+      Lslplvl2();
+    });
+
+
+    $('#strain_con').change(function() {
+      Lslplvl2();
+    });
+
 
     $('#VWF').change(function() {
       val = $(this).val();
@@ -6707,6 +6782,7 @@
     $('#AllSa').change(function() {
       val = $(this).val();
       // tsl();
+      Ltsl();
       
       
       
@@ -6714,9 +6790,6 @@
       mawsT = parseFloat(val);
     });
 
-    $('#localMetal').change(function() {
-      ;
-    });
 
 
    function removeMinus(inputElement) {
@@ -6732,7 +6805,8 @@
       tsamFCAmllvl2();
       $('#fcaB4').val(val);
       $('#Bw159').val(val);
-      
+      LRT();
+      LtmmFCA();
       tcamFCAml();
       tsamFCAml();
       getDml();
@@ -6741,6 +6815,11 @@
       tmmFCAMlmax();
       tamFCAmllvl2();
       tmmFCAMlmaxlvl2();
+      Ltlmintsl();
+      Lrtlvl2();
+      LtmmFCAlvl2();
+      Linternallvl2();
+      Lexternallvl2();
     });
 
     $('#component_gen').change(function() {
@@ -6998,32 +7077,37 @@
       // getGRT();
       // tamFCAml();
       // tamFCAmllvl2();
-      // groove = $('#groove').val();
+      grid = $('#grid').val();
       // local_metal = $('#localMetal').val();
-      // if(local_metal === 'Local Thin Area'){
-      //   cB = gridCmin
-      // }else{
-      //   cB = groove
-      // }
-      // $('#cB').val(cB); 
-      // $('#Bw154').val(gridCmin); 
-
-
+      if(category === 'ctp'){
+        cB = gridCmin
+      }else{
+        cB = grid
+      }
+      $('#cB').val(cB); 
+      $('#Bw154').val(cB); 
+      Llamdaclvl2();
+      LAtflvl2();
+      Lcirclvl2();
       // grooveL = $('#grooveL').val();
       // local_metal = $('#localMetal').val();
-      // if(local_metal === 'Local Thin Area'){
-      //   sB = gridSmin
-      // }else{
-      //   sB = groove
-      // }
-      // $('#sB').val(sB); 
-      // $('#Bw155').val(gridSmin); 
+      gridSpacing = $('#gridSpacing').val();
+      if(category === 'ctp'){
+        sB = gridSmin
+      }else{
+        sB = gridSpacing
+      }
+      $('#sB').val(sB); 
+      $('#Bw155').val(sB); 
       // LamdaStep4Lvl2();
       // 
       // AB1();
       // 
 
-
+      Llamda();
+      Lcequ();
+      Ldlvl2();
+      Lc2slvl2();
 
       var localMetalLoss = $('#localMetalLoss');
       var generalMetalLoss = $('#generalMetalLoss');
@@ -7051,8 +7135,8 @@
         $('#resultLabel2').text("Circumferential Ext. Result");
         localMetalLoss.prop('hidden', false);
         generalMetalLoss.prop('hidden', true);
-        generalmetal.prop('hidden', false);
-        localmetal.prop('hidden', true);
+        generalmetal.prop('hidden', true);
+        localmetal.prop('hidden', false);
         GAM47 = 'FALSE';
         GV51 = 'Thickness value using CTP';
       }
@@ -7076,8 +7160,13 @@
       document.getElementById("category").value = category2;
       document.getElementById("tmm").value = minValue;
       document.getElementById("tmmB").value = minValue;
-
+      document.getElementById("Bw153").value = minValue;
+      Lrtlvl2();
       min = minValue;
+      LtmmFCAlvl2();
+      Linternallvl2();
+      Lexternallvl2();
+      Ldtclvl2();
 
       $('#GY47').val(minValue);
       $('#BAA111').val(minValue);
@@ -7087,12 +7176,13 @@
       $('#tmm').val(minValue);
       // thicknessRead();
       // RtB2();
-
-
+      LRT();
+      Ltlmintsl();
       document.getElementById("tmmB").value = minValue;
 
       fca = $('#fca').val();
       fcaL = $('#fcaL').val();
+      LtmmFCA();
       // tlmin();
       // ;
       // getRT();
@@ -7130,6 +7220,1136 @@
     }
     // Jika tidak ditemukan
     return null;
+}
+
+//data local metal loss
+
+function Lthick(){
+  loss =  parseFloat($('#loss').val());
+  tnomB =  parseFloat($('#tnomB').val());
+
+  trdB = (tnomB - loss);
+  checkValue('trdB',trdB)
+  $('#trdB').val(trdB);
+  $('#Bw148').val(trdB);
+  LFuture();
+}
+
+function LFuture(){
+  loss =  parseFloat($('#loss').val());
+  tnomB =  parseFloat($('#tnomB').val());
+  fcaB =  parseFloat($('#fcaB').val());
+
+  trdB = (tnomB - loss - fcaB);
+  checkValue('tcB',trdB)
+  $('#tcB').val(trdB);
+  $('#Bw149').val(trdB);
+  tcbComponent = trdB
+  LRT();
+  Llamda();
+  LDtc();
+  Lgr();
+  Lrtlvl2();
+  Llamdalvl2();
+  Ldtclvl2();
+  Lgrlvl2();
+  Lslplvl2();
+  Llamdaclvl2();
+}
+
+function LRT(){
+  fcaL =  parseFloat($('#fcaL').val());
+  tcB =  parseFloat($('#tcB').val());
+  Bw149 =  parseFloat($('#Bw149').val());
+
+  rTB4 = ((tcB - fcaL ) / Bw149);
+  checkValue('rTB4',rTB4)
+  $('#rTB4').val(rTB4);
+
+  if(rTB4 >= 0.2){
+    result = "TRUE";
+  }else{
+    result = "FALSE";
+  }
+
+  $('#RTB').val(result);
+  Lgr();
+  Lrsf();
+  Lresultlvl13();
+}
+
+function LtmmFCA(){
+  tmmB =  parseFloat($('#tmmB').val());
+  fcaB4 =  parseFloat($('#fcaB4').val());
+
+  tmmFB = (tmmB - fcaB4);
+  $('#tmmFB').val(tmmFB);
+
+  if(tmmFB > 0.05){
+    result = "TRUE";
+  }else{
+    result = "FALSE";
+  }
+
+  $('#tmmFCAB').val(result);
+  Lresultlvl13();
+}
+
+function Ldo(){
+  const inside_diameter = parseFloat($('#inside_diameter').val());
+  const nominal_t = parseFloat($('#nominal_t').val());
+
+  LU93 = (inside_diameter + 2 * nominal_t);
+  LV343 = LU93 / 2;
+  checkValue('LU93',LU93)
+  $('#LU93').val(LU93);
+  $('#LV343').val(LV343);
+  LdoIn();
+  Ltsl();
+  Ldlvl2();
+  Linternallvl2();
+  Lslvl2();
+  Lalvl2();
+  LXblvl2();
+  LAflvl2();
+  LAtflvl2();
+  Lawlvl2();
+  Lyalvl2();
+  LIxlvl2();
+}
+
+function LdoIn(){
+  const LU93 = parseFloat($('#LU93').val());
+  const tnomB = parseFloat($('#tnomB').val());
+  const fcaB = parseFloat($('#fcaB').val());
+  const loss = parseFloat($('#loss').val());
+
+  LU95 = (LU93 - 2 * tnomB + 2 * (fcaB + loss));
+
+  checkValue('LU95',LU95)
+  $('#LU95').val(LU95);
+  LD();
+}
+
+function LD(){
+  const LU93 = parseFloat($('#LU93').val());
+  const tnomB = parseFloat($('#tnomB').val());
+  const fcaB = parseFloat($('#fcaB').val());
+
+  LU97 = (LU93 - 2 * tnomB + 2 * fcaB );
+
+  checkValue('LU97',LU97)
+  $('#LU97').val(LU97);
+  LInternal();
+}
+
+function LInternal(){
+  const metal_loss_loc = $('#metal_loss_loc').val();
+  const LU95 = parseFloat($('#LU95').val());
+  const LU97 = parseFloat($('#LU97').val());
+
+  if(metal_loss_loc === 'Internal'){
+    LU99 = LU95
+  }else{
+    LU99 = LU97
+  }
+
+  InsideDiameterCom = LU99;
+
+  $('#LU99').val(LU99);
+  Lalvl2();
+  Lexternallvl2();
+  LV322 = Math.PI * Math.pow(LU99, 2) / 4;
+  $('#LV322').val(LV322);
+  $('#LV329').val(LV322);
+  LDtc();
+  Llamda();
+  Ltsl();
+  Lslplvl2();
+  Llamdaclvl2();
+  LAflvl2();
+  LAwlvl2();
+  LAtflvl2();
+  Lblvl2();
+  LIxlvl2();
+}
+
+function LDtc(){
+  const LU99 = parseFloat($('#LU99').val());
+  const tcB = parseFloat($('#tcB').val());
+
+  const result = Math.sqrt(LU99 * tcB); // karena ^0.5 = akar kuadrat
+
+  $('#dTC').val(result);
+}
+
+function Llamda() {
+  const sB = parseFloat($('#sB').val());
+  const LU99 = parseFloat($('#LU99').val());
+  const tcB = parseFloat($('#tcB').val());
+
+  if (!isNaN(sB) && !isNaN(LU99) && !isNaN(tcB)) {
+    const v70 = (1.285 * sB) / Math.sqrt(LU99 * tcB);
+    checkValue('v70',v70)
+    $('#v70').val(v70);
+  }
+  Mt();
+}
+
+function Lgr() {
+  const grooveR = parseFloat($('#grooveR').val());
+  const tcB = parseFloat($('#tcB').val());
+  const rTB4 = parseFloat($('#rTB4').val());
+
+  if (!isNaN(grooveR) && !isNaN(tcB) && !isNaN(rTB4)) {
+    const LJ85 = (grooveR / ((1 - rTB4) * tcB))
+    checkValue('LJ85',LJ85)
+    $('#LJ85').val(LJ85);
+  }
+  LgrVal();
+}
+
+function LgrVal(){
+  const LU83 = $('#LU83').val();
+  const grooveR = parseFloat($('#grooveR').val());
+  const rTB4 = parseFloat($('#rTB4').val());
+  const tcB = parseFloat($('#tcB').val());
+
+  let result;
+
+  if (LU83 === 'TRUE') {
+    const value = grooveR / ((1 - rTB4) * tcB);
+    result = value >= 0.5 ? 'TRUE' : 'FALSE';
+  } else {
+    result = "-";
+  }
+
+  $('#Lu85').val(result); 
+  Lresultlvl13();
+}
+
+
+function GmawpCL(){
+  component =  $('#component').val();
+  let result = vlookupExact(component, tableDataLocal, 2);
+  $('#Lu103').val(result);
+  GmawpCLSub();
+}
+
+function GmawplL(){
+  component =  $('#component').val();
+  let result = vlookupExact(component, tableDataLocal, 3);
+  $('#Lu105').val(result);
+  GmawpCLSub();
+}
+
+
+function GmawpCLSub(){
+
+  Lu103 =  $('#Lu103').val();
+  Lu105 =  $('#Lu105').val();
+  Lu108 = Math.min(Lu103, Lu105);
+  $('#Lu108').val(Lu108);
+  $('#LV228').val(Lu108);
+  Lmawpr();
+  Ltlmintsl();
+  Lpsllvl2();
+}
+
+function Mt(){
+  let v70 = parseFloat($('#v70').val());
+  pvtype = 'Cylindrical';
+
+  let plot_kol = getKolom(v70);
+  let next_kol = plot_kol === 41 ? 41 : plot_kol + 1;
+
+  // Data baris untuk nilai lambda
+  let dataBaris55 = [
+        0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5, 10,
+        10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20
+    ];
+
+    let lamda1 = dataBaris55[plot_kol - 2] || 0;
+    let kolomIndex = plot_kol === 41 ? next_kol : next_kol - 1;
+    let lamda2 = dataBaris55[kolomIndex - 1] || 0;
+
+
+    // Data lookup
+    let data = [
+      ['Cylindrical',1.001,1.056,1.199,1.394,1.618,1.857,2.103,2.351,2.6,2.847,3.091,3.331,3.568,3.801,4.032,4.262,4.492,4.727,4.97,5.225,5.497,5.791,6.112,6.468,6.864,7.307,7.804,8.362,8.989,9.693,10.481,11.361,12.340,13.423,14.616,15.921,17.338,18.864,20.494,22.219,24.027],  // index 0
+      ['spherical',1,1.063,1.218,1.427,1.673,1.946,2.24,2.552,2.88,3.221,3.576,3.944,4.323,4.715,5.119,5.535,5.964,6.405,6.858,7.325,7.806,8.301,8.810,9.334,9.873,10.429,11.002,11.592,12.200,12.827,13.474,14.142,14.832,15.544,16.281,17.042,17.830,18.645,19.489,20.364,21.272]   // index 1
+    ];
+
+
+     // Ambil nilai hasil dari lookup
+    let hasil1 = vlookupExact(pvtype, data, plot_kol);
+    let colIndex = (plot_kol === 41) ? 42 : next_kol;
+    let hasil2 = vlookupExact(pvtype, data, colIndex);
+
+    // Hitung nilai interpolasi
+    let nilai;
+    if (lamda2 !== lamda1 && hasil1 !== null && hasil2 !== null) {
+        nilai = hasil1 + (v70 - lamda1) * (hasil2 - hasil1) / (lamda2 - lamda1);
+        checkValue('nilai',nilai)
+    } else {
+        nilai = hasil1; // fallback
+    }
+
+    // Tampilkan hasil ke input
+    $('#Bv101').val(nilai ? nilai : '-');
+    Lrsf();
+}
+
+function getKolom(v70) {
+  if (v70 <= 0) return 1;
+  for (let i = 0.5, n = 2; i <= 20; i += 0.5, n++) {
+    if (v70 <= i) return n;
+  }
+  return 41;
+}
+
+function Lrsf(){
+  rTB4 =  $('#rTB4').val();
+  Bv101 =  $('#Bv101').val();
+  Bv103 = (rTB4 / (1 - (1 / Bv101) * (1 - Bv101)));
+  $('#Bv103').val(Bv103);
+  Lrsf2();
+  LmawprDesign();
+}
+
+function Lrsf2(){
+  Bv105 =  $('#Bv105').val();
+  Bv103 =  $('#Bv103').val();
+
+  if(Bv103 >= Bv105){
+    Bv106 = 'TRUE';
+  }else{
+    Bv106 = 'FALSE';
+  }
+  $('#Bv106').val(Bv106);
+  Lmawpr();
+  Lresultlvl11();
+}
+
+function Lmawpr(){
+  Lu108 =  $('#Lu108').val();
+  Bv105 =  $('#Bv105').val();
+  Bv103 =  $('#Bv103').val();
+  Bv106 =  $('#Bv106').val();
+
+  if(Bv106 == 'FALSE'){
+    Bv110 = Lu108 * Bv103 / Bv105; 
+  }else{
+    Bv110 = '-';
+  }
+  $('#Bv110').val(Bv110);
+  LmawprDesign();
+  masterMawpr();
+}
+
+function masterMawpr(){
+  Bv110 =  $('#Bv110').val();
+  LU159 =  $('#LU159').val();
+
+  mawpr = Math.min(Bv110, LU159);
+
+  if(metalLossCategory === "L"){
+      $('#mawpr').val(mawpr);
+  }
+}
+
+function LmawprDesign(){
+  Bv103 =  $('#Bv103').val();
+  Bv110 =  $('#Bv110').val();
+  designP =  $('#designP').val();
+
+  if(Bv103 == 'FALSE'){
+    if(Bv110 > designP){
+      Bv111 = 'TRUE';
+    }else{
+      Bv111 = 'FALSE';
+    }
+  }else{
+    Bv111 = '-'
+  }
+  $('#Bv111').val(Bv111);
+  Lresultlvl11();
+}
+
+function Lresultlvl11(){
+
+  Bv103 =  $('#Bv103').val();
+  Bv111 =  $('#Bv111').val();
+  Bv106 =  $('#Bv106').val();
+
+  let result = "";
+
+  if (Bv103 === true) {
+    result = "The Longitudinal extent of the flaw is acceptable";
+  } else if (Bv111 === true) {
+    const roundedMAWP = Math.round(Bv106 * 100) / 100;
+    result = "The Longitudinal extent of the flaw is acceptable with MAWP reduction to " + roundedMAWP + " psi";
+  } else {
+    result = "The Longitudinal extent of the flaw is unacceptable";
+  }
+
+  $('#resultLvl1').val(result); 
+  if(metalLossCategory === "L"){
+    $('#long_result').val(result);
+  }
+  
+}
+
+function Lcequ(){
+  cB =  $('#cB').val();
+  sB =  $('#sB').val();
+  Ac19 =  $('#Ac19').val();
+
+  if(cB <= 2 * sB * (Ac19)){
+    LU136 = 'TRUE';
+  }else{
+    LU136 = 'FALSE';
+  }
+
+  $('#LU136').val(LU136); 
+  Lresultlvl12();
+}
+
+function Ltlmin(){
+  component =  $('#component').val();
+  let result = vlookupExact(component, tableDataLocal, 5);
+  $('#LU141').val(result);
+  Ltlmintsl();
+}
+
+
+function Ltsl(){
+  const LU93 = parseFloat($('#LU93').val());
+  const LU99 = parseFloat($('#LU99').val());
+  const LU146 = parseFloat($('#LU146').val());
+  const LU148 = parseFloat($('#LU148').val());
+  const LU150 = parseFloat($('#LU150').val());
+
+  // Misalkan Assessment!N22 dan Assessment!C19 masing-masing punya ID assessmentN22 dan assessmentC19
+  const AllSa = parseFloat($('#AllSa').val());
+  const Ac19 = parseFloat($('#Ac19').val());
+
+  const pi = Math.PI;
+  const cosRad = Math.cos(LU146 * (pi / 180)); // COS(RADIANS(U146))
+
+  const denominatorBase = AllSa * Ac19 * pi * (LU93 + LU99) * cosRad;
+
+  const term1 = (2 * LU148) / denominatorBase;
+  const term2 = (16 * LU93 * LU150) / (denominatorBase * (Math.pow(LU93, 2) + Math.pow(LU99, 2)));
+
+  const result = term1 + term2;
+
+  // Tampilkan ke field hasil jika diperlukan
+  $('#LU152').val(result); // Ganti dengan ID output yang sesuai
+}
+
+function Ltlmintsl(){
+  const tmmB = parseFloat($('#tmmB').val());
+  const fcaB4 = parseFloat($('#fcaB4').val());
+  const LU141 = parseFloat($('#LU141').val());
+  const Lu108 = parseFloat($('#Lu108').val());
+  designP =  $('#designP').val();
+
+  if(tmmB - fcaB4 >= LU141){
+    LU156 = 'TRUE';
+  }else{
+    LU156 = 'FALSE';
+  }
+
+  LU159 = (Lu108 * (tmmB - fcaB4) / LU141)
+
+  $('#LU156').val(LU156);
+  $('#LU159').val(LU159);
+  masterMawpr();
+  if(LU159 > designP){
+    Bv132 = 'TRUE';
+  }else{
+    Bv132 = 'FALSE';
+  }
+  $('#Bv132').val(Bv132);
+  Lresultlvl12();
+}
+
+function Lresultlvl12(){
+  const LU136 = $('#LU136').val();
+  const LU156 = $('#LU156').val();
+  const Bv132 = $('#Bv132').val();
+  let result;
+  if (LU136 == 'TRUE' || LU156 == 'TRUE' || Bv132 == 'TRUE') {
+    result = "The circumferential extent of the flaw is acceptable";
+  } else {
+    result = "The circumferential extent of the flaw is not acceptable";
+  }
+
+  $('#resultLvl12').val(result);
+
+  if(metalLossCategory === "L"){
+    $('#circum_result').val(result);
+  }
+}
+
+function Lresultlvl13(){
+  const RTB = $('#RTB').val();
+  const tmmFCAB = $('#tmmFCAB').val();
+  const u75 = $('#u75').val();
+  const LU83 = $('#LU83').val();
+  const Lu85 = $('#U85').val();
+
+  let result;
+
+  if (LU83 == 'TRUE') {
+    if (RTB  == 'TRUE' && tmmFCAB == 'TRUE'  && u75 == 'TRUE' && Lu85 == 'TRUE') {
+      result = "Level 1 Criteria are Satisfied";
+    } else {
+      result = "Level 1 Criteria are not Satisfied, Proceed to Level 2 Assessment";
+    }
+  } else {
+    if (RTB == 'TRUE' && tmmFCAB == 'TRUE' && u75 == 'TRUE') {
+      result = "Level 1 Criteria are Satisfied";
+    } else {
+      result = "Level 1 Criteria are not Satisfied, Proceed to Level 2 Assessment";
+    }
+  }
+
+  if(metalLossCategory === "L"){
+    $('#lvl1asses').val(result);
+  }
+  $('#resultLvl1Ass').val(result); // Ganti `resultField` dengan ID target output
+}
+
+// level 2
+function Lrtlvl2(){
+  Bw153 =  $('#Bw153').val();
+  Bw149 =  $('#Bw149').val();
+  Bw159 =  $('#Bw159').val();
+
+  Bw161 = (Bw149 - Bw159) / Bw153;
+  $('#Bw161').val(Bw161);
+
+  if(metalLossCategory === "G"){
+    $('#rtS').val(Bw161);
+  }
+  if(Bw161 >= 0.2){
+    Bw168 = 'TRUE';
+  }else{
+    Bw168 = 'FALSE';
+  }
+  $('#Bw168').val(Bw168);
+  Lgrlvl2();
+}
+
+function Ldlvl2(){
+  LV176 =  $('#LV176').val();
+  Bw146 =  $('#Bw146').val();
+  Bw147 =  $('#Bw147').val();
+  LU93 =  $('#LU93').val();
+  
+  Bw162 = LU93 - 2 * Bw147 + 2 * (Bw146 + LV176);
+  $('#Bw162').val(Bw162);
+
+  if(metalLossCategory === "L"){
+    $('#dL').val(Bw162);
+  }
+  Llamdalvl2();
+  Ldtclvl2();
+}
+
+function Llamdalvl2(){
+  const Bw155 = parseFloat($('#Bw155').val());
+  const Bw162 = parseFloat($('#Bw162').val());
+  const Bw149 = parseFloat($('#V180').val());
+
+  const Bw163 = (1.285 * Bw155) / Math.sqrt(Bw162 * Bw149);
+  $('#Bw163').val(Bw163);
+
+  if(metalLossCategory === "L"){
+    $('#lamda').val(Bw163);
+  }
+}
+
+function LtmmFCAlvl2(){
+  Bw153 =  $('#Bw153').val();
+  Bw159 =  $('#Bw159').val();
+
+  Bi169 = Bw153 - Bw159
+  
+  if(metalLossCategory === "L"){
+    $('#tmmFCA').val(Bi169);
+  }
+  $('#Bi169').val(Bi169);
+
+  if(Bi169 > 0.05){
+    Bw169 = 'TRUE';
+  }else{
+    Bw169 = 'FALSE';
+  }
+
+  $('#Bw169').val(Bw169);
+}
+
+function Ldtclvl2(){
+  Bw149 =  $('#Bw149').val();
+  Bw162 =  $('#Bw162').val();
+  Bw173 = Math.sqrt(Bw162 * Bw149);
+  $('#Bw173').val(Bw173);
+  Llmsdlvl2();
+}
+
+function Llmsdlvl2(){
+  Bw172 =  $('#Bw172').val();
+  Bw173 =  $('#Bw173').val();
+
+  if(Bw172 >= 1.8 * Bw173){
+    Bw170 = 'TRUE';
+  }else{
+    Bw170 = 'FALSE';
+  }
+  $('#Bw170').val(Bw170);
+}
+
+function Lgrlvl2(){
+  Bw149 =  $('#Bw149').val();
+  LV187 =  $('#LV187').val();
+  Bw161 =  $('#Bw161').val();
+
+
+  LK214 = LV187 / ((1 - Bw161) * Bw149)
+  $('#LK214').val(LK214);
+  Lgrlvl22();
+}
+
+function Lgrlvl22(){
+  LV212 =  $('#LV212').val();
+  LK214 =  $('#LK214').val();
+
+  if(LV212 == 'TRUE'){
+    if(LK214 >= 0.5){
+      LV124 = 'TRUE';
+    }else{
+      LV124 = 'FALSE';
+    }
+  }else{
+    LV124 = '-';
+  }
+  $('#LV124').val(LV124);
+
+  if(LV212 == 'TRUE'){
+    if(LK214 >= 0.1 && LK214 < 0.5){
+      LV217 = 'TRUE';
+    }else{
+      LV217 = 'FALSE';
+    }
+  }else{
+    LV217 = '-';
+  }
+  $('#LV217').val(LV217);
+
+  if(LV212 == 'TRUE'){
+    if(LK214 <= 0.1){
+      LV220 = 'TRUE';
+    }else{
+      LV220 = 'FALSE';
+    }
+  }else{
+    LV220 = '-';
+  }
+  $('#LV220').val(LV220);
+
+  if(LV124 == 'TRUE'){
+    desicionL = 'Proceed to step 7';
+  }else if(LV217 == 'TRUE' || LV220 == 'TRUE'){
+    desicionL = 'Evaluate as Crack-Like Flaws (API 579 Part 9)';
+  }else{
+    desicionL = 'Proceed to step 7';
+  }
+
+  $('#desicionL').val(desicionL);
+
+}
+
+function Lc2slvl2(){
+  cB =  $('#cB').val();
+  sB =  $('#sB').val();
+  Ac19 =  $('#Ac19').val();
+
+  if(cB <= 2 * sB * Ac19){
+    LV262 = 'TRUE';
+  }else{
+    LV262 = 'FALSE';
+  }
+  $('#LV262').val(LV262);
+  Ldffinallvl2();
+}
+
+function Linternallvl2(){
+  tmmB =  $('#tmmB').val();
+  LU93 =  $('#LU93').val();
+  Bw159 =  $('#Bw159').val();
+
+  LV268 = LU93 - 2 * (tmmB - Bw159);
+  $('#LV268').val(LV268);
+  Ldffinallvl2();
+}
+
+function Lexternallvl2(){
+  tmmB =  parseFloat($('#tmmB').val());
+  LU99 =  parseFloat($('#LU99').val());
+  Bw159 =  parseFloat($('#Bw159').val());
+
+  LV271 = LU99 + 2 * (tmmB - Bw159);
+  $('#LV271').val(LV271);
+  Ldffinallvl2();
+}
+
+function Ldffinallvl2(){
+  LV266 =  $('#LV266').val();
+  LV268 =  $('#LV268').val();
+  LV271 =  $('#LV271').val();
+
+  if(LV266 == 'Internal'){
+    LV274 = LV268;
+  }else{
+    LV274 = LV271;
+  }
+
+  $('#LV274').val(LV274);
+  LL343 = LV274 / 2
+  $('#LL343').val(LL343);
+  Lcirclvl2();
+  LAflvl2();
+  LAtflvl2();
+  LXblvl2();
+  Lyalvl2();
+  Lawlvl2();
+}
+
+function Lcirclvl2(){
+  cB =  $('#cB').val();
+  LV274 =  $('#LV274').val();
+
+  LV276 = cB / LV274;
+  $('#LV276').val(LV276);
+  LAflvl2();
+  LXblvl2();
+  LIlxlvl2();
+}
+
+function Lpsllvl2(){
+  Lu108 =  $('#Lu108').val();
+  designP =  $('#designP').val();
+
+  LV279 = Math.min(Lu108, designP);
+  $('#LV279').val(LV279);
+  Lslplvl2();
+  LlongAstreslvl2();
+}
+
+function Lslplvl2(){
+  LV279 =  $('#LV279').val();
+  LU99 =  $('#LU99').val();
+  tcB =  $('#tcB').val();
+  load_con =  $('#load_con').val();
+  strain_con =  $('#strain_con').val();
+
+  LV292 = LV279 * LU99 / (4 * tcB);
+  $('#LV292').val(LV292);
+
+  LV296 = load_con - LV292
+  $('#LV296').val(LV296);
+
+  LV297 = strain_con - LV292
+  $('#LV297').val(LV297);
+  Lmallvl2();
+}
+
+function Lslvl2(){
+  tnomB =  $('#tnomB').val();
+  LU93 =  $('#LU93').val();
+
+  const numerator = Math.PI * (Math.pow(LU93, 4) - Math.pow(LU93 - tnomB, 4));
+  const denominator = 32 * LU93;
+  const result = numerator / denominator;
+
+  $('#LV300').val(result);
+  Lmallvl2();
+}
+
+function Lmallvl2(){
+  LV296 =  $('#LV296').val();
+  LV300 =  $('#LV300').val();
+  LV297 =  $('#LV297').val();
+
+  LV304 = LV296 * LV300;
+  $('#LV304').val(LV304);
+
+
+  LV305 = LV297 * LV300;
+  $('#LV305').val(LV305);
+  LlongAstreslvl2();
+}
+
+function Llamdaclvl2(){
+  tcB =  $('#tcB').val();
+  cB =  $('#cB').val();
+  LU99 =  $('#LU99').val();
+
+  const result = (1.285 * cB) / Math.sqrt(LU99 * tcB);
+  $('#LV307').val(result);
+
+
+  const numerator = 1 + 0.1401 * Math.pow(result, 2) + 0.002046 * Math.pow(result, 4);
+  const denominator = 1 + 0.09556 * Math.pow(result, 2) + 0.0005024 * Math.pow(result, 4);
+  const LV311 = numerator / denominator;
+
+  $('#LV311').val(LV311);
+  Lmcslvl2();
+  LlongAstreslvl2();
+}
+
+function Ldtclvl2(){
+
+  tcB =  $('#tcB').val();
+  tmmB =  $('#tmmB').val();
+
+  LU237 = tcB - tmmB;
+  $('#LU237').val(LU237);
+  Lmcslvl2();
+  LIlxlvl2();
+}
+
+function Lmcslvl2(){
+  LV311 =  $('#LV311').val();
+  LU237 =  $('#LU237').val();
+  tcB =  $('#tcB').val();
+
+  LV317 = (1 - (1 / LV311) * (LU237 / tcB) / (1 - (LU237 / tcB)));
+  $('#LV317').val(LV317);
+}
+
+function Lalvl2(){
+  LU99 =  $('#LU99').val();
+  LU93 =  $('#LU93').val();
+
+  LV325 = Math.PI * (Math.pow(LU93, 2) - Math.pow(LU99, 2)) / 4;;
+  $('#LV325').val(LV325);
+  LArflvl2();
+  Lawlvl2();
+  LIxlvl22();
+  LlongAstreslvl2();
+}
+
+function LAflvl2(){
+  const LV276 = parseFloat($('#LV276').val());
+  const LV274 = parseFloat($('#LV274').val());
+  const LU99 = parseFloat($('#LU99').val());
+  const LU93 = parseFloat($('#LU93').val());
+
+  const result = (LV276 / 4) * (Math.pow(LV274, 2) - Math.pow(LU99, 2));
+  $('#LL332').val(result); 
+
+
+  const result2 = (LV276 / 4) * (Math.pow(LU93, 2) - Math.pow(LV274, 2));
+  $('#LV332').val(result); 
+
+
+  LArflvl2();
+  Lawlvl2();
+  Lblvl2();
+}
+
+function LAwlvl2(){
+  const LV322 = parseFloat($('#LV322').val());
+  const LV332 = parseFloat($('#LV332').val());
+  const result = LV332 + LV322;
+  $('#LL329').val(result);
+  LArflvl2();
+  Lawlvl2();
+}
+
+function LArflvl2(){
+  const LV276 = parseFloat($('#LV276').val());   // dalam derajat
+  const LV274 = parseFloat($('#LV274').val());
+  const LU99 = parseFloat($('#LU99').val());
+  const LV325 = parseFloat($('#LV325').val());
+  const LL332 = parseFloat($('#LL332').val());
+  const LU93 = parseFloat($('#LU93').val());
+
+  const result = (1 / 12) * Math.sin(LV276) * (Math.pow(LV274, 3) - Math.pow(LU99, 3)) / (LV325 - LL332);
+  $('#LL339').val(result); // ganti ID sesuai field tujuan
+
+  const result2 = (1 / 12) * Math.sin(LV276) *  (Math.pow(LU93, 3) - Math.pow(LV274, 3)) / (LV325 - LL332);
+  $('#LV339').val(result2); // ganti ID LV276 field tujuan
+  Lawlvl2();
+  Lblvl2();
+}
+
+function LXblvl2(){
+  const LU93 = parseFloat($('#LU93').val());
+  const LV274 = parseFloat($('#LV274').val());
+  const LV276 = parseFloat($('#LV276').val()); // dalam derajat
+
+  const result = LV274 * Math.sin(LV276) / 2;
+  const result2 = LU93 * Math.sin(LV276) / 2;
+  $('#LL353').val(result); 
+  $('#LV353').val(result); 
+  Lawlvl2();
+}
+
+
+
+function LAtflvl2(){
+  const cB = parseFloat($('#cB').val()); 
+  const LU93 = parseFloat($('#LU93').val());
+  const LV274 = parseFloat($('#LV274').val());
+  const LU99 = parseFloat($('#LU99').val());
+
+  const result = cB * (LU93 + LV274) / 8;
+  $('#LL335').val(result); 
+
+  const result2 = cB * (LU99 + LV274) / 8;
+  $('#LV335').val(result2); 
+  Lawlvl2();
+}
+
+
+function Lyalvl2(){
+  const LAB339 = parseFloat($('#LAB339').val()); 
+  const LU93 = parseFloat($('#LU93').val());
+  const LV274 = parseFloat($('#LV274').val());
+
+  const result = LAB339 + (LU93 / 2);
+  $('#LL350').val(result); 
+
+  const result2 = LAB339 + (LV274 / 2);
+  $('#LV350').val(result2); 
+  Lyblvl2();
+}
+
+function Lyblvl2(){
+  const LAB339 = parseFloat($('#LAB339').val()); 
+  const LU93 = parseFloat($('#LU93').val());
+  const LV276 = parseFloat($('#LV276').val());
+  const LV274 = parseFloat($('#LV274').val());
+
+  const result = LAB339 + LU93 *  Math.cos(LV276 / 2);
+  $('#LL356').val(result); 
+
+  const result2 = LAB339 + LU93 *  Math.cos(LV274 / 2);
+  $('#LV356').val(result2); 
+}
+
+function Lblvl2(){
+  const LV276 = parseFloat($('#LV276').val());   // dalam derajat
+  const LV274 = parseFloat($('#LV274').val());
+  const LU99 = parseFloat($('#LU99').val());
+  const LV322 = parseFloat($('#LV322').val());
+  const LAB332 = parseFloat($('#LAB332').val());
+
+  const result = (1 / 12) * Math.sin(LV276) * (Math.pow(LV274, 3) - Math.pow(LU99, 3)) / (LV322 - LAB332);
+  $('#LL359').val(result); // ganti ID sesuai field tujuan
+
+}
+
+
+function Lawlvl2(){
+
+  const metal_loss_loc = $('#metal_loss_loc').val(); 
+  const LL329 = parseFloat($('#LL329').val());
+  const LV329 = parseFloat($('#LV329').val());
+
+  const LL332 = parseFloat($('#LL332').val());
+  const LV332 = parseFloat($('#LV332').val());
+
+
+  const LL335 = parseFloat($('#LL335').val());
+  const LV335 = parseFloat($('#LV335').val());
+
+  const LL339 = parseFloat($('#LL339').val());
+  const LV339 = parseFloat($('#LV339').val());
+
+  const LL343 = parseFloat($('#LL343').val());
+  const LV343 = parseFloat($('#LV343').val());
+
+  
+  const LL350 = parseFloat($('#LL350').val());
+  const LV350 = parseFloat($('#LV350').val());
+
+
+  const LL353 = parseFloat($('#LL353').val());
+  const LV353 = parseFloat($('#LV353').val());
+  
+
+  const LL356 = parseFloat($('#LL356').val());
+  const LV356 = parseFloat($('#LV356').val());
+
+
+  const LL359 = parseFloat($('#LL359').val());
+  const LV359 = parseFloat($('#LV359').val());
+
+  if(metal_loss_loc == 'Internal'){
+    AB329 = LL329
+    AB332 = LL332
+    AB335 = LL335
+    AB339 = LL339
+    AB343 = LL343
+    AB350 = LL350
+    AB353 = LL353
+    AB356 = LL356
+    AB359 = LL359
+  }else{
+    AB329 = LV329
+    AB332 = LV332
+    AB335 = LV335
+    AB339 = LV339
+    AB343 = LV343
+    AB350 = LV350
+    AB353 = LV353
+    AB356 = LV356
+    AB359 = LV359
+  }
+  $('#LAB329').val(AB329);
+  $('#LAB332').val(AB332);
+  $('#LAB335').val(AB335); 
+  $('#LAB339').val(AB339); 
+  $('#LAB343').val(AB343); 
+  $('#LAB350').val(AB350); 
+  $('#LAB353').val(AB353); 
+  $('#LAB356').val(AB356);
+  $('#LAB359').val(AB359);
+  LIlxlvl2();
+  LIxlvl22();
+  LlongAstreslvl2();
+}
+
+function LIxlvl2(){
+  const LU93 = parseFloat($('#LU93').val());
+  const LU99 = parseFloat($('#LU99').val());
+
+  const result = Math.PI * (Math.pow(LU93, 4) - Math.pow(LU99, 4)) / 64;
+  $('#LV363').val(result.toFixed(6)); // ganti dengan ID field hasilnya
+  Liylvl2();
+  LIxlvl22();
+}
+
+function LIlxlvl2(){
+  const LAB343 = parseFloat($('#LAB343').val());
+  const LV315 = parseFloat($('#LU237').val());
+  const LV276 = parseFloat($('#LV276').val()); // Sudah dalam radian
+
+    const part1 = 1 - (3 * LV315) / (2 * LAB343) + Math.pow(LV315, 2) / Math.pow(LAB343, 2) - Math.pow(LV315, 3) / (4 * Math.pow(LAB343, 3));
+    const part2 = LV276 + Math.sin(LV276) * Math.cos(LV276) - (2 * Math.pow(Math.sin(LV276), 2)) / LV276;
+    const part3 = (Math.pow(LV315, 2) * Math.pow(Math.sin(LV276), 2)) / (3 * Math.pow(LAB343, 2) * LV276 * (2 - LV315 / LAB343));
+    const part4 = 1 - LV315 / LAB343 + Math.pow(LV315, 2) / (6 * Math.pow(LAB343, 2));
+
+    const result = Math.pow(LAB343, 3) * LV315 * (part1 * part2 + part3 * part4);
+    $('#LV366').val(result.toFixed(6));
+
+    const part12 = 1 - (3 * LV315) / (2 * LAB343)
+                + Math.pow(LV315, 2) / Math.pow(LAB343, 2)
+                - Math.pow(LV315, 3) / (4 * Math.pow(LAB343, 3));
+
+    const part22 = LV276 - Math.sin(LV276) * Math.cos(LV276);
+
+    const result2 = Math.pow(LAB343, 3) * LV315 * part12 * part22;
+    $('#LV371').val(result2.toFixed(6));
+    Liylvl2();
+    Lylxlvl2();
+    LIxlvl22();
+}
+
+function Liylvl2(){
+  const LV363 = parseFloat($('#LV363').val());
+  const LV371 = parseFloat($('#LV371').val());
+
+  LV375 = LV363 - LV371
+  $('#LV375').val(LV375.toFixed(6));
+}
+
+function Lylxlvl2(){
+  const LAB343 = parseFloat($('#LAB343').val());
+  const LV276 = parseFloat($('#LV276').val()); // Sudah dalam radian!
+  const LV315 = parseFloat($('#LU237').val());
+
+    const numerator = 2 * LAB343 * Math.sin(LV276);
+    const denominator = 3 * LV276;
+    const multiplier = 1 - LV315 / LAB343 + 1 / (2 - LV315 / LAB343);
+
+    const result = (numerator / denominator) * multiplier;
+
+    $('#LV378').val(result.toFixed(6)); 
+    LIxlvl22();
+
+}
+
+function LIxlvl22(){
+  const LV363 = parseFloat($('#LV363').val());
+  const LV325 = parseFloat($('#LV325').val());
+  const LAB339 = parseFloat($('#LAB339').val());
+  const LV366 = parseFloat($('#LV366').val());
+  const LAB332 = parseFloat($('#LAB332').val());
+  const LV378 = parseFloat($('#LV378').val());
+
+  const result = LV363 + LV325 * Math.pow(LAB339, 2) - LV366 - LAB332 * Math.pow((LV378 + LAB339), 2);
+  $('#LV382').val(result.toFixed(6)); // Ganti dengan ID field output jika perlu
+  LlongAstreslvl2();
+}
+
+function LlongAstreslvl2(){
+  const LV311 = parseFloat($('#LV311').val());
+  const Ac19 = parseFloat($('#Ac19').val()); // dari sheet "Assessment"
+  const LU146 = parseFloat($('#LU146').val());
+  const LAB329 = parseFloat($('#LAB329').val());
+  const LV325 = parseFloat($('#LV325').val());
+  const LAB332 = parseFloat($('#AB332').val());
+  const LV279 = parseFloat($('#LV279').val());
+  const LAB350 = parseFloat($('#LAB350').val());
+  const LV382 = parseFloat($('#LV382').val());
+  const LAB339 = parseFloat($('#LAB339').val());
+  const LAB359 = parseFloat($('#LAB359').val());
+  const LV304 = parseFloat($('#LV304').val());
+
+  const LV305 = parseFloat($('#LV305').val());
+  const LAB356 = parseFloat($('#LAB356').val());
+
+  const denominator = Ac19 * Math.cos(LU146);
+  const term1 = (LAB329 / (LV325 - LAB332)) * LV279;
+  const term2 = (LAB350 / LV382) * ((LAB339 + LAB359) * LV279 * LAB329 + LV304);
+  const result = (LV311 / denominator) * (term1 + term2);
+
+  $('#LV386').val(result.toFixed(6)); // ganti ID sesuai kebutuhan
+ 
+  const denominator2 = Ac19 * Math.cos(LU146);
+
+  const term12 = (LAB329 / (LV325 - LAB332)) * LV279;
+  const term22 = (LAB350 / LV382) * ((LAB339 + LAB359) * LV279 * LAB329 + LV304);
+
+  const result2 = (LV311 / denominator2) * (term12 + term22);
+
+  $('#LV391').val(result2.toFixed(6)); // ganti ID sesuai kebutuhan
+
+  const denominator3 = Ac19 * Math.cos(LU146);
+
+  const term13 = (LAB329 / (LV325 - LAB332)) * LV279;
+  const term23= (LAB356 / LV382) * (((LAB339 + LAB359) * LV279 * LAB329) + LV304);
+
+  const result3 = (LV311 / denominator3) * (term13 + term23);
+
+  $('#LV395').val(result3.toFixed(6));
+
+  const denominator4 = Ac19 * Math.cos(LU146);
+
+  const term14 = (LAB329 / (LV325 - LAB332)) * LV279;
+  const term24 = (LAB356 / LV382) * ((LAB339 + LAB359) * LV279 * LAB329 + LV305);
+
+  const result4 = (LV311 / denominator4) * (term14 + term24);
+  $('#LV399').val(result4.toFixed(6));
+
+
 }
 
 // data general metal loss
@@ -7270,7 +8490,6 @@ function GTmin(){
 
 function GmawpCPTR(){
   component =  $('#component_gen').val();
-  console.log('tableData: ' + tableData)
   let result = vlookupExact(component, tableData, 5);
   $('#GAA181').val(result);
   GMAWPr();
@@ -7537,7 +8756,6 @@ function checkLevel1Criteria() {
   }
 
   $('#GresultLvl4').val(GresultLvl4);
-  $('#lvl1asses').val(GresultLvl4);
 }
 
 
@@ -8004,7 +9222,7 @@ function GMAWPrlvl2(){
   if(GAM47 == 'TRUE'){
     GAA245 = Math.min(GAA240, GAA241);
   }else{
-    GAA245 = Math.min(GAA242, GAF243);
+    GAA245 = Math.min(GAA242, GAA243);
   }
   $('#GAA245').val(GAA245);
   if(metalLossCategory === "G"){
@@ -8237,52 +9455,70 @@ function checkLevel1Criterialvl2() {
   }
 
   function getComponentData() {
-    sup_load =  $('#Ay13').val();
-    // Cylindrical shells
-    var tcminC = (designPT * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
-    var tlminC = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT)) + sup_load;
-    var tminC = Math.max(tcminC, tlminC);
-    var mawpcC = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
-    var mawpcCCTP = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
-    var mawplC = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT - (0.4 * tcamFCA));
-    var mawprC = Math.min(mawpcC, mawplC);
-    var mawpcl2CCTP = mawpcCCTP / rsfaCom;
-    var mawpll2CCTP = (2 * mawsT * joint_eT * (tsamFCA - sup_load)) / (InsideRT - (0.4 * (tsamFCA - sup_load))) / rsfaCom;
-    var mawpcl2CPTR = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA)) / rsfaCom;
-    var mawpll2CPTR = (2 * mawsT * joint_eT * (tsamFCA - sup_load)) / (InsideRT - (0.4 * (tsamFCA - sup_load))) / rsfaCom;
+      sup_load =  $('#Ay13').val();
+      // Cylindrical shells
+      var tcminC = (designPT * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
+      var tlminC = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT)) + sup_load;
+      var tminC = Math.max(tcminC, tlminC);
+      var mawpcC = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
+      var mawpcCCTP = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
+      var mawplC = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT - (0.4 * tcamFCA));
+      var mawprC = Math.min(mawpcC, mawplC);
+      var mawpcl2CCTP = mawpcCCTP / rsfaCom;
+      var mawpll2CCTP = (2 * mawsT * joint_eT * (tsamFCA - sup_load)) / (InsideRT - (0.4 * (tsamFCA - sup_load))) / rsfaCom;
+      var mawpcl2CPTR = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA)) / rsfaCom;
+      var mawpll2CPTR = (2 * mawsT * joint_eT * (tsamFCA - sup_load)) / (InsideRT - (0.4 * (tsamFCA - sup_load))) / rsfaCom;
 
-    var tcminClvl2 = (designPT * rsfaCom * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
-    var tlminClvl2 = (designPT * rsfaCom * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT)) + sup_load;
-    var tminClvl2  = Math.max(tcminClvl2, tlminClvl2);
-    
-    //Elliptical head
+      var tcminClvl2 = (designPT * rsfaCom * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
+      var tlminClvl2 = (designPT * rsfaCom * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT)) + sup_load;
+      var tminClvl2  = Math.max(tcminClvl2, tlminClvl2);
+      
+      //Elliptical head
 
-    var tcminE = (designPT * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
-    var tlminE = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT));
-    var tminE = Math.max(tcminC, tlminC);
-    var mawpcE = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
-    var mawplE = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT - (0.4 * tcamFCA));
-    var mawprE = Math.min(mawpcC, mawplC);
-    var mawpcl2E = mawpcC / rsfaCom;
-    var mawpll2E = mawplC / rsfaCom;
+      var tcminE = (designPT * (InsideRT + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
+      var tlminE = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT));
+      var tminE = Math.max(tcminC, tlminC);
+      var mawpcE = (mawsT * joint_eT * tsamFCA) / (InsideRT + (0.6 * tsamFCA));
+      var mawplE = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT - (0.4 * tcamFCA));
+      var mawprE = Math.min(mawpcC, mawplC);
+      var mawpcl2E = mawpcC / rsfaCom;
+      var mawpll2E = mawplC / rsfaCom;
 
-    // Spherical shells 
-    var tcminS = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) - (0.2 * designPT));
-    var tlminS = tcminS; // Sama
-    var tminS = Math.max(tcminS, tlminS);
-    var mawpcS = (2 * mawsT * joint_eT * tsamFCA) / (InsideRT + (0.2 * tsamFCA));
-    var mawplS = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT + (0.2 * tcamFCA));
-    var mawprS = Math.min(mawpcS, mawplS);
-    var mawpcl2S = mawpcS / rsfaCom;
-    var mawpll2S = mawplS / rsfaCom;
+      // Spherical shells 
+      var tcminS = (designPT * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) - (0.2 * designPT));
+      var tlminS = tcminS; // Sama
+      var tminS = Math.max(tcminS, tlminS);
+      var mawpcS = (2 * mawsT * joint_eT * tsamFCA) / (InsideRT + (0.2 * tsamFCA));
+      var mawplS = (2 * mawsT * joint_eT * tcamFCA) / (InsideRT + (0.2 * tcamFCA));
+      var mawprS = Math.min(mawpcS, mawplS);
+      var mawpcl2S = mawpcS / rsfaCom;
+      var mawpll2S = mawplS / rsfaCom;
 
-    tableData = [
-        ['Cylindrical shells', tcminC, tlminC, tminC, mawpcC, mawplC, mawprC, 0, mawpcl2CCTP,mawpll2CCTP,mawpcl2CPTR,mawpll2CPTR,tcminClvl2,tlminClvl2,tminClvl2],
-        ['Elliptical head', null, null, null, null, null, null, null, null],
-        ['Spherical shells', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S],
-        ['Hemispherical Head', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S]
-    ];
-}
+      tableData = [
+          ['Cylindrical shells', tcminC, tlminC, tminC, mawpcC, mawplC, mawprC, 0, mawpcl2CCTP,mawpll2CCTP,mawpcl2CPTR,mawpll2CPTR,tcminClvl2,tlminClvl2,tminClvl2],
+          ['Elliptical head', null, null, null, null, null, null, null, null],
+          ['Spherical shells', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S],
+          ['Hemispherical Head', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S]
+      ];
+  }
+
+  function getComponentDataLocal() {
+      sup_load =  $('#Ay13').val();
+      InsideRadiusCom = InsideDiameterCom / 2;
+      
+      // Cylindrical shells
+      var mawpcC = (mawsT * joint_eT * tcbComponent) / (InsideRadiusCom + (0.6 * tcbComponent));
+      var mawplC = (2 * mawsT * joint_eT * tcbComponent) / (InsideRadiusCom - (0.4 * tcbComponent));
+      var tcminC = (designPT * (InsideRadiusCom + fcaMLT)) / ((mawsT * joint_eT) - (0.6 * designPT));
+      var tlminC = (designPT * (InsideRadiusCom + fcaMLT)) / ((2 * mawsT * joint_eT) + (0.4 * designPT)) + sup_load;
+
+      tableDataLocal = [
+          ['Cylindrical shells', mawpcC, mawplC,tcminC,tlminC],
+          // ['Elliptical head', null, null, null, null, null, null, null, null],
+          // ['Spherical shells', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S],
+          // ['Hemispherical Head', tcminS, tlminS, tminS, mawpcS, mawplS, mawprS, mawpcl2S, mawpll2S]
+      ];
+  }
 
 
 
