@@ -142,20 +142,20 @@
                 >
                   <select class="form-control" id="nominal_pipe_th" asp-for="nominal_pipe_th">
                     <option value="">Select</option>
-                    <option value="5s">5s</option>
+                    <option value="5">5</option>
                     <option value="10">10</option>
-                    <option value="10s">10s</option>
                     <option value="20">20</option>
                     <option value="30">30</option>
-                    <option value="40s">40s</option>
+                    <option value="Std">Std</option>
                     <option value="40">40</option>
                     <option value="60">60</option>
-                    <option value="80s">80s</option>
+                    <option value="80">80</option>
                     <option value="XS">XS</option>
                     <option value="100">100</option>
                     <option value="120">120</option>
                     <option value="140">140</option>
                     <option value="160">160</option>
+                    <option value="ASME B31G">ASME B31G</option>
                   </select>
                   <input
                     type="text"
@@ -237,6 +237,7 @@
               <div class="form-group">
                 <label>Spec. Pipe Thickness (If nominal thickness not conform to standard schedule)</label>
                 <input type="number" id="spec_pipe" asp-for="spec_pipe" class="form-control" value="" step="any" />
+                <p>(leave empty if you want to retrieve data from the schedule)</p>
                   <span asp-validation-for="spec_pipe" class="text-danger"></span>
               </div>
             </div>
@@ -718,6 +719,19 @@
             </div>
   
             <div class="col-md-12">
+              <h4><strong class="bg-primary">STEP-5</strong></h4>
+              <p>Lm  
+                <input
+                type="text"
+                id="E76"
+                class="form-control text-center"
+                style="width: 10%; display: inline-block;"
+                value="" step="any"
+                readonly
+            />  L</p>
+            </div>
+
+            <div class="col-md-12">
               <div class="form-group">
                 <label>Conclusion</label>
                 <input
@@ -1042,7 +1056,7 @@
                             type="text"
                             id="D113"
                             class="form-control text-center"
-                            style="width: 10%; display: inline-block;"
+                            style="width: 50%; display: inline-block;"
                             value="" step="any"
                             readonly
                         /> 
@@ -1064,7 +1078,7 @@
                             type="text"
                             id="K113"
                             class="form-control text-center"
-                            style="width: 10%; display: inline-block;"
+                            style="width: 50%; display: inline-block;"
                             value="" step="any"
                             readonly
                         /> 
@@ -1229,6 +1243,7 @@
             <div class="col-md-12">
               <h4><strong class="bg-primary">STEP-4A</strong></h4>
               <p class="pb-3">Register the profile of metal loss area</p>
+              <p>Insert max. 25 pit depth measurement along the longitudinal length of the crack, the last pit depth must be 0</p>
             </div>
             <div class="col-md-6">
               <table class="table table-bordered table-striped">
@@ -1263,7 +1278,7 @@
   
   
             <div class="col-sm-6">
-              <canvas id="profileChart" width="400" height="100"></canvas>
+              <canvas id="profileChart" width="400" height="200"></canvas>
             </div>
   
           </div>
@@ -1364,14 +1379,14 @@
               <p class="pb-3">Conclusion</p>
             </div>
   
-            <div class="col-md-6">
+            <div class="col-md-12">
               <div class="form-group">
                 <label>SF 
                 <input
                             type="text"
                             id="E178"
                             class="form-control text-center"
-                            style="width: 10%; display: inline-block;"
+                            style="width: 50%; display: inline-block;"
                             value="" step="any"
                             readonly
                         /> 
@@ -1475,9 +1490,9 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script type="text/javascript">
 
+
 let pipeData3 = [];
 let pipeDataNew = [];
-
 const pipeData = [
   [2, 60.3, 1.65, 2.77, "", 3.18, 3.91, 3.91, "", 5.54, 5.54, "", "", 8.74, 11.07, "Table 3-1M"],
   ["2-1/2", 73.0, 2.11, 3.05, "", 4.78, 5.16, 5.16, "", 7.01, 7.01, "", "", 9.53, 14.02, "Table 3-1M"],
@@ -1546,6 +1561,7 @@ $(document).ready(function () {
         pipeMax2 = val * 145.038
         $("#pipeMax2").val(pipeMax2);
         so();
+        normalizeAllInputs(2);
 
   });
 
@@ -1562,6 +1578,7 @@ $(document).ready(function () {
         plain_carbon_483 = 68.9475 + parseFloat(val);
         plain_carbon();
         sFlow();
+        normalizeAllInputs(2);
   });
 
   $("#material_ultimate").change(function () {
@@ -1570,13 +1587,14 @@ $(document).ready(function () {
         $("#material_ultimate2").val(material_ultimate2);
         plain_carbon();
         getNormalized();
+        normalizeAllInputs(2);
   });
 
   $("#max_oper").change(function () {
         val = $(this).val();
         max_oper2 = (val * 9/5) + 32;
         $("#max_oper2").val(max_oper2);
-
+        normalizeAllInputs(2);
   });
 
    $("#pipe_material_cat").change(function () {
@@ -1589,9 +1607,8 @@ $(document).ready(function () {
     thick_loss();
     outside_diameter();
     selec_res = vlookup(val, pipeData, 17)
-    $("#selec_res").val(selec_res);
+    $("#selec_res").val(formatResult(selec_res));
     lag_pit_depth2();
-    
   });
 
   $("#actual_pipe").change(function () {
@@ -1629,6 +1646,7 @@ $(document).ready(function () {
     long_ex2();
     ao();
     getNormalized();
+    Lmlvl0();
   });
 
   $("#distance_nea").change(function () {
@@ -1643,8 +1661,9 @@ $(document).ready(function () {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#long_ext_pit2").val(con);
+    $("#long_ext_pit2").val(formatResult(con));
     ao();
+    Lmlvl0();
   });
 
   $("#safety_factor").change(function () {
@@ -1671,7 +1690,7 @@ function outside_diameter(){
   factor = Math.pow(10, 1);
   outside_d =  Math.ceil(od * factor) / factor;
 
-  $("#od").val(outside_d);
+  $("#od").val(formatResult(outside_d));
   zFactorOri();
   pF1();
   // NormalizedDefect();
@@ -1681,7 +1700,7 @@ function outside_diameter(){
 function pipeDataNB(){
   let nominal_pipe = $('#nominal_pipe').val();
 
-  let data = ['5s', '5', '10', '10s', '20', '30', '40s', '40', '60', '80s', 'XS', '100', '120', '140', '160', 'XXS', 'ASME'];
+  let data = ['5', '10', '20', '30', 'Std', '40', '60', '80', 'XS', '100', '120', '140', '160', 'ASME B31G'];
   let data2 = [];
   let data3 = ['','','','','','','Std','','','E.H','','','','','','E.H','B 31G']
   let data4 = [];
@@ -1697,7 +1716,7 @@ function pipeDataNB(){
       data4.push(val);
       i++;
     }
-    pipeData3 = [data2,data3,data4]
+    pipeData3 = [data2,data4]
     thick_loss();
 }
 
@@ -1706,9 +1725,7 @@ function standard_thickness(){
   spec_pipe = $('#spec_pipe').val();
   pipeDataSheet();
   if (!spec_pipe) {
-    const nominal_pipe_th = $('#nominal_pipe_th').val();
-
-    const lookupValue = pipeData[nominal_pipe_th];
+    const lookupValue = hlookup(nominal_pipe_th,pipeData3,2);
     if (lookupValue !== undefined) {
       result = Math.ceil(lookupValue * 100) / 100; // ROUNDUP ke 2 desimal
     } else {
@@ -1717,7 +1734,7 @@ function standard_thickness(){
   } else {
     result = parseFloat(spec_pipe);
   }
-  $("#standard_tc").val(result);
+  $("#standard_tc").val(formatResult(result));
   standard_thickness2();
   getThick();
   lag_pit_depth2();
@@ -1768,8 +1785,6 @@ function pipeDataSheet(){
 
   pipeDataNew = [pipe1new,pipe2new,pipe3new,pipe4new,pipe5new,pipe6new,pipe7new,pipe8new,pipe9new,pipe10new,pipe11new,pipe12new,pipe13new,pipe14new,pipe15new];
 
-  console.log(pipeDataNew)
-
 }
 
 
@@ -1781,7 +1796,7 @@ function standard_thickness2() {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#standard_tc2").val(con);
+    $("#standard_tc2").val(formatResult(con));
     thick_diff();
 }
 
@@ -1792,7 +1807,7 @@ function actual_pipe2() {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#actual_pipe2").val(con);
+    $("#actual_pipe2").val(formatResult(con));
     thick_diff();
     getNormalized();
 }
@@ -1818,7 +1833,7 @@ function max_depth2() {
 
     const con = convert(value, fromUnit, toUnit);
     const max_depth2 = roundUp(con, 1);
-    $("#max_depth2").val(max_depth2);
+    $("#max_depth2").val(formatResult(max_depth2));
 }
 
 function long_ex2() {
@@ -1828,7 +1843,7 @@ function long_ex2() {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#long_ex2").val(con);
+    $("#long_ex2").val(formatResult(con));
 }
 
 function distance_nea2() {
@@ -1838,7 +1853,7 @@ function distance_nea2() {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#distance_nea2").val(con);
+    $("#distance_nea2").val(formatResult(con));
     getNormalized();
 }
 
@@ -1861,9 +1876,9 @@ function thick_loss(){
     const thick_loss = (ratio === 1) ? " " : ratio;
     thick_loss_val = thick_loss * 100; // default ke 0 kalau 100% loss
 
-    $("#thick_loss").val(thick_loss_val + '% THK. LOSS');
+    $("#thick_loss").val(formatResult(thick_loss_val) + '% THK. LOSS');
     pit_int = 3 * thk;
-    $("#pit_int").val(pit_int);
+    $("#pit_int").val(formatResult(pit_int));
     pit_int2();
     pit_interaction();
     ao();
@@ -1872,6 +1887,7 @@ function thick_loss(){
     sfMod();
     lag_pit_depth2();
     getNormalized();
+    conclvl0();
 }
 
 function pit_int2() {
@@ -1882,7 +1898,7 @@ function pit_int2() {
 
     const con = convert(value, fromUnit, toUnit);
     const pit_int2 = roundUp(con, 1);
-    $("#pit_int2").val(pit_int2);
+    $("#pit_int2").val(formatResult(pit_int2));
 }
 
 function pit_interaction(){
@@ -1941,17 +1957,18 @@ function ao(){
 
   ao2 = lag_pit_lenght * thk;
 
-  $("#ao").val(ao2);
-  $("#local_original").val(ao2);
+  $("#ao").val(formatResult(ao2));
+  $("#local_original").val(formatResult(ao2));
   zFactorOri();
   modSF();
   getNormalized();
+  conclvl0();
 }
 
 function zFactorOri(){
   const od = $("#od").val();
   z_factor_ori =  (lag_pit_lenght ** 2) / (od * lag_pit_depth);
-  $("#z_factor_ori").val(z_factor_ori);
+  $("#z_factor_ori").val(formatResult(z_factor_ori));
   so();
 
   m_value_mod = Math.sqrt(
@@ -1960,7 +1977,7 @@ function zFactorOri(){
   asme = (0.032*z_factor_ori) + 3.3
 
   bulg_m = Math.pow(1 + (0.8*z_factor_ori),0.5);
-  $("#bulg_m").val(bulg_m);
+  $("#bulg_m").val(formatResult(bulg_m));
 
   if (z_factor_ori > 50){
     bulg_stress_m = asme;
@@ -1969,7 +1986,7 @@ function zFactorOri(){
   }
 
 
-  $("#bulg_stress_m").val(bulg_stress_m);
+  $("#bulg_stress_m").val(formatResult(bulg_stress_m));
   sf_asme2();
   sf();
   sfMod();
@@ -1984,12 +2001,30 @@ function so(){
   const od = $("#od").val();
 
   so_res = (pipeMax * od) / (2 * thk);
-  $("#so").val(so_res);
+  $("#so").val(formatResult(so_res));
 
   so2 = 145.038 * so_res;
-  $("#so2").val(so2);
+  $("#so2").val(formatResult(so2));
   eval_ori_b31g();
   modSF();
+
+}
+
+function Lmlvl0(){
+  const long_ex = $("#long_ex").val();
+  const long_ext_pit = $("#long_ext_pit").val();
+  const max_allow_long = $("#max_allow_long").val();
+
+  const largest = Math.max(long_ex, long_ext_pit);
+
+  // Bandingkan dengan J77
+  if (largest <= max_allow_long) {
+    E76 =  ">";
+  } else {
+    E76 =  "≤";
+  }
+
+  $("#E76").val(E76);
 
 }
 
@@ -2008,10 +2043,10 @@ function sFlow(){
   ['3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa',plain_carbon_551]
   ];
   sflow = vlookup(pipe_material_cat,data,2)
-  $("#sflow").val(sflow);
+  $("#sflow").val(formatResult(sflow));
 
   sflow2 = parseFloat(sflow) * 145.038;
-  $("#sflow2").val(sflow2);
+  $("#sflow2").val(formatResult(sflow2));
   sf_asme2();
   b31g = (parseFloat(sflow)*(1-(parseFloat(lag_pit_depth) / parseFloat(thk_used))));
   sf();
@@ -2025,10 +2060,10 @@ function pF1(){
   const od = $("#od").val();
 
   pf1 = 2 * parseFloat(sf) * thk / parseFloat(od);
-  $("#pf1").val(pf1);
+  $("#pf1").val(formatResult(pf1));
 
   pf12 = pf1 * 145.038;
-  $("#pf12").val(pf12);
+  $("#pf12").val(formatResult(pf12));
   safeOpert();
 }
 
@@ -2036,10 +2071,10 @@ function pF2(){
   const sf_mod = $("#sf_mod").val();
   const od = $("#od").val();
   pf2 = 2 * parseFloat(sf_mod) * parseFloat(thk)/ parseFloat(od);
-  $("#pf2").val(pf2);
+  $("#pf2").val(formatResult(pf2));
 
   pf22 = parseFloat(pf2) * 145.038;
-  $("#pf22").val(pf22);
+  $("#pf22").val(formatResult(pf22));
   safeRev();
 }
 
@@ -2183,69 +2218,28 @@ function lag_pit_depth2(){
   max_allow_long = hlookup(result,arrmaxAllow,2);
 
   $("#wall_thick").val(result + ' MM');
-  $('#max_allow_long').val(max_allow_long + ' MM');
+  $('#max_allow_long').val(max_allow_long + ' MM')
+  conclvl0();
+  Lmlvl0();
+}
 
-
-
-  // max allow long
-
-  if(selec_res == 0){
-    checkInput1 = 'CHECK INPUTS';
-  }else{
-    checkInput1 = 'OK';
-  }
-
-  if(lag_pit_depth == 0){
-    checkInput2 = 'CHECK INPUTS';
-  }else{
-    checkInput2 = 'OK';
-  }
-
-  if(result == 0){
-    checkInput3 = 'CHECK INPUTS';
-  }else{
-    checkInput3 = 'OK';
-  }
-
-  if(max_allow_long == 0){
-    checkInput4 = 'CHECK INPUTS';
-  }else{
-    checkInput4 = 'OK';
-  }
-
-  arrCheckI = [checkInput1,checkInput2,checkInput3,checkInput4];
-
-
-  const percentageDiff = 1 - (lag_pit_depth / standard_tc);
-  const countOK = arrCheckI.filter(val => val === "OK").length;
-
-  // Cek kondisi OR pertama
-  if (percentageDiff <= 0.10 || thick_loss_val >= 0.80) {
-    conc =  "Level-0 Assessment is NOT Applicable";
-  }
-
-  // Jika persentase diff = 100% (tidak masuk akal dalam konteks ini, tapi ikuti rumus)
-  if (percentageDiff === 1) {
-    conc =  "";
-  }
-
-  // Jika semua OK dan J75 = 0
-  if (countOK === 4 && max_allow_long === 0) {
-    conc =  " ";
-  }
-
-  // Jika semua OK dan I49 <= J75
-  if (countOK === 4 && 0 <= max_allow_long) {
-    conc =  "Metal Loss Area on the Pipe is Acceptable";
-  }
-
-  // Jika semua OK dan I49 >= J75
-  if (countOK === 4 && 0 >= max_allow_long) {
-    conc =  "Metal Loss Area on the Pipe is NOT Acceptable, Proceed to Level-1 Assessment";
+function conclvl0(){
+  const thick_loss = $("#thick_loss").val();
+  const max_allow_long = $("#max_allow_long").val();
+  
+  if (thick_loss < 0.1) {
+    conc =  "The Flaw is Acceptable";
+  } else if (thick_loss > 0.8) {
+    conc =  "The Flaw is Not Acceptable";
+  } else if (max_allow_long === 0) {
+    conc =  "The Flaw is not Acceptable";
+  } else if (max_allow_long > lag_pit_lenght) {
+    conc =  "The Flaw is Acceptable";
+  } else {
+    conc =  "The Flaw is not Acceptable";
   }
 
   $("#conc").val(conc);
-
 }
 
 function sf(){
@@ -2256,10 +2250,10 @@ function sf(){
     sf_res = sf_asme
   }
 
-  $("#sf").val(sf_res);
+  $("#sf").val(formatResult(sf_res));
 
   sf2 = sf_res * 145.038
-  $("#sf2").val(sf2);
+  $("#sf2").val(formatResult(sf2));
   pF1();
   eval_ori_b31g();
   evalWOri();
@@ -2273,11 +2267,11 @@ function sfMod(){
   (1 - ((0.85 * (parseFloat(lag_pit_depth) / parseFloat(thk))) / parseFloat(bulg_stress_m)))
 );
 
-  $("#sf_mod").val(sf_mod);
+  $("#sf_mod").val(formatResult(sf_mod));
 
   sf_mod2 = parseFloat(sf_mod) * 145.038
 
-  $("#sf_mod2").val(sf_mod2);
+  $("#sf_mod2").val(formatResult(sf_mod2));
   pF2()
 }
 
@@ -2315,10 +2309,10 @@ function safeOpert(){
   const safety_factor = $("#safety_factor").val();
 
   safe_opert = (pf1 / safety_factor);
-  $("#safe_opert").val(safe_opert);
+  $("#safe_opert").val(formatResult(safe_opert));
 
   safe_opert2 = safe_opert * 145.038
-  $("#safe_opert2").val(safe_opert2);
+  $("#safe_opert2").val(formatResult(safe_opert2));
   evalWOri();
 }
 
@@ -2328,11 +2322,11 @@ function safeRev(){
 
 
   safe_rev_b31g = (parseFloat(pf2) / parseFloat(safety_factor));
-  $("#safe_rev_b31g").val(safe_rev_b31g);
+  $("#safe_rev_b31g").val(formatResult(safe_rev_b31g));
 
 
   safe_rev_b31g2 = safe_rev_b31g * 145.038
-  $("#safe_rev_b31g2").val(safe_rev_b31g2);
+  $("#safe_rev_b31g2").val(formatResult(safe_rev_b31g2));
 }
 
 function evalWOri(){
@@ -2359,16 +2353,21 @@ function getProfile(){
   pitDepthInputs.sort((a,b) => parseInt(a.name.replace("pit_depthRow","")) - parseInt(b.name.replace("pit_depthRow","")));
 
   // gabungkan pasangan distance & depth
-  const pairs = distanceInputs.map((dist, i) => ({
-    distance: parseFloat(dist.value),
-    depth: parseFloat(pitDepthInputs[i].value)
-  }));
+  const pairs = distanceInputs.map((dist, i) => {
+    return {
+      distance: parseFloat(dist.value),
+      depth: parseFloat(pitDepthInputs[i].value),                // simpan nilai asli
+      chartDepth: -parseFloat(pitDepthInputs[i].value)    // konversi negatif hanya untuk chart
+    };
+  });
 
   // hanya ambil baris yang sudah diisi keduanya
   const validPairs = pairs.filter(p => !isNaN(p.distance) && !isNaN(p.depth));
 
+
   const labels = validPairs.map(p => p.distance);
-  const dataPoints = validPairs.map(p => p.depth);
+  const dataPoints = validPairs.map(p => p.chartDepth);
+
 
   // Hitung hasil trapezoidal
   const result = [];
@@ -2382,21 +2381,28 @@ function getProfile(){
   }
 
 
-
   const total = result.reduce((sum, value) => sum + value, 0);
   $("#local_metal").val(total);
   modSF();
+  
+  
+    const dataPointsFin = labels.map((x, i) => ({
+    x: Number(x),
+    y: Number(dataPoints[i]) // sudah negatif sesuai contohmu
+  })).sort((a,b) => a.x - b.x);
 
+  console.log(dataPointsFin)
 
-    profile_chart.data.labels = labels;
-    profile_chart.data.datasets[0].data = dataPoints;
-    profile_chart.update(); // Refresh chart dengan data baru
+    profile_chart.data.datasets[0].data = dataPointsFin;
+
+    profile_chart.update();
 }
 
 function getThick(){
   const standard_tc = $("#standard_tc").val();
   const actual_pipe = $("#actual_pipe").val();
   thickness_chart.data.datasets[0].data = [standard_tc,actual_pipe];
+
   thickness_chart.update();
 }
 
@@ -2710,61 +2716,60 @@ function getThick(){
   const ctx = document.getElementById('profileChart').getContext('2d');
 
     // Data berdasarkan grafik yang Anda lampirkan
-    const labels = [];
-    const dataPoints = [];
-
-    const profile_chart =  new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: 'Pit Depth Profile',
-            data: dataPoints,
-            borderColor: 'steelblue',
-            backgroundColor: 'rgba(70,130,180,0.1)',
-            fill: false,
-            tension: 0,
-            pointRadius: 0
-          }]
+    
+    const profile_chart = new Chart(ctx, {
+      type: 'line',               // atau 'scatter' + showLine:true
+      data: { datasets: [{
+        label: 'Pit Profile',
+        data: [],
+        borderColor: 'steelblue',
+        backgroundColor: 'rgba(70,130,180,0.1)',
+        tension: 0,
+        pointRadius: 3,
+        showLine: true,
+        spanGaps: true
+      }]},
+      options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: 'Pit Profile',
+          font: {
+            size: 18
+          }
         },
-        options: {
-          scales: {
-            x: {
-              type: 'linear',
-              title: {
-                display: true,
-                text: 'Longitudinal Length'
-              }
-            },
-            y: {
-              reverse: true,
-              title: {
-                display: true,
-                text: 'Depth'
-              }
-            }
-          },
-          plugins: {
-            legend: { display: false },
-            title: {
-              display: true,
-              text: 'Pit Profile',
-              font: {
-                size: 20
-              }
-            }
-          },
-          responsive: true,
-          maintainAspectRatio: false
+        legend: {
+          position: 'right'
+        },
+        tooltip: {
+          mode: 'nearest',
+          intersect: false
         }
-      });
+      },
+      scales: {
+        x: {
+          type: 'linear',
+          title: {
+            display: true,
+            text: 'Longitudinal Length'
+          }
+        },
+        y: {
+          title: {
+            display: true,
+            text: 'Depth'
+          },
+          min: -10,
+        }
+    }
+
+    }
+    });
+
+
 
   const ctx2 = document.getElementById('thicknessChart').getContext('2d');
-  
-  const dataPoints2 = [];
-  
-  const maxData = Math.max(...dataPoints2);
-  const roundedMax = Math.ceil(maxData * 2) / 2 + 0.5; // Pembulatan agar pas di kelipatan 0.5
 
   const thickness_chart = new Chart(ctx2, {
     type: 'bar',
@@ -2772,7 +2777,7 @@ function getThick(){
       labels: ['Standard Thickness', 'Actual Thickness'],
       datasets: [{
         label: 'Thickness (mm)',
-        data: dataPoints2,
+        data: [],
         backgroundColor: ['#4285F4', '#DB4437'], // biru & merah
         borderRadius: 5,
       }]
@@ -2788,7 +2793,7 @@ function getThick(){
         y: {
           beginAtZero: true,
           min: 0,
-          max: roundedMax,
+          max: 50,
           ticks: {
             stepSize: 0.5,
             precision: 1
@@ -2829,10 +2834,10 @@ function getThick(){
         {
           label: 'Combined Pit-Original B31G',
           data: [],
-          borderColor: '#00BFFF', // light blue
-          backgroundColor: 'transparent',
-          borderWidth: 2,
-          tension: 0.3,
+          pointBackgroundColor: '#00BFFF', // light blue
+          pointRadius: 6,
+          type: 'scatter',
+          showLine: false
         },
         {
           label: 'Pit 1-Interection Only-Original B31G',
@@ -2849,7 +2854,7 @@ function getThick(){
       plugins: {
         title: {
           display: true,
-          text: 'Fail-Safe Criterion Graph',
+          text: 'Fail-Safe Criterion Chart - API 5L Gr. X65',
           font: {
             size: 18
           }
@@ -2867,7 +2872,7 @@ function getThick(){
           type: 'linear',
           title: {
             display: true,
-            text: 'Normalized Defect Length (2a/Rt^0.5)'
+            text: '(L/(Dt)^0.5))Norm. Length)'
           },
           min: 0,
           max: 8
@@ -2875,9 +2880,9 @@ function getThick(){
         y: {
           title: {
             display: true,
-            text: 'Normalized Defect Depth (d/t)'
+            text: 'Pb/Po'
           },
-          min: 0.25,
+          min: 0,
           max: 0.85
         }
     }
@@ -4335,6 +4340,30 @@ function getNearestLowerValue(arr, target) {
   return filtered[filtered.length - 1]; // yang terbesar dari yang lebih kecil
 }
 
+function formatResult(value, decimal = 2, suffix = "", mode = "up") {
+  // mode: "up" = ROUNDUP, "down" = ROUNDDOWN, "nearest" = pembulatan normal
+
+  let val = String(value).trim().replace(/,/g, ".");
+  let num = parseFloat(val);
+  if (isNaN(num)) return value;
+
+  const factor = Math.pow(10, decimal);
+
+  if (mode === "up") {
+    num = Math.ceil(num * factor) / factor;
+  } else if (mode === "down") {
+    num = Math.floor(num * factor) / factor;
+  } else {
+    num = Math.round(num * factor) / factor;
+  }
+
+  return num.toFixed(decimal) + suffix;
+}
+
+
+
+
+
+
 
 </script>
-}
