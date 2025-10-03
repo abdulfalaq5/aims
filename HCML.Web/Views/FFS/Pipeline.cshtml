@@ -1559,9 +1559,8 @@ $(document).ready(function () {
   $("#pipeMax").change(function () {
         val = $(this).val();
         pipeMax2 = val * 145.038
-        $("#pipeMax2").val(pipeMax2);
+        $("#pipeMax2").val(formatResult(pipeMax2));
         so();
-        normalizeAllInputs(2);
 
   });
 
@@ -1573,28 +1572,25 @@ $(document).ready(function () {
   $("#material_yield").change(function () {
         val = $(this).val();
         material_yield2 = val * 145.038
-        $("#material_yield2").val(material_yield2);
+        $("#material_yield2").val(formatResult(material_yield2));
         plain_carbon_s = 1.1 * val;
         plain_carbon_483 = 68.9475 + parseFloat(val);
         plain_carbon();
         sFlow();
-        normalizeAllInputs(2);
   });
 
   $("#material_ultimate").change(function () {
         val = $(this).val();
         material_ultimate2 = val * 145.038
-        $("#material_ultimate2").val(material_ultimate2);
+        $("#material_ultimate2").val(formatResult(material_ultimate2));
         plain_carbon();
         getNormalized();
-        normalizeAllInputs(2);
   });
 
   $("#max_oper").change(function () {
         val = $(this).val();
         max_oper2 = (val * 9/5) + 32;
         $("#max_oper2").val(max_oper2);
-        normalizeAllInputs(2);
   });
 
    $("#pipe_material_cat").change(function () {
@@ -1636,7 +1632,7 @@ $(document).ready(function () {
     const toUnit = 'in';
 
     const con = convert(value, fromUnit, toUnit);
-    $("#maximum_depth2").val(con);
+    $("#maximum_depth2").val(formatResult(con));
 
 
     lag_pit_depth2();
@@ -1822,7 +1818,7 @@ function thick_diff() {
   let thick_diff_val = result * 100;
 
 
-  $("#thick_diff").val(thick_diff_val + '% THK. LOSS');
+  $("#thick_diff").val(formatResult(thick_diff_val) + '% THK. LOSS');
 }
 
 function max_depth2() {
@@ -2367,6 +2363,7 @@ function getProfile(){
 
   const labels = validPairs.map(p => p.distance);
   const dataPoints = validPairs.map(p => p.chartDepth);
+  const dataPoints2 = validPairs.map(p => p.depth);
 
 
   // Hitung hasil trapezoidal
@@ -2374,8 +2371,8 @@ function getProfile(){
   for (let i = 1; i < labels.length; i++) {
     const aPrev = labels[i - 1];
     const aCurr = labels[i];
-    const bPrev = dataPoints[i - 1];
-    const bCurr = dataPoints[i];
+    const bPrev = dataPoints2[i - 1];
+    const bCurr = dataPoints2[i];
     const value = (bPrev + bCurr) * (aCurr - aPrev) / 2;
     result.push(value);
   }
@@ -2915,7 +2912,7 @@ function getThick(){
     }else{
       bulging_m = m_for_depth
     }
-    $("#bulging_m").val(bulging_m);
+    $("#bulging_m").val(formatResult(bulging_m));
     modSF();
   }
 
@@ -2928,11 +2925,11 @@ function getThick(){
     const so = $("#so").val();
 
     const mod_sf = parseFloat(sflow) * ((1 - parseFloat(local_metal) / parseFloat(local_original)) / (1 - (parseFloat(local_metal) / parseFloat(local_original) / parseFloat(bulging_m))));
-    $("#mod_sf").val(mod_sf);
+    $("#mod_sf").val(formatResult(mod_sf));
 
 
     const mod_sf2 = 145.038 * mod_sf;
-    $("#mod_sf2").val(mod_sf2);
+    $("#mod_sf2").val(formatResult(mod_sf2));
 
     if(mod_sf >= (safety_factor * so)){
       E178 = '≥'
@@ -4349,6 +4346,7 @@ function formatResult(value, decimal = 2, suffix = "", mode = "up") {
 
   const factor = Math.pow(10, decimal);
 
+
   if (mode === "up") {
     num = Math.ceil(num * factor) / factor;
   } else if (mode === "down") {
@@ -4357,13 +4355,10 @@ function formatResult(value, decimal = 2, suffix = "", mode = "up") {
     num = Math.round(num * factor) / factor;
   }
 
+
   return num.toFixed(decimal) + suffix;
 }
 
 
-
-
-
-
-
 </script>
+}
