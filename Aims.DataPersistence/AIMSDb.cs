@@ -8,6 +8,7 @@ using HCML.Utility;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 
+
 namespace Aims.DataPersistence
 {
     public class AimsDb : DbContext
@@ -384,8 +385,8 @@ namespace Aims.DataPersistence
         public DbSet<ItpmAllAsset> Itpm_AllAsset { get; set; }
 
         
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
         //    var configuration = new ConfigurationBuilder()
         //        .SetBasePath(Directory.GetCurrentDirectory())
         //        .AddJsonFile("appsettings.json")
@@ -397,19 +398,20 @@ namespace Aims.DataPersistence
         //        .Get<AimsAppSetting>();
         //    optionsBuilder.UseSqlServer(connectionString.AIMSDBConnectionString);
 
-        //    if (!optionsBuilder.IsConfigured)
-        //    {
-        //        //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-        //        //optionsBuilder.UseMySql("Server=localhost;port=3306;Database=aims;uid=sa;pwd=aman");
-        //        //optionsBuilder.UseSqlServer("Server=sims-dev.database.windows.net;Database=aims;uid=simsadmin;pwd=Major2234");
-        //        //optionsBuilder.UseSqlServer("Server=IDXSVRSQL01;Database=aimsdev;uid=sa_admin;pwd=Jakarta@12345"); 
-        //        //optionsBuilder.UseSqlServer("Server=localhost;Database=aimsdev;uid=sa;pwd=Jakarta@12345");
-        //        //optionsBuilder.UseSqlServer("Server=DESKTOP-0FJEO4V\\SQLEXPRESS01;Database=aims;uid=sa;pwd=del123");
-        //        throw new Exception("No ConnectionString is configured.");
-        //    }
+           if (!optionsBuilder.IsConfigured)
+           {
+               //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+               //optionsBuilder.UseMySql("Server=localhost;port=3306;Database=aims;uid=sa;pwd=aman");
+               //optionsBuilder.UseSqlServer("Server=sims-dev.database.windows.net;Database=aims;uid=simsadmin;pwd=Major2234");
+               //optionsBuilder.UseSqlServer("Server=IDXSVRSQL01;Database=aimsdev;uid=sa_admin;pwd=Jakarta@12345"); 
+               //optionsBuilder.UseSqlServer("Server=localhost;Database=aimsdev;uid=sa;pwd=Jakarta@12345");
+               //optionsBuilder.UseSqlServer("Server=DESKTOP-0FJEO4V\\SQLEXPRESS01;Database=aims;uid=sa;pwd=del123");
+               optionsBuilder.UseSqlServer("Server=127.0.0.1,1433;Database=aims;User Id=sa;Password=MySimpleTestPassword123;TrustServerCertificate=True;");
+            //    throw new Exception("No ConnectionString is configured.");
+           }
 
         //    optionsBuilder.UseLoggerFactory(new SerilogLoggerFactory(Log.Logger));
-        //}
+        }
 
         public DbSet<UserManual> UserManuals { get; set; }
         #region platform
@@ -490,7 +492,26 @@ namespace Aims.DataPersistence
         public DbSet<CraneRbiRun> Crane_RbiRuns { get;set;}
         public DbSet<CraneRbiResult> Crane_RbiResults { get; set; }
         public DbSet<CraneRbiResultInspectionDetails> Crane_RbiResultInspectionDetails { get;set;}
+
         #endregion
+        
+
+        #region PipingFFS
+        public DbSet<PipingFFS> Piping_FFS { get; set; }
+        #endregion
+
+
+        #region PVFFS
+        public DbSet<PVFFS> PV_FFS { get; set; }
+        #endregion
+
+
+        
+        #region pipelineFFS
+        public DbSet<HCML.Pipeline.Models.PipelineFFS> Pipeline_FFS { get; set; }
+
+        #endregion
+
         private void MapAuditedColumn(string user)
         {
             var modifiedEntries = ChangeTracker.Entries<IAudited>()

@@ -37,6 +37,13 @@ public class PipelineFFSViewModel
     public double standard_tc { get; set; }
 
 
+    // FIX HERE: Removed [MaxLength(100)]
+    [Required]
+    [Display(Name = "Spec. Pipe Thickness (If nominal thickness not conform to standard schedule)")]
+    [Range(0.0, double.MaxValue, ErrorMessage = "Standard Thickness must be a non-negative number.")] // Example range validation
+    public double spec_pipe { get; set; }
+
+
     [Display(Name = "Pipe Max. Allowable Operating Pressure (MAOP)")]
     [Required] // Add [Required] if mandatory
     // CORRECTED LINE BELOW:
@@ -239,6 +246,7 @@ public class PipelineFFSViewModel
     [Display(Name = "Normalized Defect Length (2c/Rt^0.5)")]
     public double normalized_defect { get; set; }
 
+    public DateTime? CreatedOn {get; set;}
 
 
 
