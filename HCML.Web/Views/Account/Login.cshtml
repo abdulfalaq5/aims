@@ -51,6 +51,7 @@
     <form asp-controller="account" asp-action="login" method="post" asp-route-returnurl="@Model.ReturnUrl">
         <div class="text-danger" asp-validation-summary="All"></div>
         @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ReturnUrl" value="@(Model.ReturnUrl ?? string.Empty)" />
         <div class="form-group has-feedback">
             <input asp-for="UserName" type="text" class="form-control" placeholder="UserName" autocomplete="off" />
             <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
