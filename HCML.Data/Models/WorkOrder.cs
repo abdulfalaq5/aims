@@ -1,4 +1,5 @@
 ﻿using CsvHelper.Configuration.Attributes;
+using CsvHelper.Configuration;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -101,6 +102,174 @@ namespace HCML.Data.Models
         public string    ORDER_ACT_FIN_TIME {get;set;}
 
 
+    }
+
+    /// <summary>
+    /// Model untuk format CSV SAP baru dengan kolom Failure Mode, Failure Detail, dan Failure Cause
+    /// </summary>
+    public sealed class SapNotificationV2
+    {
+        [Key]
+        [Ignore]
+        public int ID { get; set; }
+
+        [Ignore]
+        public int SyncOperationID { get; set; }
+
+        [Name("id")]
+        [MaxLength(50)]
+        public string Id { get; set; }
+
+        [Name("Message")]
+        [MaxLength(100)]
+        public string Message { get; set; }
+
+        [Name("Order")]
+        [MaxLength(100)]
+        public string Order { get; set; }
+
+        [Name("Type")]
+        [MaxLength(50)]
+        public string Type { get; set; }
+
+        [Name("Functional Location")]
+        [MaxLength(100)]
+        public string FunctionalLocation { get; set; }
+
+        [Name("RefDate")]
+        [MaxLength(50)]
+        public string RefDate { get; set; }
+
+        [Name("Mn.wk.ctr")]
+        [MaxLength(100)]
+        public string MnWkCtr { get; set; }
+
+        [Name("Description")]
+        [MaxLength(500)]
+        public string Description { get; set; }
+
+        [Name("FunctLocDescrip.")]
+        [MaxLength(500)]
+        public string FunctLocDescrip { get; set; }
+
+        [Name("Entered by")]
+        [MaxLength(100)]
+        public string EnteredBy { get; set; }
+
+        [Name("System status")]
+        [MaxLength(200)]
+        public string SystemStatus { get; set; }
+
+        [Name("UserStatus")]
+        [MaxLength(100)]
+        public string UserStatus { get; set; }
+
+        [Name("MAT")]
+        [MaxLength(50)]
+        public string MAT { get; set; }
+
+        [Name("Bsc start")]
+        [MaxLength(50)]
+        public string BscStart { get; set; }
+
+        [Name("Act. start")]
+        [MaxLength(50)]
+        public string ActStart { get; set; }
+
+        [Name("Basic fin.")]
+        [MaxLength(50)]
+        public string BasicFin { get; set; }
+
+        [Name("Actual end")]
+        [MaxLength(50)]
+        public string ActualEnd { get; set; }
+
+        [Name("ActStart")]
+        [MaxLength(50)]
+        public string ActStartTime { get; set; }
+
+        [Name("Act.finish")]
+        [MaxLength(50)]
+        public string ActFinish { get; set; }
+
+        [Name("Priority")]
+        [MaxLength(50)]
+        public string Priority { get; set; }
+
+        [Name("Equipment")]
+        [MaxLength(100)]
+        public string Equipment { get; set; }
+
+        [Name("Failure Mode")]
+        [MaxLength(100)]
+        public string FailureMode { get; set; }
+
+        [Ignore]
+        [MaxLength(500)]
+        public string FailureModeDesc { get; set; }
+
+        [Name("Failure Detail by user (if any)")]
+        [MaxLength(100)]
+        public string FailureDetail { get; set; }
+
+        [Ignore]
+        [MaxLength(500)]
+        public string FailureDetailDesc { get; set; }
+
+        [Name("Failure Cause")]
+        [MaxLength(100)]
+        public string FailureCause { get; set; }
+
+        [Ignore]
+        [MaxLength(500)]
+        public string FailureCauseDesc { get; set; }
+
+        [Name("Asset Class")]
+        [MaxLength(100)]
+        public string AssetClass { get; set; }
+
+        [Name("Asset Replaced/Repair (for corrective maintenance if any)")]
+        [MaxLength(500)]
+        public string AssetReplacedRepair { get; set; }
+    }
+
+    /// <summary>
+    /// ClassMap untuk mapping CSV format baru dengan kolom Desc yang duplikat
+    /// </summary>
+    public sealed class SapNotificationV2Map : ClassMap<SapNotificationV2>
+    {
+        public SapNotificationV2Map()
+        {
+            Map(m => m.Id).Name("id").Index(0);
+            Map(m => m.Message).Name("Message").Index(1);
+            Map(m => m.Order).Name("Order").Index(2);
+            Map(m => m.Type).Name("Type").Index(3);
+            Map(m => m.FunctionalLocation).Name("Functional Location").Index(4);
+            Map(m => m.RefDate).Name("RefDate").Index(5);
+            Map(m => m.MnWkCtr).Name("Mn.wk.ctr").Index(6);
+            Map(m => m.Description).Name("Description").Index(7);
+            Map(m => m.FunctLocDescrip).Name("FunctLocDescrip.").Index(8);
+            Map(m => m.EnteredBy).Name("Entered by").Index(9);
+            Map(m => m.SystemStatus).Name("System status").Index(10);
+            Map(m => m.UserStatus).Name("UserStatus").Index(11);
+            Map(m => m.MAT).Name("MAT").Index(12);
+            Map(m => m.BscStart).Name("Bsc start").Index(13);
+            Map(m => m.ActStart).Name("Act. start").Index(14);
+            Map(m => m.BasicFin).Name("Basic fin.").Index(15);
+            Map(m => m.ActualEnd).Name("Actual end").Index(16);
+            Map(m => m.ActStartTime).Name("ActStart").Index(17);
+            Map(m => m.ActFinish).Name("Act.finish").Index(18);
+            Map(m => m.Priority).Name("Priority").Index(19);
+            Map(m => m.Equipment).Name("Equipment").Index(20);
+            Map(m => m.FailureMode).Name("Failure Mode").Index(21);
+            Map(m => m.FailureModeDesc).Name("Desc").Index(22); // Desc pertama setelah Failure Mode
+            Map(m => m.FailureDetail).Name("Failure Detail by user (if any)").Index(23);
+            Map(m => m.FailureDetailDesc).Name("Desc").Index(24); // Desc kedua setelah Failure Detail
+            Map(m => m.FailureCause).Name("Failure Cause").Index(25);
+            Map(m => m.FailureCauseDesc).Name("Desc").Index(26); // Desc ketiga setelah Failure Cause
+            Map(m => m.AssetClass).Name("Asset Class").Index(27);
+            Map(m => m.AssetReplacedRepair).Name("Asset Replaced/Repair (for corrective maintenance if any)").Index(28);
+        }
     }
 
 

@@ -11,6 +11,7 @@ using CsvHelper.Configuration;
 using Serilog;
 using ILogger = Serilog.ILogger;
 using Microsoft.Extensions.DependencyInjection;
+using System.Text;
 
 namespace HCML.Web.Controllers;
 
@@ -538,6 +539,186 @@ public class ReliabilityStatusController : BaseController
         catch (Exception ex)
         {
             _logger.Error(ex, "Error updating data from SAP");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Import CSV file dari SAP dengan format baru (V2) - tidak mempengaruhi fungsi import yang sudah ada
+    /// Format: id,Message,Order,Type,Functional Location,RefDate,Mn.wk.ctr,Description,FunctLocDescrip.,Entered by,System status,UserStatus,MAT,Bsc start,Act. start,Basic fin.,Actual end,ActStart,Act.finish,Priority,Equipment,Failure Mode,Desc,Failure Detail by user (if any),Desc,Failure Cause,Desc,Asset Class,Asset Replaced/Repair (for corrective maintenance if any)
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> ImportCsvFromSapV2(IFormFile csvFile)
+    {
+        try
+        {
+            if (csvFile == null || csvFile.Length == 0)
+            {
+                return BadRequest(new { success = false, message = "File CSV tidak ditemukan atau kosong." });
+            }
+
+            if (!csvFile.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest(new { success = false, message = "File harus berformat CSV." });
+            }
+
+            _logger.Information($"Memulai import CSV V2 dari SAP: {csvFile.FileName}");
+
+            // Parse CSV file dengan format baru
+            // Menggunakan delimiter comma karena format baru menggunakan comma
+            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                Delimiter = ",",
+                BadDataFound = null,
+                HeaderValidated = null,
+                MissingFieldFound = null,
+                HasHeaderRecord = true
+            };
+
+            List<SapNotificationV2> records = new List<SapNotificationV2>();
+            
+            using (var reader = new StreamReader(csvFile.OpenReadStream()))
+            using (var csv = new CsvReader(reader, config))
+            {
+                try
+                {
+                    // Baca header terlebih dahulu untuk mendapatkan index kolom "Desc"
+                    csv.Read();
+                    csv.ReadHeader();
+                    
+                    var headerRecord = csv.HeaderRecord;
+                    if (headerRecord == null)
+                    {
+                        return BadRequest(new { success = false, message = "Header CSV tidak ditemukan." });
+                    }
+
+                    // Cari index kolom "Desc" yang duplikat
+                    var descIndices = new List<int>();
+                    for (int i = 0; i < headerRecord.Length; i++)
+                    {
+                        if (headerRecord[i]?.Equals("Desc", StringComparison.OrdinalIgnoreCase) == true)
+                        {
+                            descIndices.Add(i);
+                        }
+                    }
+
+                    // Read records manually untuk handle kolom "Desc" yang duplikat
+                    while (csv.Read())
+                    {
+                        var record = new SapNotificationV2
+                        {
+                            Id = csv.GetField("id") ?? string.Empty,
+                            Message = csv.GetField("Message") ?? string.Empty,
+                            Order = csv.GetField("Order") ?? string.Empty,
+                            Type = csv.GetField("Type") ?? string.Empty,
+                            FunctionalLocation = csv.GetField("Functional Location") ?? string.Empty,
+                            RefDate = csv.GetField("RefDate") ?? string.Empty,
+                            MnWkCtr = csv.GetField("Mn.wk.ctr") ?? string.Empty,
+                            Description = csv.GetField("Description") ?? string.Empty,
+                            FunctLocDescrip = csv.GetField("FunctLocDescrip.") ?? string.Empty,
+                            EnteredBy = csv.GetField("Entered by") ?? string.Empty,
+                            SystemStatus = csv.GetField("System status") ?? string.Empty,
+                            UserStatus = csv.GetField("UserStatus") ?? string.Empty,
+                            MAT = csv.GetField("MAT") ?? string.Empty,
+                            BscStart = csv.GetField("Bsc start") ?? string.Empty,
+                            ActStart = csv.GetField("Act. start") ?? string.Empty,
+                            BasicFin = csv.GetField("Basic fin.") ?? string.Empty,
+                            ActualEnd = csv.GetField("Actual end") ?? string.Empty,
+                            ActStartTime = csv.GetField("ActStart") ?? string.Empty,
+                            ActFinish = csv.GetField("Act.finish") ?? string.Empty,
+                            Priority = csv.GetField("Priority") ?? string.Empty,
+                            Equipment = csv.GetField("Equipment") ?? string.Empty,
+                            FailureMode = csv.GetField("Failure Mode") ?? string.Empty,
+                            FailureDetail = csv.GetField("Failure Detail by user (if any)") ?? string.Empty,
+                            FailureCause = csv.GetField("Failure Cause") ?? string.Empty,
+                            AssetClass = csv.GetField("Asset Class") ?? string.Empty,
+                            AssetReplacedRepair = csv.GetField("Asset Replaced/Repair (for corrective maintenance if any)") ?? string.Empty
+                        };
+
+                        // Map Desc berdasarkan urutan (Desc pertama, kedua, ketiga)
+                        try
+                        {
+                            if (descIndices.Count > 0) record.FailureModeDesc = csv.GetField(descIndices[0]) ?? string.Empty;
+                            if (descIndices.Count > 1) record.FailureDetailDesc = csv.GetField(descIndices[1]) ?? string.Empty;
+                            if (descIndices.Count > 2) record.FailureCauseDesc = csv.GetField(descIndices[2]) ?? string.Empty;
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.Warning(ex, "Error parsing Desc columns, using empty values");
+                        }
+
+                        records.Add(record);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error(ex, $"Error parsing CSV V2 file: {csvFile.FileName}");
+                    return BadRequest(new { success = false, message = $"Error parsing CSV: {ex.Message}" });
+                }
+            }
+
+            if (records == null || !records.Any())
+            {
+                return BadRequest(new { success = false, message = "Tidak ada data yang ditemukan di file CSV." });
+            }
+
+            // Simpan ke SyncOperation dengan format V2
+            // Untuk sementara kita simpan seperti format lama, nanti bisa dibuat tabel terpisah jika diperlukan
+            // Atau bisa disimpan sebagai JSON string di SyncOperation
+            var syncOperation = new SyncOperation
+            {
+                CreatedOn = DateTime.Now,
+                HostName = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "localhost",
+                FileName = $"V2_{csvFile.FileName}"
+            };
+
+            // Convert SapNotificationV2 ke SapNotification untuk kompatibilitas sementara
+            // Atau bisa dibuat tabel baru untuk SapNotificationV2
+            // Untuk saat ini, kita simpan ke SyncOperation dengan mapping manual
+            var sapNotifications = records.Select(r => new SapNotification
+            {
+                NOTIF_NUMBER = r.Message,
+                ORDER_NUMBER = r.Order,
+                ORDER_TYPE = r.Type,
+                FUNCTIONAL_LOCATION = r.FunctionalLocation,
+                FUNCTLOC_DESCRP = r.FunctLocDescrip,
+                EQUIPMENT = r.Equipment,
+                ORDER_DESCRIPTION = r.Description,
+                ORDER_SYS_STATUS = r.SystemStatus,
+                ORDER_USR_STATUS = r.UserStatus,
+                ORDER_START_DATE = r.BscStart,
+                ORDER_ACT_STRT_DATE = r.ActStart,
+                ORDER_FINISH_DATE = r.BasicFin,
+                ORDER_ACT_FIN_DATE = r.ActualEnd,
+                PM_ACT_TYPE = r.Type, // Type bisa berisi HM02 yang menunjukkan PM/CM
+                SyncOperationID = 0 // Akan di-set setelah syncOperation disimpan
+            }).ToArray();
+
+            syncOperation.SapNotifications = sapNotifications;
+            
+            _unitofwork.SyncOperation.Insert(syncOperation);
+            await _unitofwork.SaveAsync();
+
+            // Update SyncOperationID setelah save
+            foreach (var notif in sapNotifications)
+            {
+                notif.SyncOperationID = syncOperation.ID;
+            }
+            await _unitofwork.SaveAsync();
+
+            _logger.Information($"Berhasil import {records.Count} records V2 dari file {csvFile.FileName}");
+
+            return Ok(new 
+            { 
+                success = true, 
+                message = $"Berhasil import {records.Count} records (format V2) dari file {csvFile.FileName}",
+                recordsCount = records.Count,
+                syncOperationId = syncOperation.ID
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, $"Error importing CSV V2 from SAP: {csvFile?.FileName}");
             return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
         }
     }

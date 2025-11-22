@@ -31,6 +31,9 @@
                         <button type="button" class="btn btn-success btn-sm" data-toggle="tooltip" title="Import CSV dari SAP" id="btnImportCsv" style="margin-right: 5px;">
                             <i class="fa fa-upload"></i> Import CSV dari SAP
                         </button>
+                        <button type="button" class="btn btn-warning btn-sm" data-toggle="tooltip" title="Import CSV Format Baru dari SAP" id="btnImportCsvV2" style="margin-right: 5px;">
+                            <i class="fa fa-upload"></i> Import CSV Format Baru
+                        </button>
                         <button type="button" class="btn btn-primary btn-sm" data-toggle="tooltip" title="Update Data dari SAP" id="btnUpdateData" style="margin-right: 5px;">
                             <i class="fa fa-refresh"></i> Update Data dari SAP
                         </button>
@@ -304,6 +307,51 @@
     </div>
 </div>
 
+<!-- Modal Import CSV Format Baru (V2) -->
+<div class="modal fade" id="importCsvV2Modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV Format Baru dari SAP</h4>
+            </div>
+            <div class="modal-body">
+                <form id="importCsvV2Form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="csvV2File">Pilih File CSV</label>
+                        <input type="file" class="form-control" id="csvV2File" name="csvV2File" accept=".csv" required />
+                        <small class="help-block">Format: CSV dengan delimiter comma (,)</small>
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>Format CSV yang diharapkan (Format Baru):</strong><br>
+                        id,Message,Order,Type,Functional Location,RefDate,Mn.wk.ctr,Description,FunctLocDescrip.,Entered by,System status,UserStatus,MAT,Bsc start,Act. start,Basic fin.,Actual end,ActStart,Act.finish,Priority,Equipment,Failure Mode,Desc,Failure Detail by user (if any),Desc,Failure Cause,Desc,Asset Class,Asset Replaced/Repair (for corrective maintenance if any)
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Keterangan kolom khusus:</strong><br>
+                        <ul>
+                            <li><strong>Failure Mode:</strong> Dari NOTIFICATION = VIQMFE-QMNUM, ambil VIQMFE-FEGRP</li>
+                            <li><strong>Desc (Failure Mode):</strong> Dari VIQMFE-FEGRP = QPGR-CODEGRUPPE AND QPGR-KATALOGART = "C", ambil QPGR-KURZTEXT</li>
+                            <li><strong>Failure Detail by user:</strong> Dari NOTIFICATION = VIQMFE-QMNUM, ambil VIQMFE-FCODE</li>
+                            <li><strong>Desc (Failure Detail):</strong> Dari VIQMFE-FCODE = QPCD-CODE AND QPCD-KATALOGART = "C" AND VIQMFE-FEGRP = QPCD-CODEGRUPPE, ambil QPCD-KURZTEXT</li>
+                            <li><strong>Failure Cause:</strong> Dari NOTIFICATION = VIQMUR-QMNUM, ambil VIQMUR-URCOD</li>
+                            <li><strong>Desc (Failure Cause):</strong> Dari VIQMUR-URCOD = QPCD-CODE AND QPCD-KATALOGART = "5" AND VIQMUR-URGRP = QPCD-CODEGRUPPE, ambil QPCD-KURZTEXT</li>
+                        </ul>
+                    </div>
+                </form>
+                <div id="importCsvV2Result" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-warning" id="btnSubmitImportV2">
+                    <i class="fa fa-upload"></i> Import Format Baru
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <link rel="stylesheet" href="~/dist/daterangepicker/daterangepicker.css" />
     <script src="~/dist/daterangepicker/moment.min.js"></script>
@@ -561,6 +609,13 @@
                 $('#importCsvResult').hide();
             });
 
+            // Import CSV V2 button (Format Baru)
+            $('#btnImportCsvV2').on('click', function () {
+                $('#importCsvV2Modal').modal('show');
+                $('#importCsvV2Form')[0].reset();
+                $('#importCsvV2Result').hide();
+            });
+
             // Submit Import CSV
             $('#btnSubmitImport').on('click', function () {
                 var fileInput = $('#csvFile')[0];
@@ -614,6 +669,69 @@
                             .html('<strong>Error!</strong> ' + errorMsg)
                             .show();
                         $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import');
+                    }
+                });
+            });
+
+            // Submit Import CSV V2 (Format Baru)
+            $('#btnSubmitImportV2').on('click', function () {
+                var fileInput = $('#csvV2File')[0];
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert('Silakan pilih file CSV terlebih dahulu.');
+                    return;
+                }
+
+                var formData = new FormData();
+                formData.append('csvFile', fileInput.files[0]);
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengimport...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/ImportCsvFromSapV2',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            $('#importCsvV2Result')
+                                .removeClass('alert-danger')
+                                .addClass('alert alert-success')
+                                .html('<strong>Berhasil!</strong> ' + response.message)
+                                .show();
+                            
+                            // Reload data setelah 2 detik
+                            setTimeout(function () {
+                                $('#importCsvV2Modal').modal('hide');
+                                updateLastUpdatedTime();
+                                // Reload tabel dan chart jika perlu
+                                if (typeof table !== 'undefined') {
+                                    table.ajax.reload();
+                                }
+                                loadKPIData();
+                                loadCharts();
+                            }, 2000);
+                        } else {
+                            $('#importCsvV2Result')
+                                .removeClass('alert-success')
+                                .addClass('alert alert-danger')
+                                .html('<strong>Error!</strong> ' + response.message)
+                                .show();
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import Format Baru');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'Terjadi error saat mengimport file.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#importCsvV2Result')
+                            .removeClass('alert-success')
+                            .addClass('alert alert-danger')
+                            .html('<strong>Error!</strong> ' + errorMsg)
+                            .show();
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import Format Baru');
                     }
                 });
             });
