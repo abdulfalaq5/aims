@@ -6,14 +6,28 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using Microsoft.AspNetCore.Http;
+using CsvHelper;
+using CsvHelper.Configuration;
+using Serilog;
+using ILogger = Serilog.ILogger;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace HCML.Web.Controllers;
 
 public class ReliabilityStatusController : BaseController
 {
-    public ReliabilityStatusController(IUnitOfWork unitOfWork, IMapper mapper, IHttpContextAccessor httpContextAccessor) 
+    private readonly IServiceProvider _serviceProvider;
+    private readonly ILogger _logger;
+
+    public ReliabilityStatusController(
+        IUnitOfWork unitOfWork, 
+        IMapper mapper, 
+        IHttpContextAccessor httpContextAccessor,
+        IServiceProvider serviceProvider) 
         : base(unitOfWork, mapper, httpContextAccessor)
     {
+        _serviceProvider = serviceProvider;
+        _logger = Log.ForContext<ReliabilityStatusController>();
     }
 
     public IActionResult Index()
@@ -367,6 +381,165 @@ public class ReliabilityStatusController : BaseController
         }
 
         return string.Empty;
+    }
+
+    /// <summary>
+    /// Import CSV file dari SAP dan simpan ke SyncOperation (tanpa update data)
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> ImportCsvFromSap(IFormFile csvFile)
+    {
+        try
+        {
+            if (csvFile == null || csvFile.Length == 0)
+            {
+                return BadRequest(new { success = false, message = "File CSV tidak ditemukan atau kosong." });
+            }
+
+            if (!csvFile.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest(new { success = false, message = "File harus berformat CSV." });
+            }
+
+            _logger.Information($"Memulai import CSV dari SAP: {csvFile.FileName}");
+
+            // Parse CSV file
+            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                Delimiter = ";",
+                BadDataFound = null,
+                HeaderValidated = null,
+                MissingFieldFound = null
+            };
+
+            List<SapNotification> records;
+            using (var reader = new StreamReader(csvFile.OpenReadStream()))
+            using (var csv = new CsvReader(reader, config))
+            {
+                try
+                {
+                    records = csv.GetRecords<SapNotification>().ToList();
+                }
+                catch (Exception ex)
+                {
+                    _logger.Error(ex, $"Error parsing CSV file: {csvFile.FileName}");
+                    return BadRequest(new { success = false, message = $"Error parsing CSV: {ex.Message}" });
+                }
+            }
+
+            if (records == null || !records.Any())
+            {
+                return BadRequest(new { success = false, message = "Tidak ada data yang ditemukan di file CSV." });
+            }
+
+            // Simpan ke SyncOperation
+            var syncOperation = new SyncOperation
+            {
+                CreatedOn = DateTime.Now,
+                HostName = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "localhost",
+                SapNotifications = records.ToArray(),
+                FileName = csvFile.FileName
+            };
+
+            _unitofwork.SyncOperation.Insert(syncOperation);
+            await _unitofwork.SaveAsync();
+
+            _logger.Information($"Berhasil import {records.Count} records dari file {csvFile.FileName}");
+
+            return Ok(new 
+            { 
+                success = true, 
+                message = $"Berhasil import {records.Count} records dari file {csvFile.FileName}",
+                recordsCount = records.Count,
+                syncOperationId = syncOperation.ID
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, $"Error importing CSV from SAP: {csvFile?.FileName}");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Update data dari SyncOperation yang sudah di-import (proses update Asset Integrity, Work Pack, dll)
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> UpdateDataFromSap(int? syncOperationId = null)
+    {
+        try
+        {
+            _logger.Information("Memulai proses update data dari SAP");
+
+            using (var scope = _serviceProvider.CreateScope())
+            {
+                var unitOfWork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+
+                Dictionary<string, IEnumerable<SapNotification>> notifications;
+
+                if (syncOperationId.HasValue)
+                {
+                    // Update dari sync operation tertentu
+                    var syncOperation = unitOfWork.SyncOperation.Get(x => x.ID == syncOperationId.Value).FirstOrDefault();
+                    if (syncOperation == null)
+                    {
+                        return NotFound(new { success = false, message = $"SyncOperation dengan ID {syncOperationId.Value} tidak ditemukan." });
+                    }
+
+                    notifications = new Dictionary<string, IEnumerable<SapNotification>>
+                    {
+                        { syncOperation.FileName, syncOperation.SapNotifications }
+                    };
+                }
+                else
+                {
+                    // Update dari semua sync operation yang belum diproses
+                    // Ambil semua sync operation yang belum diproses (bisa ditambahkan flag IsProcessed jika diperlukan)
+                    var allSyncOperations = unitOfWork.SyncOperation.Get()
+                        .OrderByDescending(x => x.CreatedOn)
+                        .ToList();
+
+                    if (!allSyncOperations.Any())
+                    {
+                        return BadRequest(new { success = false, message = "Tidak ada data SyncOperation yang ditemukan." });
+                    }
+
+                    notifications = new Dictionary<string, IEnumerable<SapNotification>>();
+                    foreach (var syncOp in allSyncOperations)
+                    {
+                        if (syncOp.SapNotifications != null && syncOp.SapNotifications.Any())
+                        {
+                            notifications.Add(syncOp.FileName, syncOp.SapNotifications);
+                        }
+                    }
+                }
+
+                if (!notifications.Any())
+                {
+                    return BadRequest(new { success = false, message = "Tidak ada data untuk diproses." });
+                }
+
+                // Proses update melalui repository
+                await unitOfWork.SapNotification.AddOrUpdateAssetIntegrity(notifications, scope);
+
+                _logger.Information($"Berhasil update data dari {notifications.Count} file(s)");
+
+                var totalRecords = notifications.Values.Sum(x => x.Count());
+
+                return Ok(new 
+                { 
+                    success = true, 
+                    message = $"Berhasil update data dari {notifications.Count} file(s), total {totalRecords} records",
+                    filesProcessed = notifications.Count,
+                    totalRecords = totalRecords
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error updating data from SAP");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
     }
 }
 
