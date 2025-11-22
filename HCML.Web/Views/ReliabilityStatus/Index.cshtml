@@ -1,0 +1,519 @@
+@{
+    ViewData["Title"] = "Reliability Status Dashboard";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Reliability Status Dashboard
+        <small>SAP PM/CM Monitoring – HCML</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+        <li class="active">Reliability Status</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <!-- Header Area -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        <i class="fa fa-info-circle"></i> Reliability Status Dashboard
+                    </h3>
+                    <div class="box-tools pull-right">
+                        <span class="label label-info" id="lastUpdated">
+                            Last Updated: <span id="lastUpdatedTime">-</span>
+                        </span>
+                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="User Guide" id="infoBtn">
+                            <i class="fa fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Guidance Panel (Hidden by default) -->
+    <div class="row" id="guidancePanel" style="display: none;">
+        <div class="col-md-12">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-question-circle"></i> User Guide</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" id="closeGuidanceBtn">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <ul>
+                        <li><strong>Cara Filter PM/CM:</strong> Gunakan filter di bawah untuk memfilter data berdasarkan kategori aset, work center, tipe PM/CM, status, dan tanggal.</li>
+                        <li><strong>Priority:</strong> HIGH (Merah), Medium (Kuning), Low (Hijau)</li>
+                        <li><strong>Status Work Order:</strong> Open (Merah), In-Progress (Kuning), Completed (Hijau)</li>
+                        <li><strong>FLOC:</strong> Functional Location - lokasi fungsional aset di SAP</li>
+                        <li><strong>PM Type:</strong> Preventive Maintenance atau Corrective Maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Filters Section -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-filter"></i> Filters</h3>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Asset Category</label>
+                                <select class="form-control" id="filterAssetCategory">
+                                    <option value="">All</option>
+                                    <option value="Mech">Mechanical</option>
+                                    <option value="Elect">Electrical</option>
+                                    <option value="Inst">Instrumentation</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Work Center</label>
+                                <select class="form-control" id="filterWorkCenter">
+                                    <option value="">All</option>
+                                    <option value="Mech">Mech</option>
+                                    <option value="Elect">Elect</option>
+                                    <option value="Inst">Inst</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>PM/CM Type</label>
+                                <select class="form-control" id="filterPmCmType">
+                                    <option value="">All</option>
+                                    <option value="PM">PM</option>
+                                    <option value="CM">CM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="filterStatus">
+                                    <option value="">All</option>
+                                    <option value="Open">Open</option>
+                                    <option value="CLSD">CLSD</option>
+                                    <option value="TECO">TECO</option>
+                                    <option value="REL">REL</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select class="form-control" id="filterPriority">
+                                    <option value="">All</option>
+                                    <option value="HIGH">HIGH</option>
+                                    <option value="Medium">Medium</option>
+                                    <option value="Low">Low</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Date Range</label>
+                                <div class="input-group">
+                                    <div class="input-group-addon">
+                                        <i class="fa fa-calendar"></i>
+                                    </div>
+                                    <input type="text" class="form-control" id="filterDateRange" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button" class="btn btn-primary" id="btnApplyFilter">
+                                <i class="fa fa-search"></i> Apply Filter
+                            </button>
+                            <button type="button" class="btn btn-default" id="btnResetFilter">
+                                <i class="fa fa-refresh"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Summary Metrics Section -->
+    <div class="row">
+        <div class="col-lg-3 col-xs-6">
+            <div class="small-box bg-blue">
+                <div class="inner">
+                    <h3 id="kpiTotalPM">0</h3>
+                    <p>Total PM</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-wrench"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <div class="small-box bg-yellow">
+                <div class="inner">
+                    <h3 id="kpiTotalCM">0</h3>
+                    <p>Total CM</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-tools"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <div class="small-box bg-red">
+                <div class="inner">
+                    <h3 id="kpiOpenCM">0</h3>
+                    <p>Open CM / Anomaly</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-exclamation-triangle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-xs-6">
+            <div class="small-box bg-green">
+                <div class="inner">
+                    <h3 id="kpiClosedCM">0</h3>
+                    <p>Closed CM</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Distribution Chart (Optional) -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Distribution by Work Center</h3>
+                </div>
+                <div class="box-body">
+                    <canvas id="distributionChart" style="height: 250px;"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="box box-default">
+                <div class="box-header with-border">
+                    <h3 class="box-title">CM Trend (Monthly)</h3>
+                </div>
+                <div class="box-body">
+                    <canvas id="trendChart" style="height: 250px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Work Order Table -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-table"></i> Work Order Details</h3>
+                </div>
+                <div class="box-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" id="workOrderTable">
+                            <thead>
+                                <tr>
+                                    <th>Order Number</th>
+                                    <th>Order Description</th>
+                                    <th>Functional Location</th>
+                                    <th>FLOC Description</th>
+                                    <th>Work Center</th>
+                                    <th>Priority</th>
+                                    <th>PM Act Type</th>
+                                    <th>Activity Code</th>
+                                    <th>Activity Text</th>
+                                    <th>Actual Start Date/Time</th>
+                                    <th>Actual Finish Date/Time</th>
+                                    <th>System Status</th>
+                                    <th>User Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded via DataTables -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <link rel="stylesheet" href="~/dist/daterangepicker/daterangepicker.css" />
+    <script src="~/dist/daterangepicker/moment.min.js"></script>
+    <script src="~/dist/daterangepicker/daterangepicker.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <script>
+        // Wait for Chart.js to be loaded
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js is not loaded');
+        }
+        $(function () {
+            // Initialize date range picker
+            $('#filterDateRange').daterangepicker({
+                timePicker: false,
+                locale: {
+                    format: 'YYYY-MM-DD'
+                },
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+                    'This Year': [moment().startOf('year'), moment().endOf('year')]
+                }
+            });
+
+            // User guidance panel toggle
+            $('#infoBtn').on('click', function () {
+                $('#guidancePanel').slideToggle();
+            });
+
+            $('#closeGuidanceBtn').on('click', function () {
+                $('#guidancePanel').slideUp();
+            });
+
+            // Update last updated time
+            updateLastUpdatedTime();
+
+            // Initialize DataTable
+            var table = $('#workOrderTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '/ReliabilityStatus/GetWorkOrders',
+                    type: 'POST',
+                    data: function (d) {
+                        d.assetCategory = $('#filterAssetCategory').val();
+                        d.workCenter = $('#filterWorkCenter').val();
+                        d.pmCmType = $('#filterPmCmType').val();
+                        d.status = $('#filterStatus').val();
+                        d.priority = $('#filterPriority').val();
+                        var dateRange = $('#filterDateRange').val();
+                        if (dateRange) {
+                            var dates = dateRange.split(' - ');
+                            d.startDate = dates[0];
+                            d.endDate = dates[1];
+                        }
+                    }
+                },
+                columns: [
+                    { data: 'orderNumber', name: 'OrderNumber' },
+                    { data: 'orderDescription', name: 'OrderDescription' },
+                    { data: 'functionalLocation', name: 'FunctionalLocation' },
+                    { data: 'flocDescription', name: 'FlocDescription' },
+                    { data: 'workCenter', name: 'WorkCenter' },
+                    { 
+                        data: 'priority', 
+                        name: 'Priority',
+                        render: function (data, type, row) {
+                            var color = 'default';
+                            if (data === 'HIGH') color = 'danger';
+                            else if (data === 'Medium') color = 'warning';
+                            else if (data === 'Low') color = 'success';
+                            return '<span class="label label-' + color + '">' + (data || '-') + '</span>';
+                        }
+                    },
+                    { data: 'pmActType', name: 'PmActType' },
+                    { data: 'activityCode', name: 'ActivityCode' },
+                    { data: 'activityText', name: 'ActivityText' },
+                    { data: 'actualStartDateTime', name: 'ActualStartDateTime' },
+                    { data: 'actualFinishDateTime', name: 'ActualFinishDateTime' },
+                    { 
+                        data: 'systemStatus', 
+                        name: 'SystemStatus',
+                        render: function (data, type, row) {
+                            var color = 'default';
+                            if (data === 'Open' || data === 'CRTD' || data === 'REL') color = 'danger';
+                            else if (data === 'In-Progress' || data === 'CNF' || data === 'PCNF') color = 'warning';
+                            else if (data === 'Completed' || data === 'TECO' || data === 'CLSD') color = 'success';
+                            return '<span class="label label-' + color + '">' + (data || '-') + '</span>';
+                        }
+                    },
+                    { data: 'userStatus', name: 'UserStatus' },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function (data, type, row) {
+                            return '<button class="btn btn-sm btn-info btn-detail" data-id="' + row.id + '">Detail</button>';
+                        }
+                    }
+                ],
+                order: [[0, 'desc']],
+                pageLength: 25,
+                language: {
+                    processing: "Loading..."
+                }
+            });
+
+            // Apply filter button
+            $('#btnApplyFilter').on('click', function () {
+                table.ajax.reload();
+                loadKPIData();
+                loadCharts();
+            });
+
+            // Reset filter button
+            $('#btnResetFilter').on('click', function () {
+                $('#filterAssetCategory').val('');
+                $('#filterWorkCenter').val('');
+                $('#filterPmCmType').val('');
+                $('#filterStatus').val('');
+                $('#filterPriority').val('');
+                $('#filterDateRange').val('');
+                table.ajax.reload();
+                loadKPIData();
+                loadCharts();
+            });
+
+            // Detail button click
+            $(document).on('click', '.btn-detail', function () {
+                var id = $(this).data('id');
+                // TODO: Implement detail modal
+                alert('Detail untuk Work Order ID: ' + id);
+            });
+
+            // Load KPI data
+            function loadKPIData() {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetKPIData',
+                    type: 'GET',
+                    data: {
+                        assetCategory: $('#filterAssetCategory').val(),
+                        workCenter: $('#filterWorkCenter').val(),
+                        pmCmType: $('#filterPmCmType').val(),
+                        status: $('#filterStatus').val(),
+                        priority: $('#filterPriority').val(),
+                        startDate: $('#filterDateRange').val().split(' - ')[0],
+                        endDate: $('#filterDateRange').val().split(' - ')[1]
+                    },
+                    success: function (data) {
+                        $('#kpiTotalPM').text(data.totalPM || 0);
+                        $('#kpiTotalCM').text(data.totalCM || 0);
+                        $('#kpiOpenCM').text(data.openCM || 0);
+                        $('#kpiClosedCM').text(data.closedCM || 0);
+                    }
+                });
+            }
+
+            // Load charts
+            function loadCharts() {
+                // Check if Chart.js is loaded
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded. Please wait for the library to load.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/ReliabilityStatus/GetChartData',
+                    type: 'GET',
+                    data: {
+                        assetCategory: $('#filterAssetCategory').val(),
+                        workCenter: $('#filterWorkCenter').val(),
+                        pmCmType: $('#filterPmCmType').val(),
+                        status: $('#filterStatus').val(),
+                        priority: $('#filterPriority').val(),
+                        startDate: $('#filterDateRange').val().split(' - ')[0],
+                        endDate: $('#filterDateRange').val().split(' - ')[1]
+                    },
+                    success: function (data) {
+                        // Distribution Chart
+                        var ctx1 = document.getElementById('distributionChart');
+                        if (!ctx1) {
+                            console.warn('Distribution chart canvas not found');
+                            return;
+                        }
+                        
+                        var ctx1Context = ctx1.getContext('2d');
+                        if (window.distributionChart && typeof window.distributionChart.destroy === 'function') {
+                            window.distributionChart.destroy();
+                        }
+                        window.distributionChart = new Chart(ctx1Context, {
+                            type: 'doughnut',
+                            data: {
+                                labels: data.distributionLabels || [],
+                                datasets: [{
+                                    data: data.distributionData || [],
+                                    backgroundColor: ['#3c8dbc', '#f39c12', '#00a65a']
+                                }]
+                            }
+                        });
+
+                        // Trend Chart
+                        var ctx2 = document.getElementById('trendChart');
+                        if (!ctx2) {
+                            console.warn('Trend chart canvas not found');
+                            return;
+                        }
+                        
+                        var ctx2Context = ctx2.getContext('2d');
+                        if (window.trendChart && typeof window.trendChart.destroy === 'function') {
+                            window.trendChart.destroy();
+                        }
+                        window.trendChart = new Chart(ctx2Context, {
+                            type: 'line',
+                            data: {
+                                labels: data.trendLabels || [],
+                                datasets: [{
+                                    label: 'CM',
+                                    data: data.trendData || [],
+                                    borderColor: '#e74c3c',
+                                    backgroundColor: 'rgba(231, 76, 60, 0.1)'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false
+                            }
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading chart data:', error);
+                    }
+                });
+            }
+
+            // Update last updated time
+            function updateLastUpdatedTime() {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetLastUpdatedTime',
+                    type: 'GET',
+                    success: function (data) {
+                        $('#lastUpdatedTime').text(data.lastUpdated || 'N/A');
+                    }
+                });
+            }
+
+            // Initial load
+            loadKPIData();
+            loadCharts();
+        });
+    </script>
+}
+
