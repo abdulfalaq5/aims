@@ -46,11 +46,31 @@ public class ReliabilityStatusController : BaseController
         string? startDate,
         string? endDate)
     {
+        try
+        {
         var request = MapDataTableRequest();
         
-        // Query dari SapNotification
-        var allNotifications = _unitofwork.SapNotification.Get();
-        var query = allNotifications.AsQueryable();
+            // Query dari SapNotificationV2 (format CSV baru)
+            // Cek apakah tabel sudah ada, jika belum ada return empty result
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error, mengembalikan data kosong");
+                // Return empty result jika tabel belum ada
+                var emptyResult = new DataTableResponse<WorkOrderViewModel>
+                {
+                    Draw = request.Draw,
+                    RecordsTotal = 0,
+                    RecordsFiltered = 0,
+                    Data = new List<WorkOrderViewModel>()
+                };
+                return Ok(emptyResult);
+            }
 
         // Apply filters
         if (!string.IsNullOrEmpty(assetCategory))
@@ -65,20 +85,20 @@ public class ReliabilityStatusController : BaseController
 
         if (!string.IsNullOrEmpty(pmCmType))
         {
-            // PM_ACT_TYPE untuk membedakan PM/CM
+            // Type untuk membedakan PM/CM (format CSV V2 menggunakan Type, bukan PM_ACT_TYPE)
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("PM"));
+                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM"));
+                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
             }
         }
 
         if (!string.IsNullOrEmpty(status))
         {
-            query = query.Where(x => x.ORDER_SYS_STATUS != null && x.ORDER_SYS_STATUS.Contains(status));
+            query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
         }
 
         DateTime? startDateParsed = null;
@@ -99,10 +119,10 @@ public class ReliabilityStatusController : BaseController
         {
             var searchValue = request.SearchValue.ToLower();
             query = query.Where(x => 
-                (x.ORDER_NUMBER != null && x.ORDER_NUMBER.ToLower().Contains(searchValue)) ||
-                (x.ORDER_DESCRIPTION != null && x.ORDER_DESCRIPTION.ToLower().Contains(searchValue)) ||
-                (x.FUNCTIONAL_LOCATION != null && x.FUNCTIONAL_LOCATION.ToLower().Contains(searchValue)) ||
-                (x.FUNCTLOC_DESCRP != null && x.FUNCTLOC_DESCRP.ToLower().Contains(searchValue))
+                (x.Order != null && x.Order.ToLower().Contains(searchValue)) ||
+                (x.Description != null && x.Description.ToLower().Contains(searchValue)) ||
+                (x.FunctionalLocation != null && x.FunctionalLocation.ToLower().Contains(searchValue)) ||
+                (x.FunctLocDescrip != null && x.FunctLocDescrip.ToLower().Contains(searchValue))
             );
         }
 
@@ -113,14 +133,28 @@ public class ReliabilityStatusController : BaseController
         {
             allData = allData.Where(x => 
             {
-                if (x.ORDER_ACT_STRT_DATE != null && DateTime.TryParseExact(x.ORDER_ACT_STRT_DATE, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                // Cek ActStart terlebih dahulu
+                var actStartDate = ParseDateFlexible(x.ActStart);
+                if (actStartDate.HasValue && actStartDate.Value >= startDateParsed.Value)
                 {
-                    if (dt >= startDateParsed.Value) return true;
+                    return true;
                 }
-                if (x.ORDER_START_DATE != null && DateTime.TryParseExact(x.ORDER_START_DATE, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt2))
+
+                // Jika ActStart tidak valid, cek BscStart
+                var bscStartDate = ParseDateFlexible(x.BscStart);
+                if (bscStartDate.HasValue && bscStartDate.Value >= startDateParsed.Value)
                 {
-                    if (dt2 >= startDateParsed.Value) return true;
+                    return true;
                 }
+
+                // Jika kedua kolom kosong atau tidak valid, tetap tampilkan data (jangan filter out)
+                // Ini memungkinkan data tanpa tanggal tetap muncul
+                if (!actStartDate.HasValue && !bscStartDate.HasValue)
+                {
+                    return true;
+                }
+
+                // Jika ada tanggal tapi tidak memenuhi kriteria, filter out
                 return false;
             }).ToList();
         }
@@ -129,14 +163,28 @@ public class ReliabilityStatusController : BaseController
         {
             allData = allData.Where(x => 
             {
-                if (x.ORDER_ACT_FIN_DATE != null && DateTime.TryParseExact(x.ORDER_ACT_FIN_DATE, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                // Cek ActualEnd terlebih dahulu
+                var actualEndDate = ParseDateFlexible(x.ActualEnd);
+                if (actualEndDate.HasValue && actualEndDate.Value <= endDateParsed.Value)
                 {
-                    if (dt <= endDateParsed.Value) return true;
+                    return true;
                 }
-                if (x.ORDER_FINISH_DATE != null && DateTime.TryParseExact(x.ORDER_FINISH_DATE, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt2))
+
+                // Jika ActualEnd tidak valid, cek BasicFin
+                var basicFinDate = ParseDateFlexible(x.BasicFin);
+                if (basicFinDate.HasValue && basicFinDate.Value <= endDateParsed.Value)
                 {
-                    if (dt2 <= endDateParsed.Value) return true;
+                    return true;
                 }
+
+                // Jika kedua kolom kosong atau tidak valid, tetap tampilkan data (jangan filter out)
+                // Ini memungkinkan data tanpa tanggal tetap muncul
+                if (!actualEndDate.HasValue && !basicFinDate.HasValue)
+                {
+                    return true;
+                }
+
+                // Jika ada tanggal tapi tidak memenuhi kriteria, filter out
                 return false;
             }).ToList();
         }
@@ -145,16 +193,16 @@ public class ReliabilityStatusController : BaseController
         var totalRecords = allData.Count;
 
         // Sorting
-        IEnumerable<SapNotification> sortedData = allData;
+        IEnumerable<SapNotificationV2> sortedData = allData;
         if (!string.IsNullOrEmpty(request.SortColumn))
         {
             sortedData = request.SortColumnDirection == "desc" 
-                ? allData.OrderByDescending(x => x.ORDER_NUMBER)
-                : allData.OrderBy(x => x.ORDER_NUMBER);
+                ? allData.OrderByDescending(x => x.Order)
+                : allData.OrderBy(x => x.Order);
         }
         else
         {
-            sortedData = allData.OrderByDescending(x => x.ORDER_NUMBER);
+            sortedData = allData.OrderByDescending(x => x.Order);
         }
 
         // Pagination
@@ -167,19 +215,28 @@ public class ReliabilityStatusController : BaseController
         var result = data.Select(x => new WorkOrderViewModel
         {
             Id = x.ID,
-            OrderNumber = x.ORDER_NUMBER ?? string.Empty,
-            OrderDescription = x.ORDER_DESCRIPTION ?? string.Empty,
-            FunctionalLocation = x.FUNCTIONAL_LOCATION ?? string.Empty,
-            FlocDescription = x.FUNCTLOC_DESCRP ?? string.Empty,
-            WorkCenter = ExtractWorkCenter(x.FUNCTIONAL_LOCATION),
-            Priority = ExtractPriority(x.ORDER_DESCRIPTION),
-            PmActType = x.PM_ACT_TYPE ?? string.Empty,
-            ActivityCode = string.Empty, // Tidak ada di SapNotification
-            ActivityText = x.ORDER_DESCRIPTION ?? string.Empty,
-            ActualStartDateTime = ParseDateTime(x.ORDER_ACT_STRT_DATE, x.ORDER_ACT_STRT_TIME),
-            ActualFinishDateTime = ParseDateTime(x.ORDER_ACT_FIN_DATE, x.ORDER_ACT_FIN_TIME),
-            SystemStatus = x.ORDER_SYS_STATUS ?? string.Empty,
-            UserStatus = x.ORDER_USR_STATUS ?? string.Empty
+            OrderNumber = x.Order ?? string.Empty,
+            OrderDescription = x.Description ?? string.Empty,
+            FunctionalLocation = x.FunctionalLocation ?? string.Empty,
+            FlocDescription = x.FunctLocDescrip ?? string.Empty,
+            WorkCenter = x.MnWkCtr ?? ExtractWorkCenter(x.FunctionalLocation), // Gunakan MnWkCtr dari CSV, fallback ke extract
+            Priority = x.Priority ?? ExtractPriority(x.Description),
+            PmActType = x.Type ?? string.Empty,
+            ActivityCode = x.EnteredBy ?? string.Empty, // Entered by untuk ActivityCode
+            ActivityText = x.Equipment ?? string.Empty, // Equipment untuk ActivityText
+            ActualStartDateTime = ParseDateTimeV2(x.ActStart, x.ActStartTime),
+            ActualFinishDateTime = ParseDateTimeV2(x.ActualEnd, x.ActFinish),
+            SystemStatus = x.SystemStatus ?? string.Empty,
+            UserStatus = x.UserStatus ?? string.Empty,
+            // Field untuk format CSV V2
+            FailureMode = x.FailureMode ?? string.Empty,
+            FailureModeDesc = x.FailureModeDesc ?? string.Empty,
+            FailureDetail = x.FailureDetail ?? string.Empty,
+            FailureDetailDesc = x.FailureDetailDesc ?? string.Empty,
+            FailureCause = x.FailureCause ?? string.Empty,
+            FailureCauseDesc = x.FailureCauseDesc ?? string.Empty,
+            AssetClass = x.AssetClass ?? string.Empty,
+            AssetReplacedRepair = x.AssetReplacedRepair ?? string.Empty
         }).ToList();
 
         var response = new DataTableResponse<WorkOrderViewModel>
@@ -191,6 +248,19 @@ public class ReliabilityStatusController : BaseController
         };
 
         return Ok(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetWorkOrders");
+            var errorResponse = new DataTableResponse<WorkOrderViewModel>
+            {
+                Draw = 1,
+                RecordsTotal = 0,
+                RecordsFiltered = 0,
+                Data = new List<WorkOrderViewModel>()
+            };
+            return Ok(errorResponse);
+        }
     }
 
     [HttpGet]
@@ -203,36 +273,141 @@ public class ReliabilityStatusController : BaseController
         string? startDate,
         string? endDate)
     {
-        var allNotifications = _unitofwork.SapNotification.Get();
-        var query = allNotifications.AsQueryable();
+        try
+        {
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan KPI kosong");
+                return Ok(new ReliabilityStatusKPIData
+                {
+                    TotalPM = 0,
+                    TotalCM = 0,
+                    OpenCM = 0,
+                    ClosedCM = 0
+                });
+            }
 
         // Apply same filters as GetWorkOrders
         if (!string.IsNullOrEmpty(pmCmType))
         {
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("PM"));
+                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM"));
+                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
             }
         }
 
         if (!string.IsNullOrEmpty(status))
         {
-            query = query.Where(x => x.ORDER_SYS_STATUS != null && x.ORDER_SYS_STATUS.Contains(status));
+            query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
         }
 
-        var totalPM = query.Count(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("PM"));
-        var totalCM = query.Count(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM"));
-        var openCM = query.Count(x => 
-            (x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM")) &&
-            (x.ORDER_SYS_STATUS != null && (x.ORDER_SYS_STATUS.Contains("CRTD") || x.ORDER_SYS_STATUS.Contains("REL")))
+        // Apply work center filter
+        if (!string.IsNullOrEmpty(workCenter))
+        {
+            var allData = query.ToList();
+            allData = allData.Where(x => ExtractWorkCenter(x.FunctionalLocation) == workCenter).ToList();
+            query = allData.AsQueryable();
+        }
+
+        // Apply priority filter
+        if (!string.IsNullOrEmpty(priority))
+        {
+            query = query.Where(x => x.Priority != null && x.Priority.Contains(priority));
+        }
+
+        // Apply date filters
+        DateTime? startDateParsed = null;
+        DateTime? endDateParsed = null;
+        
+        if (!string.IsNullOrEmpty(startDate) && DateTime.TryParse(startDate, out var start))
+        {
+            startDateParsed = start;
+        }
+
+        if (!string.IsNullOrEmpty(endDate) && DateTime.TryParse(endDate, out var end))
+        {
+            endDateParsed = end;
+        }
+
+        var allDataForKPI = query.ToList();
+        
+        if (startDateParsed.HasValue)
+        {
+            allDataForKPI = allDataForKPI.Where(x => 
+            {
+                // Cek ActStart terlebih dahulu
+                var actStartDate = ParseDateFlexible(x.ActStart);
+                if (actStartDate.HasValue && actStartDate.Value >= startDateParsed.Value)
+                {
+                    return true;
+                }
+
+                // Jika ActStart tidak valid, cek BscStart
+                var bscStartDate = ParseDateFlexible(x.BscStart);
+                if (bscStartDate.HasValue && bscStartDate.Value >= startDateParsed.Value)
+                {
+                    return true;
+                }
+
+                // Jika kedua kolom kosong atau tidak valid, tetap tampilkan data (jangan filter out)
+                if (!actStartDate.HasValue && !bscStartDate.HasValue)
+                {
+                    return true;
+                }
+
+                // Jika ada tanggal tapi tidak memenuhi kriteria, filter out
+                return false;
+            }).ToList();
+        }
+
+        if (endDateParsed.HasValue)
+        {
+            allDataForKPI = allDataForKPI.Where(x => 
+            {
+                // Cek ActualEnd terlebih dahulu
+                var actualEndDate = ParseDateFlexible(x.ActualEnd);
+                if (actualEndDate.HasValue && actualEndDate.Value <= endDateParsed.Value)
+                {
+                    return true;
+                }
+
+                // Jika ActualEnd tidak valid, cek BasicFin
+                var basicFinDate = ParseDateFlexible(x.BasicFin);
+                if (basicFinDate.HasValue && basicFinDate.Value <= endDateParsed.Value)
+                {
+                    return true;
+                }
+
+                // Jika kedua kolom kosong atau tidak valid, tetap tampilkan data (jangan filter out)
+                if (!actualEndDate.HasValue && !basicFinDate.HasValue)
+                {
+                    return true;
+                }
+
+                // Jika ada tanggal tapi tidak memenuhi kriteria, filter out
+                return false;
+            }).ToList();
+        }
+
+        var totalPM = allDataForKPI.Count(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
+        var totalCM = allDataForKPI.Count(x => x.Type != null && x.Type.Contains("CM"));
+        var openCM = allDataForKPI.Count(x => 
+            (x.Type != null && x.Type.Contains("CM")) &&
+            (x.SystemStatus != null && (x.SystemStatus.Contains("CRTD") || x.SystemStatus.Contains("REL")))
         );
-        var closedCM = query.Count(x => 
-            (x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM")) &&
-            (x.ORDER_SYS_STATUS != null && (x.ORDER_SYS_STATUS.Contains("TECO") || x.ORDER_SYS_STATUS.Contains("CLSD")))
+        var closedCM = allDataForKPI.Count(x => 
+            (x.Type != null && x.Type.Contains("CM")) &&
+            (x.SystemStatus != null && (x.SystemStatus.Contains("TECO") || x.SystemStatus.Contains("CLSD")))
         );
 
         var kpiData = new ReliabilityStatusKPIData
@@ -244,6 +419,18 @@ public class ReliabilityStatusController : BaseController
         };
 
         return Ok(kpiData);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetKPIData");
+            return Ok(new ReliabilityStatusKPIData
+            {
+                TotalPM = 0,
+                TotalCM = 0,
+                OpenCM = 0,
+                ClosedCM = 0
+            });
+        }
     }
 
     [HttpGet]
@@ -256,34 +443,61 @@ public class ReliabilityStatusController : BaseController
         string? startDate,
         string? endDate)
     {
-        var allNotifications = _unitofwork.SapNotification.Get();
-        var query = allNotifications.AsQueryable();
+        try
+        {
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan chart data kosong");
+                return Ok(new ReliabilityStatusChartData
+                {
+                    DistributionLabels = new List<string>(),
+                    DistributionData = new List<int>(),
+                    TrendLabels = new List<string>(),
+                    TrendData = new List<int>()
+                });
+            }
 
         // Apply filters
         if (!string.IsNullOrEmpty(pmCmType))
         {
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("PM"));
+                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM"));
+                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
             }
         }
 
+        if (!string.IsNullOrEmpty(status))
+        {
+            query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+        }
+
+        if (!string.IsNullOrEmpty(priority))
+        {
+            query = query.Where(x => x.Priority != null && x.Priority.Contains(priority));
+        }
+
         // Distribution by Work Center
-        var distributionData = query
-            .Where(x => x.FUNCTIONAL_LOCATION != null)
-            .GroupBy(x => ExtractWorkCenter(x.FUNCTIONAL_LOCATION))
+        var allDataForChart = query.ToList();
+        var distributionData = allDataForChart
+            .Where(x => x.FunctionalLocation != null)
+            .GroupBy(x => ExtractWorkCenter(x.FunctionalLocation))
             .Select(g => new { WorkCenter = g.Key, Count = g.Count() })
             .ToList();
 
         var distributionLabels = distributionData.Select(x => x.WorkCenter).ToList();
         var distributionCounts = distributionData.Select(x => x.Count).ToList();
 
-        // Trend data (last 12 months) - convert to list first to avoid expression tree issues
-        var allDataForTrend = query.ToList();
+        // Trend data (last 12 months)
         var trendLabels = new List<string>();
         var trendData = new List<int>();
         
@@ -293,11 +507,13 @@ public class ReliabilityStatusController : BaseController
             var monthStart = new DateTime(month.Year, month.Month, 1);
             var monthEnd = monthStart.AddMonths(1).AddDays(-1);
             
-            var cmCount = allDataForTrend.Count(x => 
+            var cmCount = allDataForChart.Count(x => 
             {
-                if (x.PM_ACT_TYPE != null && x.PM_ACT_TYPE.Contains("CM") && x.ORDER_ACT_STRT_DATE != null)
+                if (x.Type != null && x.Type.Contains("CM") && x.ActStart != null)
                 {
-                    if (DateTime.TryParseExact(x.ORDER_ACT_STRT_DATE, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+                    DateTime dt;
+                    if (DateTime.TryParseExact(x.ActStart, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt) ||
+                        DateTime.TryParseExact(x.ActStart, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
                     {
                         return dt >= monthStart && dt <= monthEnd;
                     }
@@ -318,6 +534,18 @@ public class ReliabilityStatusController : BaseController
         };
 
         return Ok(chartData);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetChartData");
+            return Ok(new ReliabilityStatusChartData
+            {
+                DistributionLabels = new List<string>(),
+                DistributionData = new List<int>(),
+                TrendLabels = new List<string>(),
+                TrendData = new List<int>()
+            });
+        }
     }
 
     [HttpGet]
@@ -331,6 +559,41 @@ public class ReliabilityStatusController : BaseController
         var lastUpdated = latestSync?.CreatedOn ?? DateTime.Now;
 
         return Ok(new { lastUpdated = lastUpdated.ToString("yyyy-MM-dd HH:mm:ss") });
+    }
+
+    /// <summary>
+    /// Helper function untuk parse tanggal dengan berbagai format yang fleksibel
+    /// </summary>
+    private DateTime? ParseDateFlexible(string? dateStr)
+    {
+        if (string.IsNullOrWhiteSpace(dateStr))
+            return null;
+
+        // Coba berbagai format tanggal
+        string[] formats = { 
+            "dd/MM/yyyy", 
+            "yyyyMMdd", 
+            "yyyy-MM-dd", 
+            "dd-MM-yyyy",
+            "MM/dd/yyyy",
+            "yyyy/MM/dd"
+        };
+
+        foreach (var format in formats)
+        {
+            if (DateTime.TryParseExact(dateStr.Trim(), format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt))
+            {
+                return dt;
+            }
+        }
+
+        // Coba parse dengan DateTime.TryParse sebagai fallback
+        if (DateTime.TryParse(dateStr, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dtParsed))
+        {
+            return dtParsed;
+        }
+
+        return null;
     }
 
     private string ExtractWorkCenter(string? functionalLocation)
@@ -378,6 +641,66 @@ public class ReliabilityStatusController : BaseController
         if (DateTime.TryParseExact(date, "yyyyMMdd", 
             CultureInfo.InvariantCulture, DateTimeStyles.None, out var result2))
         {
+            return result2.ToString("yyyy-MM-dd");
+        }
+
+        return string.Empty;
+    }
+
+    private string ParseDateTimeV2(string? date, string? time)
+    {
+        if (string.IsNullOrEmpty(date))
+            return string.Empty;
+
+        // Format CSV V2: date bisa dalam format dd/MM/yyyy atau yyyyMMdd
+        // time bisa dalam format HH:mm:ss atau HHmmss
+        string dateFormat = "dd/MM/yyyy";
+        if (DateTime.TryParseExact(date, dateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result))
+        {
+            if (!string.IsNullOrEmpty(time))
+            {
+                // Coba parse time dengan format HH:mm:ss atau HHmmss
+                if (TimeSpan.TryParse(time, out var timeSpan))
+                {
+                    result = result.Date.Add(timeSpan);
+                    return result.ToString("yyyy-MM-dd HH:mm:ss");
+                }
+                else if (time.Length == 6 && int.TryParse(time, out _))
+                {
+                    // Format HHmmss
+                    if (int.TryParse(time.Substring(0, 2), out var hour) &&
+                        int.TryParse(time.Substring(2, 2), out var minute) &&
+                        int.TryParse(time.Substring(4, 2), out var second))
+                    {
+                        result = result.Date.Add(new TimeSpan(hour, minute, second));
+                        return result.ToString("yyyy-MM-dd HH:mm:ss");
+                    }
+                }
+            }
+            return result.ToString("yyyy-MM-dd");
+        }
+
+        // Coba format yyyyMMdd
+        if (DateTime.TryParseExact(date, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var result2))
+        {
+            if (!string.IsNullOrEmpty(time))
+            {
+                if (TimeSpan.TryParse(time, out var timeSpan))
+                {
+                    result2 = result2.Date.Add(timeSpan);
+                    return result2.ToString("yyyy-MM-dd HH:mm:ss");
+                }
+                else if (time.Length == 6 && int.TryParse(time, out _))
+                {
+                    if (int.TryParse(time.Substring(0, 2), out var hour) &&
+                        int.TryParse(time.Substring(2, 2), out var minute) &&
+                        int.TryParse(time.Substring(4, 2), out var second))
+                    {
+                        result2 = result2.Date.Add(new TimeSpan(hour, minute, second));
+                        return result2.ToString("yyyy-MM-dd HH:mm:ss");
+                    }
+                }
+            }
             return result2.ToString("yyyy-MM-dd");
         }
 
@@ -575,7 +898,7 @@ public class ReliabilityStatusController : BaseController
                 HasHeaderRecord = true
             };
 
-            List<SapNotificationV2> records = new List<SapNotificationV2>();
+            List<SapNotificationV2CsvMap> records = new List<SapNotificationV2CsvMap>();
             
             using (var reader = new StreamReader(csvFile.OpenReadStream()))
             using (var csv = new CsvReader(reader, config))
@@ -603,9 +926,10 @@ public class ReliabilityStatusController : BaseController
                     }
 
                     // Read records manually untuk handle kolom "Desc" yang duplikat
+                    // Gunakan SapNotificationV2CsvMap untuk parsing, kemudian convert ke entity
                     while (csv.Read())
                     {
-                        var record = new SapNotificationV2
+                        var record = new SapNotificationV2CsvMap
                         {
                             Id = csv.GetField("id") ?? string.Empty,
                             Message = csv.GetField("Message") ?? string.Empty,
@@ -663,46 +987,55 @@ public class ReliabilityStatusController : BaseController
             }
 
             // Simpan ke SyncOperation dengan format V2
-            // Untuk sementara kita simpan seperti format lama, nanti bisa dibuat tabel terpisah jika diperlukan
-            // Atau bisa disimpan sebagai JSON string di SyncOperation
             var syncOperation = new SyncOperation
             {
                 CreatedOn = DateTime.Now,
                 HostName = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "localhost",
                 FileName = $"V2_{csvFile.FileName}"
             };
-
-            // Convert SapNotificationV2 ke SapNotification untuk kompatibilitas sementara
-            // Atau bisa dibuat tabel baru untuk SapNotificationV2
-            // Untuk saat ini, kita simpan ke SyncOperation dengan mapping manual
-            var sapNotifications = records.Select(r => new SapNotification
-            {
-                NOTIF_NUMBER = r.Message,
-                ORDER_NUMBER = r.Order,
-                ORDER_TYPE = r.Type,
-                FUNCTIONAL_LOCATION = r.FunctionalLocation,
-                FUNCTLOC_DESCRP = r.FunctLocDescrip,
-                EQUIPMENT = r.Equipment,
-                ORDER_DESCRIPTION = r.Description,
-                ORDER_SYS_STATUS = r.SystemStatus,
-                ORDER_USR_STATUS = r.UserStatus,
-                ORDER_START_DATE = r.BscStart,
-                ORDER_ACT_STRT_DATE = r.ActStart,
-                ORDER_FINISH_DATE = r.BasicFin,
-                ORDER_ACT_FIN_DATE = r.ActualEnd,
-                PM_ACT_TYPE = r.Type, // Type bisa berisi HM02 yang menunjukkan PM/CM
-                SyncOperationID = 0 // Akan di-set setelah syncOperation disimpan
-            }).ToArray();
-
-            syncOperation.SapNotifications = sapNotifications;
             
             _unitofwork.SyncOperation.Insert(syncOperation);
             await _unitofwork.SaveAsync();
 
-            // Update SyncOperationID setelah save
-            foreach (var notif in sapNotifications)
+            // Simpan ke tabel SapNotificationV2 (tabel terpisah)
+            // Convert dari SapNotificationV2CsvMap ke SapNotificationV2 entity
+            var sapNotificationV2Records = records.Select(r => new SapNotificationV2
             {
-                notif.SyncOperationID = syncOperation.ID;
+                SyncOperationID = syncOperation.ID,
+                Id = r.Id ?? string.Empty,
+                Message = r.Message ?? string.Empty,
+                Order = r.Order ?? string.Empty,
+                Type = r.Type ?? string.Empty,
+                FunctionalLocation = r.FunctionalLocation ?? string.Empty,
+                RefDate = r.RefDate ?? string.Empty,
+                MnWkCtr = r.MnWkCtr ?? string.Empty,
+                Description = r.Description ?? string.Empty,
+                FunctLocDescrip = r.FunctLocDescrip ?? string.Empty,
+                EnteredBy = r.EnteredBy ?? string.Empty,
+                SystemStatus = r.SystemStatus ?? string.Empty,
+                UserStatus = r.UserStatus ?? string.Empty,
+                MAT = r.MAT ?? string.Empty,
+                BscStart = r.BscStart ?? string.Empty,
+                ActStart = r.ActStart ?? string.Empty,
+                BasicFin = r.BasicFin ?? string.Empty,
+                ActualEnd = r.ActualEnd ?? string.Empty,
+                ActStartTime = r.ActStartTime ?? string.Empty,
+                ActFinish = r.ActFinish ?? string.Empty,
+                Priority = r.Priority ?? string.Empty,
+                Equipment = r.Equipment ?? string.Empty,
+                FailureMode = r.FailureMode ?? string.Empty,
+                FailureModeDesc = r.FailureModeDesc ?? string.Empty,
+                FailureDetail = r.FailureDetail ?? string.Empty,
+                FailureDetailDesc = r.FailureDetailDesc ?? string.Empty,
+                FailureCause = r.FailureCause ?? string.Empty,
+                FailureCauseDesc = r.FailureCauseDesc ?? string.Empty,
+                AssetClass = r.AssetClass ?? string.Empty,
+                AssetReplacedRepair = r.AssetReplacedRepair ?? string.Empty
+            }).ToList();
+
+            foreach (var record in sapNotificationV2Records)
+            {
+                _unitofwork.SapNotificationV2.Insert(record);
             }
             await _unitofwork.SaveAsync();
 
