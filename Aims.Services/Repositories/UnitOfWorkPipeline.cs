@@ -1,4 +1,5 @@
 ﻿using Aims.Application.Repositories.Pipelines;
+using HCML.Data.Models;
 
 namespace Aims.Application.Repositories
 {
@@ -158,6 +159,17 @@ namespace Aims.Application.Repositories
                 if(_sapNotificationRepository==null)
                     _sapNotificationRepository = new SapNotificationRepository(_context, _mapper, WorkPack, AssetIntegrity, AnomalyRegisterRepository, Equipment);
                 return _sapNotificationRepository;
+            }
+        }
+
+        private GenericRepository<SapNotificationV2> _sapNotificationV2Repository;
+        public GenericRepository<SapNotificationV2> SapNotificationV2
+        {
+            get
+            {
+                if(_sapNotificationV2Repository==null)
+                    _sapNotificationV2Repository = new GenericRepository<SapNotificationV2>(_context, _mapper);
+                return _sapNotificationV2Repository;
             }
         }
     }

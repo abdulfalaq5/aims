@@ -101,13 +101,140 @@ namespace HCML.Data.Models
         [MaxLength(20)]
         public string    ORDER_ACT_FIN_TIME {get;set;}
 
+        // Field untuk format CSV baru (nullable agar tidak impact data lama)
+        [MaxLength(100)]
+        public string FAILURE_MODE { get; set; }
+
+        [MaxLength(500)]
+        public string FAILURE_MODE_DESC { get; set; }
+
+        [MaxLength(100)]
+        public string FAILURE_DETAIL { get; set; }
+
+        [MaxLength(500)]
+        public string FAILURE_DETAIL_DESC { get; set; }
+
+        [MaxLength(100)]
+        public string FAILURE_CAUSE { get; set; }
+
+        [MaxLength(500)]
+        public string FAILURE_CAUSE_DESC { get; set; }
+
+        [MaxLength(100)]
+        public string ASSET_CLASS { get; set; }
+
+        [MaxLength(500)]
+        public string ASSET_REPLACED_REPAIR { get; set; }
+
 
     }
 
     /// <summary>
     /// Model untuk format CSV SAP baru dengan kolom Failure Mode, Failure Detail, dan Failure Cause
+    /// Entity database terpisah untuk format CSV V2
     /// </summary>
-    public sealed class SapNotificationV2
+    [Table("SapNotificationV2")]
+    public class SapNotificationV2
+    {
+        [Key]
+        public int ID { get; set; }
+
+        public int SyncOperationID { get; set; }
+        public virtual SyncOperation SyncOperation { get; set; }
+
+        [Column("CsvId")]  // SQL Server case-insensitive, jadi Id tidak bisa digunakan karena sudah ada ID
+        [MaxLength(50)]
+        public string Id { get; set; }
+
+        [MaxLength(100)]
+        public string Message { get; set; }
+
+        [MaxLength(100)]
+        public string Order { get; set; }
+
+        [MaxLength(50)]
+        public string Type { get; set; }
+
+        [MaxLength(100)]
+        public string FunctionalLocation { get; set; }
+
+        [MaxLength(50)]
+        public string RefDate { get; set; }
+
+        [MaxLength(100)]
+        public string MnWkCtr { get; set; }
+
+        [MaxLength(500)]
+        public string Description { get; set; }
+
+        [MaxLength(500)]
+        public string FunctLocDescrip { get; set; }
+
+        [MaxLength(100)]
+        public string EnteredBy { get; set; }
+
+        [MaxLength(200)]
+        public string SystemStatus { get; set; }
+
+        [MaxLength(100)]
+        public string UserStatus { get; set; }
+
+        [MaxLength(50)]
+        public string MAT { get; set; }
+
+        [MaxLength(50)]
+        public string BscStart { get; set; }
+
+        [MaxLength(50)]
+        public string ActStart { get; set; }
+
+        [MaxLength(50)]
+        public string BasicFin { get; set; }
+
+        [MaxLength(50)]
+        public string ActualEnd { get; set; }
+
+        [MaxLength(50)]
+        public string ActStartTime { get; set; }
+
+        [MaxLength(50)]
+        public string ActFinish { get; set; }
+
+        [MaxLength(50)]
+        public string Priority { get; set; }
+
+        [MaxLength(100)]
+        public string Equipment { get; set; }
+
+        [MaxLength(100)]
+        public string FailureMode { get; set; }
+
+        [MaxLength(500)]
+        public string FailureModeDesc { get; set; }
+
+        [MaxLength(100)]
+        public string FailureDetail { get; set; }
+
+        [MaxLength(500)]
+        public string FailureDetailDesc { get; set; }
+
+        [MaxLength(100)]
+        public string FailureCause { get; set; }
+
+        [MaxLength(500)]
+        public string FailureCauseDesc { get; set; }
+
+        [MaxLength(100)]
+        public string AssetClass { get; set; }
+
+        [MaxLength(500)]
+        public string AssetReplacedRepair { get; set; }
+    }
+
+    /// <summary>
+    /// Model untuk mapping CSV format baru (hanya untuk CSV parsing, bukan entity database)
+    /// </summary>
+    public sealed class SapNotificationV2CsvMap
     {
         [Key]
         [Ignore]

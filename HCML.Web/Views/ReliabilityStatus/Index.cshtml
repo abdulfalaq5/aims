@@ -246,19 +246,27 @@
                         <table class="table table-bordered table-striped" id="workOrderTable">
                             <thead>
                                 <tr>
-                                    <th>Order Number</th>
-                                    <th>Order Description</th>
+                                    <th>Order</th>
+                                    <th>Description</th>
                                     <th>Functional Location</th>
-                                    <th>FLOC Description</th>
-                                    <th>Work Center</th>
+                                    <th>FunctLocDescrip.</th>
+                                    <th>Mn.wk.ctr</th>
                                     <th>Priority</th>
-                                    <th>PM Act Type</th>
-                                    <th>Activity Code</th>
-                                    <th>Activity Text</th>
-                                    <th>Actual Start Date/Time</th>
-                                    <th>Actual Finish Date/Time</th>
-                                    <th>System Status</th>
-                                    <th>User Status</th>
+                                    <th>Type</th>
+                                    <th>Entered by</th>
+                                    <th>System status</th>
+                                    <th>UserStatus</th>
+                                    <th>Act. start</th>
+                                    <th>Actual end</th>
+                                    <th>Equipment</th>
+                                    <th>Failure Mode</th>
+                                    <th>Desc (Failure Mode)</th>
+                                    <th>Failure Detail by user (if any)</th>
+                                    <th>Desc (Failure Detail)</th>
+                                    <th>Failure Cause</th>
+                                    <th>Desc (Failure Cause)</th>
+                                    <th>Asset Class</th>
+                                    <th>Asset Replaced/Repair (for corrective maintenance if any)</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -412,44 +420,116 @@
                     }
                 },
                 columns: [
-                    { data: 'orderNumber', name: 'OrderNumber' },
-                    { data: 'orderDescription', name: 'OrderDescription' },
-                    { data: 'functionalLocation', name: 'FunctionalLocation' },
-                    { data: 'flocDescription', name: 'FlocDescription' },
-                    { data: 'workCenter', name: 'WorkCenter' },
+                    { data: 'orderNumber', name: 'OrderNumber', title: 'Order' },
+                    { data: 'orderDescription', name: 'OrderDescription', title: 'Description' },
+                    { data: 'functionalLocation', name: 'FunctionalLocation', title: 'Functional Location' },
+                    { data: 'flocDescription', name: 'FlocDescription', title: 'FunctLocDescrip.' },
+                    { data: 'workCenter', name: 'WorkCenter', title: 'Mn.wk.ctr' },
                     { 
                         data: 'priority', 
                         name: 'Priority',
+                        title: 'Priority',
                         render: function (data, type, row) {
                             var color = 'default';
-                            if (data === 'HIGH') color = 'danger';
-                            else if (data === 'Medium') color = 'warning';
-                            else if (data === 'Low') color = 'success';
+                            if (data === 'HIGH' || data === '2') color = 'danger';
+                            else if (data === 'Medium' || data === '1') color = 'warning';
+                            else if (data === 'Low' || data === '0') color = 'success';
                             return '<span class="label label-' + color + '">' + (data || '-') + '</span>';
                         }
                     },
-                    { data: 'pmActType', name: 'PmActType' },
-                    { data: 'activityCode', name: 'ActivityCode' },
-                    { data: 'activityText', name: 'ActivityText' },
-                    { data: 'actualStartDateTime', name: 'ActualStartDateTime' },
-                    { data: 'actualFinishDateTime', name: 'ActualFinishDateTime' },
+                    { data: 'pmActType', name: 'PmActType', title: 'Type' },
+                    { data: 'activityCode', name: 'ActivityCode', title: 'Entered by' },
                     { 
                         data: 'systemStatus', 
                         name: 'SystemStatus',
+                        title: 'System status',
                         render: function (data, type, row) {
-                            var color = 'default';
-                            if (data === 'Open' || data === 'CRTD' || data === 'REL') color = 'danger';
-                            else if (data === 'In-Progress' || data === 'CNF' || data === 'PCNF') color = 'warning';
-                            else if (data === 'Completed' || data === 'TECO' || data === 'CLSD') color = 'success';
-                            return '<span class="label label-' + color + '">' + (data || '-') + '</span>';
+                            if (!data) return '-';
+                            var statusClass = 'default';
+                            if (data.includes && (data.includes('TECO') || data.includes('CLSD'))) statusClass = 'success';
+                            else if (data.includes && data.includes('REL')) statusClass = 'warning';
+                            else if (data.includes && data.includes('CRTD')) statusClass = 'info';
+                            else if (data === 'Open' || data === 'CRTD' || data === 'REL') statusClass = 'danger';
+                            else if (data === 'In-Progress' || data === 'CNF' || data === 'PCNF') statusClass = 'warning';
+                            else if (data === 'Completed' || data === 'TECO' || data === 'CLSD') statusClass = 'success';
+                            return '<span class="label label-' + statusClass + '">' + (data || '-') + '</span>';
                         }
                     },
-                    { data: 'userStatus', name: 'UserStatus' },
+                    { data: 'userStatus', name: 'UserStatus', title: 'UserStatus' },
+                    { data: 'actualStartDateTime', name: 'ActualStartDateTime', title: 'Act. start' },
+                    { data: 'actualFinishDateTime', name: 'ActualFinishDateTime', title: 'Actual end' },
+                    { data: 'activityText', name: 'ActivityText', title: 'Equipment' },
+                    // Field untuk format CSV V2
+                    { 
+                        data: 'failureMode', 
+                        name: 'FailureMode',
+                        title: 'Failure Mode',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureModeDesc', 
+                        name: 'FailureModeDesc',
+                        title: 'Desc (Failure Mode)',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureDetail', 
+                        name: 'FailureDetail',
+                        title: 'Failure Detail by user (if any)',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureDetailDesc', 
+                        name: 'FailureDetailDesc',
+                        title: 'Desc (Failure Detail)',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureCause', 
+                        name: 'FailureCause',
+                        title: 'Failure Cause',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureCauseDesc', 
+                        name: 'FailureCauseDesc',
+                        title: 'Desc (Failure Cause)',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'assetClass', 
+                        name: 'AssetClass',
+                        title: 'Asset Class',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'assetReplacedRepair', 
+                        name: 'AssetReplacedRepair',
+                        title: 'Asset Replaced/Repair (for corrective maintenance if any)',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
                     {
                         data: null,
                         orderable: false,
+                        title: 'Actions',
                         render: function (data, type, row) {
-                            return '<button class="btn btn-sm btn-info btn-detail" data-id="' + row.id + '">Detail</button>';
+                            return '<button class="btn btn-sm btn-info btn-detail" data-id="' + row.id + '"><i class="fa fa-eye"></i> Detail</button>';
                         }
                     }
                 ],
