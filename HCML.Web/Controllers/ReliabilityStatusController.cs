@@ -49,7 +49,8 @@ public class ReliabilityStatusController : BaseController
         string? status,
         string? priority,
         string? startDate,
-        string? endDate)
+        string? endDate,
+        string? keyword)
     {
         try
         {
@@ -119,15 +120,34 @@ public class ReliabilityStatusController : BaseController
             endDateParsed = end;
         }
 
-        // Search
-        if (!string.IsNullOrEmpty(request.SearchValue))
+        // Search - use keyword parameter if provided, otherwise use DataTable search value
+        var searchValue = !string.IsNullOrEmpty(keyword) ? keyword : request.SearchValue;
+        if (!string.IsNullOrEmpty(searchValue))
         {
-            var searchValue = request.SearchValue.ToLower();
+            var searchLower = searchValue.ToLower();
+            // Search across all columns in Work Order Details table
             query = query.Where(x => 
-                (x.Order != null && x.Order.ToLower().Contains(searchValue)) ||
-                (x.Description != null && x.Description.ToLower().Contains(searchValue)) ||
-                (x.FunctionalLocation != null && x.FunctionalLocation.ToLower().Contains(searchValue)) ||
-                (x.FunctLocDescrip != null && x.FunctLocDescrip.ToLower().Contains(searchValue))
+                (x.Order != null && x.Order.ToLower().Contains(searchLower)) ||
+                (x.Description != null && x.Description.ToLower().Contains(searchLower)) ||
+                (x.FunctionalLocation != null && x.FunctionalLocation.ToLower().Contains(searchLower)) ||
+                (x.FunctLocDescrip != null && x.FunctLocDescrip.ToLower().Contains(searchLower)) ||
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(searchLower)) ||
+                (x.Priority != null && x.Priority.ToLower().Contains(searchLower)) ||
+                (x.Type != null && x.Type.ToLower().Contains(searchLower)) ||
+                (x.EnteredBy != null && x.EnteredBy.ToLower().Contains(searchLower)) ||
+                (x.SystemStatus != null && x.SystemStatus.ToLower().Contains(searchLower)) ||
+                (x.UserStatus != null && x.UserStatus.ToLower().Contains(searchLower)) ||
+                (x.ActStart != null && x.ActStart.ToLower().Contains(searchLower)) ||
+                (x.ActualEnd != null && x.ActualEnd.ToLower().Contains(searchLower)) ||
+                (x.Equipment != null && x.Equipment.ToLower().Contains(searchLower)) ||
+                (x.FailureMode != null && x.FailureMode.ToLower().Contains(searchLower)) ||
+                (x.FailureModeDesc != null && x.FailureModeDesc.ToLower().Contains(searchLower)) ||
+                (x.FailureDetail != null && x.FailureDetail.ToLower().Contains(searchLower)) ||
+                (x.FailureDetailDesc != null && x.FailureDetailDesc.ToLower().Contains(searchLower)) ||
+                (x.FailureCause != null && x.FailureCause.ToLower().Contains(searchLower)) ||
+                (x.FailureCauseDesc != null && x.FailureCauseDesc.ToLower().Contains(searchLower)) ||
+                (x.AssetClass != null && x.AssetClass.ToLower().Contains(searchLower)) ||
+                (x.AssetReplacedRepair != null && x.AssetReplacedRepair.ToLower().Contains(searchLower))
             );
         }
 

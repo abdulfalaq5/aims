@@ -83,6 +83,19 @@
                 </div>
                 <div class="box-body">
                     <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label>Keyword Search (Search across all columns)</label>
+                                <div class="input-group">
+                                    <div class="input-group-addon">
+                                        <i class="fa fa-search"></i>
+                                    </div>
+                                    <input type="text" class="form-control" id="filterKeyword" placeholder="Enter keyword to search in all columns..." />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label>Asset Category</label>
@@ -414,6 +427,7 @@
                         d.pmCmType = $('#filterPmCmType').val();
                         d.status = $('#filterStatus').val();
                         d.priority = $('#filterPriority').val();
+                        d.keyword = $('#filterKeyword').val();
                         var dateRange = $('#filterDateRange').val();
                         if (dateRange) {
                             var dates = dateRange.split(' - ');
@@ -552,6 +566,7 @@
 
             // Reset filter button
             $('#btnResetFilter').on('click', function () {
+                $('#filterKeyword').val('');
                 $('#filterAssetCategory').val('');
                 $('#filterWorkCenter').val('');
                 $('#filterPmCmType').val('');
@@ -561,6 +576,16 @@
                 table.ajax.reload();
                 loadKPIData();
                 loadCharts();
+            });
+
+            // Keyword search on Enter key
+            $('#filterKeyword').on('keypress', function (e) {
+                if (e.which === 13) { // Enter key
+                    e.preventDefault();
+                    table.ajax.reload();
+                    loadKPIData();
+                    loadCharts();
+                }
             });
 
             // Detail button click
