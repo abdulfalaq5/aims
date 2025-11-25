@@ -36,6 +36,11 @@ public class ReliabilityStatusController : BaseController
         return View();
     }
 
+    public IActionResult UserGuideline()
+    {
+        return View();
+    }
+
     [HttpPost]
     public IActionResult GetWorkOrders(
         string? assetCategory,
