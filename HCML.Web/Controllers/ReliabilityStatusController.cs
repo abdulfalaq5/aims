@@ -92,14 +92,27 @@ public class ReliabilityStatusController : BaseController
 
         if (!string.IsNullOrEmpty(pmCmType))
         {
-            // Type untuk membedakan PM/CM (format CSV V2 menggunakan Type, bukan PM_ACT_TYPE)
+            // Filter PM/CM berdasarkan kombinasi Type dan MAT
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
+                // PM: Type = HM02 dan MAT = H03, H04, H05, H06, atau H07
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM02" &&
+                    (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
+                     x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
+                     x.MAT.ToUpper().Trim() == "H07")
+                );
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
+                // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM01" &&
+                    (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
+                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")
+                );
             }
         }
 
@@ -331,15 +344,29 @@ public class ReliabilityStatusController : BaseController
             }
 
         // Apply same filters as GetWorkOrders
+        // Filter PM/CM berdasarkan kombinasi Type dan MAT
         if (!string.IsNullOrEmpty(pmCmType))
         {
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
+                // PM: Type = HM02 dan MAT = H03, H04, H05, H06, atau H07
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM02" &&
+                    (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
+                     x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
+                     x.MAT.ToUpper().Trim() == "H07")
+                );
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
+                // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM01" &&
+                    (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
+                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")
+                );
             }
         }
 
@@ -446,16 +473,70 @@ public class ReliabilityStatusController : BaseController
             }).ToList();
         }
 
-        var totalPM = allDataForKPI.Count(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
-        var totalCM = allDataForKPI.Count(x => x.Type != null && x.Type.Contains("CM"));
-        var openCM = allDataForKPI.Count(x => 
-            (x.Type != null && x.Type.Contains("CM")) &&
-            (x.SystemStatus != null && (x.SystemStatus.Contains("CRTD") || x.SystemStatus.Contains("REL")))
-        );
+        // Hitung Total PM berdasarkan kombinasi Type dan MAT (case-insensitive)
+        // PM: Type = HM02 dan MAT = H03, H04, H05, H06, atau H07
+        var totalPM = allDataForKPI.Count(x => 
+        {
+            if (x.Type == null || x.MAT == null) return false;
+            var typeUpper = x.Type.ToUpper().Trim();
+            var matUpper = x.MAT.ToUpper().Trim();
+            
+            // Type harus HM02
+            if (typeUpper != "HM02") return false;
+            
+            // MAT harus H03, H04, H05, H06, atau H07
+            return matUpper == "H03" || matUpper == "H04" || matUpper == "H05" || 
+                   matUpper == "H06" || matUpper == "H07";
+        });
+        
+        // Hitung Total CM berdasarkan kombinasi Type dan MAT (case-insensitive)
+        // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
+        var totalCM = allDataForKPI.Count(x => 
+        {
+            if (x.Type == null || x.MAT == null) return false;
+            var typeUpper = x.Type.ToUpper().Trim();
+            var matUpper = x.MAT.ToUpper().Trim();
+            
+            // Type harus HM01
+            if (typeUpper != "HM01") return false;
+            
+            // MAT harus H01, H02, H03, atau H05
+            return matUpper == "H01" || matUpper == "H02" || matUpper == "H03" || matUpper == "H05";
+        });
+        
+        // Closed CM: Data CM (Type=HM01 dan MAT sesuai) DAN SystemStatus mengandung TECO atau CLSD (case-insensitive)
         var closedCM = allDataForKPI.Count(x => 
-            (x.Type != null && x.Type.Contains("CM")) &&
-            (x.SystemStatus != null && (x.SystemStatus.Contains("TECO") || x.SystemStatus.Contains("CLSD")))
-        );
+        {
+            // Cek apakah ini CM
+            if (x.Type == null || x.MAT == null) return false;
+            var typeUpper = x.Type.ToUpper().Trim();
+            var matUpper = x.MAT.ToUpper().Trim();
+            
+            if (typeUpper != "HM01") return false;
+            if (matUpper != "H01" && matUpper != "H02" && matUpper != "H03" && matUpper != "H05") return false;
+            
+            // Cek SystemStatus
+            if (x.SystemStatus == null) return false;
+            var statusUpper = x.SystemStatus.ToUpper();
+            return statusUpper.Contains("TECO") || statusUpper.Contains("CLSD");
+        });
+        
+        // Open CM / Anomaly: Data CM (Type=HM01 dan MAT sesuai) DAN SystemStatus TIDAK mengandung TECO atau CLSD (case-insensitive)
+        var openCM = allDataForKPI.Count(x => 
+        {
+            // Cek apakah ini CM
+            if (x.Type == null || x.MAT == null) return false;
+            var typeUpper = x.Type.ToUpper().Trim();
+            var matUpper = x.MAT.ToUpper().Trim();
+            
+            if (typeUpper != "HM01") return false;
+            if (matUpper != "H01" && matUpper != "H02" && matUpper != "H03" && matUpper != "H05") return false;
+            
+            // Cek SystemStatus - jika null atau tidak mengandung TECO/CLSD, masuk ke Open CM
+            if (x.SystemStatus == null) return true;
+            var statusUpper = x.SystemStatus.ToUpper();
+            return !statusUpper.Contains("TECO") && !statusUpper.Contains("CLSD");
+        });
 
         var kpiData = new ReliabilityStatusKPIData
         {
@@ -512,15 +593,29 @@ public class ReliabilityStatusController : BaseController
             }
 
         // Apply filters
+        // Filter PM/CM berdasarkan kombinasi Type dan MAT
         if (!string.IsNullOrEmpty(pmCmType))
         {
             if (pmCmType == "PM")
             {
-                query = query.Where(x => x.Type != null && (x.Type.Contains("PM") || x.Type.Contains("HM02")));
+                // PM: Type = HM02 dan MAT = H03, H04, H05, H06, atau H07
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM02" &&
+                    (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
+                     x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
+                     x.MAT.ToUpper().Trim() == "H07")
+                );
             }
             else if (pmCmType == "CM")
             {
-                query = query.Where(x => x.Type != null && x.Type.Contains("CM"));
+                // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
+                query = query.Where(x => 
+                    x.Type != null && x.MAT != null &&
+                    x.Type.ToUpper().Trim() == "HM01" &&
+                    (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
+                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")
+                );
             }
         }
 
@@ -567,13 +662,22 @@ public class ReliabilityStatusController : BaseController
             
             var cmCount = allDataForChart.Count(x => 
             {
-                if (x.Type != null && x.Type.Contains("CM") && x.ActStart != null)
+                // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
+                if (x.Type != null && x.MAT != null && x.ActStart != null)
                 {
-                    DateTime dt;
-                    if (DateTime.TryParseExact(x.ActStart, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt) ||
-                        DateTime.TryParseExact(x.ActStart, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                    var typeUpper = x.Type.ToUpper().Trim();
+                    var matUpper = x.MAT.ToUpper().Trim();
+                    
+                    // Cek apakah ini CM
+                    if (typeUpper == "HM01" && 
+                        (matUpper == "H01" || matUpper == "H02" || matUpper == "H03" || matUpper == "H05"))
                     {
-                        return dt >= monthStart && dt <= monthEnd;
+                        DateTime dt;
+                        if (DateTime.TryParseExact(x.ActStart, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt) ||
+                            DateTime.TryParseExact(x.ActStart, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out dt))
+                        {
+                            return dt >= monthStart && dt <= monthEnd;
+                        }
                     }
                 }
                 return false;
