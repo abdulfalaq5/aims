@@ -10,3 +10,11 @@ services:
       - "5001:5001"  # Port untuk akses aplikasi
     volumes:
       - .:/app  # Sinkronisasi kode sumber ke dalam container
+    networks:
+      - hcmldb_default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  hcmldb_default:
+    external: true
