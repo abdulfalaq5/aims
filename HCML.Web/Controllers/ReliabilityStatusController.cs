@@ -50,7 +50,8 @@ public class ReliabilityStatusController : BaseController
         string? priority,
         string? startDate,
         string? endDate,
-        string? keyword)
+        string? keyword,
+        string? assetType)
     {
         try
         {
@@ -105,6 +106,16 @@ public class ReliabilityStatusController : BaseController
         if (!string.IsNullOrEmpty(status))
         {
             query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+        }
+
+        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+        if (!string.IsNullOrEmpty(assetType))
+        {
+            var assetTypeLower = assetType.ToLower();
+            query = query.Where(x => 
+                x.FunctionalLocation != null && 
+                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+            );
         }
 
         DateTime? startDateParsed = null;
@@ -296,7 +307,8 @@ public class ReliabilityStatusController : BaseController
         string? status,
         string? priority,
         string? startDate,
-        string? endDate)
+        string? endDate,
+        string? assetType)
     {
         try
         {
@@ -334,6 +346,16 @@ public class ReliabilityStatusController : BaseController
         if (!string.IsNullOrEmpty(status))
         {
             query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+        }
+
+        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+        if (!string.IsNullOrEmpty(assetType))
+        {
+            var assetTypeLower = assetType.ToLower();
+            query = query.Where(x => 
+                x.FunctionalLocation != null && 
+                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+            );
         }
 
         // Apply work center filter
@@ -466,7 +488,8 @@ public class ReliabilityStatusController : BaseController
         string? status,
         string? priority,
         string? startDate,
-        string? endDate)
+        string? endDate,
+        string? assetType)
     {
         try
         {
@@ -504,6 +527,16 @@ public class ReliabilityStatusController : BaseController
         if (!string.IsNullOrEmpty(status))
         {
             query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+        }
+
+        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+        if (!string.IsNullOrEmpty(assetType))
+        {
+            var assetTypeLower = assetType.ToLower();
+            query = query.Where(x => 
+                x.FunctionalLocation != null && 
+                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+            );
         }
 
         if (!string.IsNullOrEmpty(priority))
@@ -584,6 +617,80 @@ public class ReliabilityStatusController : BaseController
         var lastUpdated = latestSync?.CreatedOn ?? DateTime.Now;
 
         return Ok(new { lastUpdated = lastUpdated.ToString("yyyy-MM-dd HH:mm:ss") });
+    }
+
+    [HttpGet]
+    public IActionResult GetWorkCenterCountsByAssetType(string? assetType)
+    {
+        try
+        {
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan work center counts kosong");
+                return Ok(new
+                {
+                    mech = 0,
+                    elect = 0,
+                    inst = 0
+                });
+            }
+
+            // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+            if (!string.IsNullOrEmpty(assetType))
+            {
+                var assetTypeLower = assetType.ToLower();
+                query = query.Where(x => 
+                    x.FunctionalLocation != null && 
+                    x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                );
+            }
+
+            // Convert to list untuk processing
+            var allData = query.ToList();
+
+            // Group dan count berdasarkan MnWkCtr yang mengandung MECH, ELECT, atau INST
+            var mechCount = allData.Count(x => 
+                x.MnWkCtr != null && 
+                (x.MnWkCtr.ToLower().Contains("mech") ||
+                 x.MnWkCtr.ToLower().Contains("mechanical"))
+            );
+
+            var electCount = allData.Count(x => 
+                x.MnWkCtr != null && 
+                (x.MnWkCtr.ToLower().Contains("elect") ||
+                 x.MnWkCtr.ToLower().Contains("electrical"))
+            );
+
+            var instCount = allData.Count(x => 
+                x.MnWkCtr != null && 
+                (x.MnWkCtr.ToLower().Contains("inst") ||
+                 x.MnWkCtr.ToLower().Contains("instrument") ||
+                 x.MnWkCtr.ToLower().Contains("instrumentation"))
+            );
+
+            return Ok(new
+            {
+                mech = mechCount,
+                elect = electCount,
+                inst = instCount
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetWorkCenterCountsByAssetType");
+            return Ok(new
+            {
+                mech = 0,
+                elect = 0,
+                inst = 0
+            });
+        }
     }
 
     /// <summary>

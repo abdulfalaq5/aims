@@ -98,6 +98,17 @@
                     <div class="row">
                         <div class="col-md-2">
                             <div class="form-group">
+                                <label>Asset Type</label>
+                                <select class="form-control" id="filterAssetType">
+                                    <option value="">All</option>
+                                    <option value="BD">BD</option>
+                                    <option value="MBH">MBH</option>
+                                    <option value="MDA">MDA</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
                                 <label>Asset Category</label>
                                 <select class="form-control" id="filterAssetCategory">
                                     <option value="">All</option>
@@ -151,6 +162,8 @@
                                 </select>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
                         <div class="col-md-2">
                             <div class="form-group">
                                 <label>Date Range</label>
@@ -173,6 +186,43 @@
                             </button>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Center Summary by Asset Type Section -->
+    <div class="row">
+        <div class="col-lg-4 col-xs-12">
+            <div class="small-box bg-aqua">
+                <div class="inner">
+                    <h3 id="workCenterMech">0</h3>
+                    <p>MECH</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-cog"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-xs-12">
+            <div class="small-box bg-teal">
+                <div class="inner">
+                    <h3 id="workCenterElect">0</h3>
+                    <p>ELECT</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-bolt"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 col-xs-12">
+            <div class="small-box bg-purple">
+                <div class="inner">
+                    <h3 id="workCenterInst">0</h3>
+                    <p>INST</p>
+                </div>
+                <div class="icon">
+                    <i class="fa fa-sliders"></i>
                 </div>
             </div>
         </div>
@@ -428,6 +478,7 @@
                         d.status = $('#filterStatus').val();
                         d.priority = $('#filterPriority').val();
                         d.keyword = $('#filterKeyword').val();
+                        d.assetType = $('#filterAssetType').val();
                         var dateRange = $('#filterDateRange').val();
                         if (dateRange) {
                             var dates = dateRange.split(' - ');
@@ -560,6 +611,7 @@
             // Apply filter button
             $('#btnApplyFilter').on('click', function () {
                 table.ajax.reload();
+                loadWorkCenterCounts();
                 loadKPIData();
                 loadCharts();
             });
@@ -567,6 +619,7 @@
             // Reset filter button
             $('#btnResetFilter').on('click', function () {
                 $('#filterKeyword').val('');
+                $('#filterAssetType').val('');
                 $('#filterAssetCategory').val('');
                 $('#filterWorkCenter').val('');
                 $('#filterPmCmType').val('');
@@ -574,6 +627,37 @@
                 $('#filterPriority').val('');
                 $('#filterDateRange').val('');
                 table.ajax.reload();
+                loadWorkCenterCounts();
+                loadKPIData();
+                loadCharts();
+            });
+
+            // Load Work Center counts by Asset Type
+            function loadWorkCenterCounts() {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetWorkCenterCountsByAssetType',
+                    type: 'GET',
+                    data: {
+                        assetType: $('#filterAssetType').val()
+                    },
+                    success: function (data) {
+                        $('#workCenterMech').text(data.mech || 0);
+                        $('#workCenterElect').text(data.elect || 0);
+                        $('#workCenterInst').text(data.inst || 0);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading work center counts:', error);
+                        $('#workCenterMech').text('0');
+                        $('#workCenterElect').text('0');
+                        $('#workCenterInst').text('0');
+                    }
+                });
+            }
+
+            // Asset Type filter change event
+            $('#filterAssetType').on('change', function () {
+                table.ajax.reload();
+                loadWorkCenterCounts();
                 loadKPIData();
                 loadCharts();
             });
@@ -606,6 +690,7 @@
                         pmCmType: $('#filterPmCmType').val(),
                         status: $('#filterStatus').val(),
                         priority: $('#filterPriority').val(),
+                        assetType: $('#filterAssetType').val(),
                         startDate: $('#filterDateRange').val().split(' - ')[0],
                         endDate: $('#filterDateRange').val().split(' - ')[1]
                     },
@@ -635,6 +720,7 @@
                         pmCmType: $('#filterPmCmType').val(),
                         status: $('#filterStatus').val(),
                         priority: $('#filterPriority').val(),
+                        assetType: $('#filterAssetType').val(),
                         startDate: $('#filterDateRange').val().split(' - ')[0],
                         endDate: $('#filterDateRange').val().split(' - ')[1]
                     },
@@ -707,6 +793,7 @@
             }
 
             // Initial load
+            loadWorkCenterCounts();
             loadKPIData();
             loadCharts();
 
