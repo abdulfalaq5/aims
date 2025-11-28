@@ -12,6 +12,7 @@ namespace Aims.Application.Repositories
     {
         SapNotificationRepository SapNotification { get;}
         GenericRepository<SapNotificationV2> SapNotificationV2 { get;}
+        GenericRepository<ReliabilityData> ReliabilityData { get;}
         ItpmAllAssetRepository ItpmAllAsset { get;}
         ItpmFpsoRepository ItpmFpso { get;}
         WorkPackRepository WorkPack{get;}

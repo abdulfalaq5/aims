@@ -798,6 +798,154 @@ public class ReliabilityStatusController : BaseController
     }
 
     /// <summary>
+    /// Get Asset Distribution by Category (Electrical, Mechanical, Instrument, HSE) untuk pie chart
+    /// </summary>
+    [HttpGet]
+    public IActionResult GetAssetDistribution(
+        string? assetType,
+        string? assetCategory,
+        string? workCenter,
+        string? pmCmType,
+        string? status,
+        string? priority,
+        string? startDate,
+        string? endDate)
+    {
+        try
+        {
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan asset distribution kosong");
+                return Ok(new
+                {
+                    electrical = 0,
+                    mechanical = 0,
+                    instrument = 0,
+                    hse = 0
+                });
+            }
+
+            // Apply filters
+            if (!string.IsNullOrEmpty(assetType))
+            {
+                var assetTypeLower = assetType.ToLower();
+                query = query.Where(x => 
+                    x.FunctionalLocation != null && 
+                    x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                );
+            }
+
+            if (!string.IsNullOrEmpty(pmCmType))
+            {
+                if (pmCmType == "PM")
+                {
+                    query = query.Where(x => 
+                        x.Type != null && x.MAT != null &&
+                        x.Type.ToUpper().Trim() == "HM02" &&
+                        (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
+                         x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
+                         x.MAT.ToUpper().Trim() == "H07")
+                    );
+                }
+                else if (pmCmType == "CM")
+                {
+                    query = query.Where(x => 
+                        x.Type != null && x.MAT != null &&
+                        x.Type.ToUpper().Trim() == "HM01" &&
+                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
+                         x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")
+                    );
+                }
+            }
+
+            if (!string.IsNullOrEmpty(status))
+            {
+                query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+            }
+
+            if (!string.IsNullOrEmpty(priority))
+            {
+                query = query.Where(x => x.Priority != null && x.Priority.Contains(priority));
+            }
+
+            // Apply date filters
+            var allData = query.ToList();
+            
+            if (!string.IsNullOrEmpty(startDate) && DateTime.TryParse(startDate, out var start))
+            {
+                allData = allData.Where(x => 
+                {
+                    var actStartDate = ParseDateFlexible(x.ActStart);
+                    var bscStartDate = ParseDateFlexible(x.BscStart);
+                    if (actStartDate.HasValue && actStartDate.Value >= start) return true;
+                    if (bscStartDate.HasValue && bscStartDate.Value >= start) return true;
+                    if (!actStartDate.HasValue && !bscStartDate.HasValue) return true;
+                    return false;
+                }).ToList();
+            }
+
+            if (!string.IsNullOrEmpty(endDate) && DateTime.TryParse(endDate, out var end))
+            {
+                allData = allData.Where(x => 
+                {
+                    var actualEndDate = ParseDateFlexible(x.ActualEnd);
+                    var basicFinDate = ParseDateFlexible(x.BasicFin);
+                    if (actualEndDate.HasValue && actualEndDate.Value <= end) return true;
+                    if (basicFinDate.HasValue && basicFinDate.Value <= end) return true;
+                    if (!actualEndDate.HasValue && !basicFinDate.HasValue) return true;
+                    return false;
+                }).ToList();
+            }
+
+            // Count by Asset Category berdasarkan MnWkCtr atau AssetClass
+            var electrical = allData.Count(x => 
+                (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("elect") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                (x.AssetClass != null && x.AssetClass.ToLower().Contains("elect"))
+            );
+
+            var mechanical = allData.Count(x => 
+                (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
+                (x.AssetClass != null && x.AssetClass.ToLower().Contains("mech"))
+            );
+
+            var instrument = allData.Count(x => 
+                (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument"))) ||
+                (x.AssetClass != null && x.AssetClass.ToLower().Contains("inst"))
+            );
+
+            var hse = allData.Count(x => 
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains("hse")) ||
+                (x.AssetClass != null && x.AssetClass.ToLower().Contains("hse"))
+            );
+
+            return Ok(new
+            {
+                electrical = electrical,
+                mechanical = mechanical,
+                instrument = instrument,
+                hse = hse
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetAssetDistribution");
+            return Ok(new
+            {
+                electrical = 0,
+                mechanical = 0,
+                instrument = 0,
+                hse = 0
+            });
+        }
+    }
+
+    /// <summary>
     /// Helper function untuk parse tanggal dengan berbagai format yang fleksibel
     /// </summary>
     private DateTime? ParseDateFlexible(string? dateStr)
@@ -1288,6 +1436,434 @@ public class ReliabilityStatusController : BaseController
         catch (Exception ex)
         {
             _logger.Error(ex, $"Error importing CSV V2 from SAP: {csvFile?.FileName}");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Get reliability summary data untuk ditampilkan di tabel
+    /// </summary>
+    [HttpPost]
+    public IActionResult GetReliabilitySummary()
+    {
+        try
+        {
+            var request = MapDataTableRequest();
+            
+            // Ambil data dari SapNotificationV2, group by FunctionalLocation
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error");
+                var emptyResult = new DataTableResponse<ReliabilitySummaryViewModel>
+                {
+                    Draw = request.Draw,
+                    RecordsTotal = 0,
+                    RecordsFiltered = 0,
+                    Data = new List<ReliabilitySummaryViewModel>()
+                };
+                return Ok(emptyResult);
+            }
+
+            // Group by FunctionalLocation dan ambil data pertama untuk setiap FuncLoc
+            var groupedData = query
+                .Where(x => !string.IsNullOrEmpty(x.FunctionalLocation))
+                .GroupBy(x => x.FunctionalLocation)
+                .Select(g => new
+                {
+                    FunctionalLocation = g.Key,
+                    FirstRecord = g.First()
+                })
+                .ToList();
+
+            // Ambil data reliability yang sudah disimpan (jika ada)
+            List<ReliabilityData> reliabilityDataList = new List<ReliabilityData>();
+            try
+            {
+                reliabilityDataList = _unitofwork.ReliabilityData.Get().ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel ReliabilityData belum ada atau error, menggunakan list kosong");
+                reliabilityDataList = new List<ReliabilityData>();
+            }
+
+            // Map ke ViewModel
+            var result = groupedData.Select(g => 
+            {
+                var funcLoc = g.FunctionalLocation;
+                var sapData = g.FirstRecord;
+                
+                // Cari data reliability yang sudah disimpan
+                var savedData = reliabilityDataList.FirstOrDefault(r => r.FunctionalLocation == funcLoc);
+                
+                // Ambil data RCM untuk Criticality dan Risk
+                HCML.Mechanical.ViewModels.RCMAssetViewModel rcmData = null;
+                try
+                {
+                    rcmData = _unitofwork.RcmRepository.Get()
+                        .FirstOrDefault(r => r.FuncLoc == funcLoc);
+                }
+                catch (Exception ex)
+                {
+                    _logger.Warning(ex, $"Error mengambil data RCM untuk FuncLoc: {funcLoc}");
+                    rcmData = null;
+                }
+
+                // Hitung MTBF dan MTTR dari data SAP (jika ada data failure)
+                var failures = new List<SapNotificationV2>();
+                try
+                {
+                    failures = query.Where(x => x.FunctionalLocation == funcLoc && 
+                        x.Type != null && x.MAT != null &&
+                        x.Type.ToUpper().Trim() == "HM01" &&
+                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02")).ToList();
+                }
+                catch (Exception ex)
+                {
+                    _logger.Warning(ex, $"Error mengambil data failure untuk FuncLoc: {funcLoc}");
+                    failures = new List<SapNotificationV2>();
+                }
+                
+                decimal? mtbf = 0;
+                decimal? mttr = 0;
+                
+                if (failures.Any())
+                {
+                    // Hitung MTBF dari interval antara failures
+                    // Hitung MTTR dari waktu repair
+                    var failureDates = failures
+                        .Where(f => !string.IsNullOrEmpty(f.ActStart))
+                        .Select(f => ParseDateFlexible(f.ActStart))
+                        .Where(d => d.HasValue)
+                        .OrderBy(d => d.Value)
+                        .ToList();
+
+                    if (failureDates.Count > 1)
+                    {
+                        var totalDays = (failureDates.Last().Value - failureDates.First().Value).TotalDays;
+                        mtbf = (decimal)(totalDays / (failureDates.Count - 1));
+                    }
+
+                    // Hitung MTTR dari ActStart dan ActualEnd
+                    var repairTimes = failures
+                        .Where(f => !string.IsNullOrEmpty(f.ActStart) && !string.IsNullOrEmpty(f.ActualEnd))
+                        .Select(f => new
+                        {
+                            Start = ParseDateFlexible(f.ActStart),
+                            End = ParseDateFlexible(f.ActualEnd)
+                        })
+                        .Where(t => t.Start.HasValue && t.End.HasValue)
+                        .Select(t => (decimal)(t.End.Value - t.Start.Value).TotalHours)
+                        .ToList();
+
+                    if (repairTimes.Any())
+                    {
+                        mttr = repairTimes.Average();
+                    }
+                }
+
+                return new ReliabilitySummaryViewModel
+                {
+                    FunctionalLocation = funcLoc ?? string.Empty,
+                    FunctLocDescrip = savedData?.FunctLocDescrip ?? sapData?.FunctLocDescrip ?? string.Empty,
+                    MainWorkCenter = savedData?.MainWorkCenter ?? sapData?.MnWkCtr ?? string.Empty,
+                    AssetClass = savedData?.AssetClass ?? sapData?.AssetClass ?? string.Empty,
+                    Mtbf = failures.Count > 0 ? mtbf : 0,
+                    Mttr = failures.Count > 0 ? mttr : 0,
+                    FailureDesc = savedData?.FailureDesc ?? "-",
+                    FailureDetailDesc = savedData?.FailureDetailDesc ?? "-",
+                    FailureCauseDesc = savedData?.FailureCauseDesc ?? "-",
+                    AssetReplace = savedData?.AssetReplace ?? "-"
+                };
+            }).ToList();
+
+            // Apply search filter
+            var searchValue = request.SearchValue;
+            if (!string.IsNullOrEmpty(searchValue))
+            {
+                var searchLower = searchValue.ToLower();
+                result = result.Where(x => 
+                    x.FunctionalLocation.ToLower().Contains(searchLower) ||
+                    x.FunctLocDescrip.ToLower().Contains(searchLower) ||
+                    x.MainWorkCenter.ToLower().Contains(searchLower) ||
+                    x.AssetClass.ToLower().Contains(searchLower)
+                ).ToList();
+            }
+
+            var totalRecords = result.Count;
+
+            // Pagination
+            var data = result
+                .Skip(request.Start)
+                .Take(request.PageSize)
+                .ToList();
+
+            var response = new DataTableResponse<ReliabilitySummaryViewModel>
+            {
+                Draw = request.Draw,
+                RecordsTotal = totalRecords,
+                RecordsFiltered = totalRecords,
+                Data = data
+            };
+
+            return Ok(response);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetReliabilitySummary");
+            var errorResponse = new DataTableResponse<ReliabilitySummaryViewModel>
+            {
+                Draw = 1,
+                RecordsTotal = 0,
+                RecordsFiltered = 0,
+                Data = new List<ReliabilitySummaryViewModel>()
+            };
+            return Ok(errorResponse);
+        }
+    }
+
+    /// <summary>
+    /// Get reliability detail berdasarkan FunctionalLocation untuk form input
+    /// </summary>
+    [HttpGet]
+    public IActionResult GetReliabilityDetail(string functionalLocation)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(functionalLocation))
+            {
+                return BadRequest(new { success = false, message = "FunctionalLocation tidak boleh kosong" });
+            }
+
+            // Ambil data dari SapNotificationV2
+            var sapData = _unitofwork.SapNotificationV2.Get()
+                .FirstOrDefault(x => x.FunctionalLocation == functionalLocation);
+
+            if (sapData == null)
+            {
+                return NotFound(new { success = false, message = "Data tidak ditemukan" });
+            }
+
+            // Ambil data reliability yang sudah disimpan
+            ReliabilityData reliabilityData = null;
+            try
+            {
+                reliabilityData = _unitofwork.ReliabilityData.Get()
+                    .FirstOrDefault(r => r.FunctionalLocation == functionalLocation);
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel ReliabilityData belum ada atau error saat mengambil detail");
+                reliabilityData = null;
+            }
+
+            // Ambil data RCM untuk Criticality dan Risk
+            var rcmData = (HCML.Mechanical.ViewModels.RCMAssetViewModel)null;
+            try
+            {
+                rcmData = _unitofwork.RcmRepository.Get()
+                    .FirstOrDefault(r => r.FuncLoc == functionalLocation);
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, $"Error mengambil data RCM untuk FuncLoc: {functionalLocation}");
+                rcmData = null;
+            }
+
+            // Hitung No. of Failure dari SAP
+            int failureCount = 0;
+            try
+            {
+                failureCount = _unitofwork.SapNotificationV2.Get()
+                    .Count(x => x.FunctionalLocation == functionalLocation &&
+                        x.Type != null && x.MAT != null &&
+                        x.Type.ToUpper().Trim() == "HM01" &&
+                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02"));
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, $"Error menghitung failure count untuk FuncLoc: {functionalLocation}");
+                failureCount = 0;
+            }
+
+            // Hitung MTBF dan MTTR
+            var failures = new List<SapNotificationV2>();
+            try
+            {
+                failures = _unitofwork.SapNotificationV2.Get()
+                    .Where(x => x.FunctionalLocation == functionalLocation &&
+                        x.Type != null && x.MAT != null &&
+                        x.Type.ToUpper().Trim() == "HM01" &&
+                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02"))
+                    .ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, $"Error mengambil data failures untuk FuncLoc: {functionalLocation}");
+                failures = new List<SapNotificationV2>();
+            }
+
+            decimal? mtbf = 0;
+            decimal? mttr = 0;
+
+            if (failures.Any())
+            {
+                var failureDates = failures
+                    .Where(f => !string.IsNullOrEmpty(f.ActStart))
+                    .Select(f => ParseDateFlexible(f.ActStart))
+                    .Where(d => d.HasValue)
+                    .OrderBy(d => d.Value)
+                    .ToList();
+
+                if (failureDates.Count > 1)
+                {
+                    var totalDays = (failureDates.Last().Value - failureDates.First().Value).TotalDays;
+                    mtbf = (decimal)(totalDays / (failureDates.Count - 1));
+                }
+
+                var repairTimes = failures
+                    .Where(f => !string.IsNullOrEmpty(f.ActStart) && !string.IsNullOrEmpty(f.ActualEnd))
+                    .Select(f => new
+                    {
+                        Start = ParseDateFlexible(f.ActStart),
+                        End = ParseDateFlexible(f.ActualEnd)
+                    })
+                    .Where(t => t.Start.HasValue && t.End.HasValue)
+                    .Select(t => (decimal)(t.End.Value - t.Start.Value).TotalHours)
+                    .ToList();
+
+                if (repairTimes.Any())
+                {
+                    mttr = repairTimes.Average();
+                }
+            }
+
+            var detail = new ReliabilityDataDetailViewModel
+            {
+                Id = reliabilityData?.ID,
+                FuncLoc = sapData.FunctionalLocation ?? string.Empty,
+                FuncLocDesc = reliabilityData?.FunctLocDescrip ?? sapData.FunctLocDescrip ?? string.Empty,
+                AssetClass = reliabilityData?.AssetClass ?? sapData.AssetClass ?? string.Empty,
+                InstalledYear = reliabilityData?.InstalledYear,
+                Criticality = rcmData != null && rcmData.IsCritical ? "Critical" : "Not Critical",
+                FailureMode = reliabilityData?.FailureMode ?? string.Empty,
+                FailureCause = reliabilityData?.FailureCause ?? string.Empty,
+                NoOfFailure = failureCount,
+                MttfOreda = reliabilityData?.MttfOreda,
+                MttrOreda = reliabilityData?.MttrOreda,
+                Mtbf = mtbf,
+                Mttr = mttr,
+                Risk = rcmData?.RiskCategory ?? string.Empty
+            };
+
+            return Ok(new { success = true, data = detail });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetReliabilityDetail");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Save atau Update reliability data
+    /// </summary>
+    [HttpPost]
+    public async Task<IActionResult> SaveReliabilityData([FromBody] ReliabilityDataDetailViewModel model)
+    {
+        try
+        {
+            if (string.IsNullOrEmpty(model.FuncLoc))
+            {
+                return BadRequest(new { success = false, message = "FunctionalLocation tidak boleh kosong" });
+            }
+
+            // Ambil data SAP untuk mendapatkan data default
+            var sapData = _unitofwork.SapNotificationV2.Get()
+                .FirstOrDefault(x => x.FunctionalLocation == model.FuncLoc);
+
+            if (sapData == null)
+            {
+                return NotFound(new { success = false, message = "Data SAP tidak ditemukan untuk FunctionalLocation ini" });
+            }
+
+            // Cek apakah data sudah ada
+            ReliabilityData existingData = null;
+            try
+            {
+                existingData = _unitofwork.ReliabilityData.Get()
+                    .FirstOrDefault(r => r.FunctionalLocation == model.FuncLoc);
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Error saat mencari existing ReliabilityData");
+                existingData = null;
+            }
+
+            ReliabilityData reliabilityData;
+            
+            if (existingData != null)
+            {
+                // Update
+                reliabilityData = existingData;
+                reliabilityData.UpdatedOn = DateTime.Now;
+                reliabilityData.UpdatedBy = _unitofwork.CurrentUser ?? "System";
+            }
+            else
+            {
+                // Insert baru
+                reliabilityData = new ReliabilityData
+                {
+                    FunctionalLocation = model.FuncLoc,
+                    CreatedOn = DateTime.Now,
+                    CreatedBy = _unitofwork.CurrentUser ?? "System"
+                };
+            }
+
+            // Update field-field
+            reliabilityData.FunctLocDescrip = model.FuncLocDesc ?? sapData.FunctLocDescrip ?? string.Empty;
+            reliabilityData.AssetClass = model.AssetClass ?? sapData.AssetClass ?? string.Empty;
+            reliabilityData.InstalledYear = model.InstalledYear;
+            
+            // Ambil Criticality dari RCM
+            var rcmData = _unitofwork.RcmRepository.Get()
+                .FirstOrDefault(r => r.FuncLoc == model.FuncLoc);
+            reliabilityData.Criticality = rcmData != null && rcmData.IsCritical ? "Critical" : "Not Critical";
+            reliabilityData.RiskCategory = rcmData?.RiskCategory ?? string.Empty;
+
+            reliabilityData.FailureMode = model.FailureMode ?? string.Empty;
+            reliabilityData.FailureCause = model.FailureCause ?? string.Empty;
+            reliabilityData.MttfOreda = model.MttfOreda;
+            reliabilityData.MttrOreda = model.MttrOreda;
+
+            // Ambil MainWorkCenter dari SAP
+            if (sapData != null && !string.IsNullOrEmpty(sapData.MnWkCtr))
+            {
+                reliabilityData.MainWorkCenter = sapData.MnWkCtr;
+            }
+
+            if (existingData != null)
+            {
+                _unitofwork.ReliabilityData.Update(reliabilityData);
+            }
+            else
+            {
+                _unitofwork.ReliabilityData.Insert(reliabilityData);
+            }
+
+            await _unitofwork.SaveAsync();
+
+            return Ok(new { success = true, message = "Data berhasil disimpan", id = reliabilityData.ID });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di SaveReliabilityData");
             return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
         }
     }

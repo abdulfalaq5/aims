@@ -172,5 +172,16 @@ namespace Aims.Application.Repositories
                 return _sapNotificationV2Repository;
             }
         }
+
+        private GenericRepository<ReliabilityData> _reliabilityDataRepository;
+        public GenericRepository<ReliabilityData> ReliabilityData
+        {
+            get
+            {
+                if(_reliabilityDataRepository==null)
+                    _reliabilityDataRepository = new GenericRepository<ReliabilityData>(_context, _mapper);
+                return _reliabilityDataRepository;
+            }
+        }
     }
 }

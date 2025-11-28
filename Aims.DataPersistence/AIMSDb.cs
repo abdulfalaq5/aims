@@ -318,6 +318,7 @@ namespace Aims.DataPersistence
         public DbSet<WorkOrder> SapWorkOrders { get; set; }
         public DbSet<SapNotification> SapNotifications { get;set;}
         public DbSet<SapNotificationV2> SapNotificationV2s { get;set;}
+        public DbSet<ReliabilityData> ReliabilityDatas { get;set;}
 
 
         public DbSet<AimsRole> Roles { get; set; }

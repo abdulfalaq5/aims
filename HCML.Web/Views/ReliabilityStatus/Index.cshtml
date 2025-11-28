@@ -16,41 +16,54 @@
 
 <!-- Main content -->
 <section class="content container-fluid">
-    <!-- Header Area -->
-    <div class="row">
+    <!-- Top Control Panel -->
+    <div class="row" style="margin-bottom: 20px;">
         <div class="col-md-12">
-            <div class="box box-primary">
-                <div class="box-header with-border">
-                    <h3 class="box-title">
-                        <i class="fa fa-info-circle"></i> Reliability Status Dashboard
-                    </h3>
-                    <div class="box-tools pull-right">
-                        <span class="label label-info" id="lastUpdated">
-                            Last Updated: <span id="lastUpdatedTime">-</span>
-                        </span>
+            <!-- User Guideline Banner (Clickable) -->
+            <div class="row" style="margin-bottom: 10px;">
+                <div class="col-md-12">
+                    <div id="userGuidelineBanner" style="background-color: #00c0ef; padding: 15px; border-radius: 5px; text-align: center; color: white; font-weight: bold; font-size: 16px; cursor: pointer; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#00acd6'" onmouseout="this.style.backgroundColor='#00c0ef'">
+                        <i class="fa fa-book"></i> User guideline
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Control Buttons -->
+    <div class="row">
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-primary btn-block" id="btnUpdateData" style="padding: 12px; font-weight: bold;">
+                        <i class="fa fa-refresh"></i> Update data from SAP
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-warning btn-block" id="btnShowFilter" style="padding: 12px; font-weight: bold;">
+                        <i class="fa fa-filter"></i> Filter/search function based on asset category/field/PM or CM activity, YEAR
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Additional buttons (Always visible) -->
+            <div class="row" style="margin-top: 10px;">
+        <div class="col-md-12">
                         <button type="button" class="btn btn-success btn-sm" data-toggle="tooltip" title="Import CSV dari SAP" id="btnImportCsv" style="margin-right: 5px;">
                             <i class="fa fa-upload"></i> Import CSV dari SAP
                         </button>
                         <button type="button" class="btn btn-warning btn-sm" data-toggle="tooltip" title="Import CSV Format Baru dari SAP" id="btnImportCsvV2" style="margin-right: 5px;">
                             <i class="fa fa-upload"></i> Import CSV Format Baru
                         </button>
-                        <button type="button" class="btn btn-primary btn-sm" data-toggle="tooltip" title="Update Data dari SAP" id="btnUpdateData" style="margin-right: 5px;">
-                            <i class="fa fa-refresh"></i> Update Data dari SAP
-                        </button>
                         <a href="/ReliabilityStatus/UserGuideline" class="btn btn-info btn-sm" data-toggle="tooltip" title="User Guideline" style="margin-right: 5px;">
                             <i class="fa fa-book"></i> User Guideline
                         </a>
-                        <button type="button" class="btn btn-box-tool" data-toggle="tooltip" title="User Guide" id="infoBtn">
-                            <i class="fa fa-info-circle"></i>
-                        </button>
-                    </div>
+                    <span class="label label-info" id="lastUpdated">
+                        Last Updated: <span id="lastUpdatedTime">-</span>
+                    </span>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- User Guidance Panel (Hidden by default) -->
-    <div class="row" id="guidancePanel" style="display: none;">
+    <div class="row" id="guidancePanel" style="display: none; margin-bottom: 20px;">
         <div class="col-md-12">
             <div class="box box-info">
                 <div class="box-header with-border">
@@ -74,12 +87,17 @@
         </div>
     </div>
 
-    <!-- Interactive Filters Section -->
-    <div class="row">
+    <!-- Interactive Filters Section (Hidden by default, shown when button clicked) -->
+    <div class="row" id="filterSection" style="display: none; margin-bottom: 20px;">
         <div class="col-md-12">
-            <div class="box box-default">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
                 <div class="box-header with-border">
                     <h3 class="box-title"><i class="fa fa-filter"></i> Filters</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" id="btnCloseFilter">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
                 </div>
                 <div class="box-body">
                     <div class="row">
@@ -191,95 +209,85 @@
         </div>
     </div>
 
-    <!-- Work Center Summary by Asset Type Section -->
-    <div class="row">
-        <div class="col-lg-4 col-xs-12">
-            <div class="small-box bg-aqua">
-                <div class="inner">
-                    <h3 id="workCenterMech">0</h3>
-                    <p>MECH</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-cog"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4 col-xs-12">
-            <div class="small-box bg-teal">
-                <div class="inner">
-                    <h3 id="workCenterElect">0</h3>
-                    <p>ELECT</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-bolt"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4 col-xs-12">
-            <div class="small-box bg-purple">
-                <div class="inner">
-                    <h3 id="workCenterInst">0</h3>
-                    <p>INST</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-sliders"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- KPI Summary Metrics Section -->
-    <div class="row">
-        <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-blue">
-                <div class="inner">
-                    <h3 id="kpiTotalPM">0</h3>
-                    <p>Total PM</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-wrench"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-yellow">
-                <div class="inner">
-                    <h3 id="kpiTotalCM">0</h3>
-                    <p>Total CM</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-tools"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-red">
-                <div class="inner">
-                    <h3 id="kpiOpenCM">0</h3>
-                    <p>Open CM / Anomaly</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-exclamation-triangle"></i>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-3 col-xs-6">
-            <div class="small-box bg-green">
-                <div class="inner">
-                    <h3 id="kpiClosedCM">0</h3>
-                    <p>Closed CM</p>
-                </div>
-                <div class="icon">
-                    <i class="fa fa-check-circle"></i>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Distribution Chart (Optional) -->
-    <div class="row">
+    <!-- Main Dashboard Section: Pie Chart (Left) and KPI Cards (Right) -->
+    <div class="row" style="margin-bottom: 20px;">
+        <!-- Left Section: Asset Distribution Pie Chart -->
         <div class="col-md-6">
-            <div class="box box-default">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 400px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Asset Distribution <span id="fieldLabel">FIELD XX</span> (Filter at field level)</h3>
+                </div>
+                <div class="box-body">
+    <div class="row">
+                        <div class="col-md-8">
+                            <canvas id="assetDistributionChart" style="max-height: 300px;"></canvas>
+                </div>
+                        <div class="col-md-4">
+                            <div style="padding-top: 20px;">
+                                <div style="margin-bottom: 10px;">
+                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #87CEEB; margin-right: 5px; vertical-align: middle;"></span>
+                                    <strong>Electrical</strong>
+                                    <div id="electricalPercent" style="font-size: 14px; color: #666;">0%</div>
+                </div>
+                                <div style="margin-bottom: 10px;">
+                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFB347; margin-right: 5px; vertical-align: middle;"></span>
+                                    <strong>Mechanical</strong>
+                                    <div id="mechanicalPercent" style="font-size: 14px; color: #666;">0%</div>
+            </div>
+                                <div style="margin-bottom: 10px;">
+                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #90EE90; margin-right: 5px; vertical-align: middle;"></span>
+                                    <strong>Instrument</strong>
+                                    <div id="instrumentPercent" style="font-size: 14px; color: #666;">0%</div>
+        </div>
+                                <div style="margin-bottom: 10px;">
+                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #ADD8E6; margin-right: 5px; vertical-align: middle;"></span>
+                                    <strong>HSE</strong>
+                                    <div id="hsePercent" style="font-size: 14px; color: #666;">0%</div>
+                </div>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Right Section: KPI Cards (2x2 Grid) -->
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-md-6" style="margin-bottom: 15px;">
+                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
+                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiTotalPM">0</h2>
+                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Total PM</p>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 15px;">
+                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
+                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiTotalCM">0</h2>
+                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Total CM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6" style="margin-bottom: 15px;">
+                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
+                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiNotClosedPMCM">0</h2>
+                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Not Closed PM-CM</p>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 15px;">
+                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
+                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiClosedPMCM">0</h2>
+                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Closed PM-CM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Charts Section (Optional, can be shown/hidden) -->
+    <div class="row" id="additionalChartsSection" style="display: none; margin-bottom: 20px;">
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
                 <div class="box-header with-border">
                     <h3 class="box-title">Distribution by Work Center</h3>
                 </div>
@@ -289,7 +297,7 @@
             </div>
         </div>
         <div class="col-md-6">
-            <div class="box box-default">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
                 <div class="box-header with-border">
                     <h3 class="box-title">CM Trend (Monthly)</h3>
                 </div>
@@ -334,6 +342,40 @@
                                     <th>Asset Class</th>
                                     <th>Asset Replaced/Repair (for corrective maintenance if any)</th>
                                     <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded via DataTables -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reliability Summary Table -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-table"></i> Reliability Summary</h3>
+                </div>
+                <div class="box-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" id="reliabilitySummaryTable">
+                            <thead>
+                                <tr>
+                                    <th>FUNCTIONAL_LOCATION</th>
+                                    <th>FUNCTLOC_DESCRP</th>
+                                    <th>MAIN_WORK_CTR</th>
+                                    <th>ASSET CLASS</th>
+                                    <th>MBTF</th>
+                                    <th>MTTR</th>
+                                    <th>FAILURE DESC</th>
+                                    <th>FAILURE DETAIL DESC</th>
+                                    <th>FAILURE CAUSE DESC</th>
+                                    <th>ASSET REPLACE</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -426,6 +468,124 @@
     </div>
 </div>
 
+<!-- Modal Reliability Data Form -->
+<div class="modal fade" id="reliabilityDataModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i> Reliability Data</h4>
+            </div>
+            <div class="modal-body">
+                <form id="reliabilityDataForm">
+                    <input type="hidden" id="reliabilityDataId" />
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>FuncLoc <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="funcLoc" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>FuncLoc Desc <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="funcLocDesc" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Asset Class <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="assetClass" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Installed Year <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="installedYear" min="1900" max="2100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Criticality <span class="text-muted">(From RCM Menu)</span></label>
+                                <input type="text" class="form-control" id="criticality" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Risk <span class="text-muted">(From RCM Menu)</span></label>
+                                <input type="text" class="form-control" id="risk" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Failure mode <span class="text-muted">(Follow category ISO 14224)</span></label>
+                                <input type="text" class="form-control" id="failureMode" placeholder="Enter failure mode" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Failure Cause <span class="text-muted">(Follow category ISO 14224)</span></label>
+                                <input type="text" class="form-control" id="failureCause" placeholder="Enter failure cause" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>No. of Failure <span class="text-muted">(Calculated from SAP)</span></label>
+                                <input type="number" class="form-control" id="noOfFailure" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTF OREDA</label>
+                                <input type="number" class="form-control" id="mttfOreda" step="0.01" placeholder="Enter MTTF OREDA" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTR OREDA</label>
+                                <input type="number" class="form-control" id="mttrOreda" step="0.01" placeholder="Enter MTTR OREDA" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTBF <span class="text-muted">(Calculated from start act and act finish date and time)</span></label>
+                                <input type="number" class="form-control" id="mtbf" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTR <span class="text-muted">(Calculated from start act and act finish date and time)</span></label>
+                                <input type="number" class="form-control" id="mttr" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div id="reliabilityDataResult" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="btnSaveReliabilityData">
+                    <i class="fa fa-save"></i> Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <link rel="stylesheet" href="~/dist/daterangepicker/daterangepicker.css" />
     <script src="~/dist/daterangepicker/moment.min.js"></script>
@@ -452,13 +612,27 @@
                 }
             });
 
-            // User guidance panel toggle
+            // User guideline banner click - show user guide panel
+            $('#userGuidelineBanner').on('click', function () {
+                $('#guidancePanel').slideToggle();
+            });
+
+            // User guidance panel toggle (for info button if exists)
             $('#infoBtn').on('click', function () {
                 $('#guidancePanel').slideToggle();
             });
 
             $('#closeGuidanceBtn').on('click', function () {
                 $('#guidancePanel').slideUp();
+            });
+
+            // Filter section toggle
+            $('#btnShowFilter').on('click', function () {
+                $('#filterSection').slideToggle();
+            });
+
+            $('#btnCloseFilter').on('click', function () {
+                $('#filterSection').slideUp();
             });
 
             // Update last updated time
@@ -613,6 +787,7 @@
                 table.ajax.reload();
                 loadWorkCenterCounts();
                 loadKPIData();
+                loadAssetDistribution();
                 loadCharts();
             });
 
@@ -629,36 +804,58 @@
                 table.ajax.reload();
                 loadWorkCenterCounts();
                 loadKPIData();
+                loadAssetDistribution();
                 loadCharts();
             });
 
             // Load Work Center counts by Asset Type
             function loadWorkCenterCounts() {
+                try {
                 $.ajax({
                     url: '/ReliabilityStatus/GetWorkCenterCountsByAssetType',
                     type: 'GET',
                     data: {
-                        assetType: $('#filterAssetType').val()
+                            assetType: $('#filterAssetType').val() || ''
                     },
                     success: function (data) {
+                            // Check if elements exist before updating
+                            if ($('#workCenterMech').length) {
                         $('#workCenterMech').text(data.mech || 0);
+                            }
+                            if ($('#workCenterElect').length) {
                         $('#workCenterElect').text(data.elect || 0);
+                            }
+                            if ($('#workCenterInst').length) {
                         $('#workCenterInst').text(data.inst || 0);
+                            }
                     },
                     error: function(xhr, status, error) {
                         console.error('Error loading work center counts:', error);
+                            // Check if elements exist before updating
+                            if ($('#workCenterMech').length) {
                         $('#workCenterMech').text('0');
+                            }
+                            if ($('#workCenterElect').length) {
                         $('#workCenterElect').text('0');
+                            }
+                            if ($('#workCenterInst').length) {
                         $('#workCenterInst').text('0');
+                            }
                     }
                 });
+                } catch (e) {
+                    console.error('Error in loadWorkCenterCounts:', e);
+                }
             }
 
             // Asset Type filter change event
             $('#filterAssetType').on('change', function () {
+                var assetType = $(this).val();
+                $('#fieldLabel').text(assetType ? 'FIELD ' + assetType : 'FIELD XX');
                 table.ajax.reload();
                 loadWorkCenterCounts();
                 loadKPIData();
+                loadAssetDistribution();
                 loadCharts();
             });
 
@@ -668,6 +865,7 @@
                     e.preventDefault();
                     table.ajax.reload();
                     loadKPIData();
+                    loadAssetDistribution();
                     loadCharts();
                 }
             });
@@ -681,48 +879,184 @@
 
             // Load KPI data
             function loadKPIData() {
+                try {
+                    var dateRange = $('#filterDateRange').val() || '';
+                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
+                    
                 $.ajax({
                     url: '/ReliabilityStatus/GetKPIData',
                     type: 'GET',
                     data: {
-                        assetCategory: $('#filterAssetCategory').val(),
-                        workCenter: $('#filterWorkCenter').val(),
-                        pmCmType: $('#filterPmCmType').val(),
-                        status: $('#filterStatus').val(),
-                        priority: $('#filterPriority').val(),
-                        assetType: $('#filterAssetType').val(),
-                        startDate: $('#filterDateRange').val().split(' - ')[0],
-                        endDate: $('#filterDateRange').val().split(' - ')[1]
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            assetType: $('#filterAssetType').val() || '',
+                            startDate: dateParts[0] || '',
+                            endDate: dateParts[1] || ''
                     },
                     success: function (data) {
+                            if (data) {
                         $('#kpiTotalPM').text(data.totalPM || 0);
                         $('#kpiTotalCM').text(data.totalCM || 0);
-                        $('#kpiOpenCM').text(data.openCM || 0);
-                        $('#kpiClosedCM').text(data.closedCM || 0);
+                                // Not Closed PM-CM = Open CM (PM dan CM yang belum closed)
+                                $('#kpiNotClosedPMCM').text(data.openCM || 0);
+                                // Closed PM-CM = Closed CM (PM dan CM yang sudah closed)
+                                $('#kpiClosedPMCM').text(data.closedCM || 0);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading KPI data:', error);
+                            // Set default values on error
+                            $('#kpiTotalPM').text('0');
+                            $('#kpiTotalCM').text('0');
+                            $('#kpiNotClosedPMCM').text('0');
+                            $('#kpiClosedPMCM').text('0');
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadKPIData:', e);
+                }
+            }
+
+            // Load Asset Distribution for Pie Chart
+            function loadAssetDistribution() {
+                try {
+                    var dateRange = $('#filterDateRange').val() || '';
+                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
+                    
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetAssetDistribution',
+                        type: 'GET',
+                        data: {
+                            assetType: $('#filterAssetType').val() || '',
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            startDate: dateParts[0] || '',
+                            endDate: dateParts[1] || ''
+                        },
+                    success: function (data) {
+                        var electrical = data.electrical || 0;
+                        var mechanical = data.mechanical || 0;
+                        var instrument = data.instrument || 0;
+                        var hse = data.hse || 0;
+                        
+                        var total = electrical + mechanical + instrument + hse;
+                        
+                        // Calculate percentages
+                        var electricalPercent = total > 0 ? Math.round((electrical / total) * 100) : 0;
+                        var mechanicalPercent = total > 0 ? Math.round((mechanical / total) * 100) : 0;
+                        var instrumentPercent = total > 0 ? Math.round((instrument / total) * 100) : 0;
+                        var hsePercent = total > 0 ? Math.round((hse / total) * 100) : 0;
+                        
+                        // Update percentage labels
+                        $('#electricalPercent').text(electricalPercent + '%');
+                        $('#mechanicalPercent').text(mechanicalPercent + '%');
+                        $('#instrumentPercent').text(instrumentPercent + '%');
+                        $('#hsePercent').text(hsePercent + '%');
+                        
+                        // Update pie chart
+                        if (typeof Chart !== 'undefined') {
+                            var ctx = document.getElementById('assetDistributionChart');
+                            if (ctx) {
+                                var ctxContext = ctx.getContext('2d');
+                                if (window.assetDistributionChart && typeof window.assetDistributionChart.destroy === 'function') {
+                                    window.assetDistributionChart.destroy();
+                                }
+                                window.assetDistributionChart = new Chart(ctxContext, {
+                                    type: 'pie',
+                                    data: {
+                                        labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
+                                        datasets: [{
+                                            data: [electrical, mechanical, instrument, hse],
+                                            backgroundColor: ['#87CEEB', '#FFB347', '#90EE90', '#ADD8E6']
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: true,
+                                        plugins: {
+                                            legend: {
+                                                display: false
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading asset distribution:', error);
+                        // Set default values on error
+                        $('#electricalPercent').text('0%');
+                        $('#mechanicalPercent').text('0%');
+                        $('#instrumentPercent').text('0%');
+                        $('#hsePercent').text('0%');
+                        
+                        // Show empty chart on error
+                        if (typeof Chart !== 'undefined') {
+                            var ctx = document.getElementById('assetDistributionChart');
+                            if (ctx) {
+                                var ctxContext = ctx.getContext('2d');
+                                if (window.assetDistributionChart && typeof window.assetDistributionChart.destroy === 'function') {
+                                    window.assetDistributionChart.destroy();
+                                }
+                                window.assetDistributionChart = new Chart(ctxContext, {
+                                    type: 'pie',
+                                    data: {
+                                        labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
+                                        datasets: [{
+                                            data: [0, 0, 0, 0],
+                                            backgroundColor: ['#87CEEB', '#FFB347', '#90EE90', '#ADD8E6']
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: true,
+                                        plugins: {
+                                            legend: {
+                                                display: false
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
                     }
-                });
+                    });
+                } catch (e) {
+                    console.error('Error in loadAssetDistribution:', e);
+                }
             }
 
             // Load charts
             function loadCharts() {
+                try {
                 // Check if Chart.js is loaded
                 if (typeof Chart === 'undefined') {
                     console.error('Chart.js is not loaded. Please wait for the library to load.');
                     return;
                 }
 
+                    var dateRange = $('#filterDateRange').val() || '';
+                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
+
                 $.ajax({
                     url: '/ReliabilityStatus/GetChartData',
                     type: 'GET',
                     data: {
-                        assetCategory: $('#filterAssetCategory').val(),
-                        workCenter: $('#filterWorkCenter').val(),
-                        pmCmType: $('#filterPmCmType').val(),
-                        status: $('#filterStatus').val(),
-                        priority: $('#filterPriority').val(),
-                        assetType: $('#filterAssetType').val(),
-                        startDate: $('#filterDateRange').val().split(' - ')[0],
-                        endDate: $('#filterDateRange').val().split(' - ')[1]
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            assetType: $('#filterAssetType').val() || '',
+                            startDate: dateParts[0] || '',
+                            endDate: dateParts[1] || ''
                     },
                     success: function (data) {
                         // Distribution Chart
@@ -779,6 +1113,9 @@
                         console.error('Error loading chart data:', error);
                     }
                 });
+                } catch (e) {
+                    console.error('Error in loadCharts:', e);
+                }
             }
 
             // Update last updated time
@@ -795,6 +1132,7 @@
             // Initial load
             loadWorkCenterCounts();
             loadKPIData();
+            loadAssetDistribution();
             loadCharts();
 
             // Import CSV button
@@ -905,6 +1243,7 @@
                                     table.ajax.reload();
                                 }
                                 loadKPIData();
+                                loadAssetDistribution();
                                 loadCharts();
                             }, 2000);
                         } else {
@@ -949,6 +1288,7 @@
                             // Reload data
                             table.ajax.reload();
                             loadKPIData();
+                            loadAssetDistribution();
                             loadCharts();
                             updateLastUpdatedTime();
                         } else {
@@ -963,6 +1303,202 @@
                         }
                         alert('Error: ' + errorMsg);
                         $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data dari SAP');
+                    }
+                });
+            });
+
+            // Initialize Reliability Summary DataTable
+            var reliabilityTable = $('#reliabilitySummaryTable').DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: '/ReliabilityStatus/GetReliabilitySummary',
+                    type: 'POST'
+                },
+                columns: [
+                    { 
+                        data: 'functionalLocation', 
+                        name: 'FunctionalLocation', 
+                        title: 'FUNCTIONAL_LOCATION',
+                        render: function (data, type, row) {
+                            return '<a href="#" class="func-loc-link" data-funcloc="' + (data || '') + '" style="cursor: pointer; color: #3c8dbc; text-decoration: underline;">' + (data || '-') + '</a>';
+                        }
+                    },
+                    { data: 'functLocDescrip', name: 'FunctLocDescrip', title: 'FUNCTLOC_DESCRP' },
+                    { data: 'mainWorkCenter', name: 'MainWorkCenter', title: 'MAIN_WORK_CTR' },
+                    { data: 'assetClass', name: 'AssetClass', title: 'ASSET CLASS' },
+                    { 
+                        data: 'mtbf', 
+                        name: 'Mtbf', 
+                        title: 'MBTF',
+                        render: function (data, type, row) {
+                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
+                        }
+                    },
+                    { 
+                        data: 'mttr', 
+                        name: 'Mttr', 
+                        title: 'MTTR',
+                        render: function (data, type, row) {
+                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
+                        }
+                    },
+                    { 
+                        data: 'failureDesc', 
+                        name: 'FailureDesc', 
+                        title: 'FAILURE DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureDetailDesc', 
+                        name: 'FailureDetailDesc', 
+                        title: 'FAILURE DETAIL DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureCauseDesc', 
+                        name: 'FailureCauseDesc', 
+                        title: 'FAILURE CAUSE DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'assetReplace', 
+                        name: 'AssetReplace', 
+                        title: 'ASSET REPLACE',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    }
+                ],
+                order: [[0, 'asc']],
+                pageLength: 25,
+                language: {
+                    processing: "Loading..."
+                }
+            });
+
+            // Handle click on FUNCTIONAL_LOCATION column
+            $(document).on('click', '.func-loc-link', function (e) {
+                e.preventDefault();
+                var funcLoc = $(this).data('funcloc');
+                if (!funcLoc) {
+                    alert('Functional Location tidak ditemukan');
+                    return;
+                }
+
+                // Reset form
+                $('#reliabilityDataForm')[0].reset();
+                $('#reliabilityDataResult').hide();
+
+                // Show modal
+                $('#reliabilityDataModal').modal('show');
+
+                // Load data
+                $.ajax({
+                    url: '/ReliabilityStatus/GetReliabilityDetail',
+                    type: 'GET',
+                    data: { functionalLocation: funcLoc },
+                    success: function (response) {
+                        if (response.success && response.data) {
+                            var data = response.data;
+                            
+                            $('#reliabilityDataId').val(data.id || '');
+                            $('#funcLoc').val(data.funcLoc || '');
+                            $('#funcLocDesc').val(data.funcLocDesc || '');
+                            $('#assetClass').val(data.assetClass || '');
+                            $('#installedYear').val(data.installedYear || '');
+                            $('#criticality').val(data.criticality || '');
+                            $('#risk').val(data.risk || '');
+                            $('#failureMode').val(data.failureMode || '');
+                            $('#failureCause').val(data.failureCause || '');
+                            $('#noOfFailure').val(data.noOfFailure || 0);
+                            $('#mttfOreda').val(data.mttfOreda || '');
+                            $('#mttrOreda').val(data.mttrOreda || '');
+                            $('#mtbf').val(data.mtbf || 0);
+                            $('#mttr').val(data.mttr || 0);
+                        } else {
+                            alert('Gagal memuat data: ' + (response.message || 'Unknown error'));
+                            $('#reliabilityDataModal').modal('hide');
+                        }
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'Terjadi error saat memuat data.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        alert('Error: ' + errorMsg);
+                        $('#reliabilityDataModal').modal('hide');
+                    }
+                });
+            });
+
+            // Handle save reliability data
+            $('#btnSaveReliabilityData').on('click', function () {
+                var funcLoc = $('#funcLoc').val();
+                if (!funcLoc) {
+                    alert('Functional Location tidak boleh kosong');
+                    return;
+                }
+
+                var model = {
+                    id: $('#reliabilityDataId').val() || null,
+                    funcLoc: funcLoc,
+                    funcLocDesc: $('#funcLocDesc').val(),
+                    assetClass: $('#assetClass').val(),
+                    installedYear: $('#installedYear').val() ? parseInt($('#installedYear').val()) : null,
+                    failureMode: $('#failureMode').val(),
+                    failureCause: $('#failureCause').val(),
+                    mttfOreda: $('#mttfOreda').val() ? parseFloat($('#mttfOreda').val()) : null,
+                    mttrOreda: $('#mttrOreda').val() ? parseFloat($('#mttrOreda').val()) : null
+                };
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/SaveReliabilityData',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(model),
+                    success: function (response) {
+                        if (response.success) {
+                            $('#reliabilityDataResult')
+                                .removeClass('alert-danger')
+                                .addClass('alert alert-success')
+                                .html('<strong>Berhasil!</strong> ' + (response.message || 'Data berhasil disimpan'))
+                                .show();
+                            
+                            // Reload table setelah 2 detik
+                            setTimeout(function () {
+                                $('#reliabilityDataModal').modal('hide');
+                                reliabilityTable.ajax.reload();
+                            }, 2000);
+                        } else {
+                            $('#reliabilityDataResult')
+                                .removeClass('alert-success')
+                                .addClass('alert alert-danger')
+                                .html('<strong>Error!</strong> ' + (response.message || 'Gagal menyimpan data'))
+                                .show();
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Simpan');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'Terjadi error saat menyimpan data.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#reliabilityDataResult')
+                            .removeClass('alert-success')
+                            .addClass('alert alert-danger')
+                            .html('<strong>Error!</strong> ' + errorMsg)
+                            .show();
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Simpan');
                     }
                 });
             });
