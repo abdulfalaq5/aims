@@ -1762,13 +1762,227 @@ public class ReliabilityStatusController : BaseController
                 Risk = rcmData?.RiskCategory ?? string.Empty
             };
 
-            return Ok(new { success = true, data = detail });
+            // Ambil MAIN_WORK_CTR dari SapNotificationV2
+            var mainWorkCenter = sapData.MnWkCtr ?? string.Empty;
+            
+            // Dapatkan list failure modes berdasarkan MAIN_WORK_CTR
+            var failureModes = GetFailureModesListByWorkCenter(mainWorkCenter);
+
+            return Ok(new { 
+                success = true, 
+                data = detail,
+                mainWorkCenter = mainWorkCenter,
+                failureModes = failureModes
+            });
         }
         catch (Exception ex)
         {
             _logger.Error(ex, "Error di GetReliabilityDetail");
             return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
         }
+    }
+
+    /// <summary>
+    /// Get list failure modes berdasarkan MAIN_WORK_CTR
+    /// </summary>
+    [HttpGet]
+    public IActionResult GetFailureModesByWorkCenter(string? mainWorkCenter)
+    {
+        try
+        {
+            var failureModes = GetFailureModesListByWorkCenter(mainWorkCenter ?? string.Empty);
+            return Ok(new { success = true, failureModes = failureModes });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetFailureModesByWorkCenter");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Helper method untuk mendapatkan list failure modes berdasarkan MAIN_WORK_CTR
+    /// </summary>
+    private List<FailureModeOption> GetFailureModesListByWorkCenter(string mainWorkCenter)
+    {
+        var workCenter = mainWorkCenter?.Trim().ToUpper() ?? string.Empty;
+        var failureModes = new List<FailureModeOption>();
+
+        // Jika MECHBD, MECHMDA, MECHMBH, MECHMAC
+        if (workCenter == "MECHBD" || workCenter == "MECHMDA" || workCenter == "MECHMBH" || workCenter == "MECHMAC")
+        {
+            failureModes = new List<FailureModeOption>
+            {
+                new FailureModeOption { Code = "AIR", Description = "Abnormal instrument reading" },
+                new FailureModeOption { Code = "BRD", Description = "Breakdown" },
+                new FailureModeOption { Code = "ERO", Description = "Erratic output" },
+                new FailureModeOption { Code = "ELF", Description = "External leakage - fuel" },
+                new FailureModeOption { Code = "ELP", Description = "External leakage - process medium" },
+                new FailureModeOption { Code = "ELU", Description = "External leakage - utility medium" },
+                new FailureModeOption { Code = "FTS", Description = "Failure to start on demand" },
+                new FailureModeOption { Code = "HIO", Description = "High output Overspeed/output above acceptance" },
+                new FailureModeOption { Code = "INL", Description = "Internal leakage" },
+                new FailureModeOption { Code = "LOO", Description = "Low output" },
+                new FailureModeOption { Code = "NOI", Description = "Noise" },
+                new FailureModeOption { Code = "OHE", Description = "Overheating" },
+                new FailureModeOption { Code = "PDE", Description = "Parameter deviation" },
+                new FailureModeOption { Code = "PLU", Description = "Plugged/ choked" },
+                new FailureModeOption { Code = "SER", Description = "Minor in-service problems" },
+                new FailureModeOption { Code = "STD", Description = "Structural deficiency" },
+                new FailureModeOption { Code = "STP", Description = "Failure to stop on demand" },
+                new FailureModeOption { Code = "OTH", Description = "Other" },
+                new FailureModeOption { Code = "UNK", Description = "Unknown" },
+                new FailureModeOption { Code = "UST", Description = "Spurious stop" },
+                new FailureModeOption { Code = "VIB", Description = "Vibration" },
+                new FailureModeOption { Code = "FCO", Description = "Failure to connect" },
+                new FailureModeOption { Code = "IHT", Description = "Insufficient heat transfer" },
+                new FailureModeOption { Code = "FLP", Description = "Failure in lightning protection system" },
+                new FailureModeOption { Code = "FRO", Description = "Failure to rotate" },
+                new FailureModeOption { Code = "FTD", Description = "Failure to disconnect" },
+                new FailureModeOption { Code = "FTI", Description = "Failure to function as intended" },
+                new FailureModeOption { Code = "LBP", Description = "Low oil supply pressure" },
+                new FailureModeOption { Code = "LOA", Description = "Load drop" },
+                new FailureModeOption { Code = "LOB", Description = "Loss of buoyancy" },
+                new FailureModeOption { Code = "MOF", Description = "Mooring failure" },
+                new FailureModeOption { Code = "PTF", Description = "Power/signal transmission failure" },
+                new FailureModeOption { Code = "SBU", Description = "Sludge build-up" },
+                new FailureModeOption { Code = "SLP", Description = "Slippage" },
+                new FailureModeOption { Code = "SPO", Description = "Spurious operation" },
+                new FailureModeOption { Code = "CLW", Description = "Control-line-to-well communication" },
+                new FailureModeOption { Code = "FTC", Description = "Failure to close on demand" },
+                new FailureModeOption { Code = "FTF", Description = "Failure to function on demand" },
+                new FailureModeOption { Code = "FTO", Description = "Failure to open on demand" },
+                new FailureModeOption { Code = "ILP", Description = "Internal leakage - process medium" },
+                new FailureModeOption { Code = "ILU", Description = "Internal leakage - utility medium" },
+                new FailureModeOption { Code = "LCP", Description = "Leakage in closed position" },
+                new FailureModeOption { Code = "PCL", Description = "Premature closure" },
+                new FailureModeOption { Code = "WCL", Description = "Well-to-control-line communication" }
+            };
+        }
+        // Jika ELECXXX (dimulai dengan ELEC)
+        else if (workCenter.StartsWith("ELEC"))
+        {
+            failureModes = new List<FailureModeOption>
+            {
+                new FailureModeOption { Code = "AIR", Description = "Abnormal instrument reading" },
+                new FailureModeOption { Code = "BRD", Description = "Breakdown" },
+                new FailureModeOption { Code = "DOP", Description = "Delayed operation" },
+                new FailureModeOption { Code = "ELU", Description = "External leakage - utility medium" },
+                new FailureModeOption { Code = "ERO", Description = "Erratic output" },
+                new FailureModeOption { Code = "FOF", Description = "Faulty output frequency" },
+                new FailureModeOption { Code = "FOV", Description = "Faulty output voltage" },
+                new FailureModeOption { Code = "FTC", Description = "Failure to close on demand" },
+                new FailureModeOption { Code = "FTF", Description = "Failure to function on demand" },
+                new FailureModeOption { Code = "FTI", Description = "Failure to function as intended" },
+                new FailureModeOption { Code = "FTO", Description = "Failure to open on demand" },
+                new FailureModeOption { Code = "FTR", Description = "Failure to regulate" },
+                new FailureModeOption { Code = "HIO", Description = "High output" },
+                new FailureModeOption { Code = "INL", Description = "Internal leakage" },
+                new FailureModeOption { Code = "LOO", Description = "Low output" },
+                new FailureModeOption { Code = "NOI", Description = "Noise" },
+                new FailureModeOption { Code = "OHE", Description = "Overheating" },
+                new FailureModeOption { Code = "OTH", Description = "Other" },
+                new FailureModeOption { Code = "PDE", Description = "Parameter deviation" },
+                new FailureModeOption { Code = "PLU", Description = "Plugged/ choked" },
+                new FailureModeOption { Code = "SER", Description = "Minor in-service problems" },
+                new FailureModeOption { Code = "SPO", Description = "Spurious operation" },
+                new FailureModeOption { Code = "STD", Description = "Structural deficiency" },
+                new FailureModeOption { Code = "UNK", Description = "Unknown" },
+                new FailureModeOption { Code = "UST", Description = "Spurious stop" },
+                new FailureModeOption { Code = "VIB", Description = "Vibration" }
+            };
+        }
+        // Jika INSTXXX, HSEXXX, SAFETYXX (dimulai dengan INST, HSE, atau SAFETY)
+        else if (workCenter.StartsWith("INST") || workCenter.StartsWith("HSE") || workCenter.StartsWith("SAFETY"))
+        {
+            failureModes = new List<FailureModeOption>
+            {
+                new FailureModeOption { Code = "AIR", Description = "Abnormal instrument reading" },
+                new FailureModeOption { Code = "BRD", Description = "Breakdown" },
+                new FailureModeOption { Code = "DOP", Description = "Delayed operation" },
+                new FailureModeOption { Code = "ELP", Description = "External leakage - process medium" },
+                new FailureModeOption { Code = "ELU", Description = "External leakage - utility medium" },
+                new FailureModeOption { Code = "ERO", Description = "Erratic output" },
+                new FailureModeOption { Code = "FTC", Description = "Failure to close on demand" },
+                new FailureModeOption { Code = "FTF", Description = "Failure to function on demand" },
+                new FailureModeOption { Code = "FTO", Description = "Failure to open on demand" },
+                new FailureModeOption { Code = "FTS", Description = "Failure to start on demand" },
+                new FailureModeOption { Code = "HIO", Description = "High output" },
+                new FailureModeOption { Code = "INL", Description = "Internal leakage" },
+                new FailureModeOption { Code = "LCP", Description = "Leakage in closed position" },
+                new FailureModeOption { Code = "LOA", Description = "Load drop" },
+                new FailureModeOption { Code = "LOO", Description = "Low output" },
+                new FailureModeOption { Code = "NOI", Description = "Noise" },
+                new FailureModeOption { Code = "NOO", Description = "No output" },
+                new FailureModeOption { Code = "OHE", Description = "Overheating" },
+                new FailureModeOption { Code = "OTH", Description = "Other" },
+                new FailureModeOption { Code = "PLU", Description = "Plugged/ choked" },
+                new FailureModeOption { Code = "POW", Description = "Insufficient power" },
+                new FailureModeOption { Code = "PTF", Description = "Power/signal transmission failure" },
+                new FailureModeOption { Code = "SER", Description = "Minor in-service problems" },
+                new FailureModeOption { Code = "SHH", Description = "Spurious high alarm level" },
+                new FailureModeOption { Code = "SLL", Description = "Spurious low alarm level" },
+                new FailureModeOption { Code = "SLP", Description = "Slippage" },
+                new FailureModeOption { Code = "SPO", Description = "Spurious operation" },
+                new FailureModeOption { Code = "STD", Description = "Structural deficiency" },
+                new FailureModeOption { Code = "STP", Description = "Failure to stop on demand" },
+                new FailureModeOption { Code = "UNK", Description = "Unknown" },
+                new FailureModeOption { Code = "UST", Description = "Spurious stop" },
+                new FailureModeOption { Code = "VIB", Description = "Vibration" },
+                new FailureModeOption { Code = "VLO", Description = "Very low output" },
+                new FailureModeOption { Code = "CLW", Description = "Control-line-to-well communication" },
+                new FailureModeOption { Code = "ILP", Description = "Internal leakage - process medium" },
+                new FailureModeOption { Code = "ILU", Description = "Internal leakage - utility medium" },
+                new FailureModeOption { Code = "PCL", Description = "Premature closure" },
+                new FailureModeOption { Code = "PDE", Description = "Parameter deviation" },
+                new FailureModeOption { Code = "WCL", Description = "Well-to-control-line communication" }
+            };
+        }
+        // Jika PIPEBD, PIPMAC
+        else if (workCenter == "PIPEBD" || workCenter == "PIPMAC")
+        {
+            failureModes = new List<FailureModeOption>
+            {
+                new FailureModeOption { Code = "AIR", Description = "Abnormal instrument reading" },
+                new FailureModeOption { Code = "BRD", Description = "Breakdown" },
+                new FailureModeOption { Code = "ELP", Description = "External leakage - process medium" },
+                new FailureModeOption { Code = "ELU", Description = "External leakage - utility medium" },
+                new FailureModeOption { Code = "FCO", Description = "Failure to connect" },
+                new FailureModeOption { Code = "IHT", Description = "Insufficient heat transfer" },
+                new FailureModeOption { Code = "INL", Description = "Internal leakage" },
+                new FailureModeOption { Code = "FLP", Description = "Failure in lightning protection system" },
+                new FailureModeOption { Code = "FRO", Description = "Failure to rotate" },
+                new FailureModeOption { Code = "FTD", Description = "Failure to disconnect" },
+                new FailureModeOption { Code = "FTI", Description = "Failure to function as intended" },
+                new FailureModeOption { Code = "FTS", Description = "Failure to start on demand" },
+                new FailureModeOption { Code = "LBP", Description = "Low oil supply pressure" },
+                new FailureModeOption { Code = "LOA", Description = "Load drop" },
+                new FailureModeOption { Code = "LOB", Description = "Loss of buoyancy" },
+                new FailureModeOption { Code = "LOO", Description = "Low output" },
+                new FailureModeOption { Code = "MOF", Description = "Mooring failure" },
+                new FailureModeOption { Code = "NOI", Description = "Noise" },
+                new FailureModeOption { Code = "OHE", Description = "Overheating" },
+                new FailureModeOption { Code = "OTH", Description = "Other" },
+                new FailureModeOption { Code = "PDE", Description = "Parameter deviation" },
+                new FailureModeOption { Code = "PLU", Description = "Plugged/ choked" },
+                new FailureModeOption { Code = "PTF", Description = "Power/signal transmission failure" },
+                new FailureModeOption { Code = "SBU", Description = "Sludge build-up" },
+                new FailureModeOption { Code = "SER", Description = "Minor in-service problems" },
+                new FailureModeOption { Code = "SLP", Description = "Slippage" },
+                new FailureModeOption { Code = "SPO", Description = "Spurious operation" },
+                new FailureModeOption { Code = "STD", Description = "Structural deficiency" },
+                new FailureModeOption { Code = "STP", Description = "Failure to stop on demand" },
+                new FailureModeOption { Code = "UNK", Description = "Unknown" },
+                new FailureModeOption { Code = "VIB", Description = "Vibration" }
+            };
+        }
+        // Default: return empty list jika tidak match
+        else
+        {
+            failureModes = new List<FailureModeOption>();
+        }
+
+        return failureModes.OrderBy(f => f.Code).ToList();
     }
 
     /// <summary>

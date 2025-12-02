@@ -32,3 +32,9 @@ public class ReliabilityDataDetailViewModel
     public string Risk { get; set; } = string.Empty;
 }
 
+public class FailureModeOption
+{
+    public string Code { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+}
+

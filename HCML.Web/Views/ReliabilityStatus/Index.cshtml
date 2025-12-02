@@ -600,7 +600,9 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Failure mode <span class="text-muted">(Follow category ISO 14224)</span></label>
-                                <input type="text" class="form-control" id="failureMode" placeholder="Enter failure mode" />
+                                <select class="form-control" id="failureMode">
+                                    <option value="">-- Pilih Failure Mode --</option>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -1678,6 +1680,43 @@
                 }
             });
 
+            // Function to load failure modes dropdown
+            function loadFailureModesDropdown(mainWorkCenter, selectedValue) {
+                // Clear existing options
+                $('#failureMode').empty().append('<option value="">-- Pilih Failure Mode --</option>');
+                
+                if (!mainWorkCenter) {
+                    return;
+                }
+                
+                $.ajax({
+                    url: '/ReliabilityStatus/GetFailureModesByWorkCenter',
+                    type: 'GET',
+                    data: { mainWorkCenter: mainWorkCenter },
+                    success: function (response) {
+                        if (response.success && response.failureModes) {
+                            var failureModes = response.failureModes;
+                            
+                            // Populate dropdown
+                            $.each(failureModes, function (index, item) {
+                                var option = $('<option></option>')
+                                    .attr('value', item.code)
+                                    .text(item.code + ' - ' + item.description);
+                                
+                                if (item.code === selectedValue) {
+                                    option.attr('selected', 'selected');
+                                }
+                                
+                                $('#failureMode').append(option);
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        console.error('Error loading failure modes:', xhr);
+                    }
+                });
+            }
+
             // Handle click on FUNCTIONAL_LOCATION column
             $(document).on('click', '.func-loc-link', function (e) {
                 e.preventDefault();
@@ -1690,6 +1729,9 @@
                 // Reset form
                 $('#reliabilityDataForm')[0].reset();
                 $('#reliabilityDataResult').hide();
+                
+                // Clear failure mode dropdown
+                $('#failureMode').empty().append('<option value="">-- Pilih Failure Mode --</option>');
 
                 // Show modal
                 $('#reliabilityDataModal').modal('show');
@@ -1710,13 +1752,16 @@
                             $('#installedYear').val(data.installedYear || '');
                             $('#criticality').val(data.criticality || '');
                             $('#risk').val(data.risk || '');
-                            $('#failureMode').val(data.failureMode || '');
                             $('#failureCause').val(data.failureCause || '');
                             $('#noOfFailure').val(data.noOfFailure || 0);
                             $('#mttfOreda').val(data.mttfOreda || '');
                             $('#mttrOreda').val(data.mttrOreda || '');
                             $('#mtbf').val(data.mtbf || 0);
                             $('#mttr').val(data.mttr || 0);
+                            
+                            // Load failure modes dropdown berdasarkan MAIN_WORK_CTR
+                            var mainWorkCenter = response.mainWorkCenter || '';
+                            loadFailureModesDropdown(mainWorkCenter, data.failureMode || '');
                         } else {
                             alert('Gagal memuat data: ' + (response.message || 'Unknown error'));
                             $('#reliabilityDataModal').modal('hide');
