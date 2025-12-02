@@ -354,6 +354,79 @@
         </div>
     </div>
 
+    <!-- Reliability Status Layout - Charts Section -->
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-md-12">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title" style="font-size: 20px; font-weight: bold;">
+                        Reliability Status Layout
+                    </h3>
+                </div>
+                <div class="box-body" style="padding: 20px;">
+                    <!-- Filter by Field and Main work centre -->
+                    <div class="row" style="margin-bottom: 15px;">
+                        <div class="col-md-12">
+                            <label style="font-weight: bold; margin-bottom: 10px;">Filter by Field and Main work centre</label>
+                            <div style="background-color: #d4edda; padding: 10px; border-radius: 5px; display: inline-block; min-width: 200px; border: 1px solid #c3e6cb;">
+                                <span style="color: #155724; font-weight: bold;">Filter Options</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts Row -->
+                    <div class="row">
+                        <!-- Pareto Chart - Failure Modes -->
+                        <div class="col-md-12" style="margin-bottom: 20px;">
+                            <div style="background-color: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                                <h4 style="color: #333; font-weight: bold; margin-bottom: 15px;">MODOS DE FALLA ISO 14224</h4>
+                                <canvas id="failureModesParetoChart" style="max-height: 400px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pie Chart - Consequence Effect Distribution -->
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="background-color: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+                                <h4 style="color: #333; font-weight: bold; margin-bottom: 15px;">Consequence Effect Distribution</h4>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <canvas id="consequenceEffectPieChart" style="max-height: 300px;"></canvas>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div style="padding-top: 20px;">
+                                            <div style="margin-bottom: 10px;">
+                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #e74c3c; margin-right: 5px; vertical-align: middle;"></span>
+                                                <strong>People</strong>
+                                                <div id="peoplePercent" style="font-size: 14px; color: #666;">0%</div>
+                                            </div>
+                                            <div style="margin-bottom: 10px;">
+                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #00a65a; margin-right: 5px; vertical-align: middle;"></span>
+                                                <strong>Environment</strong>
+                                                <div id="environmentPercent" style="font-size: 14px; color: #666;">0%</div>
+                                            </div>
+                                            <div style="margin-bottom: 10px;">
+                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #3c8dbc; margin-right: 5px; vertical-align: middle;"></span>
+                                                <strong>Reputation</strong>
+                                                <div id="reputationPercent" style="font-size: 14px; color: #666;">0%</div>
+                                            </div>
+                                            <div style="margin-bottom: 10px;">
+                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #f39c12; margin-right: 5px; vertical-align: middle;"></span>
+                                                <strong>Asset/Production</strong>
+                                                <div id="assetProductionPercent" style="font-size: 14px; color: #666;">0%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Reliability Summary Table -->
     <div class="row">
         <div class="col-md-12">
@@ -533,7 +606,13 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Failure Cause <span class="text-muted">(Follow category ISO 14224)</span></label>
-                                <input type="text" class="form-control" id="failureCause" placeholder="Enter failure cause" />
+                                <select class="form-control" id="failureCause">
+                                    <option value="">-- Pilih Failure Cause --</option>
+                                    <option value="People">People</option>
+                                    <option value="Environment">Environment</option>
+                                    <option value="Reputation">Reputation</option>
+                                    <option value="Asset/Production">Asset/Production</option>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -1129,11 +1208,227 @@
                 });
             }
 
+            // Load Reliability Status Charts
+            function loadReliabilityStatusCharts() {
+                try {
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetReliabilityStatusCharts',
+                        type: 'GET',
+                        success: function (data) {
+                            // Render Pareto Chart - Failure Modes
+                            renderFailureModesParetoChart(data.failureModes);
+                            
+                            // Render Pie Chart - Consequence Effect Distribution
+                            renderConsequenceEffectPieChart(data.consequenceEffect);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading reliability status charts:', error);
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadReliabilityStatusCharts:', e);
+                }
+            }
+
+            // Render Pareto Chart untuk Failure Modes
+            function renderFailureModesParetoChart(data) {
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded');
+                    return;
+                }
+
+                var ctx = document.getElementById('failureModesParetoChart');
+                if (!ctx) {
+                    console.warn('Failure Modes Pareto chart canvas not found');
+                    return;
+                }
+
+                var ctxContext = ctx.getContext('2d');
+                
+                // Destroy existing chart if any
+                if (window.failureModesParetoChart && typeof window.failureModesParetoChart.destroy === 'function') {
+                    window.failureModesParetoChart.destroy();
+                }
+
+                var labels = data.labels || [];
+                var counts = data.counts || [];
+                var cumulativePercentages = data.cumulativePercentages || [];
+
+                window.failureModesParetoChart = new Chart(ctxContext, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: 'NÚMERO DE EVENTOS',
+                                data: counts,
+                                backgroundColor: '#3c8dbc',
+                                borderColor: '#3c8dbc',
+                                borderWidth: 1,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: 'Cumulative Percentage',
+                                data: cumulativePercentages,
+                                type: 'line',
+                                borderColor: '#e74c3c',
+                                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                                borderWidth: 2,
+                                fill: false,
+                                yAxisID: 'y1',
+                                tension: 0.4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        var label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            if (context.datasetIndex === 0) {
+                                                label += context.parsed.y + ' events';
+                                            } else {
+                                                label += context.parsed.y.toFixed(2) + '%';
+                                            }
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'NÚMERO DE EVENTOS'
+                                },
+                                beginAtZero: true
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Cumulative Percentage (%)'
+                                },
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    drawOnChartArea: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Render Pie Chart untuk Consequence Effect Distribution
+            function renderConsequenceEffectPieChart(data) {
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded');
+                    return;
+                }
+
+                var ctx = document.getElementById('consequenceEffectPieChart');
+                if (!ctx) {
+                    console.warn('Consequence Effect Pie chart canvas not found');
+                    return;
+                }
+
+                var ctxContext = ctx.getContext('2d');
+                
+                // Destroy existing chart if any
+                if (window.consequenceEffectPieChart && typeof window.consequenceEffectPieChart.destroy === 'function') {
+                    window.consequenceEffectPieChart.destroy();
+                }
+
+                var people = data.people || 0;
+                var environment = data.environment || 0;
+                var reputation = data.reputation || 0;
+                var assetProduction = data.assetProduction || 0;
+                var total = data.total || 0;
+
+                // Calculate percentages
+                var peoplePercent = total > 0 ? Math.round((people / total) * 100) : 0;
+                var environmentPercent = total > 0 ? Math.round((environment / total) * 100) : 0;
+                var reputationPercent = total > 0 ? Math.round((reputation / total) * 100) : 0;
+                var assetProductionPercent = total > 0 ? Math.round((assetProduction / total) * 100) : 0;
+
+                // Update percentage labels
+                $('#peoplePercent').text(peoplePercent + '%');
+                $('#environmentPercent').text(environmentPercent + '%');
+                $('#reputationPercent').text(reputationPercent + '%');
+                $('#assetProductionPercent').text(assetProductionPercent + '%');
+
+                window.consequenceEffectPieChart = new Chart(ctxContext, {
+                    type: 'pie',
+                    data: {
+                        labels: ['People', 'Environment', 'Reputation', 'Asset/Production'],
+                        datasets: [{
+                            data: [people, environment, reputation, assetProduction],
+                            backgroundColor: [
+                                '#e74c3c',  // People - Red
+                                '#00a65a',  // Environment - Green
+                                '#3c8dbc',  // Reputation - Blue
+                                '#f39c12'   // Asset/Production - Orange
+                            ],
+                            borderColor: [
+                                '#c0392b',
+                                '#008d4c',
+                                '#357ca5',
+                                '#e08e0b'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        var label = context.label || '';
+                                        var value = context.parsed || 0;
+                                        var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        var percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                        return label + ': ' + value + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
             // Initial load
             loadWorkCenterCounts();
             loadKPIData();
             loadAssetDistribution();
             loadCharts();
+            loadReliabilityStatusCharts();
 
             // Import CSV button
             $('#btnImportCsv').on('click', function () {
@@ -1474,10 +1769,11 @@
                                 .html('<strong>Berhasil!</strong> ' + (response.message || 'Data berhasil disimpan'))
                                 .show();
                             
-                            // Reload table setelah 2 detik
+                            // Reload table dan charts setelah 2 detik
                             setTimeout(function () {
                                 $('#reliabilityDataModal').modal('hide');
                                 reliabilityTable.ajax.reload();
+                                loadReliabilityStatusCharts();
                             }, 2000);
                         } else {
                             $('#reliabilityDataResult')

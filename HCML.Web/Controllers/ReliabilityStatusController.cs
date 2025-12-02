@@ -1867,5 +1867,112 @@ public class ReliabilityStatusController : BaseController
             return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
         }
     }
+
+    /// <summary>
+    /// Get data untuk diagram Reliability Status Layout (Failure Modes Pareto dan Consequence Effect Distribution)
+    /// </summary>
+    [HttpGet]
+    public IActionResult GetReliabilityStatusCharts()
+    {
+        try
+        {
+            // Ambil data dari ReliabilityData
+            List<ReliabilityData> reliabilityDataList = new List<ReliabilityData>();
+            try
+            {
+                reliabilityDataList = _unitofwork.ReliabilityData.Get().ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel ReliabilityData belum ada atau error, menggunakan list kosong");
+                reliabilityDataList = new List<ReliabilityData>();
+            }
+
+            // 1. Pareto Chart - Failure Modes (MODOS DE FALLA ISO 14224)
+            // Group by FailureMode dan hitung jumlah event
+            var failureModesData = reliabilityDataList
+                .Where(x => !string.IsNullOrEmpty(x.FailureMode))
+                .GroupBy(x => x.FailureMode)
+                .Select(g => new
+                {
+                    FailureMode = g.Key,
+                    Count = g.Count()
+                })
+                .OrderByDescending(x => x.Count)
+                .ToList();
+
+            var failureModesLabels = failureModesData.Select(x => x.FailureMode).ToList();
+            var failureModesCounts = failureModesData.Select(x => x.Count).ToList();
+
+            // Hitung cumulative percentage untuk Pareto
+            var totalEvents = failureModesCounts.Sum();
+            var cumulativePercentages = new List<decimal>();
+            var cumulative = 0;
+            foreach (var count in failureModesCounts)
+            {
+                cumulative += count;
+                var percentage = totalEvents > 0 ? (decimal)cumulative / totalEvents * 100 : 0;
+                cumulativePercentages.Add(Math.Round(percentage, 2));
+            }
+
+            // 2. Pie Chart - Consequence Effect Distribution
+            // Group by FailureCause (People, Environment, Reputation, Asset/Production)
+            var consequenceData = reliabilityDataList
+                .Where(x => !string.IsNullOrEmpty(x.FailureCause))
+                .GroupBy(x => x.FailureCause)
+                .Select(g => new
+                {
+                    Consequence = g.Key,
+                    Count = g.Count()
+                })
+                .ToList();
+
+            var peopleCount = consequenceData.FirstOrDefault(x => x.Consequence.Equals("People", StringComparison.OrdinalIgnoreCase))?.Count ?? 0;
+            var environmentCount = consequenceData.FirstOrDefault(x => x.Consequence.Equals("Environment", StringComparison.OrdinalIgnoreCase))?.Count ?? 0;
+            var reputationCount = consequenceData.FirstOrDefault(x => x.Consequence.Equals("Reputation", StringComparison.OrdinalIgnoreCase))?.Count ?? 0;
+            var assetProductionCount = consequenceData.FirstOrDefault(x => x.Consequence.Equals("Asset/Production", StringComparison.OrdinalIgnoreCase))?.Count ?? 0;
+
+            var totalConsequence = peopleCount + environmentCount + reputationCount + assetProductionCount;
+
+            return Ok(new
+            {
+                failureModes = new
+                {
+                    labels = failureModesLabels,
+                    counts = failureModesCounts,
+                    cumulativePercentages = cumulativePercentages
+                },
+                consequenceEffect = new
+                {
+                    people = peopleCount,
+                    environment = environmentCount,
+                    reputation = reputationCount,
+                    assetProduction = assetProductionCount,
+                    total = totalConsequence
+                }
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetReliabilityStatusCharts");
+            return Ok(new
+            {
+                failureModes = new
+                {
+                    labels = new List<string>(),
+                    counts = new List<int>(),
+                    cumulativePercentages = new List<decimal>()
+                },
+                consequenceEffect = new
+                {
+                    people = 0,
+                    environment = 0,
+                    reputation = 0,
+                    assetProduction = 0,
+                    total = 0
+                }
+            });
+        }
+    }
 }
 
