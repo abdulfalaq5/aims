@@ -364,22 +364,21 @@
                     </h3>
                 </div>
                 <div class="box-body" style="padding: 20px;">
-                    <!-- Filter by Field and Main work centre -->
-                    <div class="row" style="margin-bottom: 15px;">
-                        <div class="col-md-12">
-                            <label style="font-weight: bold; margin-bottom: 10px;">Filter by Field and Main work centre</label>
-                            <div style="background-color: #d4edda; padding: 10px; border-radius: 5px; display: inline-block; min-width: 200px; border: 1px solid #c3e6cb;">
-                                <span style="color: #155724; font-weight: bold;">Filter Options</span>
-                            </div>
-                        </div>
-                    </div>
                     
                     <!-- Charts Row -->
                     <div class="row">
                         <!-- Pareto Chart - Failure Modes -->
                         <div class="col-md-12" style="margin-bottom: 20px;">
                             <div style="background-color: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
-                                <h4 style="color: #333; font-weight: bold; margin-bottom: 15px;">MODOS DE FALLA ISO 14224</h4>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                    <h4 style="color: #333; font-weight: bold; margin: 0;">MODOS DE FALLA ISO 14224</h4>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <label style="margin: 0; font-weight: normal;">Filter by MnWkCtr:</label>
+                                        <select id="filterMnWkCtr" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 3px; min-width: 200px;">
+                                            <option value="">All</option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <canvas id="failureModesParetoChart" style="max-height: 400px;"></canvas>
                             </div>
                         </div>
@@ -1210,12 +1209,55 @@
                 });
             }
 
+            // Load MnWkCtr dropdown options
+            function loadMnWkCtrOptions() {
+                try {
+                    var $dropdown = $('#filterMnWkCtr');
+                    if ($dropdown.length === 0) {
+                        console.warn('Filter MnWkCtr dropdown not found');
+                        return;
+                    }
+
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetMnWkCtrOptions',
+                        type: 'GET',
+                        success: function (data) {
+                            // Clear existing options except "All"
+                            $dropdown.find('option:not(:first)').remove();
+                            
+                            // Add options from data
+                            if (data && data.length > 0) {
+                                $.each(data, function(index, value) {
+                                    if (value) {
+                                        $dropdown.append($('<option></option>').attr('value', value).text(value));
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading MnWkCtr options:', error);
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadMnWkCtrOptions:', e);
+                }
+            }
+
             // Load Reliability Status Charts
             function loadReliabilityStatusCharts() {
                 try {
+                    var mnWkCtr = '';
+                    var $filterDropdown = $('#filterMnWkCtr');
+                    if ($filterDropdown.length > 0) {
+                        mnWkCtr = $filterDropdown.val() || '';
+                    }
+
                     $.ajax({
                         url: '/ReliabilityStatus/GetReliabilityStatusCharts',
                         type: 'GET',
+                        data: {
+                            mnWkCtr: mnWkCtr
+                        },
                         success: function (data) {
                             // Render Pareto Chart - Failure Modes
                             renderFailureModesParetoChart(data.failureModes);
@@ -1314,6 +1356,14 @@
                             }
                         },
                         scales: {
+                            x: {
+                                display: true,
+                                ticks: {
+                                    autoSkip: false,
+                                    maxRotation: 45,
+                                    minRotation: 45
+                                }
+                            },
                             y: {
                                 type: 'linear',
                                 display: true,
@@ -1430,7 +1480,13 @@
             loadKPIData();
             loadAssetDistribution();
             loadCharts();
+            loadMnWkCtrOptions();
             loadReliabilityStatusCharts();
+
+            // Event handler untuk filter MnWkCtr dropdown
+            $(document).on('change', '#filterMnWkCtr', function () {
+                loadReliabilityStatusCharts();
+            });
 
             // Import CSV button
             $('#btnImportCsv').on('click', function () {

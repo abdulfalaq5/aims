@@ -1986,6 +1986,34 @@ public class ReliabilityStatusController : BaseController
     }
 
     /// <summary>
+    /// Helper method untuk mendapatkan semua failure mode codes yang mungkin (ISO 14224)
+    /// </summary>
+    private List<string> GetAllPossibleFailureModeCodes()
+    {
+        // Gabungkan semua failure mode codes dari semua work center untuk mendapatkan daftar lengkap
+        var allCodes = new HashSet<string>();
+        
+        // Ambil semua codes dari setiap work center type
+        var mechCodes = GetFailureModesListByWorkCenter("MECHBD");
+        var elecCodes = GetFailureModesListByWorkCenter("ELECBD");
+        var instCodes = GetFailureModesListByWorkCenter("INSTBD");
+        var pipeCodes = GetFailureModesListByWorkCenter("PIPEBD");
+        
+        // Gabungkan semua codes
+        foreach (var code in mechCodes.Select(f => f.Code))
+            allCodes.Add(code);
+        foreach (var code in elecCodes.Select(f => f.Code))
+            allCodes.Add(code);
+        foreach (var code in instCodes.Select(f => f.Code))
+            allCodes.Add(code);
+        foreach (var code in pipeCodes.Select(f => f.Code))
+            allCodes.Add(code);
+        
+        // Return sorted list
+        return allCodes.OrderBy(c => c).ToList();
+    }
+
+    /// <summary>
     /// Save atau Update reliability data
     /// </summary>
     [HttpPost]
@@ -2083,10 +2111,47 @@ public class ReliabilityStatusController : BaseController
     }
 
     /// <summary>
+    /// Get data MnWkCtr yang unik dari SapNotificationV2 untuk dropdown filter
+    /// </summary>
+    [HttpGet]
+    public IActionResult GetMnWkCtrOptions()
+    {
+        try
+        {
+            IQueryable<SapNotificationV2> query;
+            try
+            {
+                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                query = allNotifications.AsQueryable();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error, mengembalikan list kosong");
+                return Ok(new List<string>());
+            }
+
+            // Ambil MnWkCtr yang unik dan tidak null/empty, kemudian urutkan
+            var mnWkCtrList = query
+                .Where(x => !string.IsNullOrEmpty(x.MnWkCtr))
+                .Select(x => x.MnWkCtr)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
+
+            return Ok(mnWkCtrList);
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error di GetMnWkCtrOptions");
+            return Ok(new List<string>());
+        }
+    }
+
+    /// <summary>
     /// Get data untuk diagram Reliability Status Layout (Failure Modes Pareto dan Consequence Effect Distribution)
     /// </summary>
     [HttpGet]
-    public IActionResult GetReliabilityStatusCharts()
+    public IActionResult GetReliabilityStatusCharts(string? mnWkCtr = null)
     {
         try
         {
@@ -2102,17 +2167,73 @@ public class ReliabilityStatusController : BaseController
                 reliabilityDataList = new List<ReliabilityData>();
             }
 
+            // Filter berdasarkan MnWkCtr jika ada
+            if (!string.IsNullOrEmpty(mnWkCtr))
+            {
+                // Ambil FunctionalLocation yang memiliki MnWkCtr yang sesuai dari SapNotificationV2
+                List<string> functionalLocations = new List<string>();
+                try
+                {
+                    var sapQuery = _unitofwork.SapNotificationV2.Get().AsQueryable();
+                    functionalLocations = sapQuery
+                        .Where(x => !string.IsNullOrEmpty(x.MnWkCtr) && x.MnWkCtr == mnWkCtr)
+                        .Select(x => x.FunctionalLocation)
+                        .Where(x => !string.IsNullOrEmpty(x))
+                        .Distinct()
+                        .ToList();
+                }
+                catch (Exception ex)
+                {
+                    _logger.Warning(ex, "Error saat mengambil FunctionalLocation dari SapNotificationV2 untuk filter MnWkCtr");
+                }
+
+                // Filter ReliabilityData berdasarkan FunctionalLocation yang sesuai
+                if (functionalLocations.Any())
+                {
+                    reliabilityDataList = reliabilityDataList
+                        .Where(x => functionalLocations.Contains(x.FunctionalLocation))
+                        .ToList();
+                }
+                else
+                {
+                    // Jika tidak ada FunctionalLocation yang cocok, return data kosong
+                    reliabilityDataList = new List<ReliabilityData>();
+                }
+            }
+
             // 1. Pareto Chart - Failure Modes (MODOS DE FALLA ISO 14224)
-            // Group by FailureMode dan hitung jumlah event
-            var failureModesData = reliabilityDataList
+            // Tentukan work center dari MnWkCtr yang dipilih untuk menentukan failure mode codes yang sesuai
+            List<string> allowedFailureModeCodes;
+            if (!string.IsNullOrEmpty(mnWkCtr))
+            {
+                // Ambil work center dari MnWkCtr (MnWkCtr adalah work center itu sendiri)
+                var workCenter = mnWkCtr.Trim().ToUpper();
+                
+                // Ambil failure mode codes yang sesuai dengan work center
+                var failureModeOptions = GetFailureModesListByWorkCenter(workCenter);
+                allowedFailureModeCodes = failureModeOptions.Select(f => f.Code).ToList();
+            }
+            else
+            {
+                // Jika tidak ada filter, tampilkan semua failure mode codes
+                allowedFailureModeCodes = GetAllPossibleFailureModeCodes();
+            }
+            
+            // Group by FailureMode dan hitung jumlah event dari data yang ada
+            var failureModesDataDict = reliabilityDataList
                 .Where(x => !string.IsNullOrEmpty(x.FailureMode))
                 .GroupBy(x => x.FailureMode)
-                .Select(g => new
+                .ToDictionary(g => g.Key, g => g.Count());
+
+            // Buat list dengan failure mode yang sesuai dengan work center, termasuk yang nilainya 0
+            var failureModesData = allowedFailureModeCodes
+                .Select(code => new
                 {
-                    FailureMode = g.Key,
-                    Count = g.Count()
+                    FailureMode = code,
+                    Count = failureModesDataDict.ContainsKey(code) ? failureModesDataDict[code] : 0
                 })
-                .OrderByDescending(x => x.Count)
+                .OrderByDescending(x => x.Count) // Urutkan berdasarkan count descending
+                .ThenBy(x => x.FailureMode) // Jika count sama, urutkan berdasarkan kode
                 .ToList();
 
             var failureModesLabels = failureModesData.Select(x => x.FailureMode).ToList();
