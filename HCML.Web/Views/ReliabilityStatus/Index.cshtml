@@ -45,11 +45,11 @@
             <!-- Additional buttons (Always visible) -->
             <div class="row" style="margin-top: 10px;">
         <div class="col-md-12">
-                        <button type="button" class="btn btn-success btn-sm" data-toggle="tooltip" title="Import CSV dari SAP" id="btnImportCsv" style="margin-right: 5px;">
-                            <i class="fa fa-upload"></i> Import CSV dari SAP
+                        <button type="button" class="btn btn-success btn-sm" data-toggle="tooltip" title="Import CSV from SAP" id="btnImportCsv" style="margin-right: 5px;">
+                            <i class="fa fa-upload"></i> Import CSV from SAP
                         </button>
-                        <button type="button" class="btn btn-warning btn-sm" data-toggle="tooltip" title="Import CSV Format Baru dari SAP" id="btnImportCsvV2" style="margin-right: 5px;">
-                            <i class="fa fa-upload"></i> Import CSV Format Baru
+                        <button type="button" class="btn btn-warning btn-sm" data-toggle="tooltip" title="Import CSV New Format from SAP" id="btnImportCsvV2" style="margin-right: 5px;">
+                            <i class="fa fa-upload"></i> Import CSV New Format
                         </button>
                         <a href="/ReliabilityStatus/UserGuideline" class="btn btn-info btn-sm" data-toggle="tooltip" title="User Guideline" style="margin-right: 5px;">
                             <i class="fa fa-book"></i> User Guideline
@@ -76,11 +76,11 @@
                 </div>
                 <div class="box-body">
                     <ul>
-                        <li><strong>Cara Filter PM/CM:</strong> Gunakan filter di bawah untuk memfilter data berdasarkan kategori aset, work center, tipe PM/CM, status, dan tanggal.</li>
-                        <li><strong>Priority:</strong> HIGH (Merah), Medium (Kuning), Low (Hijau)</li>
-                        <li><strong>Status Work Order:</strong> Open (Merah), In-Progress (Kuning), Completed (Hijau)</li>
-                        <li><strong>FLOC:</strong> Functional Location - lokasi fungsional aset di SAP</li>
-                        <li><strong>PM Type:</strong> Preventive Maintenance atau Corrective Maintenance</li>
+                        <li><strong>How to Filter PM/CM:</strong> Use the filters below to filter data by asset category, work center, PM/CM type, status, and date.</li>
+                        <li><strong>Priority:</strong> HIGH (Red), Medium (Yellow), Low (Green)</li>
+                        <li><strong>Work Order Status:</strong> Open (Red), In-Progress (Yellow), Completed (Green)</li>
+                        <li><strong>FLOC:</strong> Functional Location - functional location of asset in SAP</li>
+                        <li><strong>PM Type:</strong> Preventive Maintenance or Corrective Maintenance</li>
                     </ul>
                 </div>
             </div>
@@ -469,24 +469,24 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV dari SAP</h4>
+                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV from SAP</h4>
             </div>
             <div class="modal-body">
                 <form id="importCsvForm" enctype="multipart/form-data">
                     <div class="form-group">
-                        <label for="csvFile">Pilih File CSV</label>
+                        <label for="csvFile">Select CSV File</label>
                         <input type="file" class="form-control" id="csvFile" name="csvFile" accept=".csv" required />
-                        <small class="help-block">Format: CSV dengan delimiter semicolon (;)</small>
+                        <small class="help-block">Format: CSV with semicolon delimiter (;)</small>
                     </div>
                     <div class="alert alert-info">
-                        <strong>Format CSV yang diharapkan:</strong><br>
+                        <strong>Expected CSV Format:</strong><br>
                         NOTIF_NUMBER;NOTIF_DESCRIPTION;NOTIF_SYSTEM_STATUS;NOTIF_USER_STATUS;FUNCTIONAL_LOCATION;FUNCTLOC_DESCRP;EQUIPMENT;EQUIPMENT_DESCRP;ORDER_NUMBER;ORDER_TYPE;ORDER_DESCRIPTION;PM_ACT_TYPE;ORDER_START_DATE;ORDER_START_TIME;ORDER_FINISH_DATE;ORDER_FINISH_TIME;ORDER_USR_STATUS;ORDER_SYS_STATUS;WORKPACK NO;NOTIF_LONGTXT;ORDER_ACT_STRT_DATE;ORDER_ACT_STRT_TIME;ORDER_ACT_FIN_DATE;ORDER_ACT_FIN_TIME
                     </div>
                 </form>
                 <div id="importCsvResult" style="display: none;"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-success" id="btnSubmitImport">
                     <i class="fa fa-upload"></i> Import
                 </button>
@@ -503,21 +503,21 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV Format Baru dari SAP</h4>
+                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV New Format from SAP</h4>
             </div>
             <div class="modal-body">
                 <form id="importCsvV2Form" enctype="multipart/form-data">
                     <div class="form-group">
-                        <label for="csvV2File">Pilih File CSV</label>
+                        <label for="csvV2File">Select CSV File</label>
                         <input type="file" class="form-control" id="csvV2File" name="csvV2File" accept=".csv" required />
-                        <small class="help-block">Format: CSV dengan delimiter comma (,)</small>
+                        <small class="help-block">Format: CSV with comma delimiter (,)</small>
                     </div>
                     <div class="alert alert-warning">
-                        <strong>Format CSV yang diharapkan (Format Baru):</strong><br>
+                        <strong>Expected CSV Format (New Format):</strong><br>
                         id,Message,Order,Type,Functional Location,RefDate,Mn.wk.ctr,Description,FunctLocDescrip.,Entered by,System status,UserStatus,MAT,Bsc start,Act. start,Basic fin.,Actual end,ActStart,Act.finish,Priority,Equipment,Failure Mode,Desc,Failure Detail by user (if any),Desc,Failure Cause,Desc,Asset Class,Asset Replaced/Repair (for corrective maintenance if any)
                     </div>
                     <div class="alert alert-info">
-                        <strong>Keterangan kolom khusus:</strong><br>
+                        <strong>Special Column Notes:</strong><br>
                         <ul>
                             <li><strong>Failure Mode:</strong> Dari NOTIFICATION = VIQMFE-QMNUM, ambil VIQMFE-FEGRP</li>
                             <li><strong>Desc (Failure Mode):</strong> Dari VIQMFE-FEGRP = QPGR-CODEGRUPPE AND QPGR-KATALOGART = "C", ambil QPGR-KURZTEXT</li>
@@ -531,9 +531,9 @@
                 <div id="importCsvV2Result" style="display: none;"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-warning" id="btnSubmitImportV2">
-                    <i class="fa fa-upload"></i> Import Format Baru
+                    <i class="fa fa-upload"></i> Import New Format
                 </button>
             </div>
         </div>
@@ -600,7 +600,7 @@
                             <div class="form-group">
                                 <label>Failure mode <span class="text-muted">(Follow category ISO 14224)</span></label>
                                 <select class="form-control" id="failureMode">
-                                    <option value="">-- Pilih Failure Mode --</option>
+                                    <option value="">-- Select Failure Mode --</option>
                                 </select>
                             </div>
                         </div>
@@ -608,7 +608,7 @@
                             <div class="form-group">
                                 <label>Failure Cause <span class="text-muted">(Follow category ISO 14224)</span></label>
                                 <select class="form-control" id="failureCause">
-                                    <option value="">-- Pilih Failure Cause --</option>
+                                    <option value="">-- Select Failure Cause --</option>
                                     <option value="People">People</option>
                                     <option value="Environment">Environment</option>
                                     <option value="Reputation">Reputation</option>
@@ -657,9 +657,9 @@
                 <div id="reliabilityDataResult" style="display: none;"></div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                 <button type="button" class="btn btn-primary" id="btnSaveReliabilityData">
-                    <i class="fa fa-save"></i> Simpan
+                    <i class="fa fa-save"></i> Save
                 </button>
             </div>
         </div>
@@ -1506,7 +1506,7 @@
             $('#btnSubmitImport').on('click', function () {
                 var fileInput = $('#csvFile')[0];
                 if (!fileInput.files || fileInput.files.length === 0) {
-                    alert('Silakan pilih file CSV terlebih dahulu.');
+                    alert('Please select a CSV file first.');
                     return;
                 }
 
@@ -1527,7 +1527,7 @@
                             $('#importCsvResult')
                                 .removeClass('alert-danger')
                                 .addClass('alert alert-success')
-                                .html('<strong>Berhasil!</strong> ' + response.message)
+                                .html('<strong>Success!</strong> ' + response.message)
                                 .show();
                             
                             // Reload data setelah 2 detik
@@ -1545,7 +1545,7 @@
                         $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import');
                     },
                     error: function (xhr) {
-                        var errorMsg = 'Terjadi error saat mengimport file.';
+                        var errorMsg = 'An error occurred while importing file.';
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
@@ -1563,7 +1563,7 @@
             $('#btnSubmitImportV2').on('click', function () {
                 var fileInput = $('#csvV2File')[0];
                 if (!fileInput.files || fileInput.files.length === 0) {
-                    alert('Silakan pilih file CSV terlebih dahulu.');
+                    alert('Please select a CSV file first.');
                     return;
                 }
 
@@ -1584,7 +1584,7 @@
                             $('#importCsvV2Result')
                                 .removeClass('alert-danger')
                                 .addClass('alert alert-success')
-                                .html('<strong>Berhasil!</strong> ' + response.message)
+                                .html('<strong>Success!</strong> ' + response.message)
                                 .show();
                             
                             // Reload data setelah 2 detik
@@ -1606,10 +1606,10 @@
                                 .html('<strong>Error!</strong> ' + response.message)
                                 .show();
                         }
-                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import Format Baru');
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import New Format');
                     },
                     error: function (xhr) {
-                        var errorMsg = 'Terjadi error saat mengimport file.';
+                        var errorMsg = 'An error occurred while importing file.';
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
@@ -1618,14 +1618,14 @@
                             .addClass('alert alert-danger')
                             .html('<strong>Error!</strong> ' + errorMsg)
                             .show();
-                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import Format Baru');
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import New Format');
                     }
                 });
             });
 
             // Update Data button
             $('#btnUpdateData').on('click', function () {
-                if (!confirm('Apakah Anda yakin ingin memproses update data dari SAP? Proses ini akan mengupdate Asset Integrity Status, Work Pack, dan Anomaly Register.')) {
+                if (!confirm('Are you sure you want to process data update from SAP? This process will update Asset Integrity Status, Work Pack, and Anomaly Register.')) {
                     return;
                 }
 
@@ -1637,7 +1637,7 @@
                     type: 'POST',
                     success: function (response) {
                         if (response.success) {
-                            alert('Berhasil! ' + response.message);
+                            alert('Success! ' + response.message);
                             // Reload data
                             table.ajax.reload();
                             loadKPIData();
@@ -1647,15 +1647,15 @@
                         } else {
                             alert('Error: ' + response.message);
                         }
-                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data dari SAP');
+                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data from SAP');
                     },
                     error: function (xhr) {
-                        var errorMsg = 'Terjadi error saat memproses update data.';
+                        var errorMsg = 'An error occurred while processing data update.';
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
                         alert('Error: ' + errorMsg);
-                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data dari SAP');
+                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data from SAP');
                     }
                 });
             });
@@ -1739,7 +1739,7 @@
             // Function to load failure modes dropdown
             function loadFailureModesDropdown(mainWorkCenter, selectedValue) {
                 // Clear existing options
-                $('#failureMode').empty().append('<option value="">-- Pilih Failure Mode --</option>');
+                $('#failureMode').empty().append('<option value="">-- Select Failure Mode --</option>');
                 
                 if (!mainWorkCenter) {
                     return;
@@ -1778,7 +1778,7 @@
                 e.preventDefault();
                 var funcLoc = $(this).data('funcloc');
                 if (!funcLoc) {
-                    alert('Functional Location tidak ditemukan');
+                    alert('Functional Location not found');
                     return;
                 }
 
@@ -1787,7 +1787,7 @@
                 $('#reliabilityDataResult').hide();
                 
                 // Clear failure mode dropdown
-                $('#failureMode').empty().append('<option value="">-- Pilih Failure Mode --</option>');
+                $('#failureMode').empty().append('<option value="">-- Select Failure Mode --</option>');
 
                 // Show modal
                 $('#reliabilityDataModal').modal('show');
@@ -1819,12 +1819,12 @@
                             var mainWorkCenter = response.mainWorkCenter || '';
                             loadFailureModesDropdown(mainWorkCenter, data.failureMode || '');
                         } else {
-                            alert('Gagal memuat data: ' + (response.message || 'Unknown error'));
+                            alert('Failed to load data: ' + (response.message || 'Unknown error'));
                             $('#reliabilityDataModal').modal('hide');
                         }
                     },
                     error: function (xhr) {
-                        var errorMsg = 'Terjadi error saat memuat data.';
+                        var errorMsg = 'An error occurred while loading data.';
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
@@ -1838,7 +1838,7 @@
             $('#btnSaveReliabilityData').on('click', function () {
                 var funcLoc = $('#funcLoc').val();
                 if (!funcLoc) {
-                    alert('Functional Location tidak boleh kosong');
+                    alert('Functional Location cannot be empty');
                     return;
                 }
 
@@ -1855,7 +1855,7 @@
                 };
 
                 var $btn = $(this);
-                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Menyimpan...');
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Saving...');
 
                 $.ajax({
                     url: '/ReliabilityStatus/SaveReliabilityData',
@@ -1867,7 +1867,7 @@
                             $('#reliabilityDataResult')
                                 .removeClass('alert-danger')
                                 .addClass('alert alert-success')
-                                .html('<strong>Berhasil!</strong> ' + (response.message || 'Data berhasil disimpan'))
+                                .html('<strong>Success!</strong> ' + (response.message || 'Data saved successfully'))
                                 .show();
                             
                             // Reload table dan charts setelah 2 detik
@@ -1880,13 +1880,13 @@
                             $('#reliabilityDataResult')
                                 .removeClass('alert-success')
                                 .addClass('alert alert-danger')
-                                .html('<strong>Error!</strong> ' + (response.message || 'Gagal menyimpan data'))
+                                .html('<strong>Error!</strong> ' + (response.message || 'Failed to save data'))
                                 .show();
                         }
-                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Simpan');
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Save');
                     },
                     error: function (xhr) {
-                        var errorMsg = 'Terjadi error saat menyimpan data.';
+                        var errorMsg = 'An error occurred while saving data.';
                         if (xhr.responseJSON && xhr.responseJSON.message) {
                             errorMsg = xhr.responseJSON.message;
                         }
@@ -1895,7 +1895,7 @@
                             .addClass('alert alert-danger')
                             .html('<strong>Error!</strong> ' + errorMsg)
                             .show();
-                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Simpan');
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Save');
                     }
                 });
             });

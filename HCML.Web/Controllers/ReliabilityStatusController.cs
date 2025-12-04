@@ -1101,12 +1101,12 @@ public class ReliabilityStatusController : BaseController
         {
             if (csvFile == null || csvFile.Length == 0)
             {
-                return BadRequest(new { success = false, message = "File CSV tidak ditemukan atau kosong." });
+                return BadRequest(new { success = false, message = "CSV file not found or empty." });
             }
 
             if (!csvFile.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
             {
-                return BadRequest(new { success = false, message = "File harus berformat CSV." });
+                return BadRequest(new { success = false, message = "File must be in CSV format." });
             }
 
             _logger.Information($"Memulai import CSV dari SAP: {csvFile.FileName}");
@@ -1137,7 +1137,7 @@ public class ReliabilityStatusController : BaseController
 
             if (records == null || !records.Any())
             {
-                return BadRequest(new { success = false, message = "Tidak ada data yang ditemukan di file CSV." });
+                return BadRequest(new { success = false, message = "No data found in CSV file." });
             }
 
             // Simpan ke SyncOperation
@@ -1152,12 +1152,12 @@ public class ReliabilityStatusController : BaseController
             _unitofwork.SyncOperation.Insert(syncOperation);
             await _unitofwork.SaveAsync();
 
-            _logger.Information($"Berhasil import {records.Count} records dari file {csvFile.FileName}");
+            _logger.Information($"Successfully imported {records.Count} records from file {csvFile.FileName}");
 
             return Ok(new 
             { 
                 success = true, 
-                message = $"Berhasil import {records.Count} records dari file {csvFile.FileName}",
+                message = $"Successfully imported {records.Count} records from file {csvFile.FileName}",
                 recordsCount = records.Count,
                 syncOperationId = syncOperation.ID
             });
@@ -1177,7 +1177,7 @@ public class ReliabilityStatusController : BaseController
     {
         try
         {
-            _logger.Information("Memulai proses update data dari SAP");
+            _logger.Information("Starting data update process from SAP");
 
             using (var scope = _serviceProvider.CreateScope())
             {
@@ -1191,7 +1191,7 @@ public class ReliabilityStatusController : BaseController
                     var syncOperation = unitOfWork.SyncOperation.Get(x => x.ID == syncOperationId.Value).FirstOrDefault();
                     if (syncOperation == null)
                     {
-                        return NotFound(new { success = false, message = $"SyncOperation dengan ID {syncOperationId.Value} tidak ditemukan." });
+                        return NotFound(new { success = false, message = $"SyncOperation with ID {syncOperationId.Value} not found." });
                     }
 
                     notifications = new Dictionary<string, IEnumerable<SapNotification>>
@@ -1209,7 +1209,7 @@ public class ReliabilityStatusController : BaseController
 
                     if (!allSyncOperations.Any())
                     {
-                        return BadRequest(new { success = false, message = "Tidak ada data SyncOperation yang ditemukan." });
+                        return BadRequest(new { success = false, message = "No SyncOperation data found." });
                     }
 
                     notifications = new Dictionary<string, IEnumerable<SapNotification>>();
@@ -1224,20 +1224,20 @@ public class ReliabilityStatusController : BaseController
 
                 if (!notifications.Any())
                 {
-                    return BadRequest(new { success = false, message = "Tidak ada data untuk diproses." });
+                    return BadRequest(new { success = false, message = "No data to process." });
                 }
 
                 // Proses update melalui repository
                 await unitOfWork.SapNotification.AddOrUpdateAssetIntegrity(notifications, scope);
 
-                _logger.Information($"Berhasil update data dari {notifications.Count} file(s)");
+                _logger.Information($"Successfully updated data from {notifications.Count} file(s)");
 
                 var totalRecords = notifications.Values.Sum(x => x.Count());
 
                 return Ok(new 
                 { 
                     success = true, 
-                    message = $"Berhasil update data dari {notifications.Count} file(s), total {totalRecords} records",
+                    message = $"Successfully updated data from {notifications.Count} file(s), total {totalRecords} records",
                     filesProcessed = notifications.Count,
                     totalRecords = totalRecords
                 });
@@ -1261,15 +1261,15 @@ public class ReliabilityStatusController : BaseController
         {
             if (csvFile == null || csvFile.Length == 0)
             {
-                return BadRequest(new { success = false, message = "File CSV tidak ditemukan atau kosong." });
+                return BadRequest(new { success = false, message = "CSV file not found or empty." });
             }
 
             if (!csvFile.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
             {
-                return BadRequest(new { success = false, message = "File harus berformat CSV." });
+                return BadRequest(new { success = false, message = "File must be in CSV format." });
             }
 
-            _logger.Information($"Memulai import CSV V2 dari SAP: {csvFile.FileName}");
+            _logger.Information($"Starting CSV V2 import from SAP: {csvFile.FileName}");
 
             // Parse CSV file dengan format baru
             // Menggunakan delimiter comma karena format baru menggunakan comma
@@ -1296,7 +1296,7 @@ public class ReliabilityStatusController : BaseController
                     var headerRecord = csv.HeaderRecord;
                     if (headerRecord == null)
                     {
-                        return BadRequest(new { success = false, message = "Header CSV tidak ditemukan." });
+                        return BadRequest(new { success = false, message = "CSV header not found." });
                     }
 
                     // Cari index kolom "Desc" yang duplikat
@@ -1367,7 +1367,7 @@ public class ReliabilityStatusController : BaseController
 
             if (records == null || !records.Any())
             {
-                return BadRequest(new { success = false, message = "Tidak ada data yang ditemukan di file CSV." });
+                return BadRequest(new { success = false, message = "No data found in CSV file." });
             }
 
             // Simpan ke SyncOperation dengan format V2
@@ -1423,12 +1423,12 @@ public class ReliabilityStatusController : BaseController
             }
             await _unitofwork.SaveAsync();
 
-            _logger.Information($"Berhasil import {records.Count} records V2 dari file {csvFile.FileName}");
+            _logger.Information($"Successfully imported {records.Count} V2 records from file {csvFile.FileName}");
 
             return Ok(new 
             { 
                 success = true, 
-                message = $"Berhasil import {records.Count} records (format V2) dari file {csvFile.FileName}",
+                message = $"Successfully imported {records.Count} records (V2 format) from file {csvFile.FileName}",
                 recordsCount = records.Count,
                 syncOperationId = syncOperation.ID
             });
@@ -1638,7 +1638,7 @@ public class ReliabilityStatusController : BaseController
         {
             if (string.IsNullOrEmpty(functionalLocation))
             {
-                return BadRequest(new { success = false, message = "FunctionalLocation tidak boleh kosong" });
+                return BadRequest(new { success = false, message = "FunctionalLocation cannot be empty" });
             }
 
             // Ambil data dari SapNotificationV2
@@ -1647,7 +1647,7 @@ public class ReliabilityStatusController : BaseController
 
             if (sapData == null)
             {
-                return NotFound(new { success = false, message = "Data tidak ditemukan" });
+                return NotFound(new { success = false, message = "Data not found" });
             }
 
             // Ambil data reliability yang sudah disimpan
@@ -2023,7 +2023,7 @@ public class ReliabilityStatusController : BaseController
         {
             if (string.IsNullOrEmpty(model.FuncLoc))
             {
-                return BadRequest(new { success = false, message = "FunctionalLocation tidak boleh kosong" });
+                return BadRequest(new { success = false, message = "FunctionalLocation cannot be empty" });
             }
 
             // Ambil data SAP untuk mendapatkan data default
@@ -2032,7 +2032,7 @@ public class ReliabilityStatusController : BaseController
 
             if (sapData == null)
             {
-                return NotFound(new { success = false, message = "Data SAP tidak ditemukan untuk FunctionalLocation ini" });
+                return NotFound(new { success = false, message = "SAP data not found for this FunctionalLocation" });
             }
 
             // Cek apakah data sudah ada
@@ -2101,7 +2101,7 @@ public class ReliabilityStatusController : BaseController
 
             await _unitofwork.SaveAsync();
 
-            return Ok(new { success = true, message = "Data berhasil disimpan", id = reliabilityData.ID });
+            return Ok(new { success = true, message = "Data saved successfully", id = reliabilityData.ID });
         }
         catch (Exception ex)
         {
