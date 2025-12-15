@@ -19,44 +19,20 @@
     <!-- Top Control Panel -->
     <div class="row" style="margin-bottom: 20px;">
         <div class="col-md-12">
-            <!-- User Guideline Banner (Clickable) -->
-            <div class="row" style="margin-bottom: 10px;">
-                <div class="col-md-12">
-                    <div id="userGuidelineBanner" style="background-color: #00c0ef; padding: 15px; border-radius: 5px; text-align: center; color: white; font-weight: bold; font-size: 16px; cursor: pointer; transition: background-color 0.3s;" onmouseover="this.style.backgroundColor='#00acd6'" onmouseout="this.style.backgroundColor='#00c0ef'">
-                        <i class="fa fa-book"></i> User guideline
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Control Buttons -->
-    <div class="row">
+            <!-- Header Section: User Guideline (Left) and Action Buttons (Right) -->
+            <div class="row" style="margin-bottom: 20px;">
                 <div class="col-md-6">
-                    <button type="button" class="btn btn-primary btn-block" id="btnUpdateData" style="padding: 12px; font-weight: bold;">
+                    <a href="/ReliabilityStatus/UserGuideline" target="_blank" id="userGuidelineBanner" class="btn btn-primary" style="padding: 10px 20px; font-weight: bold; text-decoration: none;">
+                        <i class="fa fa-book" style="margin-right: 8px;"></i> User guideline
+                    </a>
+                </div>
+                <div class="col-md-6" style="text-align: right;">
+                    <button type="button" class="btn btn-primary" id="btnUpdateData" style="padding: 10px 20px; font-weight: bold; margin-right: 10px;">
                         <i class="fa fa-refresh"></i> Update data from SAP
                     </button>
-                </div>
-                <div class="col-md-6">
-                    <button type="button" class="btn btn-warning btn-block" id="btnShowFilter" style="padding: 12px; font-weight: bold;">
-                        <i class="fa fa-filter"></i> Filter/search function based on asset category/field/PM or CM activity, YEAR
-                    </button>
-                </div>
-            </div>
-            
-            <!-- Additional buttons (Always visible) -->
-            <div class="row" style="margin-top: 10px;">
-        <div class="col-md-12">
-                        <!-- <button type="button" class="btn btn-success btn-sm" data-toggle="tooltip" title="Import CSV from SAP" id="btnImportCsv" style="margin-right: 5px;">
-                            <i class="fa fa-upload"></i> Import CSV from SAP
-                        </button> -->
-                        <button type="button" class="btn btn-warning btn-sm" data-toggle="tooltip" title="Import CSV New Format from SAP" id="btnImportCsvV2" style="margin-right: 5px;">
+                    <button type="button" class="btn btn-default" id="btnImportCsvV2" style="padding: 10px 20px; font-weight: bold; border: 1px solid #ddd;">
                             <i class="fa fa-upload"></i> Import CSV
                         </button>
-                        <a href="/ReliabilityStatus/UserGuideline" class="btn btn-info btn-sm" data-toggle="tooltip" title="User Guideline" style="margin-right: 5px;">
-                            <i class="fa fa-book"></i> User Guideline
-                        </a>
-                    <span class="label label-info" id="lastUpdated">
-                        Last Updated: <span id="lastUpdatedTime">-</span>
-                    </span>
                 </div>
             </div>
         </div>
@@ -67,7 +43,7 @@
         <div class="col-md-12">
             <div class="box box-info">
                 <div class="box-header with-border">
-                    <h3 class="box-title"><i class="fa fa-question-circle"></i> User Guide</h3>
+                    <h3 class="box-title"><i class="fa fa-question-circle"></i> User Guideline</h3>
                     <div class="box-tools pull-right">
                         <button type="button" class="btn btn-box-tool" id="closeGuidanceBtn">
                             <i class="fa fa-times"></i>
@@ -87,37 +63,73 @@
         </div>
     </div>
 
-    <!-- Interactive Filters Section (Hidden by default, shown when button clicked) -->
-    <div class="row" id="filterSection" style="display: none; margin-bottom: 20px;">
-        <div class="col-md-12">
+    <!-- Main Dashboard Section: KPI Cards + Filters (Left) and Asset Distribution Chart (Right) -->
+    <div class="row" style="margin-bottom: 20px;">
+        <!-- Left Section: KPI Cards (2x2) + Filters -->
+        <div class="col-md-6">
+            <!-- KPI Cards (2x2 Grid) -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6" style="margin-bottom: 15px; padding-right: 7px;">
+                    <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                        <div style="width: 50px; height: 50px; background-color: #3c8dbc; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                        <div style="flex: 1;">
+                            <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiTotalPM">0</h2>
+                            <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Total PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 15px; padding-left: 7px;">
+                    <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                        <div style="width: 50px; height: 50px; background-color: #3c8dbc; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                        <div style="flex: 1;">
+                            <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiTotalCM">0</h2>
+                            <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Total CM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 15px; padding-right: 7px;">
+                    <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                        <div style="width: 50px; height: 50px; background-color: #3c8dbc; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                        <div style="flex: 1;">
+                            <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiNotClosedPMCM">0</h2>
+                            <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Not Closed PM-CM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 15px; padding-left: 7px;">
+                    <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                        <div style="width: 50px; height: 50px; background-color: #3c8dbc; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                        <div style="flex: 1;">
+                            <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiClosedPMCM">0</h2>
+                            <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Closed CM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
             <div class="box box-default" style="background-color: white; border-radius: 5px;">
                 <div class="box-header with-border">
                     <h3 class="box-title"><i class="fa fa-filter"></i> Filters</h3>
-                    <div class="box-tools pull-right">
-                        <button type="button" class="btn btn-box-tool" id="btnCloseFilter">
-                            <i class="fa fa-times"></i>
-                        </button>
-                    </div>
                 </div>
                 <div class="box-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <div class="form-group">
-                                <label>Keyword Search (Search across all columns)</label>
+                            <div class="form-group" style="margin-bottom: 15px;">
                                 <div class="input-group">
                                     <div class="input-group-addon">
                                         <i class="fa fa-search"></i>
                                     </div>
-                                    <input type="text" class="form-control" id="filterKeyword" placeholder="Enter keyword to search in all columns..." />
+                                    <input type="text" class="form-control" id="filterKeyword" placeholder="Search..." />
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Asset Type</label>
-                                <select class="form-control" id="filterAssetType">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">Asset Type</label>
+                                <select class="form-control" id="filterAssetType" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="BD">BD</option>
                                     <option value="MBH">MBH</option>
@@ -125,10 +137,10 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Asset Category</label>
-                                <select class="form-control" id="filterAssetCategory">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">Asset Category</label>
+                                <select class="form-control" id="filterAssetCategory" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="Mech">Mechanical</option>
                                     <option value="Elect">Electrical</option>
@@ -136,10 +148,12 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Work Center</label>
-                                <select class="form-control" id="filterWorkCenter">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">Work Center</label>
+                                <select class="form-control" id="filterWorkCenter" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="Mech">Mech</option>
                                     <option value="Elect">Elect</option>
@@ -147,20 +161,22 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>PM/CM Type</label>
-                                <select class="form-control" id="filterPmCmType">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">PM/CM Type</label>
+                                <select class="form-control" id="filterPmCmType" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="PM">PM</option>
                                     <option value="CM">CM</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Status</label>
-                                <select class="form-control" id="filterStatus">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">Status</label>
+                                <select class="form-control" id="filterStatus" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="Open">Open</option>
                                     <option value="CLSD">CLSD</option>
@@ -169,10 +185,10 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Priority</label>
-                                <select class="form-control" id="filterPriority">
+                        <div class="col-md-6">
+                            <div class="form-group" style="margin-bottom: 15px;">
+                                <label style="font-weight: normal; font-size: 13px;">Priority</label>
+                                <select class="form-control" id="filterPriority" style="font-size: 13px;">
                                     <option value="">All</option>
                                     <option value="HIGH">HIGH</option>
                                     <option value="Medium">Medium</option>
@@ -182,102 +198,70 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label>Date Range</label>
-                                <div class="input-group">
-                                    <div class="input-group-addon">
-                                        <i class="fa fa-calendar"></i>
-                                    </div>
-                                    <input type="text" class="form-control" id="filterDateRange" />
-                                </div>
+                        <div class="col-md-12">
+                            <div style="display: flex;">
+                                <button type="button" class="btn btn-primary" id="btnApplyFilter" style="flex: 1; padding: 10px; font-size: 14px; font-weight: bold; margin-right: 10px;">
+                                    <i class="fa fa-check"></i> Apply
+                                </button>
+                                <button type="button" class="btn btn-default" id="btnResetFilter" style="flex: 1; padding: 10px; font-size: 14px; font-weight: bold;">
+                                    <i class="fa fa-refresh"></i> Reset
+                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-md-12">
-                            <button type="button" class="btn btn-primary" id="btnApplyFilter">
-                                <i class="fa fa-search"></i> Apply Filter
-                            </button>
-                            <button type="button" class="btn btn-default" id="btnResetFilter">
-                                <i class="fa fa-refresh"></i> Reset
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Main Dashboard Section: Pie Chart (Left) and KPI Cards (Right) -->
-    <div class="row" style="margin-bottom: 20px;">
-        <!-- Left Section: Asset Distribution Pie Chart -->
+        <!-- Right: Asset Distribution Donut Chart -->
         <div class="col-md-6">
-            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 400px;">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 550px;">
                 <div class="box-header with-border">
-                    <h3 class="box-title">Asset Distribution <span id="fieldLabel">FIELD XX</span> (Filter at field level)</h3>
+                    <h3 class="box-title">Asset Distribution <span id="fieldLabel">FIELD</span></h3>
                 </div>
-                <div class="box-body">
-    <div class="row">
-                        <div class="col-md-8">
-                            <canvas id="assetDistributionChart" style="max-height: 300px;"></canvas>
-                </div>
-                        <div class="col-md-4">
-                            <div style="padding-top: 20px;">
-                                <div style="margin-bottom: 10px;">
-                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #87CEEB; margin-right: 5px; vertical-align: middle;"></span>
-                                    <strong>Electrical</strong>
-                                    <div id="electricalPercent" style="font-size: 14px; color: #666;">0%</div>
-                </div>
-                                <div style="margin-bottom: 10px;">
-                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #FFB347; margin-right: 5px; vertical-align: middle;"></span>
-                                    <strong>Mechanical</strong>
-                                    <div id="mechanicalPercent" style="font-size: 14px; color: #666;">0%</div>
-            </div>
-                                <div style="margin-bottom: 10px;">
-                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #90EE90; margin-right: 5px; vertical-align: middle;"></span>
-                                    <strong>Instrument</strong>
-                                    <div id="instrumentPercent" style="font-size: 14px; color: #666;">0%</div>
-        </div>
-                                <div style="margin-bottom: 10px;">
-                                    <span style="display: inline-block; width: 20px; height: 20px; background-color: #ADD8E6; margin-right: 5px; vertical-align: middle;"></span>
-                                    <strong>HSE</strong>
-                                    <div id="hsePercent" style="font-size: 14px; color: #666;">0%</div>
-                </div>
-                </div>
-            </div>
-        </div>
-            </div>
-        </div>
-    </div>
-
-        <!-- Right Section: KPI Cards (2x2 Grid) -->
-        <div class="col-md-6">
-            <div class="row">
-                <div class="col-md-6" style="margin-bottom: 15px;">
-                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
-                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiTotalPM">0</h2>
-                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Total PM</p>
-                    </div>
-                </div>
-                <div class="col-md-6" style="margin-bottom: 15px;">
-                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
-                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiTotalCM">0</h2>
-                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Total CM</p>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6" style="margin-bottom: 15px;">
-                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
-                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiNotClosedPMCM">0</h2>
-                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Not Closed PM-CM</p>
-                    </div>
-                </div>
-                <div class="col-md-6" style="margin-bottom: 15px;">
-                    <div class="bg-light-blue" style="color: white; padding: 30px; border-radius: 10px; text-align: center; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
-                        <h2 style="font-size: 48px; font-weight: bold; margin: 0;" id="kpiClosedPMCM">0</h2>
-                        <p style="font-size: 18px; margin-top: 10px; margin-bottom: 0;">Closed PM-CM</p>
+                <div class="box-body" style="min-height: 500px; padding: 20px;">
+                    <div class="row">
+                        <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
+                            <div style="position: relative; width: 100%; max-width: 350px; height: 350px;">
+                                <canvas id="assetDistributionChart"></canvas>
+                                <div id="assetDistributionTotal" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 42px; font-weight: bold; color: #333; text-align: center;">
+                                    <div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div>
+                                    <div style="line-height: 1.2;">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div style="padding-top: 30px;">
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Electrical</strong>
+                                    </div>
+                                    <div id="electricalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #5dade2; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Mechanical</strong>
+                                    </div>
+                                    <div id="mechanicalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #85c1e9; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Instrument</strong>
+                                    </div>
+                                    <div id="instrumentPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #aed6f1; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">HSE</strong>
+                                    </div>
+                                    <div id="hsePercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -308,40 +292,24 @@
         </div>
     </div>
 
-    <!-- Main Work Order Table -->
+    <!-- Work Detail Table -->
     <div class="row">
         <div class="col-md-12">
             <div class="box box-primary">
                 <div class="box-header with-border">
-                    <h3 class="box-title"><i class="fa fa-table"></i> Work Order Details</h3>
+                    <h3 class="box-title"><i class="fa fa-table"></i> Work Detail</h3>
                 </div>
                 <div class="box-body">
                     <div class="table-responsive">
                         <table class="table table-bordered table-striped" id="workOrderTable">
                             <thead>
                                 <tr>
-                                    <th>Order</th>
-                                    <th>Description</th>
-                                    <th>Functional Location</th>
-                                    <th>FunctLocDescrip.</th>
-                                    <th>Mn.wk.ctr</th>
-                                    <th>Priority</th>
-                                    <th>Type</th>
-                                    <th>Entered by</th>
-                                    <th>System status</th>
-                                    <th>UserStatus</th>
-                                    <th>Act. start</th>
-                                    <th>Actual end</th>
-                                    <th>Equipment</th>
-                                    <th>Failure Mode</th>
-                                    <th>Desc (Failure Mode)</th>
-                                    <th>Failure Detail by user (if any)</th>
-                                    <th>Desc (Failure Detail)</th>
-                                    <th>Failure Cause</th>
-                                    <th>Desc (Failure Cause)</th>
-                                    <th>Asset Class</th>
-                                    <th>Asset Replaced/Repair (for corrective maintenance if any)</th>
-                                    <th>Actions</th>
+                                    <th>FUNCTIONAL LOCATION</th>
+                                    <th>MAIN WORK CTR</th>
+                                    <th>ASSET CLASS</th>
+                                    <th>MTTR</th>
+                                    <th>FAILURE DESCRIPTION</th>
+                                    <th>DESCRIPTION</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -354,69 +322,74 @@
         </div>
     </div>
 
-    <!-- Reliability Status Layout - Charts Section -->
+    <!-- Reliability Status Layout - Charts Section (Side by Side) -->
     <div class="row" style="margin-bottom: 20px;">
-        <div class="col-md-12">
+        <!-- Left: Pareto Chart - Failure Modes -->
+        <div class="col-md-6">
             <div class="box box-default" style="background-color: white; border-radius: 5px;">
                 <div class="box-header with-border">
-                    <h3 class="box-title" style="font-size: 20px; font-weight: bold;">
-                        Reliability Status Layout
-                    </h3>
-                </div>
-                <div class="box-body" style="padding: 20px;">
-                    
-                    <!-- Charts Row -->
-                    <div class="row">
-                        <!-- Pareto Chart - Failure Modes -->
-                        <div class="col-md-12" style="margin-bottom: 20px;">
-                            <div style="background-color: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                                    <h4 style="color: #333; font-weight: bold; margin: 0;">MODOS DE FALLA ISO 14224</h4>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="box-title" style="font-weight: bold;">Failure Modes ISO 14224</h3>
                                     <div style="display: flex; align-items: center; gap: 10px;">
-                                        <label style="margin: 0; font-weight: normal;">Filter by MnWkCtr:</label>
-                                        <select id="filterMnWkCtr" style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 3px; min-width: 200px;">
+                            <label style="margin: 0; font-weight: normal; font-size: 12px;">Filter by MnWkCtr:</label>
+                            <select id="filterMnWkCtr" class="form-control" style="min-width: 150px; font-size: 12px;">
                                             <option value="">All</option>
                                         </select>
                                     </div>
                                 </div>
-                                <canvas id="failureModesParetoChart" style="max-height: 400px;"></canvas>
+                </div>
+                <div class="box-body">
+                    <canvas id="failureModesParetoChart" style="height: 400px !important;"></canvas>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Pie Chart - Consequence Effect Distribution -->
+        <!-- Right: Donut Chart - Consequence Effect Distribution -->
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title" style="font-weight: bold;">Consequence Effect Distribution</h3>
+                </div>
+                <div class="box-body" style="padding: 20px;">
                     <div class="row">
-                        <div class="col-md-12">
-                            <div style="background-color: white; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
-                                <h4 style="color: #333; font-weight: bold; margin-bottom: 15px;">Consequence Effect Distribution</h4>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <canvas id="consequenceEffectPieChart" style="max-height: 300px;"></canvas>
+                        <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
+                            <div style="position: relative; width: 100%; max-width: 350px; height: 350px;">
+                                <canvas id="consequenceEffectPieChart"></canvas>
+                                <div id="consequenceEffectTotal" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 42px; font-weight: bold; color: #333; text-align: center;">
+                                    <div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div>
+                                    <div style="line-height: 1.2;">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div style="padding-top: 30px;">
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #e74c3c; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">People</strong>
                                     </div>
-                                    <div class="col-md-4">
-                                        <div style="padding-top: 20px;">
-                                            <div style="margin-bottom: 10px;">
-                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #e74c3c; margin-right: 5px; vertical-align: middle;"></span>
-                                                <strong>People</strong>
-                                                <div id="peoplePercent" style="font-size: 14px; color: #666;">0%</div>
-                                            </div>
-                                            <div style="margin-bottom: 10px;">
-                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #00a65a; margin-right: 5px; vertical-align: middle;"></span>
-                                                <strong>Environment</strong>
-                                                <div id="environmentPercent" style="font-size: 14px; color: #666;">0%</div>
-                                            </div>
-                                            <div style="margin-bottom: 10px;">
-                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #3c8dbc; margin-right: 5px; vertical-align: middle;"></span>
-                                                <strong>Reputation</strong>
-                                                <div id="reputationPercent" style="font-size: 14px; color: #666;">0%</div>
-                                            </div>
-                                            <div style="margin-bottom: 10px;">
-                                                <span style="display: inline-block; width: 20px; height: 20px; background-color: #f39c12; margin-right: 5px; vertical-align: middle;"></span>
-                                                <strong>Asset/Production</strong>
-                                                <div id="assetProductionPercent" style="font-size: 14px; color: #666;">0%</div>
-                                            </div>
-                                        </div>
+                                    <div id="peoplePercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #00a65a; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Environment</strong>
                                     </div>
+                                    <div id="environmentPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Reputation</strong>
+                                    </div>
+                                    <div id="reputationPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #f39c12; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Asset/Production</strong>
+                                    </div>
+                                    <div id="assetProductionPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
                                 </div>
                             </div>
                         </div>
@@ -438,16 +411,12 @@
                         <table class="table table-bordered table-striped" id="reliabilitySummaryTable">
                             <thead>
                                 <tr>
-                                    <th>FUNCTIONAL_LOCATION</th>
-                                    <th>FUNCTLOC_DESCRP</th>
-                                    <th>MAIN_WORK_CTR</th>
+                                    <th>FUNCTIONAL LOCATION</th>
+                                    <th>MAIN WORK CTR</th>
                                     <th>ASSET CLASS</th>
-                                    <th>MBTF</th>
                                     <th>MTTR</th>
-                                    <th>FAILURE DESC</th>
-                                    <th>FAILURE DETAIL DESC</th>
-                                    <th>FAILURE CAUSE DESC</th>
-                                    <th>ASSET REPLACE</th>
+                                    <th>FAILURE DESCRIPTION</th>
+                                    <th>DESCRIPTION</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -667,9 +636,6 @@
 </div>
 
 @section Scripts {
-    <link rel="stylesheet" href="~/dist/daterangepicker/daterangepicker.css" />
-    <script src="~/dist/daterangepicker/moment.min.js"></script>
-    <script src="~/dist/daterangepicker/daterangepicker.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     
     <script>
@@ -678,24 +644,9 @@
             console.error('Chart.js is not loaded');
         }
         $(function () {
-            // Initialize date range picker
-            $('#filterDateRange').daterangepicker({
-                timePicker: false,
-                locale: {
-                    format: 'YYYY-MM-DD'
-                },
-                ranges: {
-                    'Today': [moment(), moment()],
-                    'This Month': [moment().startOf('month'), moment().endOf('month')],
-                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
-                    'This Year': [moment().startOf('year'), moment().endOf('year')]
-                }
-            });
+            // No date range picker - show all data without date filter
 
-            // User guideline banner click - show user guide panel
-            $('#userGuidelineBanner').on('click', function () {
-                $('#guidancePanel').slideToggle();
-            });
+            // User guideline banner now opens in new tab via link, no JavaScript needed
 
             // User guidance panel toggle (for info button if exists)
             $('#infoBtn').on('click', function () {
@@ -706,118 +657,57 @@
                 $('#guidancePanel').slideUp();
             });
 
-            // Filter section toggle
-            $('#btnShowFilter').on('click', function () {
-                $('#filterSection').slideToggle();
-            });
-
-            $('#btnCloseFilter').on('click', function () {
-                $('#filterSection').slideUp();
-            });
+            // Filter section is now always visible, no toggle needed
 
             // Update last updated time
             updateLastUpdatedTime();
 
-            // Initialize DataTable
+            // Initialize DataTable for Work Detail
             var table = $('#workOrderTable').DataTable({
                 processing: true,
                 serverSide: true,
+                dom: 'lrtip', // l = length menu, r = processing, t = table, i = info, p = pagination (no search box)
                 ajax: {
                     url: '/ReliabilityStatus/GetWorkOrders',
                     type: 'POST',
                     data: function (d) {
-                        d.assetCategory = $('#filterAssetCategory').val();
-                        d.workCenter = $('#filterWorkCenter').val();
-                        d.pmCmType = $('#filterPmCmType').val();
-                        d.status = $('#filterStatus').val();
-                        d.priority = $('#filterPriority').val();
-                        d.keyword = $('#filterKeyword').val();
-                        d.assetType = $('#filterAssetType').val();
-                        var dateRange = $('#filterDateRange').val();
-                        if (dateRange) {
-                            var dates = dateRange.split(' - ');
-                            d.startDate = dates[0];
-                            d.endDate = dates[1];
-                        }
+                        d.assetCategory = $('#filterAssetCategory').val() || '';
+                        d.workCenter = $('#filterWorkCenter').val() || '';
+                        d.pmCmType = $('#filterPmCmType').val() || '';
+                        d.status = $('#filterStatus').val() || '';
+                        d.priority = $('#filterPriority').val() || '';
+                        d.keyword = $('#filterKeyword').val() || '';
+                        d.assetType = $('#filterAssetType').val() || '';
+                        // No date range filter - show all data
+                        d.startDate = '';
+                        d.endDate = '';
                     }
                 },
                 columns: [
-                    { data: 'orderNumber', name: 'OrderNumber', title: 'Order' },
-                    { data: 'orderDescription', name: 'OrderDescription', title: 'Description' },
-                    { data: 'functionalLocation', name: 'FunctionalLocation', title: 'Functional Location' },
-                    { data: 'flocDescription', name: 'FlocDescription', title: 'FunctLocDescrip.' },
-                    { data: 'workCenter', name: 'WorkCenter', title: 'Mn.wk.ctr' },
+                    { data: 'functionalLocation', name: 'FunctionalLocation', title: 'FUNCTIONAL LOCATION' },
+                    { data: 'workCenter', name: 'WorkCenter', title: 'MAIN WORK CTR' },
+                    { data: 'assetClass', name: 'AssetClass', title: 'ASSET CLASS' },
                     { 
-                        data: 'priority', 
-                        name: 'Priority',
-                        title: 'Priority',
+                        data: 'mttr', 
+                        name: 'Mttr', 
+                        title: 'MTTR',
                         render: function (data, type, row) {
-                            var color = 'default';
-                            if (data === 'HIGH' || data === '2') color = 'danger';
-                            else if (data === 'Medium' || data === '1') color = 'warning';
-                            else if (data === 'Low' || data === '0') color = 'success';
-                            return '<span class="label label-' + color + '">' + (data || '-') + '</span>';
-                        }
-                    },
-                    { data: 'pmActType', name: 'PmActType', title: 'Type' },
-                    { data: 'activityCode', name: 'ActivityCode', title: 'Entered by' },
-                    { 
-                        data: 'systemStatus', 
-                        name: 'SystemStatus',
-                        title: 'System status',
-                        render: function (data, type, row) {
-                            if (!data) return '-';
-                            var statusClass = 'default';
-                            if (data.includes && (data.includes('TECO') || data.includes('CLSD'))) statusClass = 'success';
-                            else if (data.includes && data.includes('REL')) statusClass = 'warning';
-                            else if (data.includes && data.includes('CRTD')) statusClass = 'info';
-                            else if (data === 'Open' || data === 'CRTD' || data === 'REL') statusClass = 'danger';
-                            else if (data === 'In-Progress' || data === 'CNF' || data === 'PCNF') statusClass = 'warning';
-                            else if (data === 'Completed' || data === 'TECO' || data === 'CLSD') statusClass = 'success';
-                            return '<span class="label label-' + statusClass + '">' + (data || '-') + '</span>';
-                        }
-                    },
-                    { data: 'userStatus', name: 'UserStatus', title: 'UserStatus' },
-                    { data: 'actualStartDateTime', name: 'ActualStartDateTime', title: 'Act. start' },
-                    { data: 'actualFinishDateTime', name: 'ActualFinishDateTime', title: 'Actual end' },
-                    { data: 'activityText', name: 'ActivityText', title: 'Equipment' },
-                    // Field untuk format CSV V2
-                    { 
-                        data: 'failureMode', 
-                        name: 'FailureMode',
-                        title: 'Failure Mode',
-                        render: function (data, type, row) {
-                            return data || '-';
+                            // Calculate MTTR from actualStartDateTime and actualFinishDateTime if available
+                            if (row.actualStartDateTime && row.actualFinishDateTime) {
+                                var start = new Date(row.actualStartDateTime);
+                                var end = new Date(row.actualFinishDateTime);
+                                if (!isNaN(start.getTime()) && !isNaN(end.getTime()) && end > start) {
+                                    var diffHours = (end - start) / (1000 * 60 * 60);
+                                    return diffHours.toFixed(2);
+                                }
+                            }
+                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
                         }
                     },
                     { 
                         data: 'failureModeDesc', 
                         name: 'FailureModeDesc',
-                        title: 'Desc (Failure Mode)',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'failureDetail', 
-                        name: 'FailureDetail',
-                        title: 'Failure Detail by user (if any)',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'failureDetailDesc', 
-                        name: 'FailureDetailDesc',
-                        title: 'Desc (Failure Detail)',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'failureCause', 
-                        name: 'FailureCause',
-                        title: 'Failure Cause',
+                        title: 'FAILURE DESCRIPTION',
                         render: function (data, type, row) {
                             return data || '-';
                         }
@@ -825,40 +715,27 @@
                     { 
                         data: 'failureCauseDesc', 
                         name: 'FailureCauseDesc',
-                        title: 'Desc (Failure Cause)',
+                        title: 'DESCRIPTION',
                         render: function (data, type, row) {
                             return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'assetClass', 
-                        name: 'AssetClass',
-                        title: 'Asset Class',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'assetReplacedRepair', 
-                        name: 'AssetReplacedRepair',
-                        title: 'Asset Replaced/Repair (for corrective maintenance if any)',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    {
-                        data: null,
-                        orderable: false,
-                        title: 'Actions',
-                        render: function (data, type, row) {
-                            return '<button class="btn btn-sm btn-info btn-detail" data-id="' + row.id + '"><i class="fa fa-eye"></i> Detail</button>';
                         }
                     }
                 ],
-                order: [[0, 'desc']],
-                pageLength: 25,
+                order: [[0, 'asc']],
+                pageLength: 500,
+                lengthMenu: [[500, 1000, 2000, -1], [500, 1000, 2000, "All"]],
                 language: {
-                    processing: "Loading..."
+                    processing: "Loading...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
                 }
             });
 
@@ -880,7 +757,7 @@
                 $('#filterPmCmType').val('');
                 $('#filterStatus').val('');
                 $('#filterPriority').val('');
-                $('#filterDateRange').val('');
+                // No date range filter
                 table.ajax.reload();
                 loadWorkCenterCounts();
                 loadKPIData();
@@ -931,7 +808,7 @@
             // Asset Type filter change event
             $('#filterAssetType').on('change', function () {
                 var assetType = $(this).val();
-                $('#fieldLabel').text(assetType ? 'FIELD ' + assetType : 'FIELD XX');
+                $('#fieldLabel').text(assetType ? assetType : 'FIELD');
                 table.ajax.reload();
                 loadWorkCenterCounts();
                 loadKPIData();
@@ -960,9 +837,6 @@
             // Load KPI data
             function loadKPIData() {
                 try {
-                    var dateRange = $('#filterDateRange').val() || '';
-                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
-                    
                 $.ajax({
                     url: '/ReliabilityStatus/GetKPIData',
                     type: 'GET',
@@ -973,8 +847,8 @@
                             status: $('#filterStatus').val() || '',
                             priority: $('#filterPriority').val() || '',
                             assetType: $('#filterAssetType').val() || '',
-                            startDate: dateParts[0] || '',
-                            endDate: dateParts[1] || ''
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
                     },
                     success: function (data) {
                             if (data) {
@@ -1003,9 +877,6 @@
             // Load Asset Distribution for Pie Chart
             function loadAssetDistribution() {
                 try {
-                    var dateRange = $('#filterDateRange').val() || '';
-                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
-                    
                     $.ajax({
                         url: '/ReliabilityStatus/GetAssetDistribution',
                         type: 'GET',
@@ -1016,8 +887,8 @@
                             pmCmType: $('#filterPmCmType').val() || '',
                             status: $('#filterStatus').val() || '',
                             priority: $('#filterPriority').val() || '',
-                            startDate: dateParts[0] || '',
-                            endDate: dateParts[1] || ''
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
                         },
                     success: function (data) {
                         var electrical = data.electrical || 0;
@@ -1039,7 +910,10 @@
                         $('#instrumentPercent').text(instrumentPercent + '%');
                         $('#hsePercent').text(hsePercent + '%');
                         
-                        // Update pie chart
+                        // Update total value
+                        $('#assetDistributionTotal').html('<div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div><div style="line-height: 1.2;">' + total + '</div>');
+                        
+                        // Update donut chart
                         if (typeof Chart !== 'undefined') {
                             var ctx = document.getElementById('assetDistributionChart');
                             if (ctx) {
@@ -1048,20 +922,33 @@
                                     window.assetDistributionChart.destroy();
                                 }
                                 window.assetDistributionChart = new Chart(ctxContext, {
-                                    type: 'pie',
+                                    type: 'doughnut',
                                     data: {
                                         labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
                                         datasets: [{
                                             data: [electrical, mechanical, instrument, hse],
-                                            backgroundColor: ['#87CEEB', '#FFB347', '#90EE90', '#ADD8E6']
+                                            backgroundColor: ['#3c8dbc', '#5dade2', '#85c1e9', '#aed6f1'],
+                                            borderColor: ['#fff', '#fff', '#fff', '#fff'],
+                                            borderWidth: 3
                                         }]
                                     },
                                     options: {
                                         responsive: true,
                                         maintainAspectRatio: true,
+                                        cutout: '60%',
                                         plugins: {
                                             legend: {
                                                 display: false
+                                            },
+                                            tooltip: {
+                                                callbacks: {
+                                                    label: function(context) {
+                                                        var label = context.label || '';
+                                                        var value = context.parsed || 0;
+                                                        var percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                                        return label + ': ' + value + ' (' + percentage + '%)';
+                                                    }
+                                                }
                                             }
                                         }
                                     }
@@ -1086,17 +973,20 @@
                                     window.assetDistributionChart.destroy();
                                 }
                                 window.assetDistributionChart = new Chart(ctxContext, {
-                                    type: 'pie',
+                                    type: 'doughnut',
                                     data: {
                                         labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
                                         datasets: [{
                                             data: [0, 0, 0, 0],
-                                            backgroundColor: ['#87CEEB', '#FFB347', '#90EE90', '#ADD8E6']
+                                            backgroundColor: ['#3c8dbc', '#5dade2', '#85c1e9', '#aed6f1'],
+                                            borderColor: ['#fff', '#fff', '#fff', '#fff'],
+                                            borderWidth: 3
                                         }]
                                     },
                                     options: {
                                         responsive: true,
                                         maintainAspectRatio: true,
+                                        cutout: '60%',
                                         plugins: {
                                             legend: {
                                                 display: false
@@ -1122,9 +1012,6 @@
                     return;
                 }
 
-                    var dateRange = $('#filterDateRange').val() || '';
-                    var dateParts = dateRange ? dateRange.split(' - ') : ['', ''];
-
                 $.ajax({
                     url: '/ReliabilityStatus/GetChartData',
                     type: 'GET',
@@ -1135,8 +1022,8 @@
                             status: $('#filterStatus').val() || '',
                             priority: $('#filterPriority').val() || '',
                             assetType: $('#filterAssetType').val() || '',
-                            startDate: dateParts[0] || '',
-                            endDate: dateParts[1] || ''
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
                     },
                     success: function (data) {
                         // Distribution Chart
@@ -1304,7 +1191,7 @@
                         labels: labels,
                         datasets: [
                             {
-                                label: 'NÚMERO DE EVENTOS',
+                                label: 'Number of Events',
                                 data: counts,
                                 backgroundColor: '#3c8dbc',
                                 borderColor: '#3c8dbc',
@@ -1326,7 +1213,7 @@
                     },
                     options: {
                         responsive: true,
-                        maintainAspectRatio: true,
+                        maintainAspectRatio: false,
                         interaction: {
                             mode: 'index',
                             intersect: false,
@@ -1370,7 +1257,7 @@
                                 position: 'left',
                                 title: {
                                     display: true,
-                                    text: 'NÚMERO DE EVENTOS'
+                                    text: 'Number of Events'
                                 },
                                 beginAtZero: true
                             },
@@ -1393,7 +1280,7 @@
                 });
             }
 
-            // Render Pie Chart untuk Consequence Effect Distribution
+            // Render Donut Chart untuk Consequence Effect Distribution
             function renderConsequenceEffectPieChart(data) {
                 if (typeof Chart === 'undefined') {
                     console.error('Chart.js is not loaded');
@@ -1425,6 +1312,9 @@
                 var reputationPercent = total > 0 ? Math.round((reputation / total) * 100) : 0;
                 var assetProductionPercent = total > 0 ? Math.round((assetProduction / total) * 100) : 0;
 
+                // Update total value
+                $('#consequenceEffectTotal').html('<div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div><div style="line-height: 1.2;">' + total + '</div>');
+
                 // Update percentage labels
                 $('#peoplePercent').text(peoplePercent + '%');
                 $('#environmentPercent').text(environmentPercent + '%');
@@ -1432,7 +1322,7 @@
                 $('#assetProductionPercent').text(assetProductionPercent + '%');
 
                 window.consequenceEffectPieChart = new Chart(ctxContext, {
-                    type: 'pie',
+                    type: 'doughnut',
                     data: {
                         labels: ['People', 'Environment', 'Reputation', 'Asset/Production'],
                         datasets: [{
@@ -1449,12 +1339,13 @@
                                 '#357ca5',
                                 '#e08e0b'
                             ],
-                            borderWidth: 2
+                            borderWidth: 3
                         }]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: true,
+                        cutout: '60%',
                         plugins: {
                             legend: {
                                 display: false
@@ -1664,6 +1555,7 @@
             var reliabilityTable = $('#reliabilitySummaryTable').DataTable({
                 processing: true,
                 serverSide: true,
+                dom: 'lrtip', // l = length menu, r = processing, t = table, i = info, p = pagination (no search box)
                 ajax: {
                     url: '/ReliabilityStatus/GetReliabilitySummary',
                     type: 'POST'
@@ -1672,22 +1564,13 @@
                     { 
                         data: 'functionalLocation', 
                         name: 'FunctionalLocation', 
-                        title: 'FUNCTIONAL_LOCATION',
+                        title: 'FUNCTIONAL LOCATION',
                         render: function (data, type, row) {
                             return '<a href="#" class="func-loc-link" data-funcloc="' + (data || '') + '" style="cursor: pointer; color: #3c8dbc; text-decoration: underline;">' + (data || '-') + '</a>';
                         }
                     },
-                    { data: 'functLocDescrip', name: 'FunctLocDescrip', title: 'FUNCTLOC_DESCRP' },
-                    { data: 'mainWorkCenter', name: 'MainWorkCenter', title: 'MAIN_WORK_CTR' },
+                    { data: 'mainWorkCenter', name: 'MainWorkCenter', title: 'MAIN WORK CTR' },
                     { data: 'assetClass', name: 'AssetClass', title: 'ASSET CLASS' },
-                    { 
-                        data: 'mtbf', 
-                        name: 'Mtbf', 
-                        title: 'MBTF',
-                        render: function (data, type, row) {
-                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
-                        }
-                    },
                     { 
                         data: 'mttr', 
                         name: 'Mttr', 
@@ -1699,15 +1582,7 @@
                     { 
                         data: 'failureDesc', 
                         name: 'FailureDesc', 
-                        title: 'FAILURE DESC',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'failureDetailDesc', 
-                        name: 'FailureDetailDesc', 
-                        title: 'FAILURE DETAIL DESC',
+                        title: 'FAILURE DESCRIPTION',
                         render: function (data, type, row) {
                             return data || '-';
                         }
@@ -1715,24 +1590,27 @@
                     { 
                         data: 'failureCauseDesc', 
                         name: 'FailureCauseDesc', 
-                        title: 'FAILURE CAUSE DESC',
-                        render: function (data, type, row) {
-                            return data || '-';
-                        }
-                    },
-                    { 
-                        data: 'assetReplace', 
-                        name: 'AssetReplace', 
-                        title: 'ASSET REPLACE',
+                        title: 'DESCRIPTION',
                         render: function (data, type, row) {
                             return data || '-';
                         }
                     }
                 ],
                 order: [[0, 'asc']],
-                pageLength: 25,
+                pageLength: 500,
+                lengthMenu: [[500, 1000, 2000, -1], [500, 1000, 2000, "All"]],
                 language: {
-                    processing: "Loading..."
+                    processing: "Loading...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
                 }
             });
 
