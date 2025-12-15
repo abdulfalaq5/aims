@@ -538,11 +538,30 @@ public class ReliabilityStatusController : BaseController
             return !statusUpper.Contains("TECO") && !statusUpper.Contains("CLSD");
         });
 
+        // Not Closed PM-CM: PM dan CM yang belum closed (SystemStatus tidak mengandung TECO atau CLSD)
+        var notClosedPMCM = allDataForKPI.Count(x => 
+        {
+            if (x.Type == null || x.MAT == null) return false;
+            var typeUpper = x.Type.ToUpper().Trim();
+            var matUpper = x.MAT.ToUpper().Trim();
+            
+            // Cek apakah ini PM atau CM
+            bool isPM = typeUpper == "HM02" && (matUpper == "H03" || matUpper == "H04" || matUpper == "H05" || matUpper == "H06" || matUpper == "H07");
+            bool isCM = typeUpper == "HM01" && (matUpper == "H01" || matUpper == "H02" || matUpper == "H03" || matUpper == "H05");
+            
+            if (!isPM && !isCM) return false;
+            
+            // Cek SystemStatus - jika null atau tidak mengandung TECO/CLSD, masuk ke Not Closed
+            if (x.SystemStatus == null) return true;
+            var statusUpper = x.SystemStatus.ToUpper();
+            return !statusUpper.Contains("TECO") && !statusUpper.Contains("CLSD");
+        });
+
         var kpiData = new ReliabilityStatusKPIData
         {
             TotalPM = totalPM,
             TotalCM = totalCM,
-            OpenCM = openCM,
+            OpenCM = notClosedPMCM, // Use Not Closed PM-CM instead of just Open CM
             ClosedCM = closedCM
         };
 
@@ -2151,7 +2170,7 @@ public class ReliabilityStatusController : BaseController
     /// Get data untuk diagram Reliability Status Layout (Failure Modes Pareto dan Consequence Effect Distribution)
     /// </summary>
     [HttpGet]
-    public IActionResult GetReliabilityStatusCharts(string? mnWkCtr = null)
+    public IActionResult GetReliabilityStatusCharts(string? mnWkCtr = null, string? assetType = null)
     {
         try
         {
@@ -2167,38 +2186,50 @@ public class ReliabilityStatusController : BaseController
                 reliabilityDataList = new List<ReliabilityData>();
             }
 
-            // Filter berdasarkan MnWkCtr jika ada
-            if (!string.IsNullOrEmpty(mnWkCtr))
+            // Filter berdasarkan MnWkCtr dan Asset Type jika ada
+            List<string> functionalLocations = new List<string>();
+            try
             {
-                // Ambil FunctionalLocation yang memiliki MnWkCtr yang sesuai dari SapNotificationV2
-                List<string> functionalLocations = new List<string>();
-                try
+                var sapQuery = _unitofwork.SapNotificationV2.Get().AsQueryable();
+                
+                // Filter berdasarkan MnWkCtr jika ada
+                if (!string.IsNullOrEmpty(mnWkCtr))
                 {
-                    var sapQuery = _unitofwork.SapNotificationV2.Get().AsQueryable();
-                    functionalLocations = sapQuery
-                        .Where(x => !string.IsNullOrEmpty(x.MnWkCtr) && x.MnWkCtr == mnWkCtr)
-                        .Select(x => x.FunctionalLocation)
-                        .Where(x => !string.IsNullOrEmpty(x))
-                        .Distinct()
-                        .ToList();
+                    sapQuery = sapQuery.Where(x => !string.IsNullOrEmpty(x.MnWkCtr) && x.MnWkCtr == mnWkCtr);
                 }
-                catch (Exception ex)
+                
+                // Filter berdasarkan Asset Type jika ada
+                if (!string.IsNullOrEmpty(assetType))
                 {
-                    _logger.Warning(ex, "Error saat mengambil FunctionalLocation dari SapNotificationV2 untuk filter MnWkCtr");
+                    var assetTypeLower = assetType.ToLower();
+                    sapQuery = sapQuery.Where(x => 
+                        x.FunctionalLocation != null && 
+                        x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                    );
                 }
+                
+                functionalLocations = sapQuery
+                    .Select(x => x.FunctionalLocation)
+                    .Where(x => !string.IsNullOrEmpty(x))
+                    .Distinct()
+                    .ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, "Error saat mengambil FunctionalLocation dari SapNotificationV2 untuk filter");
+            }
 
-                // Filter ReliabilityData berdasarkan FunctionalLocation yang sesuai
-                if (functionalLocations.Any())
-                {
-                    reliabilityDataList = reliabilityDataList
-                        .Where(x => functionalLocations.Contains(x.FunctionalLocation))
-                        .ToList();
-                }
-                else
-                {
-                    // Jika tidak ada FunctionalLocation yang cocok, return data kosong
-                    reliabilityDataList = new List<ReliabilityData>();
-                }
+            // Filter ReliabilityData berdasarkan FunctionalLocation yang sesuai
+            if (functionalLocations.Any())
+            {
+                reliabilityDataList = reliabilityDataList
+                    .Where(x => functionalLocations.Contains(x.FunctionalLocation))
+                    .ToList();
+            }
+            else if (!string.IsNullOrEmpty(mnWkCtr) || !string.IsNullOrEmpty(assetType))
+            {
+                // Jika ada filter tapi tidak ada FunctionalLocation yang cocok, return data kosong
+                reliabilityDataList = new List<ReliabilityData>();
             }
 
             // 1. Pareto Chart - Failure Modes (MODOS DE FALLA ISO 14224)
@@ -2220,20 +2251,40 @@ public class ReliabilityStatusController : BaseController
             }
             
             // Group by FailureMode dan hitung jumlah event dari data yang ada
-            var failureModesDataDict = reliabilityDataList
-                .Where(x => !string.IsNullOrEmpty(x.FailureMode))
-                .GroupBy(x => x.FailureMode)
-                .ToDictionary(g => g.Key, g => g.Count());
+            // Handle multiple failure modes (dipisahkan dengan semicolon)
+            var failureModesDataDict = new Dictionary<string, int>();
+            foreach (var data in reliabilityDataList.Where(x => !string.IsNullOrEmpty(x.FailureMode)))
+            {
+                // Split by semicolon to handle multiple failure modes
+                var failureModes = data.FailureMode.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(fm => fm.Trim())
+                    .Where(fm => !string.IsNullOrEmpty(fm));
+                
+                foreach (var failureMode in failureModes)
+                {
+                    if (failureModesDataDict.ContainsKey(failureMode))
+                    {
+                        failureModesDataDict[failureMode]++;
+                    }
+                    else
+                    {
+                        failureModesDataDict[failureMode] = 1;
+                    }
+                }
+            }
 
-            // Buat list dengan failure mode yang sesuai dengan work center, termasuk yang nilainya 0
+            // Buat list dengan failure mode yang sesuai dengan work center, HANYA yang memiliki data (count > 0)
+            // Ambil hanya 20 data terbesar berdasarkan count
             var failureModesData = allowedFailureModeCodes
+                .Where(code => failureModesDataDict.ContainsKey(code) && failureModesDataDict[code] > 0)
                 .Select(code => new
                 {
                     FailureMode = code,
-                    Count = failureModesDataDict.ContainsKey(code) ? failureModesDataDict[code] : 0
+                    Count = failureModesDataDict[code]
                 })
                 .OrderByDescending(x => x.Count) // Urutkan berdasarkan count descending
                 .ThenBy(x => x.FailureMode) // Jika count sama, urutkan berdasarkan kode
+                .Take(20) // Batasi hanya 20 data terbesar
                 .ToList();
 
             var failureModesLabels = failureModesData.Select(x => x.FailureMode).ToList();

@@ -234,28 +234,28 @@
                             <div style="padding-top: 30px;">
                                 <div style="margin-bottom: 18px;">
                                     <div style="display: flex; align-items: center; margin-bottom: 5px;">
-                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #e74c3c; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
                                         <strong style="font-size: 14px;">Electrical</strong>
                                     </div>
                                     <div id="electricalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
                                 </div>
                                 <div style="margin-bottom: 18px;">
                                     <div style="display: flex; align-items: center; margin-bottom: 5px;">
-                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #5dade2; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #f39c12; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
                                         <strong style="font-size: 14px;">Mechanical</strong>
                                     </div>
                                     <div id="mechanicalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
                                 </div>
                                 <div style="margin-bottom: 18px;">
                                     <div style="display: flex; align-items: center; margin-bottom: 5px;">
-                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #85c1e9; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #00a65a; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
                                         <strong style="font-size: 14px;">Instrument</strong>
                                     </div>
                                     <div id="instrumentPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
                                 </div>
                                 <div style="margin-bottom: 18px;">
                                     <div style="display: flex; align-items: center; margin-bottom: 5px;">
-                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #aed6f1; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
                                         <strong style="font-size: 14px;">HSE</strong>
                                     </div>
                                     <div id="hsePercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
@@ -330,19 +330,26 @@
                 <div class="box-header with-border">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
                         <h3 class="box-title" style="font-weight: bold;">Failure Modes ISO 14224</h3>
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                            <label style="margin: 0; font-weight: normal; font-size: 12px;">Filter by MnWkCtr:</label>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <label style="margin: 0; font-weight: normal; font-size: 12px;">Asset Type:</label>
+                            <select id="filterAssetTypeChart" class="form-control" style="min-width: 120px; font-size: 12px;">
+                                <option value="">All</option>
+                                <option value="BD">BD</option>
+                                <option value="MBH">MBH</option>
+                                <option value="MDA">MDA</option>
+                            </select>
+                            <label style="margin: 0; font-weight: normal; font-size: 12px;">MnWkCtr:</label>
                             <select id="filterMnWkCtr" class="form-control" style="min-width: 150px; font-size: 12px;">
-                                            <option value="">All</option>
-                                        </select>
-                                    </div>
-                                </div>
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
                 <div class="box-body">
                     <canvas id="failureModesParetoChart" style="height: 400px !important;"></canvas>
-                            </div>
-                        </div>
-                    </div>
+                </div>
+            </div>
+        </div>
                     
         <!-- Right: Donut Chart - Consequence Effect Distribution -->
         <div class="col-md-6">
@@ -488,12 +495,12 @@
                     <div class="alert alert-info">
                         <strong>Special Column Notes:</strong><br>
                         <ul>
-                            <li><strong>Failure Mode:</strong> Dari NOTIFICATION = VIQMFE-QMNUM, ambil VIQMFE-FEGRP</li>
-                            <li><strong>Desc (Failure Mode):</strong> Dari VIQMFE-FEGRP = QPGR-CODEGRUPPE AND QPGR-KATALOGART = "C", ambil QPGR-KURZTEXT</li>
-                            <li><strong>Failure Detail by user:</strong> Dari NOTIFICATION = VIQMFE-QMNUM, ambil VIQMFE-FCODE</li>
-                            <li><strong>Desc (Failure Detail):</strong> Dari VIQMFE-FCODE = QPCD-CODE AND QPCD-KATALOGART = "C" AND VIQMFE-FEGRP = QPCD-CODEGRUPPE, ambil QPCD-KURZTEXT</li>
-                            <li><strong>Failure Cause:</strong> Dari NOTIFICATION = VIQMUR-QMNUM, ambil VIQMUR-URCOD</li>
-                            <li><strong>Desc (Failure Cause):</strong> Dari VIQMUR-URCOD = QPCD-CODE AND QPCD-KATALOGART = "5" AND VIQMUR-URGRP = QPCD-CODEGRUPPE, ambil QPCD-KURZTEXT</li>
+                            <li><strong>Failure Mode:</strong> From NOTIFICATION = VIQMFE-QMNUM, get VIQMFE-FEGRP</li>
+                            <li><strong>Desc (Failure Mode):</strong> From VIQMFE-FEGRP = QPGR-CODEGRUPPE AND QPGR-KATALOGART = "C", get QPGR-KURZTEXT</li>
+                            <li><strong>Failure Detail by user:</strong> From NOTIFICATION = VIQMFE-QMNUM, get VIQMFE-FCODE</li>
+                            <li><strong>Desc (Failure Detail):</strong> From VIQMFE-FCODE = QPCD-CODE AND QPCD-KATALOGART = "C" AND VIQMFE-FEGRP = QPCD-CODEGRUPPE, get QPCD-KURZTEXT</li>
+                            <li><strong>Failure Cause:</strong> From NOTIFICATION = VIQMUR-QMNUM, get VIQMUR-URCOD</li>
+                            <li><strong>Desc (Failure Cause):</strong> From VIQMUR-URCOD = QPCD-CODE AND QPCD-KATALOGART = "5" AND VIQMUR-URGRP = QPCD-CODEGRUPPE, get QPCD-KURZTEXT</li>
                         </ul>
                     </div>
                 </form>
@@ -567,10 +574,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label>Failure mode <span class="text-muted">(Follow category ISO 14224)</span></label>
-                                <select class="form-control" id="failureMode">
+                                <label>Failure mode <span class="text-muted">(Follow category ISO 14224, maximum 2 selections)</span></label>
+                                <select class="form-control" id="failureMode" multiple size="6" style="min-height: 120px;">
                                     <option value="">-- Select Failure Mode --</option>
                                 </select>
+                                <small class="help-block text-muted">Select maximum 2 failure modes. Use Ctrl/Cmd + Click to select multiple.</small>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -927,8 +935,8 @@
                                         labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
                                         datasets: [{
                                             data: [electrical, mechanical, instrument, hse],
-                                            backgroundColor: ['#3c8dbc', '#5dade2', '#85c1e9', '#aed6f1'],
-                                            borderColor: ['#fff', '#fff', '#fff', '#fff'],
+                                            backgroundColor: ['#e74c3c', '#f39c12', '#00a65a', '#3c8dbc'],
+                                            borderColor: ['#c0392b', '#e08e0b', '#008d4c', '#357ca5'],
                                             borderWidth: 3
                                         }]
                                     },
@@ -978,8 +986,8 @@
                                         labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
                                         datasets: [{
                                             data: [0, 0, 0, 0],
-                                            backgroundColor: ['#3c8dbc', '#5dade2', '#85c1e9', '#aed6f1'],
-                                            borderColor: ['#fff', '#fff', '#fff', '#fff'],
+                                            backgroundColor: ['#e74c3c', '#f39c12', '#00a65a', '#3c8dbc'],
+                                            borderColor: ['#c0392b', '#e08e0b', '#008d4c', '#357ca5'],
                                             borderWidth: 3
                                         }]
                                     },
@@ -1134,16 +1142,24 @@
             function loadReliabilityStatusCharts() {
                 try {
                     var mnWkCtr = '';
+                    var assetType = '';
                     var $filterDropdown = $('#filterMnWkCtr');
+                    var $assetTypeDropdown = $('#filterAssetTypeChart');
+                    
                     if ($filterDropdown.length > 0) {
                         mnWkCtr = $filterDropdown.val() || '';
+                    }
+                    
+                    if ($assetTypeDropdown.length > 0) {
+                        assetType = $assetTypeDropdown.val() || '';
                     }
 
                     $.ajax({
                         url: '/ReliabilityStatus/GetReliabilityStatusCharts',
                         type: 'GET',
                         data: {
-                            mnWkCtr: mnWkCtr
+                            mnWkCtr: mnWkCtr,
+                            assetType: assetType
                         },
                         success: function (data) {
                             // Render Pareto Chart - Failure Modes
@@ -1379,6 +1395,11 @@
                 loadReliabilityStatusCharts();
             });
 
+            // Event handler untuk filter Asset Type dropdown di chart
+            $(document).on('change', '#filterAssetTypeChart', function () {
+                loadReliabilityStatusCharts();
+            });
+
             // Import CSV button
             $('#btnImportCsv').on('click', function () {
                 $('#importCsvModal').modal('show');
@@ -1405,7 +1426,7 @@
                 formData.append('csvFile', fileInput.files[0]);
 
                 var $btn = $(this);
-                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengimport...');
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Importing...');
 
                 $.ajax({
                     url: '/ReliabilityStatus/ImportCsvFromSap',
@@ -1462,7 +1483,7 @@
                 formData.append('csvFile', fileInput.files[0]);
 
                 var $btn = $(this);
-                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengimport...');
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Importing...');
 
                 $.ajax({
                     url: '/ReliabilityStatus/ImportCsvFromSapV2',
@@ -1521,7 +1542,7 @@
                 }
 
                 var $btn = $(this);
-                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Memproses...');
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
 
                 $.ajax({
                     url: '/ReliabilityStatus/UpdateDataFromSap',
@@ -1615,9 +1636,9 @@
             });
 
             // Function to load failure modes dropdown
-            function loadFailureModesDropdown(mainWorkCenter, selectedValue) {
+            function loadFailureModesDropdown(mainWorkCenter, selectedValues) {
                 // Clear existing options
-                $('#failureMode').empty().append('<option value="">-- Select Failure Mode --</option>');
+                $('#failureMode').empty();
                 
                 if (!mainWorkCenter) {
                     return;
@@ -1631,13 +1652,25 @@
                         if (response.success && response.failureModes) {
                             var failureModes = response.failureModes;
                             
+                            // Parse selected values (bisa string dengan delimiter atau array)
+                            var selectedArray = [];
+                            if (selectedValues) {
+                                if (typeof selectedValues === 'string') {
+                                    // Split by semicolon or comma
+                                    selectedArray = selectedValues.split(/[;,]/).map(function(v) { return v.trim(); }).filter(function(v) { return v.length > 0; });
+                                } else if (Array.isArray(selectedValues)) {
+                                    selectedArray = selectedValues;
+                                }
+                            }
+                            
                             // Populate dropdown
                             $.each(failureModes, function (index, item) {
                                 var option = $('<option></option>')
                                     .attr('value', item.code)
                                     .text(item.code + ' - ' + item.description);
                                 
-                                if (item.code === selectedValue) {
+                                // Check if this code is in selected array
+                                if (selectedArray.indexOf(item.code) !== -1) {
                                     option.attr('selected', 'selected');
                                 }
                                 
@@ -1650,6 +1683,17 @@
                     }
                 });
             }
+
+            // Limit maximum selection to 2 for failure mode dropdown
+            $(document).on('change', '#failureMode', function() {
+                var selected = $(this).val() || [];
+                if (selected.length > 2) {
+                    alert('Maximum 2 failure modes can be selected.');
+                    // Remove the last selected item
+                    var lastSelected = selected.pop();
+                    $(this).find('option[value="' + lastSelected + '"]').prop('selected', false);
+                }
+            });
 
             // Handle click on FUNCTIONAL_LOCATION column
             $(document).on('click', '.func-loc-link', function (e) {
@@ -1665,7 +1709,7 @@
                 $('#reliabilityDataResult').hide();
                 
                 // Clear failure mode dropdown
-                $('#failureMode').empty().append('<option value="">-- Select Failure Mode --</option>');
+                $('#failureMode').empty();
 
                 // Show modal
                 $('#reliabilityDataModal').modal('show');
@@ -1720,13 +1764,18 @@
                     return;
                 }
 
+                // Get selected failure modes (multiple select)
+                var selectedFailureModes = $('#failureMode').val() || [];
+                // Join with semicolon delimiter
+                var failureModeValue = selectedFailureModes.length > 0 ? selectedFailureModes.join(';') : '';
+
                 var model = {
                     id: $('#reliabilityDataId').val() || null,
                     funcLoc: funcLoc,
                     funcLocDesc: $('#funcLocDesc').val(),
                     assetClass: $('#assetClass').val(),
                     installedYear: $('#installedYear').val() ? parseInt($('#installedYear').val()) : null,
-                    failureMode: $('#failureMode').val(),
+                    failureMode: failureModeValue,
                     failureCause: $('#failureCause').val(),
                     mttfOreda: $('#mttfOreda').val() ? parseFloat($('#mttfOreda').val()) : null,
                     mttrOreda: $('#mttrOreda').val() ? parseFloat($('#mttrOreda').val()) : null
