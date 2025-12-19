@@ -345,8 +345,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="box-body">
-                    <canvas id="failureModesParetoChart" style="height: 400px !important;"></canvas>
+                <div class="box-body" style="position: relative; height: 400px;">
+                    <canvas id="failureModesParetoChartBar" style="height: 400px !important; position: absolute; top: 0; left: 0;"></canvas>
+                    <canvas id="failureModesParetoChartLine" style="height: 400px !important; position: absolute; top: 0; left: 0; z-index: 10;"></canvas>
                 </div>
             </div>
         </div>
@@ -730,8 +731,8 @@
                     }
                 ],
                 order: [[0, 'asc']],
-                pageLength: 500,
-                lengthMenu: [[500, 1000, 2000, -1], [500, 1000, 2000, "All"]],
+                pageLength: 20,
+                lengthMenu: [[10, 20], [10, 20]],
                 language: {
                     processing: "Loading...",
                     lengthMenu: "Show _MENU_ entries",
@@ -1177,55 +1178,51 @@
                 }
             }
 
-            // Render Pareto Chart untuk Failure Modes
+            // Render Pareto Chart untuk Failure Modes menggunakan dua canvas terpisah
             function renderFailureModesParetoChart(data) {
                 if (typeof Chart === 'undefined') {
                     console.error('Chart.js is not loaded');
                     return;
                 }
 
-                var ctx = document.getElementById('failureModesParetoChart');
-                if (!ctx) {
+                var ctxBar = document.getElementById('failureModesParetoChartBar');
+                var ctxLine = document.getElementById('failureModesParetoChartLine');
+                
+                if (!ctxBar || !ctxLine) {
                     console.warn('Failure Modes Pareto chart canvas not found');
                     return;
                 }
 
-                var ctxContext = ctx.getContext('2d');
+                var ctxBarContext = ctxBar.getContext('2d');
+                var ctxLineContext = ctxLine.getContext('2d');
                 
-                // Destroy existing chart if any
-                if (window.failureModesParetoChart && typeof window.failureModesParetoChart.destroy === 'function') {
-                    window.failureModesParetoChart.destroy();
+                // Destroy existing charts if any
+                if (window.failureModesParetoChartBar && typeof window.failureModesParetoChartBar.destroy === 'function') {
+                    window.failureModesParetoChartBar.destroy();
+                }
+                if (window.failureModesParetoChartLine && typeof window.failureModesParetoChartLine.destroy === 'function') {
+                    window.failureModesParetoChartLine.destroy();
                 }
 
                 var labels = data.labels || [];
                 var counts = data.counts || [];
                 var cumulativePercentages = data.cumulativePercentages || [];
 
-                window.failureModesParetoChart = new Chart(ctxContext, {
+                // Chart untuk Bar (di belakang)
+                window.failureModesParetoChartBar = new Chart(ctxBarContext, {
                     type: 'bar',
                     data: {
                         labels: labels,
-                        datasets: [
-                            {
-                                label: 'Number of Events',
-                                data: counts,
-                                backgroundColor: '#3c8dbc',
-                                borderColor: '#3c8dbc',
-                                borderWidth: 1,
-                                yAxisID: 'y'
-                            },
-                            {
-                                label: 'Cumulative Percentage',
-                                data: cumulativePercentages,
-                                type: 'line',
-                                borderColor: '#e74c3c',
-                                backgroundColor: 'rgba(231, 76, 60, 0.1)',
-                                borderWidth: 2,
-                                fill: false,
-                                yAxisID: 'y1',
-                                tension: 0.4
-                            }
-                        ]
+                        datasets: [{
+                            label: 'Number of Events',
+                            data: counts,
+                            backgroundColor: '#3c8dbc',
+                            borderColor: '#3c8dbc',
+                            borderWidth: 1,
+                            yAxisID: 'y',
+                            barPercentage: 0.6,
+                            categoryPercentage: 0.8
+                        }]
                     },
                     options: {
                         responsive: true,
@@ -1242,18 +1239,7 @@
                             tooltip: {
                                 callbacks: {
                                     label: function(context) {
-                                        var label = context.dataset.label || '';
-                                        if (label) {
-                                            label += ': ';
-                                        }
-                                        if (context.parsed.y !== null) {
-                                            if (context.datasetIndex === 0) {
-                                                label += context.parsed.y + ' events';
-                                            } else {
-                                                label += context.parsed.y.toFixed(2) + '%';
-                                            }
-                                        }
-                                        return label;
+                                        return 'Number of Events: ' + context.parsed.y + ' events';
                                     }
                                 }
                             }
@@ -1290,6 +1276,62 @@
                                 grid: {
                                     drawOnChartArea: false
                                 }
+                            }
+                        }
+                    }
+                });
+
+                // Chart untuk Line (di depan)
+                window.failureModesParetoChartLine = new Chart(ctxLineContext, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Cumulative Percentage',
+                            data: cumulativePercentages,
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            borderWidth: 5,
+                            fill: false,
+                            yAxisID: 'y1',
+                            tension: 0.4,
+                            pointRadius: 7,
+                            pointHoverRadius: 9,
+                            pointBackgroundColor: '#e74c3c',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 3,
+                            stepped: false,
+                            spanGaps: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: false,
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'Cumulative Percentage: ' + context.parsed.y.toFixed(2) + '%';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                display: false
+                            },
+                            y: {
+                                display: false
+                            },
+                            y1: {
+                                display: false
                             }
                         }
                     }
@@ -1618,8 +1660,8 @@
                     }
                 ],
                 order: [[0, 'asc']],
-                pageLength: 500,
-                lengthMenu: [[500, 1000, 2000, -1], [500, 1000, 2000, "All"]],
+                pageLength: 20,
+                lengthMenu: [[10, 20], [10, 20]],
                 language: {
                     processing: "Loading...",
                     lengthMenu: "Show _MENU_ entries",
