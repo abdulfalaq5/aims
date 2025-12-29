@@ -229,6 +229,24 @@ namespace HCML.Data.Models
 
         [MaxLength(500)]
         public string AssetReplacedRepair { get; set; }
+
+        [MaxLength(100)]
+        public string Start { get; set; }
+
+        [MaxLength(100)]
+        public string Finish { get; set; }
+
+        [MaxLength(50)]
+        public string EstimatedLossTimeHr { get; set; }
+
+        [MaxLength(50)]
+        public string TotalFailure { get; set; }
+
+        [MaxLength(100)]
+        public string StartOfPeriod { get; set; }
+
+        [MaxLength(100)]
+        public string EndOfPeriod { get; set; }
     }
 
     /// <summary>
@@ -358,6 +376,30 @@ namespace HCML.Data.Models
         [Name("Asset Replaced/Repair (for corrective maintenance if any)")]
         [MaxLength(500)]
         public string AssetReplacedRepair { get; set; }
+
+        [Name("start")]
+        [MaxLength(100)]
+        public string Start { get; set; }
+
+        [Name("finish")]
+        [MaxLength(100)]
+        public string Finish { get; set; }
+
+        [Name("estimated loss time [Hr]")]
+        [MaxLength(50)]
+        public string EstimatedLossTimeHr { get; set; }
+
+        [Name("total failure")]
+        [MaxLength(50)]
+        public string TotalFailure { get; set; }
+
+        [Name("start of period")]
+        [MaxLength(100)]
+        public string StartOfPeriod { get; set; }
+
+        [Name("end of period")]
+        [MaxLength(100)]
+        public string EndOfPeriod { get; set; }
     }
 
     /// <summary>

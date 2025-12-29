@@ -1271,7 +1271,7 @@ public class ReliabilityStatusController : BaseController
 
     /// <summary>
     /// Import CSV file dari SAP dengan format baru (V2) - tidak mempengaruhi fungsi import yang sudah ada
-    /// Format: id,Message,Order,Type,Functional Location,RefDate,Mn.wk.ctr,Description,FunctLocDescrip.,Entered by,System status,UserStatus,MAT,Bsc start,Act. start,Basic fin.,Actual end,ActStart,Act.finish,Priority,Equipment,Failure Mode,Desc,Failure Detail by user (if any),Desc,Failure Cause,Desc,Asset Class,Asset Replaced/Repair (for corrective maintenance if any)
+    /// Format: id,Message,Order,Type,Functional Location,RefDate,Mn.wk.ctr,Description,FunctLocDescrip.,Entered by,System status,UserStatus,MAT,Bsc start,Act. start,Basic fin.,Actual end,ActStart,Act.finish,Priority,start,finish,estimated loss time [Hr],total failure,start of period,end of period
     /// </summary>
     [HttpPost]
     public async Task<IActionResult> ImportCsvFromSapV2(IFormFile csvFile)
@@ -1359,7 +1359,13 @@ public class ReliabilityStatusController : BaseController
                             FailureDetail = csv.GetField("Failure Detail by user (if any)") ?? string.Empty,
                             FailureCause = csv.GetField("Failure Cause") ?? string.Empty,
                             AssetClass = csv.GetField("Asset Class") ?? string.Empty,
-                            AssetReplacedRepair = csv.GetField("Asset Replaced/Repair (for corrective maintenance if any)") ?? string.Empty
+                            AssetReplacedRepair = csv.GetField("Asset Replaced/Repair (for corrective maintenance if any)") ?? string.Empty,
+                            Start = csv.GetField("start") ?? string.Empty,
+                            Finish = csv.GetField("finish") ?? string.Empty,
+                            EstimatedLossTimeHr = csv.GetField("estimated loss time [Hr]") ?? string.Empty,
+                            TotalFailure = csv.GetField("total failure") ?? string.Empty,
+                            StartOfPeriod = csv.GetField("start of period") ?? string.Empty,
+                            EndOfPeriod = csv.GetField("end of period") ?? string.Empty
                         };
 
                         // Map Desc berdasarkan urutan (Desc pertama, kedua, ketiga)
@@ -1433,7 +1439,13 @@ public class ReliabilityStatusController : BaseController
                 FailureCause = r.FailureCause ?? string.Empty,
                 FailureCauseDesc = r.FailureCauseDesc ?? string.Empty,
                 AssetClass = r.AssetClass ?? string.Empty,
-                AssetReplacedRepair = r.AssetReplacedRepair ?? string.Empty
+                AssetReplacedRepair = r.AssetReplacedRepair ?? string.Empty,
+                Start = r.Start ?? string.Empty,
+                Finish = r.Finish ?? string.Empty,
+                EstimatedLossTimeHr = r.EstimatedLossTimeHr ?? string.Empty,
+                TotalFailure = r.TotalFailure ?? string.Empty,
+                StartOfPeriod = r.StartOfPeriod ?? string.Empty,
+                EndOfPeriod = r.EndOfPeriod ?? string.Empty
             }).ToList();
 
             foreach (var record in sapNotificationV2Records)
@@ -1455,6 +1467,31 @@ public class ReliabilityStatusController : BaseController
         catch (Exception ex)
         {
             _logger.Error(ex, $"Error importing CSV V2 from SAP: {csvFile?.FileName}");
+            return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
+        }
+    }
+
+    /// <summary>
+    /// Download template CSV untuk import SAP Notification V2
+    /// </summary>
+    [HttpGet]
+    public IActionResult DownloadSapNotificationV2Template()
+    {
+        try
+        {
+            var templatePath = Path.Combine(Directory.GetCurrentDirectory(), "files", "template", "template_sap_notification_v2.csv");
+            
+            if (!System.IO.File.Exists(templatePath))
+            {
+                return NotFound(new { success = false, message = "Template file not found." });
+            }
+
+            var fileBytes = System.IO.File.ReadAllBytes(templatePath);
+            return File(fileBytes, "text/csv", "template_sap_notification_v2.csv");
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Error downloading SAP Notification V2 template");
             return StatusCode(500, new { success = false, message = $"Error: {ex.Message}" });
         }
     }
