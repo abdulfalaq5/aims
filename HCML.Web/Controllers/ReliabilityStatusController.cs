@@ -972,14 +972,20 @@ public class ReliabilityStatusController : BaseController
         if (string.IsNullOrWhiteSpace(dateStr))
             return null;
 
-        // Coba berbagai format tanggal
+        // Coba berbagai format tanggal dengan dan tanpa waktu
         string[] formats = { 
+            "dd/MM/yyyy HH:mm",
+            "dd/MM/yyyy H:mm",
+            "dd/MM/yyyy HH:mm:ss",
             "dd/MM/yyyy", 
             "yyyyMMdd", 
             "yyyy-MM-dd", 
             "dd-MM-yyyy",
             "MM/dd/yyyy",
-            "yyyy/MM/dd"
+            "yyyy/MM/dd",
+            "dd/MM/yyyy HH:mm",
+            "dd/MM/yyyy H:mm",
+            "dd/MM/yyyy HH:mm:ss"
         };
 
         foreach (var format in formats)
@@ -1748,56 +1754,49 @@ public class ReliabilityStatusController : BaseController
                 failureCount = 0;
             }
 
-            // Hitung MTBF dan MTTR
-            var failures = new List<SapNotificationV2>();
-            try
-            {
-                failures = _unitofwork.SapNotificationV2.Get()
-                    .Where(x => x.FunctionalLocation == functionalLocation &&
-                        x.Type != null && x.MAT != null &&
-                        x.Type.ToUpper().Trim() == "HM01" &&
-                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02"))
-                    .ToList();
-            }
-            catch (Exception ex)
-            {
-                _logger.Warning(ex, $"Error mengambil data failures untuk FuncLoc: {functionalLocation}");
-                failures = new List<SapNotificationV2>();
-            }
-
+            // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotificationV2
             decimal? mtbf = 0;
             decimal? mttr = 0;
 
-            if (failures.Any())
+            try
             {
-                var failureDates = failures
-                    .Where(f => !string.IsNullOrEmpty(f.ActStart))
-                    .Select(f => ParseDateFlexible(f.ActStart))
-                    .Where(d => d.HasValue)
-                    .OrderBy(d => d.Value)
-                    .ToList();
+                // Ambil data dari SapNotificationV2 dengan kolom Start, Finish, dan TotalFailure
+                var sapDataForCalculation = _unitofwork.SapNotificationV2.Get()
+                    .Where(x => x.FunctionalLocation == functionalLocation &&
+                        !string.IsNullOrEmpty(x.Start) &&
+                        !string.IsNullOrEmpty(x.Finish) &&
+                        !string.IsNullOrEmpty(x.TotalFailure))
+                    .FirstOrDefault();
 
-                if (failureDates.Count > 1)
+                if (sapDataForCalculation != null)
                 {
-                    var totalDays = (failureDates.Last().Value - failureDates.First().Value).TotalDays;
-                    mtbf = (decimal)(totalDays / (failureDates.Count - 1));
-                }
+                    // Parse tanggal Start dan Finish
+                    var startDate = ParseDateFlexible(sapDataForCalculation.Start);
+                    var finishDate = ParseDateFlexible(sapDataForCalculation.Finish);
 
-                var repairTimes = failures
-                    .Where(f => !string.IsNullOrEmpty(f.ActStart) && !string.IsNullOrEmpty(f.ActualEnd))
-                    .Select(f => new
+                    if (startDate.HasValue && finishDate.HasValue && finishDate.Value > startDate.Value)
                     {
-                        Start = ParseDateFlexible(f.ActStart),
-                        End = ParseDateFlexible(f.ActualEnd)
-                    })
-                    .Where(t => t.Start.HasValue && t.End.HasValue)
-                    .Select(t => (decimal)(t.End.Value - t.Start.Value).TotalHours)
-                    .ToList();
+                        // Parse TotalFailure
+                        if (int.TryParse(sapDataForCalculation.TotalFailure, out int totalFailure) && totalFailure > 0)
+                        {
+                            // Hitung selisih waktu dalam hari: (Finish - Start)
+                            var timeDifferenceDays = (finishDate.Value - startDate.Value).TotalDays;
 
-                if (repairTimes.Any())
-                {
-                    mttr = repairTimes.Average();
+                            // MTBF = (Finish - Start) * 24 / TotalFailure
+                            // (Finish - Start) dalam hari, dikalikan 24 untuk konversi ke jam, lalu dibagi TotalFailure
+                            mtbf = (decimal)((timeDifferenceDays * 24) / totalFailure);
+
+                            // MTTR = (Finish - Start) * 24 / TotalFailure
+                            mttr = (decimal)((timeDifferenceDays * 24) / totalFailure);
+                        }
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                _logger.Warning(ex, $"Error menghitung MTBF dan MTTR untuk FuncLoc: {functionalLocation}");
+                mtbf = 0;
+                mttr = 0;
             }
 
             var detail = new ReliabilityDataDetailViewModel
