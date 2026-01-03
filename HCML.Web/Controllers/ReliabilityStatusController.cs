@@ -1577,57 +1577,48 @@ public class ReliabilityStatusController : BaseController
                     rcmData = null;
                 }
 
-                // Hitung MTBF dan MTTR dari data SAP (jika ada data failure)
-                var failures = new List<SapNotificationV2>();
+                // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotificationV2
+                decimal? mtbf = 0;
+                decimal? mttr = 0;
+
                 try
                 {
-                    failures = query.Where(x => x.FunctionalLocation == funcLoc && 
-                        x.Type != null && x.MAT != null &&
-                        x.Type.ToUpper().Trim() == "HM01" &&
-                        (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02")).ToList();
+                    // Ambil data dari SapNotificationV2 dengan kolom Start, Finish, dan TotalFailure
+                    var sapDataForCalculation = query.Where(x => x.FunctionalLocation == funcLoc &&
+                        !string.IsNullOrEmpty(x.Start) &&
+                        !string.IsNullOrEmpty(x.Finish) &&
+                        !string.IsNullOrEmpty(x.TotalFailure))
+                    .FirstOrDefault();
+
+                    if (sapDataForCalculation != null)
+                    {
+                        // Parse tanggal Start dan Finish
+                        var startDate = ParseDateFlexible(sapDataForCalculation.Start);
+                        var finishDate = ParseDateFlexible(sapDataForCalculation.Finish);
+
+                        if (startDate.HasValue && finishDate.HasValue && finishDate.Value > startDate.Value)
+                        {
+                            // Parse TotalFailure
+                            if (int.TryParse(sapDataForCalculation.TotalFailure, out int totalFailure) && totalFailure > 0)
+                            {
+                                // Hitung selisih waktu dalam hari: (Finish - Start)
+                                var timeDifferenceDays = (finishDate.Value - startDate.Value).TotalDays;
+
+                                // MTBF = (Finish - Start) * 24 / TotalFailure
+                                // (Finish - Start) dalam hari, dikalikan 24 untuk konversi ke jam, lalu dibagi TotalFailure
+                                mtbf = (decimal)((timeDifferenceDays * 24) / totalFailure);
+
+                                // MTTR = (Finish - Start) * 24 / TotalFailure
+                                mttr = (decimal)((timeDifferenceDays * 24) / totalFailure);
+                            }
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
-                    _logger.Warning(ex, $"Error mengambil data failure untuk FuncLoc: {funcLoc}");
-                    failures = new List<SapNotificationV2>();
-                }
-                
-                decimal? mtbf = 0;
-                decimal? mttr = 0;
-                
-                if (failures.Any())
-                {
-                    // Hitung MTBF dari interval antara failures
-                    // Hitung MTTR dari waktu repair
-                    var failureDates = failures
-                        .Where(f => !string.IsNullOrEmpty(f.ActStart))
-                        .Select(f => ParseDateFlexible(f.ActStart))
-                        .Where(d => d.HasValue)
-                        .OrderBy(d => d.Value)
-                        .ToList();
-
-                    if (failureDates.Count > 1)
-                    {
-                        var totalDays = (failureDates.Last().Value - failureDates.First().Value).TotalDays;
-                        mtbf = (decimal)(totalDays / (failureDates.Count - 1));
-                    }
-
-                    // Hitung MTTR dari ActStart dan ActualEnd
-                    var repairTimes = failures
-                        .Where(f => !string.IsNullOrEmpty(f.ActStart) && !string.IsNullOrEmpty(f.ActualEnd))
-                        .Select(f => new
-                        {
-                            Start = ParseDateFlexible(f.ActStart),
-                            End = ParseDateFlexible(f.ActualEnd)
-                        })
-                        .Where(t => t.Start.HasValue && t.End.HasValue)
-                        .Select(t => (decimal)(t.End.Value - t.Start.Value).TotalHours)
-                        .ToList();
-
-                    if (repairTimes.Any())
-                    {
-                        mttr = repairTimes.Average();
-                    }
+                    _logger.Warning(ex, $"Error menghitung MTBF dan MTTR untuk FuncLoc: {funcLoc}");
+                    mtbf = 0;
+                    mttr = 0;
                 }
 
                 return new ReliabilitySummaryViewModel
@@ -1636,8 +1627,8 @@ public class ReliabilityStatusController : BaseController
                     FunctLocDescrip = savedData?.FunctLocDescrip ?? sapData?.FunctLocDescrip ?? string.Empty,
                     MainWorkCenter = savedData?.MainWorkCenter ?? sapData?.MnWkCtr ?? string.Empty,
                     AssetClass = savedData?.AssetClass ?? sapData?.AssetClass ?? string.Empty,
-                    Mtbf = failures.Count > 0 ? mtbf : 0,
-                    Mttr = failures.Count > 0 ? mttr : 0,
+                    Mtbf = mtbf,
+                    Mttr = mttr,
                     FailureDesc = savedData?.FailureDesc ?? "-",
                     FailureDetailDesc = savedData?.FailureDetailDesc ?? "-",
                     FailureCauseDesc = savedData?.FailureCauseDesc ?? "-",
@@ -2326,6 +2317,29 @@ public class ReliabilityStatusController : BaseController
             var failureModesLabels = failureModesData.Select(x => x.FailureMode).ToList();
             var failureModesCounts = failureModesData.Select(x => x.Count).ToList();
 
+            // Buat mapping FailureMode ke FunctLocDescrip untuk tooltip
+            var failureModeToFunctLocDescripMap = new Dictionary<string, string>();
+            foreach (var failureModeCode in failureModesLabels)
+            {
+                // Ambil FunctLocDescrip pertama yang ditemukan untuk failure mode ini
+                var firstData = reliabilityDataList
+                    .Where(x => !string.IsNullOrEmpty(x.FailureMode) && 
+                           x.FailureMode.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                               .Select(fm => fm.Trim())
+                               .Contains(failureModeCode) &&
+                           !string.IsNullOrEmpty(x.FunctLocDescrip))
+                    .FirstOrDefault();
+                
+                if (firstData != null && !string.IsNullOrEmpty(firstData.FunctLocDescrip))
+                {
+                    failureModeToFunctLocDescripMap[failureModeCode] = firstData.FunctLocDescrip;
+                }
+                else
+                {
+                    failureModeToFunctLocDescripMap[failureModeCode] = failureModeCode; // Fallback ke kode jika tidak ada
+                }
+            }
+
             // Hitung cumulative percentage untuk Pareto
             var totalEvents = failureModesCounts.Sum();
             var cumulativePercentages = new List<decimal>();
@@ -2362,7 +2376,8 @@ public class ReliabilityStatusController : BaseController
                 {
                     labels = failureModesLabels,
                     counts = failureModesCounts,
-                    cumulativePercentages = cumulativePercentages
+                    cumulativePercentages = cumulativePercentages,
+                    functLocDescripMap = failureModeToFunctLocDescripMap
                 },
                 consequenceEffect = new
                 {
@@ -2383,7 +2398,8 @@ public class ReliabilityStatusController : BaseController
                 {
                     labels = new List<string>(),
                     counts = new List<int>(),
-                    cumulativePercentages = new List<decimal>()
+                    cumulativePercentages = new List<decimal>(),
+                    functLocDescripMap = new Dictionary<string, string>()
                 },
                 consequenceEffect = new
                 {
