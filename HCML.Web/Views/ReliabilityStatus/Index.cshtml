@@ -224,9 +224,11 @@
                         <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
                             <div style="position: relative; width: 100%; max-width: 550px; height: 550px;">
                                 <canvas id="assetDistributionChart"></canvas>
-                                <div id="assetDistributionTotal" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 42px; font-weight: bold; color: #333; text-align: center;">
-                                    <div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div>
-                                    <div style="line-height: 1.2;">0</div>
+                                <div id="assetDistributionTotal" style="position: absolute; pointer-events: none; text-align: center; white-space: nowrap; z-index: 10;">
+                                    <div style="font-weight: bold; color: #333;">
+                                        <div id="assetDistributionTotalLabel" style="color: #666; font-weight: normal; margin-bottom: 5px; font-size: 16px;">Total</div>
+                                        <div id="assetDistributionTotalValue" style="line-height: 1.2; font-weight: bold; font-size: 42px;">0</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -372,9 +374,11 @@
                         <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
                             <div style="position: relative; width: 100%; max-width: 350px; height: 465px;">
                                 <canvas id="consequenceEffectPieChart"></canvas>
-                                <div id="consequenceEffectTotal" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 42px; font-weight: bold; color: #333; text-align: center;">
-                                    <div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div>
-                                    <div style="line-height: 1.2;">0</div>
+                                <div id="consequenceEffectTotal" style="position: absolute; pointer-events: none; text-align: center; white-space: nowrap; z-index: 10;">
+                                    <div style="font-weight: bold; color: #333;">
+                                        <div id="consequenceEffectTotalLabel" style="color: #666; font-weight: normal; margin-bottom: 5px; font-size: 16px;">Total</div>
+                                        <div id="consequenceEffectTotalValue" style="line-height: 1.2; font-weight: bold; font-size: 42px;">0</div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1012,8 +1016,12 @@
                         $('#instrumentPercent').text(instrumentPercent + '%');
                         $('#hsePercent').text(hsePercent + '%');
                         
-                        // Update total value
-                        $('#assetDistributionTotal').html('<div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div><div style="line-height: 1.2;">' + total + '</div>');
+                        // Update total value (only update text, keep structure intact)
+                        $('#assetDistributionTotalValue').text(total);
+                        // Adjust position and font size after updating
+                        setTimeout(function() {
+                            adjustTotalLabelPosition();
+                        }, 100);
                         
                         // Update donut chart
                         if (typeof Chart !== 'undefined') {
@@ -1038,6 +1046,13 @@
                                         responsive: true,
                                         maintainAspectRatio: true,
                                         cutout: '60%',
+                                        animation: {
+                                            onComplete: function() {
+                                                setTimeout(function() {
+                                                    adjustTotalLabelPosition();
+                                                }, 100);
+                                            }
+                                        },
                                         plugins: {
                                             legend: {
                                                 display: false
@@ -1055,6 +1070,11 @@
                                         }
                                     }
                                 });
+                                
+                                // Adjust position after chart is rendered
+                                setTimeout(function() {
+                                    adjustTotalLabelPosition();
+                                }, 300);
                             }
                         }
                     },
@@ -1065,6 +1085,12 @@
                         $('#mechanicalPercent').text('0%');
                         $('#instrumentPercent').text('0%');
                         $('#hsePercent').text('0%');
+                        
+                        // Update total value on error (only update text, keep structure intact)
+                        $('#assetDistributionTotalValue').text('0');
+                        setTimeout(function() {
+                            adjustTotalLabelPosition();
+                        }, 100);
                         
                         // Show empty chart on error
                         if (typeof Chart !== 'undefined') {
@@ -1480,8 +1506,12 @@
                 var reputationPercent = total > 0 ? Math.round((reputation / total) * 100) : 0;
                 var assetProductionPercent = total > 0 ? Math.round((assetProduction / total) * 100) : 0;
 
-                // Update total value
-                $('#consequenceEffectTotal').html('<div style="font-size: 16px; color: #666; font-weight: normal; margin-top: 5px;">Total</div><div style="line-height: 1.2;">' + total + '</div>');
+                // Update total value (only update text, keep structure intact)
+                $('#consequenceEffectTotalValue').text(total);
+                // Adjust position and font size after updating
+                setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 100);
 
                 // Update percentage labels
                 $('#peoplePercent').text(peoplePercent + '%');
@@ -1514,6 +1544,13 @@
                         responsive: true,
                         maintainAspectRatio: true,
                         cutout: '60%',
+                        animation: {
+                            onComplete: function() {
+                                setTimeout(function() {
+                                    adjustTotalLabelPosition();
+                                }, 100);
+                            }
+                        },
                         plugins: {
                             legend: {
                                 display: false
@@ -1532,7 +1569,95 @@
                         }
                     }
                 });
+                
+                // Adjust position after chart is rendered
+                setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 300);
             }
+
+            // Function to position and adjust total label based on actual canvas position
+            function adjustTotalLabelPosition() {
+                // Adjust Asset Distribution Total
+                var assetCanvas = document.getElementById('assetDistributionChart');
+                var assetLabel = document.getElementById('assetDistributionTotal');
+                if (assetCanvas && assetLabel && assetCanvas.offsetWidth > 0 && assetCanvas.offsetHeight > 0) {
+                    var canvasRect = assetCanvas.getBoundingClientRect();
+                    var containerRect = assetCanvas.parentElement.getBoundingClientRect();
+                    
+                    // Calculate center of canvas relative to container
+                    var canvasCenterX = canvasRect.left - containerRect.left + (canvasRect.width / 2);
+                    var canvasCenterY = canvasRect.top - containerRect.top + (canvasRect.height / 2);
+                    
+                    // Only update if values are valid
+                    if (canvasCenterX > 0 && canvasCenterY > 0 && canvasRect.width > 0 && canvasRect.height > 0) {
+                        // Set position
+                        $(assetLabel).css({
+                            'position': 'absolute',
+                            'left': canvasCenterX + 'px',
+                            'top': canvasCenterY + 'px',
+                            'transform': 'translate(-50%, -50%)',
+                            'margin': '0',
+                            'pointer-events': 'none'
+                        });
+                        
+                        // Adjust font size based on canvas size
+                        var minSize = Math.min(canvasRect.width, canvasRect.height);
+                        var totalFontSize = Math.max(24, Math.min(42, minSize * 0.08));
+                        var labelFontSize = Math.max(12, Math.min(16, minSize * 0.03));
+                        
+                        $('#assetDistributionTotalLabel').css('font-size', labelFontSize + 'px');
+                        $('#assetDistributionTotalValue').css('font-size', totalFontSize + 'px');
+                    }
+                }
+                
+                // Adjust Consequence Effect Total
+                var consequenceCanvas = document.getElementById('consequenceEffectPieChart');
+                var consequenceLabel = document.getElementById('consequenceEffectTotal');
+                if (consequenceCanvas && consequenceLabel && consequenceCanvas.offsetWidth > 0 && consequenceCanvas.offsetHeight > 0) {
+                    var canvasRect = consequenceCanvas.getBoundingClientRect();
+                    var containerRect = consequenceCanvas.parentElement.getBoundingClientRect();
+                    
+                    // Calculate center of canvas relative to container
+                    var canvasCenterX = canvasRect.left - containerRect.left + (canvasRect.width / 2);
+                    var canvasCenterY = canvasRect.top - containerRect.top + (canvasRect.height / 2);
+                    
+                    // Only update if values are valid
+                    if (canvasCenterX > 0 && canvasCenterY > 0 && canvasRect.width > 0 && canvasRect.height > 0) {
+                        // Set position
+                        $(consequenceLabel).css({
+                            'position': 'absolute',
+                            'left': canvasCenterX + 'px',
+                            'top': canvasCenterY + 'px',
+                            'transform': 'translate(-50%, -50%)',
+                            'margin': '0',
+                            'pointer-events': 'none'
+                        });
+                        
+                        // Adjust font size based on canvas size
+                        var minSize = Math.min(canvasRect.width, canvasRect.height);
+                        var totalFontSize = Math.max(24, Math.min(42, minSize * 0.08));
+                        var labelFontSize = Math.max(12, Math.min(16, minSize * 0.03));
+                        
+                        $('#consequenceEffectTotalLabel').css('font-size', labelFontSize + 'px');
+                        $('#consequenceEffectTotalValue').css('font-size', totalFontSize + 'px');
+                    }
+                }
+            }
+            
+            // Keep old function name for backward compatibility
+            function adjustTotalLabelFontSize() {
+                adjustTotalLabelPosition();
+            }
+            
+            // Call adjustTotalLabelPosition after chart is rendered and on window resize
+            var resizeTimeout;
+            $(window).on('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 150);
+            });
 
             // Initial load
             loadWorkCenterCounts();
@@ -1541,6 +1666,11 @@
             loadCharts();
             loadMnWkCtrOptions();
             loadReliabilityStatusCharts();
+            
+            // Adjust position after initial load
+            setTimeout(function() {
+                adjustTotalLabelPosition();
+            }, 800);
 
             // Event handler untuk filter MnWkCtr dropdown
             $(document).on('change', '#filterMnWkCtr', function () {
