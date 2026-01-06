@@ -2318,21 +2318,25 @@ public class ReliabilityStatusController : BaseController
             var failureModesCounts = failureModesData.Select(x => x.Count).ToList();
 
             // Buat mapping FailureMode ke FunctLocDescrip untuk tooltip
+            // Mengumpulkan semua FunctLocDescrip yang unik untuk setiap failure mode
             var failureModeToFunctLocDescripMap = new Dictionary<string, string>();
             foreach (var failureModeCode in failureModesLabels)
             {
-                // Ambil FunctLocDescrip pertama yang ditemukan untuk failure mode ini
-                var firstData = reliabilityDataList
+                // Ambil semua FunctLocDescrip yang unik untuk failure mode ini
+                var functLocDescrips = reliabilityDataList
                     .Where(x => !string.IsNullOrEmpty(x.FailureMode) && 
                            x.FailureMode.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
                                .Select(fm => fm.Trim())
                                .Contains(failureModeCode) &&
                            !string.IsNullOrEmpty(x.FunctLocDescrip))
-                    .FirstOrDefault();
+                    .Select(x => x.FunctLocDescrip)
+                    .Distinct()
+                    .ToList();
                 
-                if (firstData != null && !string.IsNullOrEmpty(firstData.FunctLocDescrip))
+                if (functLocDescrips.Any())
                 {
-                    failureModeToFunctLocDescripMap[failureModeCode] = firstData.FunctLocDescrip;
+                    // Gabungkan semua FunctLocDescrip dengan pemisah koma atau baris baru
+                    failureModeToFunctLocDescripMap[failureModeCode] = string.Join(", ", functLocDescrips);
                 }
                 else
                 {

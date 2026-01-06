@@ -1349,7 +1349,10 @@
                         maintainAspectRatio: false,
                         interaction: {
                             mode: 'index',
-                            intersect: false,
+                            intersect: true,
+                        },
+                        onHover: function(event, activeElements) {
+                            event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
                         },
                         plugins: {
                             legend: {
@@ -1357,13 +1360,19 @@
                                 position: 'top'
                             },
                             tooltip: {
+                                enabled: true,
                                 callbacks: {
                                     title: function(context) {
                                         var label = context[0].label || '';
-                                        return functLocDescripMap[label] || label;
+                                        var functLocDescrip = functLocDescripMap[label] || label;
+                                        return functLocDescrip;
                                     },
                                     label: function(context) {
                                         return 'Number of Events: ' + context.parsed.y + ' events';
+                                    },
+                                    afterTitle: function(context) {
+                                        var label = context[0].label || '';
+                                        return 'Failure Mode: ' + label;
                                     }
                                 }
                             }
@@ -1432,14 +1441,18 @@
                         responsive: true,
                         maintainAspectRatio: false,
                         interaction: {
-                            mode: 'index',
-                            intersect: false,
+                            mode: 'point',
+                            intersect: true,
+                        },
+                        onHover: function(event, activeElements) {
+                            event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
                         },
                         plugins: {
                             legend: {
                                 display: false
                             },
                             tooltip: {
+                                enabled: true,
                                 callbacks: {
                                     title: function(context) {
                                         var label = context[0].label || '';
@@ -1455,6 +1468,10 @@
                                         // Tambahkan Cumulative Percentage
                                         labels.push('Cumulative Percentage: ' + context.parsed.y.toFixed(2) + '%');
                                         return labels;
+                                    },
+                                    afterTitle: function(context) {
+                                        var label = context[0].label || '';
+                                        return 'Failure Mode: ' + label;
                                     }
                                 }
                             }
@@ -1469,6 +1486,68 @@
                             y1: {
                                 display: false
                             }
+                        }
+                    }
+                });
+                
+                // Atur pointer-events pada line chart canvas agar event mouse bisa tembus ke bar chart
+                // Hanya aktifkan pointer-events di area titik line
+                ctxLine.style.pointerEvents = 'none';
+                
+                // Event listener untuk mendeteksi hover di area titik line
+                var lineChartContainer = ctxLine.parentElement;
+                var isHoveringLinePoint = false;
+                
+                lineChartContainer.addEventListener('mousemove', function(event) {
+                    var chart = window.failureModesParetoChartLine;
+                    if (!chart) return;
+                    
+                    var rect = ctxLine.getBoundingClientRect();
+                    var x = event.clientX - rect.left;
+                    var y = event.clientY - rect.top;
+                    
+                    // Cek apakah mouse berada di area titik line (dalam radius 25px)
+                    var isNearPoint = false;
+                    var meta = chart.getDatasetMeta(0);
+                    for (var i = 0; i < meta.data.length; i++) {
+                        var point = meta.data[i];
+                        var pointX = point.x;
+                        var pointY = point.y;
+                        var distance = Math.sqrt(Math.pow(x - pointX, 2) + Math.pow(y - pointY, 2));
+                        if (distance < 25) {
+                            isNearPoint = true;
+                            break;
+                        }
+                    }
+                    
+                    // Jika di area titik line, aktifkan pointer-events untuk line chart
+                    if (isNearPoint && !isHoveringLinePoint) {
+                        ctxLine.style.pointerEvents = 'auto';
+                        isHoveringLinePoint = true;
+                    } else if (!isNearPoint && isHoveringLinePoint) {
+                        // Jika tidak di area titik line, nonaktifkan pointer-events dan trigger event pada bar chart
+                        ctxLine.style.pointerEvents = 'none';
+                        isHoveringLinePoint = false;
+                        // Trigger event pada bar chart
+                        if (window.failureModesParetoChartBar) {
+                            var barEvent = new MouseEvent('mousemove', {
+                                clientX: event.clientX,
+                                clientY: event.clientY,
+                                bubbles: true,
+                                cancelable: true
+                            });
+                            ctxBar.dispatchEvent(barEvent);
+                        }
+                    } else if (!isNearPoint) {
+                        // Jika tidak di area titik line, trigger event pada bar chart
+                        if (window.failureModesParetoChartBar) {
+                            var barEvent = new MouseEvent('mousemove', {
+                                clientX: event.clientX,
+                                clientY: event.clientY,
+                                bubbles: true,
+                                cancelable: true
+                            });
+                            ctxBar.dispatchEvent(barEvent);
                         }
                     }
                 });
