@@ -2317,30 +2317,76 @@ public class ReliabilityStatusController : BaseController
             var failureModesLabels = failureModesData.Select(x => x.FailureMode).ToList();
             var failureModesCounts = failureModesData.Select(x => x.Count).ToList();
 
-            // Buat mapping FailureMode ke FunctLocDescrip untuk tooltip
-            // Mengumpulkan semua FunctLocDescrip yang unik untuk setiap failure mode
-            var failureModeToFunctLocDescripMap = new Dictionary<string, string>();
+            // Buat mapping FailureMode ke Description untuk tooltip
+            // Ambil Description dari GetFailureModesListByWorkCenter
+            var failureModeToDescriptionMap = new Dictionary<string, string>();
+            
+            // Dapatkan semua failure mode options untuk membuat mapping Code ke Description
+            Dictionary<string, string> allFailureModeDescriptions = new Dictionary<string, string>();
+            
+            if (!string.IsNullOrEmpty(mnWkCtr))
+            {
+                // Jika ada filter MnWkCtr, gunakan work center tersebut
+                var workCenter = mnWkCtr.Trim().ToUpper();
+                var failureModeOptions = GetFailureModesListByWorkCenter(workCenter);
+                foreach (var option in failureModeOptions)
+                {
+                    if (!allFailureModeDescriptions.ContainsKey(option.Code))
+                    {
+                        allFailureModeDescriptions[option.Code] = option.Description;
+                    }
+                }
+            }
+            else
+            {
+                // Jika tidak ada filter, gabungkan semua failure mode options dari semua work center
+                var mechCodes = GetFailureModesListByWorkCenter("MECHBD");
+                var elecCodes = GetFailureModesListByWorkCenter("ELECBD");
+                var instCodes = GetFailureModesListByWorkCenter("INSTBD");
+                var pipeCodes = GetFailureModesListByWorkCenter("PIPEBD");
+                
+                // Gabungkan semua, prioritas pertama yang ditemukan
+                foreach (var option in mechCodes)
+                {
+                    if (!allFailureModeDescriptions.ContainsKey(option.Code))
+                    {
+                        allFailureModeDescriptions[option.Code] = option.Description;
+                    }
+                }
+                foreach (var option in elecCodes)
+                {
+                    if (!allFailureModeDescriptions.ContainsKey(option.Code))
+                    {
+                        allFailureModeDescriptions[option.Code] = option.Description;
+                    }
+                }
+                foreach (var option in instCodes)
+                {
+                    if (!allFailureModeDescriptions.ContainsKey(option.Code))
+                    {
+                        allFailureModeDescriptions[option.Code] = option.Description;
+                    }
+                }
+                foreach (var option in pipeCodes)
+                {
+                    if (!allFailureModeDescriptions.ContainsKey(option.Code))
+                    {
+                        allFailureModeDescriptions[option.Code] = option.Description;
+                    }
+                }
+            }
+            
+            // Buat mapping untuk setiap failure mode code yang ada di chart
             foreach (var failureModeCode in failureModesLabels)
             {
-                // Ambil semua FunctLocDescrip yang unik untuk failure mode ini
-                var functLocDescrips = reliabilityDataList
-                    .Where(x => !string.IsNullOrEmpty(x.FailureMode) && 
-                           x.FailureMode.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
-                               .Select(fm => fm.Trim())
-                               .Contains(failureModeCode) &&
-                           !string.IsNullOrEmpty(x.FunctLocDescrip))
-                    .Select(x => x.FunctLocDescrip)
-                    .Distinct()
-                    .ToList();
-                
-                if (functLocDescrips.Any())
+                if (allFailureModeDescriptions.ContainsKey(failureModeCode))
                 {
-                    // Gabungkan semua FunctLocDescrip dengan pemisah koma atau baris baru
-                    failureModeToFunctLocDescripMap[failureModeCode] = string.Join(", ", functLocDescrips);
+                    failureModeToDescriptionMap[failureModeCode] = allFailureModeDescriptions[failureModeCode];
                 }
                 else
                 {
-                    failureModeToFunctLocDescripMap[failureModeCode] = failureModeCode; // Fallback ke kode jika tidak ada
+                    // Fallback ke kode jika tidak ada description
+                    failureModeToDescriptionMap[failureModeCode] = failureModeCode;
                 }
             }
 
@@ -2381,7 +2427,7 @@ public class ReliabilityStatusController : BaseController
                     labels = failureModesLabels,
                     counts = failureModesCounts,
                     cumulativePercentages = cumulativePercentages,
-                    functLocDescripMap = failureModeToFunctLocDescripMap
+                    functLocDescripMap = failureModeToDescriptionMap
                 },
                 consequenceEffect = new
                 {
