@@ -473,8 +473,10 @@
                         <small class="help-block">Format: CSV with semicolon delimiter (;)</small>
                     </div>
                     <div class="alert alert-info">
-                        <strong>Expected CSV Format:</strong><br>
-                        NOTIF_NUMBER;NOTIF_DESCRIPTION;NOTIF_SYSTEM_STATUS;NOTIF_USER_STATUS;FUNCTIONAL_LOCATION;FUNCTLOC_DESCRP;EQUIPMENT;EQUIPMENT_DESCRP;ORDER_NUMBER;ORDER_TYPE;ORDER_DESCRIPTION;PM_ACT_TYPE;ORDER_START_DATE;ORDER_START_TIME;ORDER_FINISH_DATE;ORDER_FINISH_TIME;ORDER_USR_STATUS;ORDER_SYS_STATUS;WORKPACK NO;NOTIF_LONGTXT;ORDER_ACT_STRT_DATE;ORDER_ACT_STRT_TIME;ORDER_ACT_FIN_DATE;ORDER_ACT_FIN_TIME
+                        <strong>Expected CSV Format (semicolon ;):</strong><br>
+                        Format dasar atau <strong>format extended/FTP</strong> (sama seperti file dari sync FTP).<br>
+                        Kolom minimal: NOTIF_NUMBER;NOTIF_DESCRIPTION;NOTIF_SYSTEM_STATUS;NOTIF_USER_STATUS;FUNCTIONAL_LOCATION;FUNCTLOC_DESCRP;EQUIPMENT;EQUIPMENT_DESCRP;ORDER_NUMBER;ORDER_TYPE;ORDER_DESCRIPTION;PM_ACT_TYPE;ORDER_START_DATE;ORDER_START_TIME;ORDER_FINISH_DATE;ORDER_FINISH_TIME;ORDER_USR_STATUS;ORDER_SYS_STATUS;WORKPACK NO;NOTIF_LONGTXT;ORDER_ACT_STRT_DATE;ORDER_ACT_STRT_TIME;ORDER_ACT_FIN_DATE;ORDER_ACT_FIN_TIME<br>
+                        <small>Format extended/FTP dapat mencakup kolom tambahan: NOTIF_TYPE;MAIN_WORK_CTR;FAILURE MODE;FAILURE DESC;FAILURE DETAIL;FAILURE DETAIL DESC;FAILURE CAUSE;FAILURE CAUSE DESC;ASSET CLASS;ASSET REPLACE;ENTER BY; dll. Hasil tampilan di Reliability Status akan sama dengan data dari sync FTP.</small>
                     </div>
                 </form>
                 <div id="importCsvResult" style="display: none;"></div>
@@ -539,8 +541,9 @@
                         <strong><i class="fa fa-exclamation-triangle"></i> Catatan Penting:</strong>
                         <ul style="margin: 10px 0 0 0; padding-left: 20px;">
                             <li>Pastikan file CSV menggunakan format yang sesuai dengan template</li>
-                            <li>Kolom header harus sesuai dengan template yang didownload</li>
+                            <li>Kolom header harus sesuai dengan template yang didownload (re-download template untuk format terbaru dengan kolom: Equipment, Failure Mode, Desc, Failure Detail, Failure Cause, Asset Class, Asset Replaced/Repair)</li>
                             <li>Gunakan delimiter koma (,) untuk memisahkan kolom</li>
+                            <li>CSV lama tanpa kolom Failure/Asset tetap bisa di-import; kolom tersebut akan kosong</li>
                             <li>File akan divalidasi sebelum proses import dimulai</li>
                         </ul>
                     </div>

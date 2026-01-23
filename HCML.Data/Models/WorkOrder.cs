@@ -102,82 +102,66 @@ namespace HCML.Data.Models
         public string    ORDER_ACT_FIN_TIME {get;set;}
 
         // Field untuk format CSV baru (nullable agar tidak impact data lama)
+        // [Name] untuk format FTP/CSV dengan spasi di header (mis. FAILURE MODE, FAILURE DESC)
         [MaxLength(100)]
+        [Name("FAILURE MODE")]
         public string FAILURE_MODE { get; set; }
 
         [MaxLength(500)]
+        [Name("FAILURE DESC")]
         public string FAILURE_MODE_DESC { get; set; }
 
         [MaxLength(100)]
+        [Name("FAILURE DETAIL")]
         public string FAILURE_DETAIL { get; set; }
 
         [MaxLength(500)]
+        [Name("FAILURE DETAIL DESC")]
         public string FAILURE_DETAIL_DESC { get; set; }
 
         [MaxLength(100)]
+        [Name("FAILURE CAUSE")]
         public string FAILURE_CAUSE { get; set; }
 
         [MaxLength(500)]
+        [Name("FAILURE CAUSE DESC")]
         public string FAILURE_CAUSE_DESC { get; set; }
 
         [MaxLength(100)]
+        [Name("ASSET CLASS")]
         public string ASSET_CLASS { get; set; }
 
         [MaxLength(500)]
+        [Name("ASSET REPLACE")]
         public string ASSET_REPLACED_REPAIR { get; set; }
 
-
-    }
-
-    /// <summary>
-    /// Model untuk format CSV SAP baru dengan kolom Failure Mode, Failure Detail, dan Failure Cause
-    /// Entity database terpisah untuk format CSV V2
-    /// </summary>
-    [Table("SapNotificationV2")]
-    public class SapNotificationV2
-    {
-        [Key]
-        public int ID { get; set; }
-
-        public int SyncOperationID { get; set; }
-        public virtual SyncOperation SyncOperation { get; set; }
-
-        [Column("CsvId")]  // SQL Server case-insensitive, jadi Id tidak bisa digunakan karena sudah ada ID
+        // --- Kolom format CSV V2 (untuk ImportCsvFromSapV2 & ReliabilityStatus) ---
         [MaxLength(50)]
-        public string Id { get; set; }
+        [Column("CsvId")]
+        public string CsvId { get; set; }
 
         [MaxLength(100)]
         public string Message { get; set; }
 
         [MaxLength(100)]
-        public string Order { get; set; }
+        public string OrderNo { get; set; }
 
         [MaxLength(50)]
         public string Type { get; set; }
-
-        [MaxLength(100)]
-        public string FunctionalLocation { get; set; }
 
         [MaxLength(50)]
         public string RefDate { get; set; }
 
         [MaxLength(100)]
+        [Name("MAIN_WORK_CTR")]
         public string MnWkCtr { get; set; }
 
         [MaxLength(500)]
         public string Description { get; set; }
 
-        [MaxLength(500)]
-        public string FunctLocDescrip { get; set; }
-
         [MaxLength(100)]
+        [Name("ENTER BY")]
         public string EnteredBy { get; set; }
-
-        [MaxLength(200)]
-        public string SystemStatus { get; set; }
-
-        [MaxLength(100)]
-        public string UserStatus { get; set; }
 
         [MaxLength(50)]
         public string MAT { get; set; }
@@ -204,33 +188,6 @@ namespace HCML.Data.Models
         public string Priority { get; set; }
 
         [MaxLength(100)]
-        public string Equipment { get; set; }
-
-        [MaxLength(100)]
-        public string FailureMode { get; set; }
-
-        [MaxLength(500)]
-        public string FailureModeDesc { get; set; }
-
-        [MaxLength(100)]
-        public string FailureDetail { get; set; }
-
-        [MaxLength(500)]
-        public string FailureDetailDesc { get; set; }
-
-        [MaxLength(100)]
-        public string FailureCause { get; set; }
-
-        [MaxLength(500)]
-        public string FailureCauseDesc { get; set; }
-
-        [MaxLength(100)]
-        public string AssetClass { get; set; }
-
-        [MaxLength(500)]
-        public string AssetReplacedRepair { get; set; }
-
-        [MaxLength(100)]
         public string Start { get; set; }
 
         [MaxLength(100)]
@@ -247,10 +204,54 @@ namespace HCML.Data.Models
 
         [MaxLength(100)]
         public string EndOfPeriod { get; set; }
+
+        // --- Properti alias [NotMapped] agar kode ReliabilityStatus (x.FunctionalLocation, x.Order, dll) tetap dipakai ---
+        [NotMapped]
+        public string FunctionalLocation { get => FUNCTIONAL_LOCATION; set => FUNCTIONAL_LOCATION = value; }
+
+        [NotMapped]
+        public string FunctLocDescrip { get => FUNCTLOC_DESCRP; set => FUNCTLOC_DESCRP = value; }
+
+        [NotMapped]
+        public string Equipment { get => EQUIPMENT; set => EQUIPMENT = value; }
+
+        [NotMapped]
+        public string FailureMode { get => FAILURE_MODE; set => FAILURE_MODE = value; }
+
+        [NotMapped]
+        public string FailureModeDesc { get => FAILURE_MODE_DESC; set => FAILURE_MODE_DESC = value; }
+
+        [NotMapped]
+        public string FailureDetail { get => FAILURE_DETAIL; set => FAILURE_DETAIL = value; }
+
+        [NotMapped]
+        public string FailureDetailDesc { get => FAILURE_DETAIL_DESC; set => FAILURE_DETAIL_DESC = value; }
+
+        [NotMapped]
+        public string FailureCause { get => FAILURE_CAUSE; set => FAILURE_CAUSE = value; }
+
+        [NotMapped]
+        public string FailureCauseDesc { get => FAILURE_CAUSE_DESC; set => FAILURE_CAUSE_DESC = value; }
+
+        [NotMapped]
+        public string AssetClass { get => ASSET_CLASS; set => ASSET_CLASS = value; }
+
+        [NotMapped]
+        public string AssetReplacedRepair { get => ASSET_REPLACED_REPAIR; set => ASSET_REPLACED_REPAIR = value; }
+
+        [NotMapped]
+        public string Order { get => OrderNo; set => OrderNo = value; }
+
+        [NotMapped]
+        public string SystemStatus { get => NOTIF_SYSTEM_STATUS; set => NOTIF_SYSTEM_STATUS = value; }
+
+        [NotMapped]
+        public string UserStatus { get => NOTIF_USER_STATUS; set => NOTIF_USER_STATUS = value; }
     }
 
     /// <summary>
     /// Model untuk mapping CSV format baru (hanya untuk CSV parsing, bukan entity database)
+    /// Dipakai di ImportCsvFromSapV2; hasilnya di-map ke SapNotification dan disimpan ke SapNotifications.
     /// </summary>
     public sealed class SapNotificationV2CsvMap
     {
@@ -401,45 +402,5 @@ namespace HCML.Data.Models
         [MaxLength(100)]
         public string EndOfPeriod { get; set; }
     }
-
-    /// <summary>
-    /// ClassMap untuk mapping CSV format baru dengan kolom Desc yang duplikat
-    /// </summary>
-    public sealed class SapNotificationV2Map : ClassMap<SapNotificationV2>
-    {
-        public SapNotificationV2Map()
-        {
-            Map(m => m.Id).Name("id").Index(0);
-            Map(m => m.Message).Name("Message").Index(1);
-            Map(m => m.Order).Name("Order").Index(2);
-            Map(m => m.Type).Name("Type").Index(3);
-            Map(m => m.FunctionalLocation).Name("Functional Location").Index(4);
-            Map(m => m.RefDate).Name("RefDate").Index(5);
-            Map(m => m.MnWkCtr).Name("Mn.wk.ctr").Index(6);
-            Map(m => m.Description).Name("Description").Index(7);
-            Map(m => m.FunctLocDescrip).Name("FunctLocDescrip.").Index(8);
-            Map(m => m.EnteredBy).Name("Entered by").Index(9);
-            Map(m => m.SystemStatus).Name("System status").Index(10);
-            Map(m => m.UserStatus).Name("UserStatus").Index(11);
-            Map(m => m.MAT).Name("MAT").Index(12);
-            Map(m => m.BscStart).Name("Bsc start").Index(13);
-            Map(m => m.ActStart).Name("Act. start").Index(14);
-            Map(m => m.BasicFin).Name("Basic fin.").Index(15);
-            Map(m => m.ActualEnd).Name("Actual end").Index(16);
-            Map(m => m.ActStartTime).Name("ActStart").Index(17);
-            Map(m => m.ActFinish).Name("Act.finish").Index(18);
-            Map(m => m.Priority).Name("Priority").Index(19);
-            Map(m => m.Equipment).Name("Equipment").Index(20);
-            Map(m => m.FailureMode).Name("Failure Mode").Index(21);
-            Map(m => m.FailureModeDesc).Name("Desc").Index(22); // Desc pertama setelah Failure Mode
-            Map(m => m.FailureDetail).Name("Failure Detail by user (if any)").Index(23);
-            Map(m => m.FailureDetailDesc).Name("Desc").Index(24); // Desc kedua setelah Failure Detail
-            Map(m => m.FailureCause).Name("Failure Cause").Index(25);
-            Map(m => m.FailureCauseDesc).Name("Desc").Index(26); // Desc ketiga setelah Failure Cause
-            Map(m => m.AssetClass).Name("Asset Class").Index(27);
-            Map(m => m.AssetReplacedRepair).Name("Asset Replaced/Repair (for corrective maintenance if any)").Index(28);
-        }
-    }
-
 
 }

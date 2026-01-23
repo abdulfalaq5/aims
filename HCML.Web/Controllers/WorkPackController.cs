@@ -277,6 +277,44 @@ public class WorkPackController : BaseController
         return Ok();
     }
 
+    /// <summary>
+    /// Simulasi sync SAP Notification dari file CSV lokal (tanpa FTP).
+    /// Gunakan untuk testing: data dari CSV akan di-import ke SapNotifications dan tampil di /ReliabilityStatus.
+    /// </summary>
+    /// <param name="filePath">Path absolut ke file CSV (contoh: /Users/.../4. -20250101-DEV.csv)</param>
+    [AllowAnonymous] // Sementara untuk testing - HAPUS di production!
+    [HttpPost]
+    public async Task<IActionResult> ImportSapNotificationSimulate([FromQuery] string filePath)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(filePath))
+            {
+                return BadRequest(new { success = false, message = "filePath wajib diisi. Contoh: ?filePath=/path/ke/4. -20250101-DEV.csv" });
+            }
+            if (!System.IO.File.Exists(filePath))
+            {
+                return BadRequest(new { success = false, message = $"File tidak ditemukan: {filePath}" });
+            }
+
+            await _importSapNotification.ImportFromLocalFileAsync(filePath);
+            if (_NotificationHub != null)
+            {
+                await _NotificationHub.SendSuccess("Import SAP Notif (Simulasi)", "Import dari file lokal berhasil. Data seharusnya tampil di /ReliabilityStatus.");
+            }
+            return Ok(new { success = true, message = "Import berhasil. Cek http://localhost:5001/ReliabilityStatus" });
+        }
+        catch (Exception ex)
+        {
+            logger.Error(ex, "ImportSapNotificationSimulate Error");
+            if (_NotificationHub != null)
+            {
+                await _NotificationHub.SendError("Import SAP Notif (Simulasi)", $"Error: {ex.Message}");
+            }
+            return StatusCode(500, new { success = false, message = ex.Message });
+        }
+    }
+
     public IActionResult Download(DateTime? startdate, DateTime? enddate)
     {
         var searchmodel = new WorkPackSearchViewModel();

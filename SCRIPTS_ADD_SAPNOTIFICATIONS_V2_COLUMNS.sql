@@ -1,0 +1,66 @@
+-- =============================================
+-- Tambah kolom format V2 ke SapNotifications (untuk Adminer)
+-- Pakai OPSI A untuk MySQL/MariaDB. Untuk SQL Server: hapus OPSI A, buka komentar OPSI B.
+-- =============================================
+
+-- ---- OPSI A: MySQL / MariaDB ----
+/*ALTER TABLE SapNotifications
+  ADD COLUMN CsvId VARCHAR(50) NULL,
+  ADD COLUMN Message VARCHAR(100) NULL,
+  ADD COLUMN OrderNo VARCHAR(100) NULL,
+  ADD COLUMN Type VARCHAR(50) NULL,
+  ADD COLUMN RefDate VARCHAR(50) NULL,
+  ADD COLUMN MnWkCtr VARCHAR(100) NULL,
+  ADD COLUMN Description VARCHAR(500) NULL,
+  ADD COLUMN EnteredBy VARCHAR(100) NULL,
+  ADD COLUMN MAT VARCHAR(50) NULL,
+  ADD COLUMN BscStart VARCHAR(50) NULL,
+  ADD COLUMN ActStart VARCHAR(50) NULL,
+  ADD COLUMN BasicFin VARCHAR(50) NULL,
+  ADD COLUMN ActualEnd VARCHAR(50) NULL,
+  ADD COLUMN ActStartTime VARCHAR(50) NULL,
+  ADD COLUMN ActFinish VARCHAR(50) NULL,
+  ADD COLUMN Priority VARCHAR(50) NULL,
+  ADD COLUMN `Start` VARCHAR(100) NULL,
+  ADD COLUMN `Finish` VARCHAR(100) NULL,
+  ADD COLUMN EstimatedLossTimeHr VARCHAR(50) NULL,
+  ADD COLUMN TotalFailure VARCHAR(50) NULL,
+  ADD COLUMN StartOfPeriod VARCHAR(100) NULL,
+  ADD COLUMN EndOfPeriod VARCHAR(100) NULL;
+*/
+-- ---- OPSI B: SQL Server (jika pakai SQL Server, hapus OPSI A dan pakai ini) ----
+
+ALTER TABLE [dbo].[SapNotifications] ADD
+  [CsvId] NVARCHAR(50) NULL,
+  [Message] NVARCHAR(100) NULL,
+  [OrderNo] NVARCHAR(100) NULL,
+  [Type] NVARCHAR(50) NULL,
+  [RefDate] NVARCHAR(50) NULL,
+  [MnWkCtr] NVARCHAR(100) NULL,
+  [Description] NVARCHAR(500) NULL,
+  [EnteredBy] NVARCHAR(100) NULL,
+  [MAT] NVARCHAR(50) NULL,
+  [BscStart] NVARCHAR(50) NULL,
+  [ActStart] NVARCHAR(50) NULL,
+  [BasicFin] NVARCHAR(50) NULL,
+  [ActualEnd] NVARCHAR(50) NULL,
+  [ActStartTime] NVARCHAR(50) NULL,
+  [ActFinish] NVARCHAR(50) NULL,
+  [Priority] NVARCHAR(50) NULL,
+  [Start] NVARCHAR(100) NULL,
+  [Finish] NVARCHAR(100) NULL,
+  [EstimatedLossTimeHr] NVARCHAR(50) NULL,
+  [TotalFailure] NVARCHAR(50) NULL,
+  [StartOfPeriod] NVARCHAR(100) NULL,
+  [EndOfPeriod] NVARCHAR(100) NULL;
+
+  ALTER TABLE [dbo].[SapNotifications] ADD
+  [FAILURE_MODE] NVARCHAR(100) NULL,
+  [FAILURE_MODE_DESC] NVARCHAR(500) NULL,
+  [FAILURE_DETAIL] NVARCHAR(100) NULL,
+  [FAILURE_DETAIL_DESC] NVARCHAR(500) NULL,
+  [FAILURE_CAUSE] NVARCHAR(100) NULL,
+  [FAILURE_CAUSE_DESC] NVARCHAR(500) NULL,
+  [ASSET_CLASS] NVARCHAR(100) NULL,
+  [ASSET_REPLACED_REPAIR] NVARCHAR(500) NULL;
+

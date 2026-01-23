@@ -57,17 +57,16 @@ public class ReliabilityStatusController : BaseController
         {
         var request = MapDataTableRequest();
         
-            // Query dari SapNotificationV2 (format CSV baru)
-            // Cek apakah tabel sudah ada, jika belum ada return empty result
-            IQueryable<SapNotificationV2> query;
+            // Query dari SapNotifications (format CSV V2 & lama)
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error, mengembalikan data kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada atau error, mengembalikan data kosong");
                 // Return empty result jika tabel belum ada
                 var emptyResult = new DataTableResponse<WorkOrderViewModel>
                 {
@@ -96,29 +95,42 @@ public class ReliabilityStatusController : BaseController
             if (pmCmType == "PM")
             {
                 // PM: Type = HM02 dan MAT = H03, H04, H05, H06, atau H07
+                // Gunakan property database yang sebenarnya, bukan NotMapped
                 query = query.Where(x => 
-                    x.Type != null && x.MAT != null &&
+                    (x.Type != null && x.MAT != null &&
                     x.Type.ToUpper().Trim() == "HM02" &&
                     (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
                      x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
-                     x.MAT.ToUpper().Trim() == "H07")
+                     x.MAT.ToUpper().Trim() == "H07")) ||
+                    // Fallback ke ORDER_TYPE jika Type kosong
+                    (string.IsNullOrEmpty(x.Type) && x.ORDER_TYPE != null && x.MAT != null &&
+                    x.ORDER_TYPE.ToUpper().Trim() == "HM02" &&
+                    (x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H04" || 
+                     x.MAT.ToUpper().Trim() == "H05" || x.MAT.ToUpper().Trim() == "H06" || 
+                     x.MAT.ToUpper().Trim() == "H07"))
                 );
             }
             else if (pmCmType == "CM")
             {
                 // CM: Type = HM01 dan MAT = H01, H02, H03, atau H05
                 query = query.Where(x => 
-                    x.Type != null && x.MAT != null &&
+                    (x.Type != null && x.MAT != null &&
                     x.Type.ToUpper().Trim() == "HM01" &&
                     (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
-                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")
+                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05")) ||
+                    // Fallback ke ORDER_TYPE jika Type kosong
+                    (string.IsNullOrEmpty(x.Type) && x.ORDER_TYPE != null && x.MAT != null &&
+                    x.ORDER_TYPE.ToUpper().Trim() == "HM01" &&
+                    (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02" || 
+                     x.MAT.ToUpper().Trim() == "H03" || x.MAT.ToUpper().Trim() == "H05"))
                 );
             }
         }
 
         if (!string.IsNullOrEmpty(status))
         {
-            query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
+            query = query.Where(x => x.NOTIF_SYSTEM_STATUS != null && x.NOTIF_SYSTEM_STATUS.Contains(status) ||
+                                     x.ORDER_SYS_STATUS != null && x.ORDER_SYS_STATUS.Contains(status));
         }
 
         // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
@@ -126,8 +138,7 @@ public class ReliabilityStatusController : BaseController
         {
             var assetTypeLower = assetType.ToLower();
             query = query.Where(x => 
-                x.FunctionalLocation != null && 
-                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                (x.FUNCTIONAL_LOCATION != null && x.FUNCTIONAL_LOCATION.ToLower().Contains(assetTypeLower))
             );
         }
 
@@ -149,29 +160,37 @@ public class ReliabilityStatusController : BaseController
         if (!string.IsNullOrEmpty(searchValue))
         {
             var searchLower = searchValue.ToLower();
-            // Search across all columns in Work Order Details table
+            // Search across all columns - gunakan property database yang sebenarnya sebelum ToList()
             query = query.Where(x => 
-                (x.Order != null && x.Order.ToLower().Contains(searchLower)) ||
+                (x.OrderNo != null && x.OrderNo.ToLower().Contains(searchLower)) ||
+                (x.ORDER_NUMBER != null && x.ORDER_NUMBER.ToLower().Contains(searchLower)) ||
                 (x.Description != null && x.Description.ToLower().Contains(searchLower)) ||
-                (x.FunctionalLocation != null && x.FunctionalLocation.ToLower().Contains(searchLower)) ||
-                (x.FunctLocDescrip != null && x.FunctLocDescrip.ToLower().Contains(searchLower)) ||
+                (x.NOTIF_DESCRIPTION != null && x.NOTIF_DESCRIPTION.ToLower().Contains(searchLower)) ||
+                (x.ORDER_DESCRIPTION != null && x.ORDER_DESCRIPTION.ToLower().Contains(searchLower)) ||
+                (x.FUNCTIONAL_LOCATION != null && x.FUNCTIONAL_LOCATION.ToLower().Contains(searchLower)) ||
+                (x.FUNCTLOC_DESCRP != null && x.FUNCTLOC_DESCRP.ToLower().Contains(searchLower)) ||
                 (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(searchLower)) ||
                 (x.Priority != null && x.Priority.ToLower().Contains(searchLower)) ||
                 (x.Type != null && x.Type.ToLower().Contains(searchLower)) ||
+                (x.ORDER_TYPE != null && x.ORDER_TYPE.ToLower().Contains(searchLower)) ||
                 (x.EnteredBy != null && x.EnteredBy.ToLower().Contains(searchLower)) ||
-                (x.SystemStatus != null && x.SystemStatus.ToLower().Contains(searchLower)) ||
-                (x.UserStatus != null && x.UserStatus.ToLower().Contains(searchLower)) ||
+                (x.NOTIF_SYSTEM_STATUS != null && x.NOTIF_SYSTEM_STATUS.ToLower().Contains(searchLower)) ||
+                (x.ORDER_SYS_STATUS != null && x.ORDER_SYS_STATUS.ToLower().Contains(searchLower)) ||
+                (x.NOTIF_USER_STATUS != null && x.NOTIF_USER_STATUS.ToLower().Contains(searchLower)) ||
+                (x.ORDER_USR_STATUS != null && x.ORDER_USR_STATUS.ToLower().Contains(searchLower)) ||
                 (x.ActStart != null && x.ActStart.ToLower().Contains(searchLower)) ||
+                (x.ORDER_ACT_STRT_DATE != null && x.ORDER_ACT_STRT_DATE.ToLower().Contains(searchLower)) ||
                 (x.ActualEnd != null && x.ActualEnd.ToLower().Contains(searchLower)) ||
-                (x.Equipment != null && x.Equipment.ToLower().Contains(searchLower)) ||
-                (x.FailureMode != null && x.FailureMode.ToLower().Contains(searchLower)) ||
-                (x.FailureModeDesc != null && x.FailureModeDesc.ToLower().Contains(searchLower)) ||
-                (x.FailureDetail != null && x.FailureDetail.ToLower().Contains(searchLower)) ||
-                (x.FailureDetailDesc != null && x.FailureDetailDesc.ToLower().Contains(searchLower)) ||
-                (x.FailureCause != null && x.FailureCause.ToLower().Contains(searchLower)) ||
-                (x.FailureCauseDesc != null && x.FailureCauseDesc.ToLower().Contains(searchLower)) ||
-                (x.AssetClass != null && x.AssetClass.ToLower().Contains(searchLower)) ||
-                (x.AssetReplacedRepair != null && x.AssetReplacedRepair.ToLower().Contains(searchLower))
+                (x.ORDER_ACT_FIN_DATE != null && x.ORDER_ACT_FIN_DATE.ToLower().Contains(searchLower)) ||
+                (x.EQUIPMENT != null && x.EQUIPMENT.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_MODE != null && x.FAILURE_MODE.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_MODE_DESC != null && x.FAILURE_MODE_DESC.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_DETAIL != null && x.FAILURE_DETAIL.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_DETAIL_DESC != null && x.FAILURE_DETAIL_DESC.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_CAUSE != null && x.FAILURE_CAUSE.ToLower().Contains(searchLower)) ||
+                (x.FAILURE_CAUSE_DESC != null && x.FAILURE_CAUSE_DESC.ToLower().Contains(searchLower)) ||
+                (x.ASSET_CLASS != null && x.ASSET_CLASS.ToLower().Contains(searchLower)) ||
+                (x.ASSET_REPLACED_REPAIR != null && x.ASSET_REPLACED_REPAIR.ToLower().Contains(searchLower))
             );
         }
 
@@ -242,7 +261,7 @@ public class ReliabilityStatusController : BaseController
         var totalRecords = allData.Count;
 
         // Sorting
-        IEnumerable<SapNotificationV2> sortedData = allData;
+        IEnumerable<SapNotification> sortedData = allData;
         if (!string.IsNullOrEmpty(request.SortColumn))
         {
             sortedData = request.SortColumnDirection == "desc" 
@@ -265,7 +284,7 @@ public class ReliabilityStatusController : BaseController
         {
             Id = x.ID,
             OrderNumber = x.Order ?? string.Empty,
-            OrderDescription = x.Description ?? string.Empty,
+            OrderDescription = x.Description ?? x.ORDER_DESCRIPTION ?? string.Empty,
             FunctionalLocation = x.FunctionalLocation ?? string.Empty,
             FlocDescription = x.FunctLocDescrip ?? string.Empty,
             WorkCenter = x.MnWkCtr ?? ExtractWorkCenter(x.FunctionalLocation), // Gunakan MnWkCtr dari CSV, fallback ke extract
@@ -325,15 +344,15 @@ public class ReliabilityStatusController : BaseController
     {
         try
         {
-            IQueryable<SapNotificationV2> query;
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan KPI kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada, mengembalikan KPI kosong");
                 return Ok(new ReliabilityStatusKPIData
                 {
                     TotalPM = 0,
@@ -593,15 +612,15 @@ public class ReliabilityStatusController : BaseController
     {
         try
         {
-            IQueryable<SapNotificationV2> query;
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan chart data kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada, mengembalikan chart data kosong");
                 return Ok(new ReliabilityStatusChartData
                 {
                     DistributionLabels = new List<string>(),
@@ -747,15 +766,15 @@ public class ReliabilityStatusController : BaseController
     {
         try
         {
-            IQueryable<SapNotificationV2> query;
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan work center counts kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada, mengembalikan work center counts kosong");
                 return Ok(new
                 {
                     mech = 0,
@@ -832,15 +851,15 @@ public class ReliabilityStatusController : BaseController
     {
         try
         {
-            IQueryable<SapNotificationV2> query;
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada, mengembalikan asset distribution kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada, mengembalikan asset distribution kosong");
                 return Ok(new
                 {
                     electrical = 0,
@@ -1165,6 +1184,21 @@ public class ReliabilityStatusController : BaseController
                 return BadRequest(new { success = false, message = "No data found in CSV file." });
             }
 
+            // Post-process: isi kolom dari format FTP/extended jika kosong (agar sama dengan sync FTP)
+            foreach (var r in records)
+            {
+                if (string.IsNullOrEmpty(r.Type)) r.Type = r.ORDER_TYPE ?? string.Empty;
+                if (string.IsNullOrEmpty(r.OrderNo)) r.OrderNo = r.ORDER_NUMBER ?? string.Empty;
+                if (string.IsNullOrEmpty(r.Description)) r.Description = r.NOTIF_DESCRIPTION ?? r.ORDER_DESCRIPTION ?? string.Empty;
+                if (string.IsNullOrEmpty(r.MAT)) r.MAT = r.PM_ACT_TYPE ?? string.Empty;
+                if (string.IsNullOrEmpty(r.ActStart)) r.ActStart = r.ORDER_ACT_STRT_DATE ?? string.Empty;
+                if (string.IsNullOrEmpty(r.ActStartTime)) r.ActStartTime = r.ORDER_ACT_STRT_TIME ?? string.Empty;
+                if (string.IsNullOrEmpty(r.ActualEnd)) r.ActualEnd = r.ORDER_ACT_FIN_DATE ?? string.Empty;
+                if (string.IsNullOrEmpty(r.ActFinish)) r.ActFinish = r.ORDER_ACT_FIN_TIME ?? string.Empty;
+                if (string.IsNullOrEmpty(r.BscStart)) r.BscStart = r.ORDER_START_DATE ?? string.Empty;
+                if (string.IsNullOrEmpty(r.BasicFin)) r.BasicFin = r.ORDER_FINISH_DATE ?? string.Empty;
+            }
+
             // Simpan ke SyncOperation
             var syncOperation = new SyncOperation
             {
@@ -1334,6 +1368,13 @@ public class ReliabilityStatusController : BaseController
                         }
                     }
 
+                    // Helper: ambil kolom opsional (CSV lama tanpa kolom ini tetap bisa di-import)
+                    string SafeGet(string name)
+                    {
+                        if (headerRecord == null || Array.IndexOf(headerRecord, name) < 0) return string.Empty;
+                        try { return csv.GetField(name) ?? string.Empty; } catch { return string.Empty; }
+                    }
+
                     // Read records manually untuk handle kolom "Desc" yang duplikat
                     // Gunakan SapNotificationV2CsvMap untuk parsing, kemudian convert ke entity
                     while (csv.Read())
@@ -1360,12 +1401,12 @@ public class ReliabilityStatusController : BaseController
                             ActStartTime = csv.GetField("ActStart") ?? string.Empty,
                             ActFinish = csv.GetField("Act.finish") ?? string.Empty,
                             Priority = csv.GetField("Priority") ?? string.Empty,
-                            Equipment = csv.GetField("Equipment") ?? string.Empty,
-                            FailureMode = csv.GetField("Failure Mode") ?? string.Empty,
-                            FailureDetail = csv.GetField("Failure Detail by user (if any)") ?? string.Empty,
-                            FailureCause = csv.GetField("Failure Cause") ?? string.Empty,
-                            AssetClass = csv.GetField("Asset Class") ?? string.Empty,
-                            AssetReplacedRepair = csv.GetField("Asset Replaced/Repair (for corrective maintenance if any)") ?? string.Empty,
+                            Equipment = SafeGet("Equipment"),
+                            FailureMode = SafeGet("Failure Mode"),
+                            FailureDetail = SafeGet("Failure Detail by user (if any)"),
+                            FailureCause = SafeGet("Failure Cause"),
+                            AssetClass = SafeGet("Asset Class"),
+                            AssetReplacedRepair = SafeGet("Asset Replaced/Repair (for corrective maintenance if any)"),
                             Start = csv.GetField("start") ?? string.Empty,
                             Finish = csv.GetField("finish") ?? string.Empty,
                             EstimatedLossTimeHr = csv.GetField("estimated loss time [Hr]") ?? string.Empty,
@@ -1412,23 +1453,23 @@ public class ReliabilityStatusController : BaseController
             _unitofwork.SyncOperation.Insert(syncOperation);
             await _unitofwork.SaveAsync();
 
-            // Simpan ke tabel SapNotificationV2 (tabel terpisah)
-            // Convert dari SapNotificationV2CsvMap ke SapNotificationV2 entity
-            var sapNotificationV2Records = records.Select(r => new SapNotificationV2
+            // Simpan ke tabel SapNotifications (format V2)
+            // Convert dari SapNotificationV2CsvMap ke SapNotification entity
+            var sapNotificationRecords = records.Select(r => new SapNotification
             {
                 SyncOperationID = syncOperation.ID,
-                Id = r.Id ?? string.Empty,
+                CsvId = r.Id ?? string.Empty,
                 Message = r.Message ?? string.Empty,
-                Order = r.Order ?? string.Empty,
+                OrderNo = r.Order ?? string.Empty,
                 Type = r.Type ?? string.Empty,
-                FunctionalLocation = r.FunctionalLocation ?? string.Empty,
+                FUNCTIONAL_LOCATION = r.FunctionalLocation ?? string.Empty,
                 RefDate = r.RefDate ?? string.Empty,
                 MnWkCtr = r.MnWkCtr ?? string.Empty,
                 Description = r.Description ?? string.Empty,
-                FunctLocDescrip = r.FunctLocDescrip ?? string.Empty,
+                FUNCTLOC_DESCRP = r.FunctLocDescrip ?? string.Empty,
                 EnteredBy = r.EnteredBy ?? string.Empty,
-                SystemStatus = r.SystemStatus ?? string.Empty,
-                UserStatus = r.UserStatus ?? string.Empty,
+                NOTIF_SYSTEM_STATUS = r.SystemStatus ?? string.Empty,
+                NOTIF_USER_STATUS = r.UserStatus ?? string.Empty,
                 MAT = r.MAT ?? string.Empty,
                 BscStart = r.BscStart ?? string.Empty,
                 ActStart = r.ActStart ?? string.Empty,
@@ -1437,15 +1478,15 @@ public class ReliabilityStatusController : BaseController
                 ActStartTime = r.ActStartTime ?? string.Empty,
                 ActFinish = r.ActFinish ?? string.Empty,
                 Priority = r.Priority ?? string.Empty,
-                Equipment = r.Equipment ?? string.Empty,
-                FailureMode = r.FailureMode ?? string.Empty,
-                FailureModeDesc = r.FailureModeDesc ?? string.Empty,
-                FailureDetail = r.FailureDetail ?? string.Empty,
-                FailureDetailDesc = r.FailureDetailDesc ?? string.Empty,
-                FailureCause = r.FailureCause ?? string.Empty,
-                FailureCauseDesc = r.FailureCauseDesc ?? string.Empty,
-                AssetClass = r.AssetClass ?? string.Empty,
-                AssetReplacedRepair = r.AssetReplacedRepair ?? string.Empty,
+                EQUIPMENT = r.Equipment ?? string.Empty,
+                FAILURE_MODE = r.FailureMode ?? string.Empty,
+                FAILURE_MODE_DESC = r.FailureModeDesc ?? string.Empty,
+                FAILURE_DETAIL = r.FailureDetail ?? string.Empty,
+                FAILURE_DETAIL_DESC = r.FailureDetailDesc ?? string.Empty,
+                FAILURE_CAUSE = r.FailureCause ?? string.Empty,
+                FAILURE_CAUSE_DESC = r.FailureCauseDesc ?? string.Empty,
+                ASSET_CLASS = r.AssetClass ?? string.Empty,
+                ASSET_REPLACED_REPAIR = r.AssetReplacedRepair ?? string.Empty,
                 Start = r.Start ?? string.Empty,
                 Finish = r.Finish ?? string.Empty,
                 EstimatedLossTimeHr = r.EstimatedLossTimeHr ?? string.Empty,
@@ -1454,9 +1495,9 @@ public class ReliabilityStatusController : BaseController
                 EndOfPeriod = r.EndOfPeriod ?? string.Empty
             }).ToList();
 
-            foreach (var record in sapNotificationV2Records)
+            foreach (var record in sapNotificationRecords)
             {
-                _unitofwork.SapNotificationV2.Insert(record);
+                _unitofwork.SapNotification.Insert(record);
             }
             await _unitofwork.SaveAsync();
 
@@ -1512,16 +1553,16 @@ public class ReliabilityStatusController : BaseController
         {
             var request = MapDataTableRequest();
             
-            // Ambil data dari SapNotificationV2, group by FunctionalLocation
-            IQueryable<SapNotificationV2> query;
+            // Ambil data dari SapNotifications, group by FunctionalLocation
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada atau error");
                 var emptyResult = new DataTableResponse<ReliabilitySummaryViewModel>
                 {
                     Draw = request.Draw,
@@ -1533,15 +1574,18 @@ public class ReliabilityStatusController : BaseController
             }
 
             // Group by FunctionalLocation dan ambil data pertama untuk setiap FuncLoc
+            // Gunakan FUNCTIONAL_LOCATION (bukan FunctionalLocation) karena FunctionalLocation adalah [NotMapped]
             var groupedData = query
-                .Where(x => !string.IsNullOrEmpty(x.FunctionalLocation))
-                .GroupBy(x => x.FunctionalLocation)
+                .Where(x => !string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION))
+                .GroupBy(x => x.FUNCTIONAL_LOCATION)
                 .Select(g => new
                 {
                     FunctionalLocation = g.Key,
                     FirstRecord = g.First()
                 })
                 .ToList();
+
+            _logger.Debug($"GetReliabilitySummary: Found {groupedData.Count} unique FunctionalLocations");
 
             // Ambil data reliability yang sudah disimpan (jika ada)
             List<ReliabilityData> reliabilityDataList = new List<ReliabilityData>();
@@ -1577,14 +1621,14 @@ public class ReliabilityStatusController : BaseController
                     rcmData = null;
                 }
 
-                // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotificationV2
+                // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotifications
                 decimal? mtbf = 0;
                 decimal? mttr = 0;
 
                 try
                 {
-                    // Ambil data dari SapNotificationV2 dengan kolom Start, Finish, dan TotalFailure
-                    var sapDataForCalculation = query.Where(x => x.FunctionalLocation == funcLoc &&
+                    // Ambil data dari SapNotifications dengan kolom Start, Finish, dan TotalFailure
+                    var sapDataForCalculation = query.Where(x => x.FUNCTIONAL_LOCATION == funcLoc &&
                         !string.IsNullOrEmpty(x.Start) &&
                         !string.IsNullOrEmpty(x.Finish) &&
                         !string.IsNullOrEmpty(x.TotalFailure))
@@ -1624,15 +1668,15 @@ public class ReliabilityStatusController : BaseController
                 return new ReliabilitySummaryViewModel
                 {
                     FunctionalLocation = funcLoc ?? string.Empty,
-                    FunctLocDescrip = savedData?.FunctLocDescrip ?? sapData?.FunctLocDescrip ?? string.Empty,
+                    FunctLocDescrip = savedData?.FunctLocDescrip ?? sapData?.FUNCTLOC_DESCRP ?? string.Empty,
                     MainWorkCenter = savedData?.MainWorkCenter ?? sapData?.MnWkCtr ?? string.Empty,
-                    AssetClass = savedData?.AssetClass ?? sapData?.AssetClass ?? string.Empty,
+                    AssetClass = savedData?.AssetClass ?? sapData?.ASSET_CLASS ?? string.Empty,
                     Mtbf = mtbf,
                     Mttr = mttr,
-                    FailureDesc = savedData?.FailureDesc ?? "-",
-                    FailureDetailDesc = savedData?.FailureDetailDesc ?? "-",
-                    FailureCauseDesc = savedData?.FailureCauseDesc ?? "-",
-                    AssetReplace = savedData?.AssetReplace ?? "-"
+                    FailureDesc = savedData?.FailureDesc ?? sapData?.FAILURE_MODE_DESC ?? "-",
+                    FailureDetailDesc = savedData?.FailureDetailDesc ?? sapData?.FAILURE_DETAIL_DESC ?? "-",
+                    FailureCauseDesc = savedData?.FailureCauseDesc ?? sapData?.FAILURE_CAUSE_DESC ?? "-",
+                    AssetReplace = savedData?.AssetReplace ?? sapData?.ASSET_REPLACED_REPAIR ?? "-"
                 };
             }).ToList();
 
@@ -1694,9 +1738,9 @@ public class ReliabilityStatusController : BaseController
                 return BadRequest(new { success = false, message = "FunctionalLocation cannot be empty" });
             }
 
-            // Ambil data dari SapNotificationV2
-            var sapData = _unitofwork.SapNotificationV2.Get()
-                .FirstOrDefault(x => x.FunctionalLocation == functionalLocation);
+            // Ambil data dari SapNotifications
+            var sapData = _unitofwork.SapNotification.Get()
+                .FirstOrDefault(x => x.FUNCTIONAL_LOCATION == functionalLocation);
 
             if (sapData == null)
             {
@@ -1733,8 +1777,8 @@ public class ReliabilityStatusController : BaseController
             int failureCount = 0;
             try
             {
-                failureCount = _unitofwork.SapNotificationV2.Get()
-                    .Count(x => x.FunctionalLocation == functionalLocation &&
+                failureCount = _unitofwork.SapNotification.Get()
+                    .Count(x => x.FUNCTIONAL_LOCATION == functionalLocation &&
                         x.Type != null && x.MAT != null &&
                         x.Type.ToUpper().Trim() == "HM01" &&
                         (x.MAT.ToUpper().Trim() == "H01" || x.MAT.ToUpper().Trim() == "H02"));
@@ -1745,15 +1789,15 @@ public class ReliabilityStatusController : BaseController
                 failureCount = 0;
             }
 
-            // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotificationV2
+            // Hitung MTBF dan MTTR menggunakan kolom Start, Finish, dan TotalFailure dari SapNotifications
             decimal? mtbf = 0;
             decimal? mttr = 0;
 
             try
             {
-                // Ambil data dari SapNotificationV2 dengan kolom Start, Finish, dan TotalFailure
-                var sapDataForCalculation = _unitofwork.SapNotificationV2.Get()
-                    .Where(x => x.FunctionalLocation == functionalLocation &&
+                // Ambil data dari SapNotifications dengan kolom Start, Finish, dan TotalFailure
+                var sapDataForCalculation = _unitofwork.SapNotification.Get()
+                    .Where(x => x.FUNCTIONAL_LOCATION == functionalLocation &&
                         !string.IsNullOrEmpty(x.Start) &&
                         !string.IsNullOrEmpty(x.Finish) &&
                         !string.IsNullOrEmpty(x.TotalFailure))
@@ -1808,7 +1852,7 @@ public class ReliabilityStatusController : BaseController
                 Risk = rcmData?.RiskCategory ?? string.Empty
             };
 
-            // Ambil MAIN_WORK_CTR dari SapNotificationV2
+            // Ambil MAIN_WORK_CTR (MnWkCtr) dari SapNotifications
             var mainWorkCenter = sapData.MnWkCtr ?? string.Empty;
             
             // Dapatkan list failure modes berdasarkan MAIN_WORK_CTR
@@ -2073,8 +2117,8 @@ public class ReliabilityStatusController : BaseController
             }
 
             // Ambil data SAP untuk mendapatkan data default
-            var sapData = _unitofwork.SapNotificationV2.Get()
-                .FirstOrDefault(x => x.FunctionalLocation == model.FuncLoc);
+            var sapData = _unitofwork.SapNotification.Get()
+                .FirstOrDefault(x => x.FUNCTIONAL_LOCATION == model.FuncLoc);
 
             if (sapData == null)
             {
@@ -2157,22 +2201,22 @@ public class ReliabilityStatusController : BaseController
     }
 
     /// <summary>
-    /// Get data MnWkCtr yang unik dari SapNotificationV2 untuk dropdown filter
+    /// Get data MnWkCtr yang unik dari SapNotifications untuk dropdown filter
     /// </summary>
     [HttpGet]
     public IActionResult GetMnWkCtrOptions()
     {
         try
         {
-            IQueryable<SapNotificationV2> query;
+            IQueryable<SapNotification> query;
             try
             {
-                var allNotifications = _unitofwork.SapNotificationV2.Get();
+                var allNotifications = _unitofwork.SapNotification.Get();
                 query = allNotifications.AsQueryable();
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Tabel SapNotificationV2 belum ada atau error, mengembalikan list kosong");
+                _logger.Warning(ex, "Tabel SapNotifications belum ada atau error, mengembalikan list kosong");
                 return Ok(new List<string>());
             }
 
@@ -2217,7 +2261,7 @@ public class ReliabilityStatusController : BaseController
             List<string> functionalLocations = new List<string>();
             try
             {
-                var sapQuery = _unitofwork.SapNotificationV2.Get().AsQueryable();
+                var sapQuery = _unitofwork.SapNotification.Get().AsQueryable();
                 
                 // Filter berdasarkan MnWkCtr jika ada
                 if (!string.IsNullOrEmpty(mnWkCtr))
@@ -2243,7 +2287,7 @@ public class ReliabilityStatusController : BaseController
             }
             catch (Exception ex)
             {
-                _logger.Warning(ex, "Error saat mengambil FunctionalLocation dari SapNotificationV2 untuk filter");
+                _logger.Warning(ex, "Error saat mengambil FunctionalLocation dari SapNotifications untuk filter");
             }
 
             // Filter ReliabilityData berdasarkan FunctionalLocation yang sesuai

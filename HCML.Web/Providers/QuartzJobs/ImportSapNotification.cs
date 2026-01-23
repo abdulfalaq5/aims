@@ -8,6 +8,7 @@ using HCML.Web.Models;
 using Quartz;
 using Serilog;
 using System.Globalization;
+using System.IO;
 using ILogger = Serilog.ILogger;
 
 namespace HCML.Web.Providers.QuartzJobs
@@ -100,23 +101,38 @@ namespace HCML.Web.Providers.QuartzJobs
                     {
                         string localFilePath = Path.Combine(localPathDir, filename);
                         _logger.Debug($"Reading file {localFilePath} locally.");
-                        IEnumerable<SapNotification> records;
                         var config = new CsvConfiguration(CultureInfo.InvariantCulture)
                         {
                             Delimiter = ";",
-                            BadDataFound = null
+                            BadDataFound = null,
+                            HeaderValidated = null,
+                            MissingFieldFound = null
                         };
                         using (var reader = new StreamReader(localFilePath))
                         using (var csv = new CsvReader(reader, config))
                         {
                             try
                             {
-                                records = csv.GetRecords<SapNotification>();
-                                var sync = new SyncOperation() { CreatedOn = DateTime.Now, HostName = "localhost", SapNotifications = records.ToArray(), FileName = filename };
+                                var recordsList = csv.GetRecords<SapNotification>().ToList();
+                                // Post-process: isi kolom dari format FTP/extended jika kosong (agar sama dengan import CSV)
+                                foreach (var r in recordsList)
+                                {
+                                    if (string.IsNullOrEmpty(r.Type)) r.Type = r.ORDER_TYPE ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.OrderNo)) r.OrderNo = r.ORDER_NUMBER ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.Description)) r.Description = r.NOTIF_DESCRIPTION ?? r.ORDER_DESCRIPTION ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.MAT)) r.MAT = r.PM_ACT_TYPE ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.ActStart)) r.ActStart = r.ORDER_ACT_STRT_DATE ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.ActStartTime)) r.ActStartTime = r.ORDER_ACT_STRT_TIME ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.ActualEnd)) r.ActualEnd = r.ORDER_ACT_FIN_DATE ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.ActFinish)) r.ActFinish = r.ORDER_ACT_FIN_TIME ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.BscStart)) r.BscStart = r.ORDER_START_DATE ?? string.Empty;
+                                    if (string.IsNullOrEmpty(r.BasicFin)) r.BasicFin = r.ORDER_FINISH_DATE ?? string.Empty;
+                                }
+                                var sync = new SyncOperation() { CreatedOn = DateTime.Now, HostName = "localhost", SapNotifications = recordsList.ToArray(), FileName = filename };
                                 _unitofwork.SyncOperation.Insert(sync);
+                                await _unitofwork.SaveAsync();
 
                                 notifications.Add(filename, sync.SapNotifications);
-                                //_unitofwork.SapNotification.Insert(records.ToArray());
                             }
                             catch (ValidationException ex)
                             {
@@ -145,6 +161,125 @@ namespace HCML.Web.Providers.QuartzJobs
             }
         }
 
+        /// <summary>
+        /// Simulasi sync dari file CSV lokal (tanpa FTP). 
+        /// Membaca file, parse ke SapNotification, insert ke SyncOperation + SapNotifications, lalu AddOrUpdateAssetIntegrity.
+        /// Digunakan untuk testing agar data tampil di /ReliabilityStatus.
+        /// </summary>
+        /// <param name="localFilePath">Path absolut ke file CSV (mis. /Users/.../4. -20250101-DEV.csv)</param>
+        public async Task ImportFromLocalFileAsync(string localFilePath)
+        {
+            if (string.IsNullOrWhiteSpace(localFilePath) || !File.Exists(localFilePath))
+            {
+                throw new FileNotFoundException("File tidak ditemukan.", localFilePath);
+            }
+
+            using (var scope = _provider.CreateScope())
+            {
+                _unitofwork = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
+                var fileName = Path.GetFileName(localFilePath);
+                _logger.Debug($"[Simulate] importing SAP Notification from local file: {localFilePath}");
+
+                var config = new CsvConfiguration(CultureInfo.InvariantCulture)
+                {
+                    Delimiter = ";",
+                    BadDataFound = null,
+                    HeaderValidated = null,
+                    MissingFieldFound = null
+                };
+
+                List<SapNotification> recordsList;
+                using (var reader = new StreamReader(localFilePath))
+                using (var csv = new CsvReader(reader, config))
+                {
+                    recordsList = csv.GetRecords<SapNotification>().ToList();
+                }
+
+                _logger.Debug($"[Simulate] Parsed {recordsList.Count} records from CSV");
+
+                // Post-process: isi kolom dari format FTP/extended jika kosong (agar sama dengan import CSV)
+                int processedCount = 0;
+                foreach (var r in recordsList)
+                {
+                    // Map kolom utama yang digunakan oleh ReliabilityStatus
+                    // Type: dari ORDER_TYPE atau NOTIF_TYPE (jika ada di CSV)
+                    if (string.IsNullOrEmpty(r.Type)) 
+                    {
+                        r.Type = r.ORDER_TYPE ?? string.Empty;
+                        // Jika masih kosong, coba ambil dari NOTIF_TYPE (jika ada property-nya)
+                        // Catatan: NOTIF_TYPE tidak ada di model, jadi kita hanya pakai ORDER_TYPE
+                    }
+                    
+                    // OrderNo: dari ORDER_NUMBER
+                    if (string.IsNullOrEmpty(r.OrderNo)) r.OrderNo = r.ORDER_NUMBER ?? string.Empty;
+                    
+                    // Description: dari NOTIF_DESCRIPTION atau ORDER_DESCRIPTION
+                    if (string.IsNullOrEmpty(r.Description)) r.Description = r.NOTIF_DESCRIPTION ?? r.ORDER_DESCRIPTION ?? string.Empty;
+                    
+                    // MAT: dari PM_ACT_TYPE
+                    if (string.IsNullOrEmpty(r.MAT)) r.MAT = r.PM_ACT_TYPE ?? string.Empty;
+                    
+                    // Date fields
+                    if (string.IsNullOrEmpty(r.ActStart)) r.ActStart = r.ORDER_ACT_STRT_DATE ?? string.Empty;
+                    if (string.IsNullOrEmpty(r.ActStartTime)) r.ActStartTime = r.ORDER_ACT_STRT_TIME ?? string.Empty;
+                    if (string.IsNullOrEmpty(r.ActualEnd)) r.ActualEnd = r.ORDER_ACT_FIN_DATE ?? string.Empty;
+                    if (string.IsNullOrEmpty(r.ActFinish)) r.ActFinish = r.ORDER_ACT_FIN_TIME ?? string.Empty;
+                    if (string.IsNullOrEmpty(r.BscStart)) r.BscStart = r.ORDER_START_DATE ?? string.Empty;
+                    if (string.IsNullOrEmpty(r.BasicFin)) r.BasicFin = r.ORDER_FINISH_DATE ?? string.Empty;
+                    
+                    // Pastikan kolom yang digunakan untuk query terisi
+                    // SystemStatus dan UserStatus dari NOTIF_SYSTEM_STATUS dan NOTIF_USER_STATUS (sudah ter-map otomatis)
+                    // Priority dari CSV header PRIORITY (harus ter-map otomatis)
+                    // FunctionalLocation dari FUNCTIONAL_LOCATION (sudah ter-map otomatis)
+                    // MnWkCtr dari MAIN_WORK_CTR (harus ter-map otomatis dengan [Name("MAIN_WORK_CTR")])
+                    
+                    processedCount++;
+                    if (processedCount <= 3)
+                    {
+                        _logger.Debug($"[Simulate] Sample record {processedCount}: NOTIF_NUMBER={r.NOTIF_NUMBER}, Type={r.Type}, OrderNo={r.OrderNo}, Description={r.Description?.Substring(0, Math.Min(50, r.Description?.Length ?? 0))}, FUNCTIONAL_LOCATION={r.FUNCTIONAL_LOCATION}, ORDER_SYS_STATUS={r.ORDER_SYS_STATUS}, MnWkCtr={r.MnWkCtr}, Priority={r.Priority}");
+                    }
+                }
+                
+                _logger.Debug($"[Simulate] Post-processed {processedCount} records");
+
+                var sync = new SyncOperation
+                {
+                    CreatedOn = DateTime.Now,
+                    HostName = "localhost",
+                    FileName = fileName.Length > 230 ? fileName.Substring(0, 230) : fileName,
+                    SapNotifications = recordsList
+                };
+                _unitofwork.SyncOperation.Insert(sync);
+                await _unitofwork.SaveAsync();
+                
+                _logger.Debug($"[Simulate] Inserted SyncOperation ID={sync.ID} with {recordsList.Count} SapNotifications");
+
+                var notifications = new Dictionary<string, IEnumerable<SapNotification>>
+                {
+                    { fileName, recordsList }
+                };
+                await _unitofwork.SapNotification.AddOrUpdateAssetIntegrity(notifications, scope);
+
+                // Verifikasi: cek apakah data benar-benar ter-insert
+                var countAfterInsert = _unitofwork.SapNotification.Get().Count();
+                _logger.Debug($"[Simulate] Total SapNotifications in DB after insert: {countAfterInsert}");
+                
+                if (countAfterInsert == 0)
+                {
+                    _logger.Warning("[Simulate] PERINGATAN: Tidak ada data SapNotification di database setelah insert!");
+                }
+                else
+                {
+                    var sampleData = _unitofwork.SapNotification.Get().Take(3).ToList();
+                    foreach (var sample in sampleData)
+                    {
+                        _logger.Debug($"[Simulate] Sample DB record: ID={sample.ID}, NOTIF_NUMBER={sample.NOTIF_NUMBER}, Type={sample.Type}, OrderNo={sample.OrderNo}, FUNCTIONAL_LOCATION={sample.FUNCTIONAL_LOCATION}");
+                    }
+                }
+
+                _logger.Debug($"[Simulate] selesai. {recordsList.Count} notifikasi diimport dari {fileName}");
+            }
+        }
 
     }
 
