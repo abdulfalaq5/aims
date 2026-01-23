@@ -81,12 +81,32 @@ public class ReliabilityStatusController : BaseController
         // Apply filters
         if (!string.IsNullOrEmpty(assetCategory))
         {
-            // Filter berdasarkan asset category jika ada mapping
+            // Filter berdasarkan asset category (Mech, Elect, Inst) dari MnWkCtr atau ASSET_CLASS
+            var assetCategoryLower = assetCategory.ToLower();
+            query = query.Where(x => 
+                (x.MnWkCtr != null && (
+                    (assetCategoryLower == "mech" && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
+                    (assetCategoryLower == "elect" && (x.MnWkCtr.ToLower().Contains("elec") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                    (assetCategoryLower == "inst" && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument")))
+                )) ||
+                (x.ASSET_CLASS != null && (
+                    (assetCategoryLower == "mech" && x.ASSET_CLASS.ToLower().Contains("mech")) ||
+                    (assetCategoryLower == "elect" && x.ASSET_CLASS.ToLower().Contains("elec")) ||
+                    (assetCategoryLower == "inst" && x.ASSET_CLASS.ToLower().Contains("inst"))
+                ))
+            );
         }
 
         if (!string.IsNullOrEmpty(workCenter))
         {
-            // Filter berdasarkan work center
+            // Filter berdasarkan work center dari MnWkCtr atau extract dari FUNCTIONAL_LOCATION
+            var workCenterLower = workCenter.ToLower();
+            var allDataForWorkCenter = query.ToList();
+            allDataForWorkCenter = allDataForWorkCenter.Where(x => 
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(workCenterLower)) ||
+                (!string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION) && ExtractWorkCenter(x.FUNCTIONAL_LOCATION).ToLower() == workCenterLower)
+            ).ToList();
+            query = allDataForWorkCenter.AsQueryable();
         }
 
         if (!string.IsNullOrEmpty(pmCmType))
@@ -363,6 +383,36 @@ public class ReliabilityStatusController : BaseController
             }
 
         // Apply same filters as GetWorkOrders
+        // Filter berdasarkan Asset Category
+        if (!string.IsNullOrEmpty(assetCategory))
+        {
+            var assetCategoryLower = assetCategory.ToLower();
+            query = query.Where(x => 
+                (x.MnWkCtr != null && (
+                    (assetCategoryLower == "mech" && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
+                    (assetCategoryLower == "elect" && (x.MnWkCtr.ToLower().Contains("elec") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                    (assetCategoryLower == "inst" && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument")))
+                )) ||
+                (x.ASSET_CLASS != null && (
+                    (assetCategoryLower == "mech" && x.ASSET_CLASS.ToLower().Contains("mech")) ||
+                    (assetCategoryLower == "elect" && x.ASSET_CLASS.ToLower().Contains("elec")) ||
+                    (assetCategoryLower == "inst" && x.ASSET_CLASS.ToLower().Contains("inst"))
+                ))
+            );
+        }
+
+        // Filter berdasarkan Work Center
+        if (!string.IsNullOrEmpty(workCenter))
+        {
+            var workCenterLower = workCenter.ToLower();
+            var allDataForWorkCenter = query.ToList();
+            allDataForWorkCenter = allDataForWorkCenter.Where(x => 
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(workCenterLower)) ||
+                (!string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION) && ExtractWorkCenter(x.FUNCTIONAL_LOCATION).ToLower() == workCenterLower)
+            ).ToList();
+            query = allDataForWorkCenter.AsQueryable();
+        }
+
         // Filter PM/CM berdasarkan kombinasi Type dan MAT
         if (!string.IsNullOrEmpty(pmCmType))
         {
@@ -394,21 +444,25 @@ public class ReliabilityStatusController : BaseController
             query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
         }
 
-        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FUNCTIONAL_LOCATION
         if (!string.IsNullOrEmpty(assetType))
         {
             var assetTypeLower = assetType.ToLower();
             query = query.Where(x => 
-                x.FunctionalLocation != null && 
-                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                x.FUNCTIONAL_LOCATION != null && 
+                x.FUNCTIONAL_LOCATION.ToLower().Contains(assetTypeLower)
             );
         }
 
         // Apply work center filter
         if (!string.IsNullOrEmpty(workCenter))
         {
+            var workCenterLower = workCenter.ToLower();
             var allData = query.ToList();
-            allData = allData.Where(x => ExtractWorkCenter(x.FunctionalLocation) == workCenter).ToList();
+            allData = allData.Where(x => 
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(workCenterLower)) ||
+                (!string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION) && ExtractWorkCenter(x.FUNCTIONAL_LOCATION).ToLower() == workCenterLower)
+            ).ToList();
             query = allData.AsQueryable();
         }
 
@@ -631,6 +685,36 @@ public class ReliabilityStatusController : BaseController
             }
 
         // Apply filters
+        // Filter berdasarkan Asset Category
+        if (!string.IsNullOrEmpty(assetCategory))
+        {
+            var assetCategoryLower = assetCategory.ToLower();
+            query = query.Where(x => 
+                (x.MnWkCtr != null && (
+                    (assetCategoryLower == "mech" && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
+                    (assetCategoryLower == "elect" && (x.MnWkCtr.ToLower().Contains("elec") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                    (assetCategoryLower == "inst" && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument")))
+                )) ||
+                (x.ASSET_CLASS != null && (
+                    (assetCategoryLower == "mech" && x.ASSET_CLASS.ToLower().Contains("mech")) ||
+                    (assetCategoryLower == "elect" && x.ASSET_CLASS.ToLower().Contains("elec")) ||
+                    (assetCategoryLower == "inst" && x.ASSET_CLASS.ToLower().Contains("inst"))
+                ))
+            );
+        }
+
+        // Filter berdasarkan Work Center
+        if (!string.IsNullOrEmpty(workCenter))
+        {
+            var workCenterLower = workCenter.ToLower();
+            var allDataForWorkCenter = query.ToList();
+            allDataForWorkCenter = allDataForWorkCenter.Where(x => 
+                (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(workCenterLower)) ||
+                (!string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION) && ExtractWorkCenter(x.FUNCTIONAL_LOCATION).ToLower() == workCenterLower)
+            ).ToList();
+            query = allDataForWorkCenter.AsQueryable();
+        }
+
         // Filter PM/CM berdasarkan kombinasi Type dan MAT
         if (!string.IsNullOrEmpty(pmCmType))
         {
@@ -662,13 +746,13 @@ public class ReliabilityStatusController : BaseController
             query = query.Where(x => x.SystemStatus != null && x.SystemStatus.Contains(status));
         }
 
-        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FunctionalLocation
+        // Filter berdasarkan Asset Type (BD, MBH, MDA) dari FUNCTIONAL_LOCATION
         if (!string.IsNullOrEmpty(assetType))
         {
             var assetTypeLower = assetType.ToLower();
             query = query.Where(x => 
-                x.FunctionalLocation != null && 
-                x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                x.FUNCTIONAL_LOCATION != null && 
+                x.FUNCTIONAL_LOCATION.ToLower().Contains(assetTypeLower)
             );
         }
 
@@ -680,8 +764,8 @@ public class ReliabilityStatusController : BaseController
         // Distribution by Work Center
         var allDataForChart = query.ToList();
         var distributionData = allDataForChart
-            .Where(x => x.FunctionalLocation != null)
-            .GroupBy(x => ExtractWorkCenter(x.FunctionalLocation))
+            .Where(x => x.FUNCTIONAL_LOCATION != null)
+            .GroupBy(x => ExtractWorkCenter(x.FUNCTIONAL_LOCATION))
             .Select(g => new { WorkCenter = g.Key, Count = g.Count() })
             .ToList();
 
@@ -870,12 +954,42 @@ public class ReliabilityStatusController : BaseController
             }
 
             // Apply filters
+            // Filter berdasarkan Asset Category
+            if (!string.IsNullOrEmpty(assetCategory))
+            {
+                var assetCategoryLower = assetCategory.ToLower();
+                query = query.Where(x => 
+                    (x.MnWkCtr != null && (
+                        (assetCategoryLower == "mech" && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
+                        (assetCategoryLower == "elect" && (x.MnWkCtr.ToLower().Contains("elec") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                        (assetCategoryLower == "inst" && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument")))
+                    )) ||
+                    (x.ASSET_CLASS != null && (
+                        (assetCategoryLower == "mech" && x.ASSET_CLASS.ToLower().Contains("mech")) ||
+                        (assetCategoryLower == "elect" && x.ASSET_CLASS.ToLower().Contains("elec")) ||
+                        (assetCategoryLower == "inst" && x.ASSET_CLASS.ToLower().Contains("inst"))
+                    ))
+                );
+            }
+
+            // Filter berdasarkan Work Center
+            if (!string.IsNullOrEmpty(workCenter))
+            {
+                var workCenterLower = workCenter.ToLower();
+                var allDataForWorkCenter = query.ToList();
+                allDataForWorkCenter = allDataForWorkCenter.Where(x => 
+                    (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains(workCenterLower)) ||
+                    (!string.IsNullOrEmpty(x.FUNCTIONAL_LOCATION) && ExtractWorkCenter(x.FUNCTIONAL_LOCATION).ToLower() == workCenterLower)
+                ).ToList();
+                query = allDataForWorkCenter.AsQueryable();
+            }
+
             if (!string.IsNullOrEmpty(assetType))
             {
                 var assetTypeLower = assetType.ToLower();
                 query = query.Where(x => 
-                    x.FunctionalLocation != null && 
-                    x.FunctionalLocation.ToLower().Contains(assetTypeLower)
+                    x.FUNCTIONAL_LOCATION != null && 
+                    x.FUNCTIONAL_LOCATION.ToLower().Contains(assetTypeLower)
                 );
             }
 
@@ -915,6 +1029,8 @@ public class ReliabilityStatusController : BaseController
             // Apply date filters
             var allData = query.ToList();
             
+            _logger.Debug($"GetAssetDistribution: Found {allData.Count} records after filters (assetType={assetType}, pmCmType={pmCmType}, status={status}, priority={priority})");
+            
             if (!string.IsNullOrEmpty(startDate) && DateTime.TryParse(startDate, out var start))
             {
                 allData = allData.Where(x => 
@@ -942,25 +1058,28 @@ public class ReliabilityStatusController : BaseController
             }
 
             // Count by Asset Category berdasarkan MnWkCtr atau AssetClass
+            // Gunakan property database langsung (MnWkCtr, ASSET_CLASS) bukan alias [NotMapped]
             var electrical = allData.Count(x => 
-                (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("elect") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
-                (x.AssetClass != null && x.AssetClass.ToLower().Contains("elect"))
+                (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("elec") || x.MnWkCtr.ToLower().Contains("electrical"))) ||
+                (x.ASSET_CLASS != null && x.ASSET_CLASS.ToLower().Contains("elec"))
             );
 
             var mechanical = allData.Count(x => 
                 (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("mech") || x.MnWkCtr.ToLower().Contains("mechanical"))) ||
-                (x.AssetClass != null && x.AssetClass.ToLower().Contains("mech"))
+                (x.ASSET_CLASS != null && x.ASSET_CLASS.ToLower().Contains("mech"))
             );
 
             var instrument = allData.Count(x => 
                 (x.MnWkCtr != null && (x.MnWkCtr.ToLower().Contains("inst") || x.MnWkCtr.ToLower().Contains("instrument"))) ||
-                (x.AssetClass != null && x.AssetClass.ToLower().Contains("inst"))
+                (x.ASSET_CLASS != null && x.ASSET_CLASS.ToLower().Contains("inst"))
             );
 
             var hse = allData.Count(x => 
                 (x.MnWkCtr != null && x.MnWkCtr.ToLower().Contains("hse")) ||
-                (x.AssetClass != null && x.AssetClass.ToLower().Contains("hse"))
+                (x.ASSET_CLASS != null && x.ASSET_CLASS.ToLower().Contains("hse"))
             );
+
+            _logger.Debug($"GetAssetDistribution: electrical={electrical}, mechanical={mechanical}, instrument={instrument}, hse={hse}");
 
             return Ok(new
             {
@@ -1034,7 +1153,7 @@ public class ReliabilityStatusController : BaseController
         if (functionalLocation.Contains("MECH", StringComparison.OrdinalIgnoreCase))
             return "Mech";
         if (functionalLocation.Contains("ELECT", StringComparison.OrdinalIgnoreCase))
-            return "Elect";
+            return "Elec";
         if (functionalLocation.Contains("INST", StringComparison.OrdinalIgnoreCase))
             return "Inst";
 
