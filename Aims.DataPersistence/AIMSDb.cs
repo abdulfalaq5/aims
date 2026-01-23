@@ -159,12 +159,6 @@ namespace Aims.DataPersistence
                 .HasOne(d=> d.SyncOperation)
                 .WithMany(s=> s.WorkOrders);
 
-            builder.Entity<SapNotificationV2>()
-                .HasOne(d => d.SyncOperation)
-                .WithMany()
-                .HasForeignKey(d => d.SyncOperationID);
-
-
             builder.Entity<PipelineSection>()
                 .HasOne<Pipeline>(s => s.Pipeline)
                 .WithMany(s => s.PipeSections);
@@ -317,7 +311,6 @@ namespace Aims.DataPersistence
         public DbSet<SyncOperation> SapSyncOperations { get; set; }
         public DbSet<WorkOrder> SapWorkOrders { get; set; }
         public DbSet<SapNotification> SapNotifications { get;set;}
-        public DbSet<SapNotificationV2> SapNotificationV2s { get;set;}
         public DbSet<ReliabilityData> ReliabilityDatas { get;set;}
 
 

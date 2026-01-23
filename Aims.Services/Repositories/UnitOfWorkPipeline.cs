@@ -162,17 +162,6 @@ namespace Aims.Application.Repositories
             }
         }
 
-        private GenericRepository<SapNotificationV2> _sapNotificationV2Repository;
-        public GenericRepository<SapNotificationV2> SapNotificationV2
-        {
-            get
-            {
-                if(_sapNotificationV2Repository==null)
-                    _sapNotificationV2Repository = new GenericRepository<SapNotificationV2>(_context, _mapper);
-                return _sapNotificationV2Repository;
-            }
-        }
-
         private GenericRepository<ReliabilityData> _reliabilityDataRepository;
         public GenericRepository<ReliabilityData> ReliabilityData
         {
