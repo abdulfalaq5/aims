@@ -1,0 +1,290 @@
+-- Script INSERT data sample untuk tabel SapNotifications
+-- Data ini dirancang untuk menampilkan semua kategori di halaman ReliabilityStatus
+-- Termasuk: Asset Distribution FIELD, Work Detail, Failure Modes ISO 14224, 
+-- Consequence Effect Distribution, dan Reliability Summary
+
+-- 1. Insert SyncOperation terlebih dahulu (karena ada foreign key)
+INSERT INTO [dbo].[SapSyncOperations] ([CreatedOn], [HostName], [FileName])
+VALUES 
+    (GETDATE(), 'localhost', 'sample_data_import.csv');
+
+-- 2. Insert 25 data SapNotifications dengan variasi lengkap
+-- Menggunakan MAX(ID) untuk mendapatkan SyncOperationID terakhir yang baru di-insert
+INSERT INTO [dbo].[SapNotifications] (
+    [NOTIF_NUMBER], [SyncOperationID], [NOTIF_DESCRIPTION], [NOTIF_SYSTEM_STATUS], [NOTIF_USER_STATUS],
+    [FUNCTIONAL_LOCATION], [FUNCTLOC_DESCRP], [EQUIPMENT], [EQUIPMENT_DESCRP], [ORDER_NUMBER], [ORDER_TYPE],
+    [ORDER_DESCRIPTION], [PM_ACT_TYPE], [ORDER_START_DATE], [ORDER_START_TIME], [ORDER_FINISH_DATE], [ORDER_FINISH_TIME],
+    [ORDER_USR_STATUS], [WORKPACK_NO], [ORDER_SYS_STATUS], [NOTIF_LONGTXT], [ORDER_ACT_FIN_DATE], [ORDER_ACT_FIN_TIME],
+    [ORDER_ACT_STRT_DATE], [ORDER_ACT_STRT_TIME], [CsvId], [Message], [OrderNo], [Type], [RefDate], [MnWkCtr],
+    [Description], [EnteredBy], [MAT], [BscStart], [ActStart], [BasicFin], [ActualEnd], [ActStartTime], [ActFinish],
+    [Priority], [Start], [Finish], [EstimatedLossTimeHr], [TotalFailure], [StartOfPeriod], [EndOfPeriod],
+    [FAILURE_MODE], [FAILURE_MODE_DESC], [FAILURE_DETAIL], [FAILURE_DETAIL_DESC], [FAILURE_CAUSE], [FAILURE_CAUSE_DESC],
+    [ASSET_CLASS], [ASSET_REPLACED_REPAIR]
+)
+VALUES
+-- Data 1-5: Mechanical BD (PM dan CM)
+('NOTIF-001', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical Pump Maintenance', 'TECO', 'COMPLETED',
+ 'BD-MECH-PUMP-001', 'Pump Station BD', 'EQ-PUMP-001', 'Centrifugal Pump', 'ORD-001', 'HM02',
+ 'Preventive Maintenance Pump', 'H03', '20240115', '080000', '20240115', '160000',
+ 'COMPLETED', 'WP-001', 'TECO', 'Routine maintenance completed', '20240115', '160000',
+ '20240115', '080000', '1', 'OK', 'ORD-001', 'HM02', '20240115', 'MECHBD',
+ 'Preventive Maintenance Pump', 'TECH-001', 'H03', '15/01/2024', '15/01/2024', '15/01/2024', '15/01/2024',
+ '08:00:00', '16:00:00', 'MEDIUM', '15/01/2024 08:00', '15/01/2024 16:00', '8', '0',
+ '20240101', '20240131', 'BRD', 'Breakdown', 'DET-001', 'Bearing Failure', 'CAU-001', 'Wear and Tear',
+ 'MECHANICAL', 'Bearing replaced'),
+
+('NOTIF-002', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical Compressor Breakdown', 'CLSD', 'CLOSED',
+ 'BD-MECH-COMP-002', 'Compressor Station BD', 'EQ-COMP-002', 'Air Compressor', 'ORD-002', 'HM01',
+ 'Corrective Maintenance Compressor', 'H01', '20240210', '100000', '20240210', '180000',
+ 'CLOSED', 'WP-002', 'CLSD', 'Compressor breakdown repaired', '20240210', '180000',
+ '20240210', '100000', '2', 'OK', 'ORD-002', 'HM01', '20240210', 'MECHBD',
+ 'Corrective Maintenance Compressor', 'TECH-002', 'H01', '10/02/2024', '10/02/2024', '10/02/2024', '10/02/2024',
+ '10:00:00', '18:00:00', 'HIGH', '10/02/2024 10:00', '10/02/2024 18:00', '8', '1',
+ '20240201', '20240229', 'FTS', 'Failure to start on demand', 'DET-002', 'Motor Failure', 'CAU-002', 'Electrical Fault',
+ 'MECHANICAL', 'Motor repaired'),
+
+('NOTIF-003', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical Turbine Vibration', 'OPEN', 'IN PROGRESS',
+ 'BD-MECH-TURB-003', 'Turbine Station BD', 'EQ-TURB-003', 'Gas Turbine', 'ORD-003', 'HM01',
+ 'Corrective Maintenance Turbine', 'H02', '20240305', '090000', NULL, NULL,
+ 'IN PROGRESS', 'WP-003', 'OPEN', 'Turbine vibration issue', NULL, NULL,
+ '20240305', '090000', '3', 'IN PROGRESS', 'ORD-003', 'HM01', '20240305', 'MECHBD',
+ 'Corrective Maintenance Turbine', 'TECH-003', 'H02', '05/03/2024', '05/03/2024', NULL, NULL,
+ '09:00:00', NULL, 'HIGH', '05/03/2024 09:00', NULL, NULL, '1',
+ '20240301', '20240331', 'VIB', 'Vibration', 'DET-003', 'Rotor Imbalance', 'CAU-003', 'Misalignment',
+ 'MECHANICAL', 'Under repair'),
+
+('NOTIF-004', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical Valve Maintenance', 'TECO', 'COMPLETED',
+ 'BD-MECH-VALV-004', 'Valve Station BD', 'EQ-VALV-004', 'Control Valve', 'ORD-004', 'HM02',
+ 'Preventive Maintenance Valve', 'H04', '20240412', '080000', '20240412', '150000',
+ 'COMPLETED', 'WP-004', 'TECO', 'Valve maintenance completed', '20240412', '150000',
+ '20240412', '080000', '4', 'OK', 'ORD-004', 'HM02', '20240412', 'MECHBD',
+ 'Preventive Maintenance Valve', 'TECH-004', 'H04', '12/04/2024', '12/04/2024', '12/04/2024', '12/04/2024',
+ '08:00:00', '15:00:00', 'MEDIUM', '12/04/2024 08:00', '12/04/2024 15:00', '7', '0',
+ '20240401', '20240430', 'FTC', 'Failure to close on demand', 'DET-004', 'Seal Failure', 'CAU-004', 'Normal Wear',
+ 'MECHANICAL', 'Seal replaced'),
+
+('NOTIF-005', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical Heat Exchanger Leak', 'CLSD', 'CLOSED',
+ 'BD-MECH-HEX-005', 'Heat Exchanger BD', 'EQ-HEX-005', 'Shell and Tube HEX', 'ORD-005', 'HM01',
+ 'Corrective Maintenance Heat Exchanger', 'H03', '20240520', '110000', '20240520', '190000',
+ 'CLOSED', 'WP-005', 'CLSD', 'Leak repaired', '20240520', '190000',
+ '20240520', '110000', '5', 'OK', 'ORD-005', 'HM01', '20240520', 'MECHBD',
+ 'Corrective Maintenance Heat Exchanger', 'TECH-005', 'H03', '20/05/2024', '20/05/2024', '20/05/2024', '20/05/2024',
+ '11:00:00', '19:00:00', 'HIGH', '20/05/2024 11:00', '20/05/2024 19:00', '8', '1',
+ '20240501', '20240531', 'ELP', 'External leakage - process medium', 'DET-005', 'Gasket Failure', 'CAU-005', 'Material Degradation',
+ 'MECHANICAL', 'Gasket replaced'),
+
+-- Data 6-10: Electrical BD (PM dan CM)
+('NOTIF-006', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical Motor Maintenance', 'TECO', 'COMPLETED',
+ 'BD-ELEC-MOT-006', 'Motor Station BD', 'EQ-MOT-006', 'AC Motor', 'ORD-006', 'HM02',
+ 'Preventive Maintenance Motor', 'H05', '20240120', '080000', '20240120', '140000',
+ 'COMPLETED', 'WP-006', 'TECO', 'Motor maintenance completed', '20240120', '140000',
+ '20240120', '080000', '6', 'OK', 'ORD-006', 'HM02', '20240120', 'ELECBD',
+ 'Preventive Maintenance Motor', 'TECH-006', 'H05', '20/01/2024', '20/01/2024', '20/01/2024', '20/01/2024',
+ '08:00:00', '14:00:00', 'MEDIUM', '20/01/2024 08:00', '20/01/2024 14:00', '6', '0',
+ '20240101', '20240131', 'BRD', 'Breakdown', 'DET-006', 'Bearing Issue', 'CAU-006', 'Normal Wear',
+ 'ELECTRICAL', 'Bearing replaced'),
+
+('NOTIF-007', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical Transformer Overheating', 'CLSD', 'CLOSED',
+ 'BD-ELEC-TRF-007', 'Transformer Station BD', 'EQ-TRF-007', 'Power Transformer', 'ORD-007', 'HM01',
+ 'Corrective Maintenance Transformer', 'H01', '20240215', '120000', '20240215', '200000',
+ 'CLOSED', 'WP-007', 'CLSD', 'Transformer overheating fixed', '20240215', '200000',
+ '20240215', '120000', '7', 'OK', 'ORD-007', 'HM01', '20240215', 'ELECBD',
+ 'Corrective Maintenance Transformer', 'TECH-007', 'H01', '15/02/2024', '15/02/2024', '15/02/2024', '15/02/2024',
+ '12:00:00', '20:00:00', 'HIGH', '15/02/2024 12:00', '15/02/2024 20:00', '8', '1',
+ '20240201', '20240229', 'OHE', 'Overheating', 'DET-007', 'Cooling System Failure', 'CAU-007', 'Fan Malfunction',
+ 'ELECTRICAL', 'Cooling fan replaced'),
+
+('NOTIF-008', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical Switchgear Fault', 'OPEN', 'IN PROGRESS',
+ 'BD-ELEC-SWG-008', 'Switchgear Station BD', 'EQ-SWG-008', 'MV Switchgear', 'ORD-008', 'HM01',
+ 'Corrective Maintenance Switchgear', 'H02', '20240310', '090000', NULL, NULL,
+ 'IN PROGRESS', 'WP-008', 'OPEN', 'Switchgear fault investigation', NULL, NULL,
+ '20240310', '090000', '8', 'IN PROGRESS', 'ORD-008', 'HM01', '20240310', 'ELECBD',
+ 'Corrective Maintenance Switchgear', 'TECH-008', 'H02', '10/03/2024', '10/03/2024', NULL, NULL,
+ '09:00:00', NULL, 'HIGH', '10/03/2024 09:00', NULL, NULL, '1',
+ '20240301', '20240331', 'FOV', 'Faulty output voltage', 'DET-008', 'Contact Failure', 'CAU-008', 'Arcing Damage',
+ 'ELECTRICAL', 'Under repair'),
+
+('NOTIF-009', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical Generator Maintenance', 'TECO', 'COMPLETED',
+ 'BD-ELEC-GEN-009', 'Generator Station BD', 'EQ-GEN-009', 'Diesel Generator', 'ORD-009', 'HM02',
+ 'Preventive Maintenance Generator', 'H06', '20240418', '070000', '20240418', '150000',
+ 'COMPLETED', 'WP-009', 'TECO', 'Generator maintenance completed', '20240418', '150000',
+ '20240418', '070000', '9', 'OK', 'ORD-009', 'HM02', '20240418', 'ELECBD',
+ 'Preventive Maintenance Generator', 'TECH-009', 'H06', '18/04/2024', '18/04/2024', '18/04/2024', '18/04/2024',
+ '07:00:00', '15:00:00', 'MEDIUM', '18/04/2024 07:00', '18/04/2024 15:00', '8', '0',
+ '20240401', '20240430', 'FTS', 'Failure to start on demand', 'DET-009', 'Battery Issue', 'CAU-009', 'Normal Maintenance',
+ 'ELECTRICAL', 'Battery replaced'),
+
+('NOTIF-010', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical Cable Fault', 'CLSD', 'CLOSED',
+ 'BD-ELEC-CBL-010', 'Cable System BD', 'EQ-CBL-010', 'Power Cable', 'ORD-010', 'HM01',
+ 'Corrective Maintenance Cable', 'H05', '20240525', '100000', '20240525', '170000',
+ 'CLOSED', 'WP-010', 'CLSD', 'Cable fault repaired', '20240525', '170000',
+ '20240525', '100000', '10', 'OK', 'ORD-010', 'HM01', '20240525', 'ELECBD',
+ 'Corrective Maintenance Cable', 'TECH-010', 'H05', '25/05/2024', '25/05/2024', '25/05/2024', '25/05/2024',
+ '10:00:00', '17:00:00', 'HIGH', '25/05/2024 10:00', '25/05/2024 17:00', '7', '1',
+ '20240501', '20240531', 'PTF', 'Power/signal transmission failure', 'DET-010', 'Insulation Failure', 'CAU-010', 'Environmental Damage',
+ 'ELECTRICAL', 'Cable replaced'),
+
+-- Data 11-15: Instrument BD (PM dan CM)
+('NOTIF-011', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument Pressure Transmitter Calibration', 'TECO', 'COMPLETED',
+ 'BD-INST-PT-011', 'Pressure Transmitter BD', 'EQ-PT-011', 'Pressure Transmitter', 'ORD-011', 'HM02',
+ 'Preventive Maintenance Pressure Transmitter', 'H07', '20240125', '080000', '20240125', '120000',
+ 'COMPLETED', 'WP-011', 'TECO', 'Calibration completed', '20240125', '120000',
+ '20240125', '080000', '11', 'OK', 'ORD-011', 'HM02', '20240125', 'INSTBD',
+ 'Preventive Maintenance Pressure Transmitter', 'TECH-011', 'H07', '25/01/2024', '25/01/2024', '25/01/2024', '25/01/2024',
+ '08:00:00', '12:00:00', 'MEDIUM', '25/01/2024 08:00', '25/01/2024 12:00', '4', '0',
+ '20240101', '20240131', 'AIR', 'Abnormal instrument reading', 'DET-011', 'Drift Issue', 'CAU-011', 'Normal Calibration',
+ 'INSTRUMENT', 'Calibrated'),
+
+('NOTIF-012', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument Flow Meter Failure', 'CLSD', 'CLOSED',
+ 'BD-INST-FM-012', 'Flow Meter Station BD', 'EQ-FM-012', 'Magnetic Flow Meter', 'ORD-012', 'HM01',
+ 'Corrective Maintenance Flow Meter', 'H01', '20240220', '110000', '20240220', '180000',
+ 'CLOSED', 'WP-012', 'CLSD', 'Flow meter repaired', '20240220', '180000',
+ '20240220', '110000', '12', 'OK', 'ORD-012', 'HM01', '20240220', 'INSTBD',
+ 'Corrective Maintenance Flow Meter', 'TECH-012', 'H01', '20/02/2024', '20/02/2024', '20/02/2024', '20/02/2024',
+ '11:00:00', '18:00:00', 'HIGH', '20/02/2024 11:00', '20/02/2024 18:00', '7', '1',
+ '20240201', '20240229', 'NOO', 'No output', 'DET-012', 'Sensor Failure', 'CAU-012', 'Electronic Component Failure',
+ 'INSTRUMENT', 'Sensor replaced'),
+
+('NOTIF-013', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument Temperature Sensor Drift', 'OPEN', 'IN PROGRESS',
+ 'BD-INST-TS-013', 'Temperature Sensor BD', 'EQ-TS-013', 'RTD Temperature Sensor', 'ORD-013', 'HM01',
+ 'Corrective Maintenance Temperature Sensor', 'H02', '20240315', '090000', NULL, NULL,
+ 'IN PROGRESS', 'WP-013', 'OPEN', 'Temperature sensor drift investigation', NULL, NULL,
+ '20240315', '090000', '13', 'IN PROGRESS', 'ORD-013', 'HM01', '20240315', 'INSTBD',
+ 'Corrective Maintenance Temperature Sensor', 'TECH-013', 'H02', '15/03/2024', '15/03/2024', NULL, NULL,
+ '09:00:00', NULL, 'MEDIUM', '15/03/2024 09:00', NULL, NULL, '1',
+ '20240301', '20240331', 'ERO', 'Erratic output', 'DET-013', 'Signal Interference', 'CAU-013', 'EMI Issue',
+ 'INSTRUMENT', 'Under investigation'),
+
+('NOTIF-014', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument Control Valve Calibration', 'TECO', 'COMPLETED',
+ 'BD-INST-CV-014', 'Control Valve BD', 'EQ-CV-014', 'Pneumatic Control Valve', 'ORD-014', 'HM02',
+ 'Preventive Maintenance Control Valve', 'H03', '20240422', '080000', '20240422', '130000',
+ 'COMPLETED', 'WP-014', 'TECO', 'Control valve calibrated', '20240422', '130000',
+ '20240422', '080000', '14', 'OK', 'ORD-014', 'HM02', '20240422', 'INSTBD',
+ 'Preventive Maintenance Control Valve', 'TECH-014', 'H03', '22/04/2024', '22/04/2024', '22/04/2024', '22/04/2024',
+ '08:00:00', '13:00:00', 'MEDIUM', '22/04/2024 08:00', '22/04/2024 13:00', '5', '0',
+ '20240401', '20240430', 'FTC', 'Failure to close on demand', 'DET-014', 'Actuator Issue', 'CAU-014', 'Normal Maintenance',
+ 'INSTRUMENT', 'Actuator serviced'),
+
+('NOTIF-015', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument Level Transmitter Failure', 'CLSD', 'CLOSED',
+ 'BD-INST-LT-015', 'Level Transmitter BD', 'EQ-LT-015', 'Radar Level Transmitter', 'ORD-015', 'HM01',
+ 'Corrective Maintenance Level Transmitter', 'H05', '20240528', '100000', '20240528', '160000',
+ 'CLOSED', 'WP-015', 'CLSD', 'Level transmitter repaired', '20240528', '160000',
+ '20240528', '100000', '15', 'OK', 'ORD-015', 'HM01', '20240528', 'INSTBD',
+ 'Corrective Maintenance Level Transmitter', 'TECH-015', 'H05', '28/05/2024', '28/05/2024', '28/05/2024', '28/05/2024',
+ '10:00:00', '16:00:00', 'HIGH', '28/05/2024 10:00', '28/05/2024 16:00', '6', '1',
+ '20240501', '20240531', 'VLO', 'Very low output', 'DET-015', 'Antenna Issue', 'CAU-015', 'Physical Damage',
+ 'INSTRUMENT', 'Antenna replaced'),
+
+-- Data 16-20: HSE dan variasi lainnya
+('NOTIF-016', (SELECT MAX(ID) FROM SapSyncOperations), 'HSE Safety System Test', 'TECO', 'COMPLETED',
+ 'BD-HSE-SAF-016', 'Safety System BD', 'EQ-SAF-016', 'Emergency Shutdown System', 'ORD-016', 'HM02',
+ 'Preventive Maintenance Safety System', 'H04', '20240130', '080000', '20240130', '140000',
+ 'COMPLETED', 'WP-016', 'TECO', 'Safety system test completed', '20240130', '140000',
+ '20240130', '080000', '16', 'OK', 'ORD-016', 'HM02', '20240130', 'HSEBD',
+ 'Preventive Maintenance Safety System', 'TECH-016', 'H04', '30/01/2024', '30/01/2024', '30/01/2024', '30/01/2024',
+ '08:00:00', '14:00:00', 'HIGH', '30/01/2024 08:00', '30/01/2024 14:00', '6', '0',
+ '20240101', '20240131', 'FTF', 'Failure to function on demand', 'DET-016', 'Sensor Test', 'CAU-016', 'Routine Test',
+ 'HSE', 'System tested'),
+
+('NOTIF-017', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical MBH Pump Maintenance', 'TECO', 'COMPLETED',
+ 'MBH-MECH-PMP-017', 'Pump Station MBH', 'EQ-PMP-017', 'Centrifugal Pump MBH', 'ORD-017', 'HM02',
+ 'Preventive Maintenance Pump MBH', 'H05', '20240225', '080000', '20240225', '150000',
+ 'COMPLETED', 'WP-017', 'TECO', 'Pump maintenance MBH completed', '20240225', '150000',
+ '20240225', '080000', '17', 'OK', 'ORD-017', 'HM02', '20240225', 'MECHMBH',
+ 'Preventive Maintenance Pump MBH', 'TECH-017', 'H05', '25/02/2024', '25/02/2024', '25/02/2024', '25/02/2024',
+ '08:00:00', '15:00:00', 'MEDIUM', '25/02/2024 08:00', '25/02/2024 15:00', '7', '0',
+ '20240201', '20240229', 'BRD', 'Breakdown', 'DET-017', 'Seal Failure', 'CAU-017', 'Normal Wear',
+ 'MECHANICAL', 'Seal replaced'),
+
+('NOTIF-018', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical MDA Generator Breakdown', 'CLSD', 'CLOSED',
+ 'MDA-ELEC-GEN-018', 'Generator Station MDA', 'EQ-GEN-018', 'Diesel Generator MDA', 'ORD-018', 'HM01',
+ 'Corrective Maintenance Generator MDA', 'H01', '20240320', '120000', '20240320', '200000',
+ 'CLOSED', 'WP-018', 'CLSD', 'Generator breakdown MDA repaired', '20240320', '200000',
+ '20240320', '120000', '18', 'OK', 'ORD-018', 'HM01', '20240320', 'ELECMDA',
+ 'Corrective Maintenance Generator MDA', 'TECH-018', 'H01', '20/03/2024', '20/03/2024', '20/03/2024', '20/03/2024',
+ '12:00:00', '20:00:00', 'HIGH', '20/03/2024 12:00', '20/03/2024 20:00', '8', '1',
+ '20240301', '20240331', 'FTS', 'Failure to start on demand', 'DET-018', 'Fuel System Issue', 'CAU-018', 'Contamination',
+ 'ELECTRICAL', 'Fuel system cleaned'),
+
+('NOTIF-019', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument MDA Pressure Gauge Calibration', 'TECO', 'COMPLETED',
+ 'MDA-INST-PG-019', 'Pressure Gauge MDA', 'EQ-PG-019', 'Digital Pressure Gauge', 'ORD-019', 'HM02',
+ 'Preventive Maintenance Pressure Gauge MDA', 'H06', '20240425', '080000', '20240425', '120000',
+ 'COMPLETED', 'WP-019', 'TECO', 'Pressure gauge calibrated MDA', '20240425', '120000',
+ '20240425', '080000', '19', 'OK', 'ORD-019', 'HM02', '20240425', 'INSTMDA',
+ 'Preventive Maintenance Pressure Gauge MDA', 'TECH-019', 'H06', '25/04/2024', '25/04/2024', '25/04/2024', '25/04/2024',
+ '08:00:00', '12:00:00', 'MEDIUM', '25/04/2024 08:00', '25/04/2024 12:00', '4', '0',
+ '20240401', '20240430', 'AIR', 'Abnormal instrument reading', 'DET-019', 'Calibration Drift', 'CAU-019', 'Normal Calibration',
+ 'INSTRUMENT', 'Calibrated'),
+
+('NOTIF-020', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical BD Heat Exchanger Overheating', 'OPEN', 'IN PROGRESS',
+ 'BD-MECH-HEX-020', 'Heat Exchanger BD', 'EQ-HEX-020', 'Shell and Tube HEX', 'ORD-020', 'HM01',
+ 'Corrective Maintenance Heat Exchanger BD', 'H03', '20240530', '090000', NULL, NULL,
+ 'IN PROGRESS', 'WP-020', 'OPEN', 'Heat exchanger overheating issue', NULL, NULL,
+ '20240530', '090000', '20', 'IN PROGRESS', 'ORD-020', 'HM01', '20240530', 'MECHBD',
+ 'Corrective Maintenance Heat Exchanger BD', 'TECH-020', 'H03', '30/05/2024', '30/05/2024', NULL, NULL,
+ '09:00:00', NULL, 'HIGH', '30/05/2024 09:00', NULL, NULL, '1',
+ '20240501', '20240531', 'OHE', 'Overheating', 'DET-020', 'Fouling Issue', 'CAU-020', 'Scale Build-up',
+ 'MECHANICAL', 'Under cleaning'),
+
+-- Data 21-25: Tambahan untuk variasi lebih lengkap
+('NOTIF-021', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical BD UPS Battery Replacement', 'TECO', 'COMPLETED',
+ 'BD-ELEC-UPS-021', 'UPS System BD', 'EQ-UPS-021', 'Uninterruptible Power Supply', 'ORD-021', 'HM02',
+ 'Preventive Maintenance UPS', 'H07', '20240110', '080000', '20240110', '130000',
+ 'COMPLETED', 'WP-021', 'TECO', 'UPS battery replaced', '20240110', '130000',
+ '20240110', '080000', '21', 'OK', 'ORD-021', 'HM02', '20240110', 'ELECBD',
+ 'Preventive Maintenance UPS', 'TECH-021', 'H07', '10/01/2024', '10/01/2024', '10/01/2024', '10/01/2024',
+ '08:00:00', '13:00:00', 'MEDIUM', '10/01/2024 08:00', '10/01/2024 13:00', '5', '0',
+ '20240101', '20240131', 'LOO', 'Low output', 'DET-021', 'Battery Degradation', 'CAU-021', 'Normal Replacement',
+ 'ELECTRICAL', 'Battery replaced'),
+
+('NOTIF-022', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument BD DCS Communication Failure', 'CLSD', 'CLOSED',
+ 'BD-INST-DCS-022', 'DCS System BD', 'EQ-DCS-022', 'Distributed Control System', 'ORD-022', 'HM01',
+ 'Corrective Maintenance DCS', 'H02', '20240228', '110000', '20240228', '190000',
+ 'CLOSED', 'WP-022', 'CLSD', 'DCS communication restored', '20240228', '190000',
+ '20240228', '110000', '22', 'OK', 'ORD-022', 'HM01', '20240228', 'INSTBD',
+ 'Corrective Maintenance DCS', 'TECH-022', 'H02', '28/02/2024', '28/02/2024', '28/02/2024', '28/02/2024',
+ '11:00:00', '19:00:00', 'HIGH', '28/02/2024 11:00', '28/02/2024 19:00', '8', '1',
+ '20240201', '20240229', 'PTF', 'Power/signal transmission failure', 'DET-022', 'Network Issue', 'CAU-022', 'Cable Fault',
+ 'INSTRUMENT', 'Network cable replaced'),
+
+('NOTIF-023', (SELECT MAX(ID) FROM SapSyncOperations), 'Mechanical MBH Compressor Vibration', 'OPEN', 'IN PROGRESS',
+ 'MBH-MECH-COMP-023', 'Compressor Station MBH', 'EQ-COMP-023', 'Reciprocating Compressor', 'ORD-023', 'HM01',
+ 'Corrective Maintenance Compressor MBH', 'H01', '20240325', '090000', NULL, NULL,
+ 'IN PROGRESS', 'WP-023', 'OPEN', 'Compressor vibration investigation', NULL, NULL,
+ '20240325', '090000', '23', 'IN PROGRESS', 'ORD-023', 'HM01', '20240325', 'MECHMBH',
+ 'Corrective Maintenance Compressor MBH', 'TECH-023', 'H01', '25/03/2024', '25/03/2024', NULL, NULL,
+ '09:00:00', NULL, 'HIGH', '25/03/2024 09:00', NULL, NULL, '1',
+ '20240301', '20240331', 'VIB', 'Vibration', 'DET-023', 'Bearing Issue', 'CAU-023', 'Wear',
+ 'MECHANICAL', 'Under investigation'),
+
+('NOTIF-024', (SELECT MAX(ID) FROM SapSyncOperations), 'Electrical MDA Motor Overheating', 'CLSD', 'CLOSED',
+ 'MDA-ELEC-MOT-024', 'Motor Station MDA', 'EQ-MOT-024', 'AC Motor MDA', 'ORD-024', 'HM01',
+ 'Corrective Maintenance Motor MDA', 'H05', '20240430', '100000', '20240430', '180000',
+ 'CLOSED', 'WP-024', 'CLSD', 'Motor overheating fixed', '20240430', '180000',
+ '20240430', '100000', '24', 'OK', 'ORD-024', 'HM01', '20240430', 'ELECMDA',
+ 'Corrective Maintenance Motor MDA', 'TECH-024', 'H05', '30/04/2024', '30/04/2024', '30/04/2024', '30/04/2024',
+ '10:00:00', '18:00:00', 'HIGH', '30/04/2024 10:00', '30/04/2024 18:00', '8', '1',
+ '20240401', '20240430', 'OHE', 'Overheating', 'DET-024', 'Bearing Failure', 'CAU-024', 'Lubrication Issue',
+ 'ELECTRICAL', 'Bearing replaced'),
+
+('NOTIF-025', (SELECT MAX(ID) FROM SapSyncOperations), 'Instrument MBH Level Switch Failure', 'TECO', 'COMPLETED',
+ 'MBH-INST-LS-025', 'Level Switch MBH', 'EQ-LS-025', 'Float Level Switch', 'ORD-025', 'HM02',
+ 'Preventive Maintenance Level Switch MBH', 'H04', '20240515', '080000', '20240515', '140000',
+ 'COMPLETED', 'WP-025', 'TECO', 'Level switch maintenance completed', '20240515', '140000',
+ '20240515', '080000', '25', 'OK', 'ORD-025', 'HM02', '20240515', 'INSTMBH',
+ 'Preventive Maintenance Level Switch MBH', 'TECH-025', 'H04', '15/05/2024', '15/05/2024', '15/05/2024', '15/05/2024',
+ '08:00:00', '14:00:00', 'MEDIUM', '15/05/2024 08:00', '15/05/2024 14:00', '6', '0',
+ '20240501', '20240531', 'FTF', 'Failure to function on demand', 'DET-025', 'Float Mechanism', 'CAU-025', 'Normal Maintenance',
+ 'INSTRUMENT', 'Float mechanism serviced');
+
+-- Catatan:
+-- Data ini mencakup:
+-- 1. Asset Distribution FIELD: BD, MBH, MDA dengan kategori Mechanical, Electrical, Instrument, HSE
+-- 2. Work Detail: Berbagai order dengan status TECO, CLSD, OPEN
+-- 3. Failure Modes ISO 14224: BRD, FTS, VIB, ELP, OHE, AIR, NOO, ERO, FTC, VLO, FTF, LOO, PTF, dll
+-- 4. Consequence Effect Distribution: Berbagai failure modes dengan detail dan cause
+-- 5. Reliability Summary: Functional locations yang berbeda untuk analisis reliability
+-- 6. PM (Type=HM02, MAT=H03-H07) dan CM (Type=HM01, MAT=H01-H05)
+-- 7. Berbagai priority: HIGH, MEDIUM
+-- 8. Tanggal yang berbeda untuk trend analysis (Januari - Mei 2024)
+
