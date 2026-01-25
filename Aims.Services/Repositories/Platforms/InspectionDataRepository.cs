@@ -82,11 +82,15 @@ namespace Aims.Application.Repositories.Platforms
             return res.ToArray();
         }
 
-        public InspectionData LastInspection(int platformId)
+        public InspectionData? LastInspection(int platformId)
         {
             var data = (from i in Context.Platform_InspectionDatas
                 where i.PlatformId == platformId && i.IsActive == true
                         select i).TagWith("== ini query get last inspection ==").FirstOrDefault();
+            if (data == null)
+            {
+                return null;
+            }
             var anode = _anodeSurvey.Get(d=> d.InspectionDataID==data.InspectionDataID).ToList();
             data.AnodeSuveries = anode;
             var marine = _marineGrowth.Get(d=> d.InspectionDataID==data.InspectionDataID).ToList();

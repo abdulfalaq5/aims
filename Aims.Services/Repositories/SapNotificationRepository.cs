@@ -25,7 +25,7 @@ namespace Aims.Application.Repositories
         private readonly AssetIntegrityRepository AssetIntegrity;
         private readonly IAnomalyRegisterRepository AnomalyRegister;
         private readonly IEquipmentRepository Equipment;
-        private  IServiceProvider _serviceProvider;
+        // private  IServiceProvider _serviceProvider; // Unused field - removed to fix warning CS0169
 
         public SapNotificationRepository(AimsDb dbcontext, IMapper mapper, 
             WorkPackRepository workpack, AssetIntegrityRepository assetIntegrity,
@@ -57,7 +57,12 @@ namespace Aims.Application.Repositories
                     {
                         string workpacknumber = r.WpNumber;
 
-                        AssetIntegrityStatusViewModel res = WorkPack.GetIntegrityStatus(r);
+                        AssetIntegrityStatusViewModel? res = WorkPack.GetIntegrityStatus(r);
+                        if (res == null)
+                        {
+                            _logger.Warning($"GetIntegrityStatus returned null for WorkPack {r.WpNumber}");
+                            continue;
+                        }
                         var woNumber =
                             w.WorkPackNumbers.FirstOrDefault(x => x.WORKPACK_NO == workpacknumber); //.ORDER_NUMBER;
                         if (woNumber != null)
@@ -240,8 +245,13 @@ namespace Aims.Application.Repositories
                 return res;
             }
 
-            private async Task CheckIntegrityDataRow(WorkPackViewModel r, AssetIntegrityStatusViewModel res)
+            private Task CheckIntegrityDataRow(WorkPackViewModel r, AssetIntegrityStatusViewModel? res)
             {
+                if (res == null)
+                {
+                    _logger.Warning($"CheckIntegrityDataRow called with null res for WorkPack {r.ID}");
+                    return Task.CompletedTask;
+                }
                 var d = AssetIntegrity.Get(x => x.WorkPackId == r.ID).FirstOrDefault();
                 if (d == null)
                 {
@@ -250,6 +260,7 @@ namespace Aims.Application.Repositories
                 }
                 else
                     res.ID = d.ID;
+                return Task.CompletedTask;
             }
 
         

@@ -15,7 +15,7 @@ namespace Aims.Application.Repositories
         {
         }
 
-        public IEnumerable<AssetIntegrityStatusViewModel> Query(string field, string wkcenter)
+        public IEnumerable<AssetIntegrityStatusViewModel>? Query(string field, string wkcenter)
         {
             _logger.Information("===== INI QUERY ASSET INTEGRITY =====");
 

@@ -156,55 +156,148 @@ public class AssesmentController : BaseController
 
     public IActionResult Result(int assesmentid)
     {
-        AssesmentDataDto dataDto;
-        Result(assesmentid, out dataDto);
-        ViewBag.PlatformMethodology = _unitofwork.PlatformMethodologyRepository.GetById(dataDto.PlatformMethodology);
-        Log.Warning($"methodology ID : {dataDto.PlatformMethodology}");
-        return PartialView(dataDto);
+        try
+        {
+            AssesmentDataDto dataDto;
+            Result(assesmentid, out dataDto);
+            
+            if (dataDto == null)
+            {
+                Log.Warning($"Result returned null for assesmentid {assesmentid}");
+                return PartialView(new AssesmentDataDto());
+            }
+            
+            ViewBag.PlatformMethodology = _unitofwork.PlatformMethodologyRepository.GetById(dataDto.PlatformMethodology);
+            Log.Warning($"methodology ID : {dataDto.PlatformMethodology}");
+            return PartialView(dataDto);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, $"Error in Result method for assesmentid {assesmentid}");
+            return PartialView(new AssesmentDataDto());
+        }
     }
 
     private void Result(int assesmentid, out AssesmentDataDto dataDto)
     {
         dataDto = new AssesmentDataDto();
-        var model = _unitofwork.AssesmentDataRepository.GetAll(assesmentid);
-        _mapper.Map(model, dataDto);
-
-        var run = _unitofwork.AssesmentRunRepository.GetById(model.AssesmentRunID);
-        dataDto.OilPrice = run.OilPrice;
-        dataDto.GasPrice = run.GasPrice;
-
-        dataDto.PlatformMethodology = run.PlatformMethodologyID;
-
-        var platform = _unitofwork.PlatformRepository.GetOne(model.PlatformId);
-        var platformDto = new PlatformDto();
-        _mapper.Map(platform, platformDto);
-        dataDto.Platform = platformDto;
-        dataDto.PlatformName = platform.Name;
-        var field = _unitofwork.AreaRepository.GetById(platform.AreaId);
-        dataDto.Field = field.Name;
-
-        var riskCalculator = rc.RiskCalculator.GetInstance(platform, _unitofwork, _mapper);
-        var inspdetails = _unitofwork.AssesmentDataInspectionDetailRepository.Get(d => d.AssesmentDataID == assesmentid)
-            .ToArray();
-        var inspdetailsdto =
-            inspdetails.OrderBy(d => d.Year).Select(d => new AssesmentDataInspectionDetailDto
+        
+        try
+        {
+            var model = _unitofwork.AssesmentDataRepository.GetAll(assesmentid);
+            if (model == null)
             {
-                AssesmentDataID = d.AssesmentDataID,
-                ID = d.ID,
-                Inspected = d.Inspected,
-                InspectionLevel = d.InspectionLevel,
-                Year = d.Year
-            }).ToArray();
+                Log.Warning($"AssesmentData with ID {assesmentid} not found.");
+                return;
+            }
+            
+            _mapper.Map(model, dataDto);
 
+            if (model.AssesmentRunID <= 0)
+            {
+                Log.Warning($"Invalid AssesmentRunID {model.AssesmentRunID} for assesmentid {assesmentid}");
+                return;
+            }
 
-        dataDto.PlatformCharacteristic = riskCalculator.GetCharacteristic(model);
-        dataDto.PlatformPresentCondition = riskCalculator.GetPresentCondition(model, dataDto.PlatformCharacteristic);
-        dataDto.PlatformLoadingSusceptibility = riskCalculator.GetLoadingSusceptibilityCriteria(model);
-        dataDto.ConsequenceCriteria = riskCalculator.GetConsequenceCriteria(model);
-        dataDto.AssesmentDataInspectionDetails = inspdetailsdto;
-        var grp = GetRiskGrouping(model);
-        dataDto.LofBin = grp.Lof;
-        dataDto.CofBin = grp.Cof;
+            var run = _unitofwork.AssesmentRunRepository.GetById(model.AssesmentRunID);
+            if (run == null)
+            {
+                Log.Warning($"AssesmentRun with ID {model.AssesmentRunID} not found.");
+                return;
+            }
+            
+            dataDto.OilPrice = run.OilPrice;
+            dataDto.GasPrice = run.GasPrice;
+            dataDto.PlatformMethodology = run.PlatformMethodologyID;
+
+            var platform = _unitofwork.PlatformRepository.GetOne(model.PlatformId);
+            if (platform == null)
+            {
+                Log.Warning($"Platform with ID {model.PlatformId} not found.");
+                return;
+            }
+            
+            var platformDto = new PlatformDto();
+            _mapper.Map(platform, platformDto);
+            dataDto.Platform = platformDto;
+            dataDto.PlatformName = platform.Name ?? "";
+            
+            var field = _unitofwork.AreaRepository.GetById(platform.AreaId);
+            if (field == null)
+            {
+                Log.Warning($"Area with ID {platform.AreaId} not found.");
+                dataDto.Field = "";
+            }
+            else
+            {
+                dataDto.Field = field.Name ?? "";
+            }
+
+            var riskCalculator = rc.RiskCalculator.GetInstance(platform, _unitofwork, _mapper);
+            if (riskCalculator == null)
+            {
+                Log.Error("RiskCalculator instance could not be created.");
+                return;
+            }
+            
+            var inspdetails = _unitofwork.AssesmentDataInspectionDetailRepository.Get(d => d.AssesmentDataID == assesmentid)
+                .ToArray();
+            var inspdetailsdto =
+                inspdetails.OrderBy(d => d.Year).Select(d => new AssesmentDataInspectionDetailDto
+                {
+                    AssesmentDataID = d.AssesmentDataID,
+                    ID = d.ID,
+                    Inspected = d.Inspected,
+                    InspectionLevel = d.InspectionLevel,
+                    Year = d.Year
+                }).ToArray();
+
+            // Safe calls with null checks
+            try
+            {
+                dataDto.PlatformCharacteristic = riskCalculator.GetCharacteristic(model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error getting PlatformCharacteristic for assesmentid {assesmentid}");
+            }
+
+            try
+            {
+                dataDto.PlatformPresentCondition = riskCalculator.GetPresentCondition(model, dataDto.PlatformCharacteristic);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error getting PlatformPresentCondition for assesmentid {assesmentid}");
+            }
+
+            try
+            {
+                dataDto.PlatformLoadingSusceptibility = riskCalculator.GetLoadingSusceptibilityCriteria(model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error getting PlatformLoadingSusceptibility for assesmentid {assesmentid}");
+            }
+
+            try
+            {
+                dataDto.ConsequenceCriteria = riskCalculator.GetConsequenceCriteria(model);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, $"Error getting ConsequenceCriteria for assesmentid {assesmentid}");
+            }
+            
+            dataDto.AssesmentDataInspectionDetails = inspdetailsdto;
+            var grp = GetRiskGrouping(model);
+            dataDto.LofBin = grp.Lof;
+            dataDto.CofBin = grp.Cof;
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, $"Error in Result private method for assesmentid {assesmentid}");
+        }
     }
 
     [HttpPost]

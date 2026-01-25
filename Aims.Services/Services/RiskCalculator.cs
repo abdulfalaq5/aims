@@ -6,6 +6,9 @@ using HCML.Structure.Impacts;
 using HCML.Structure.Models;
 using HCML.Structure.ViewModels;
 using Serilog;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Aims.Application.Services
 {
@@ -17,13 +20,13 @@ namespace Aims.Application.Services
     public class RiskCalculator
     {
         private IUnitOfWork _UnitOfWork;
-        private CofCategory _cof;
-        private LofCategory _lof;
-        private PlatformViewModel _platform;
+        private CofCategory _cof = null!;
+        private LofCategory _lof = null!;
+        private PlatformViewModel _platform = null!;
 
-        public IMapper Mapper { get; private set; }
+        public IMapper Mapper { get; private set; } = null!;
 
-        private readonly ILogger _logger;
+        private readonly ILogger _logger = null!;
 
         public RiskCalculator(IUnitOfWork unitofwork, IMapper mapper)
         {
@@ -61,9 +64,9 @@ namespace Aims.Application.Services
         public LofCategory Lof { private get => _lof; set => _lof = value; }
         public RiskMatrix Matrix { get => _matrix; set => _matrix = value; }
 
-        private RiskMatrix _matrix;
+        private RiskMatrix _matrix = null!;
 
-        public RBIAssesmentScore CalcCofScore(AssesmentDataViewModel data, string minimalCofScore, int methodologyId)
+        public RBIAssesmentScore? CalcCofScore(AssesmentDataViewModel data, string? minimalCofScore, int methodologyId)
         {
 
             //var alldata = _UnitOfWork.AssesmentDataDetailRepository.Get(d => d.AssesmentDataID == data.AssesmentDataID).ToList();
@@ -71,7 +74,7 @@ namespace Aims.Application.Services
             //var dataConsequence = alldata.Where(d => CofCriteria.CriteriaConsequence.Contains(d.Criteria) && d.Score >= 0).Select(d => d.ScoreLetter).ToList();
             //string res = dataConsequence.Min();
 
-            string minCofScore = minimalCofScore;// _UnitOfWork.AssesmentDataDetailRepository.GetMinimalCofScore(data.AssesmentDataID);
+            string minCofScore = minimalCofScore ?? "";// _UnitOfWork.AssesmentDataDetailRepository.GetMinimalCofScore(data.AssesmentDataID);
 
             var cats = _UnitOfWork.AssesmentScoreRepository.Get(d => d.PlatformMethodologyID == methodologyId
            && d.AssesmentType == RBIAssesmentType.COF && d.BinLetter == minCofScore).FirstOrDefault();
@@ -79,10 +82,15 @@ namespace Aims.Application.Services
             return cats;
         }
 
-        public RBIAssesmentScore CalcLofScore(AssesmentDataViewModel data, AssesmentRunViewModel run)
+        public RBIAssesmentScore? CalcLofScore(AssesmentDataViewModel data, AssesmentRunViewModel? run)
         {
             if (run == null)
                 run = _UnitOfWork.AssesmentRunRepository.GetOne(data.AssesmentRunID);
+            
+            if (run == null)
+            {
+                return null; // Cannot calculate without run
+            }
 
             //if(data.PlatformMethodologyID==0)
             var alldata = _UnitOfWork.AssessmentDataDetailRepository.Get(d => d.AssesmentDataID == data.AssesmentDataID).ToList();
@@ -199,9 +207,24 @@ namespace Aims.Application.Services
         }
         public ConsequenceCriteria GetConsequenceCriteria(AssesmentDataViewModel data)
         {
-            Platform platform = _UnitOfWork.PlatformRepository.GetById(data.PlatformId);
+            if (data == null)
+            {
+                throw new ArgumentNullException(nameof(data));
+            }
+            
+            Platform? platform = _UnitOfWork.PlatformRepository.GetById(data.PlatformId);
+            if (platform == null)
+            {
+                throw new InvalidOperationException($"Platform with ID {data.PlatformId} not found.");
+            }
+            
             List<AssesmentDataDetail> details = _UnitOfWork.AssessmentDataDetailRepository.Get(d => d.AssesmentDataID == data.AssesmentDataID &&
                                                              d.AssesmentType == RBIAssesmentType.COF).ToList();
+
+            if (data.AssesmentRun == null || data.AssesmentRun.PlatformMethodologyID <= 0)
+            {
+                throw new InvalidOperationException($"AssesmentRun or PlatformMethodologyID is missing for AssesmentDataID {data.AssesmentDataID}");
+            }
 
             var assesmentscores = _UnitOfWork.AssesmentScoreRepository.Get(d => d.PlatformMethodologyID == data.AssesmentRun.PlatformMethodologyID).ToList();
             var m = new ConsequenceCriteria(platform, details, Cof, assesmentscores);
@@ -209,15 +232,38 @@ namespace Aims.Application.Services
         }
         public LoadingSusceptibilityCriteria GetLoadingSusceptibilityCriteria(AssesmentDataViewModel data)
         {
+            if (data == null)
+            {
+                throw new ArgumentNullException(nameof(data));
+            }
+            
             var lastInsp = _UnitOfWork.InspectionDataRepository.LastInspection(data.PlatformId);
-            //var platform = _UnitOfWork.PlatformRepository.GetById(data.PlatformId);
+            if (lastInsp == null)
+            {
+                // Return default instance if no inspection data
+                return new LoadingSusceptibilityCriteria(
+                    null, null, 0, 
+                    Tuple.Create(0M, 0M), 
+                    new FatiqueLifeAnalysis { ActualYears = 0, TargetYears = 0 }, 
+                    new List<AssesmentDataDetail>(), 
+                    new InspectionData { InspectionDataID = 0, InspectionYear = DateTime.Now.Year, InspectionLevel = "L1" }, 
+                    Lof);
+            }
 
-            FatiqueLifeAnalysis minFatiqueLife = _UnitOfWork.FatiqueLifeAnalysisRepository.MinFatiqueLife(data.PlatformId);
+            FatiqueLifeAnalysis? minFatiqueLife = _UnitOfWork.FatiqueLifeAnalysisRepository.MinFatiqueLife(data.PlatformId);
+            if (minFatiqueLife == null)
+            {
+                minFatiqueLife = new FatiqueLifeAnalysis { ActualYears = 0, TargetYears = 0 };
+            }
 
             var maxSeismic = _UnitOfWork.SeismicDataRepository.MaxSeismicData(data.PlatformId);
             var waveInDecks = _UnitOfWork.WaveInDeckRepository.GetWaveInDecks(data.PlatformId);
-            WaveInDeckDto waveInDeck = waveInDecks.FirstOrDefault(d => d.Description == WaveRecordDescriptions.AirGap);
-            AirGapData airgapData = _UnitOfWork.WaveInDeckRepository.GetAirGapData(waveInDeck);
+            WaveInDeckDto? waveInDeck = waveInDecks.FirstOrDefault(d => d.Description == WaveRecordDescriptions.AirGap);
+            AirGapData? airgapData = null;
+            if (waveInDeck != null)
+            {
+                airgapData = _UnitOfWork.WaveInDeckRepository.GetAirGapData(waveInDeck);
+            }
             IEnumerable<AssesmentDataDetail> assesmentDetails = _UnitOfWork.AssessmentDataDetailRepository.Get(d => d.AssesmentDataID == data.AssesmentDataID &&
                LofCriteria.CriteriaLoadSusceptibility.Contains(d.Criteria)).ToList();
             Tuple<decimal, decimal> platformWeightChange = _UnitOfWork.PlatformWeightChangeRepository.CalculateWeightChange(data.PlatformId);
@@ -230,13 +276,39 @@ namespace Aims.Application.Services
         public PlatformPresentConditionCriteria GetPresentCondition(AssesmentDataViewModel data, PlatformCharacteristicCriteria characteristicCriteria)
         {
             var lastInsp = _UnitOfWork.InspectionDataRepository.LastInspection(data.PlatformId);
+            
+            // Null check for lastInsp - return null or handle gracefully
+            if (lastInsp == null)
+            {
+                // If no inspection data, we can't calculate present condition
+                // Return a default instance with zero values
+                return new PlatformPresentConditionCriteria(
+                    data, 
+                    new InspectionData 
+                    { 
+                        InspectionDataID = 0, 
+                        InspectionYear = DateTime.Now.Year, 
+                        InspectionLevel = "L1",
+                        NumOfFloodedMembers = 0,
+                        NumOfMechanicalDamage = 0
+                    },
+                    _platform, 
+                    Lof, 
+                    0, 
+                    new List<MarineGrowthDataMeasurement>(), 
+                    0, 
+                    0, 
+                    new List<AssesmentDataDetail>(), 
+                    characteristicCriteria);
+            }
+            
             decimal maxScourSurveyDepth = _UnitOfWork.InspectionDataScourSurveyRepository.MaxScourDepth(lastInsp.InspectionDataID);
-            var marineGrowthRatio = _UnitOfWork.InspectionDataMarineGrowthRepository.Ratios(lastInsp.InspectionDataID);
+            var marineGrowthRatio = _UnitOfWork.InspectionDataMarineGrowthRepository.Ratios(lastInsp.InspectionDataID) ?? new List<MarineGrowthDataMeasurement>();
             var lowestInspectionWallThicknessRatio = _UnitOfWork.InspectionDataWallThicknesRepository.MinRatioMeasurement(lastInsp.InspectionDataID);
             var avgAnodeSurveyDepletion = _UnitOfWork.InspectionAnodeSurveyRepository.AverageDepletion(lastInsp.InspectionDataID);
 
             var details = _UnitOfWork.AssessmentDataDetailRepository.Get(d => d.AssesmentDataID == data.AssesmentDataID &&
-             LofCriteria.CriteriaPlatformPresentCondition.Contains(d.Criteria)).ToList();
+             LofCriteria.CriteriaPlatformPresentCondition.Contains(d.Criteria)).ToList() ?? new List<AssesmentDataDetail>();
 
             var m = new PlatformPresentConditionCriteria(data, lastInsp, _platform, Lof, maxScourSurveyDepth, marineGrowthRatio, lowestInspectionWallThicknessRatio
                 , avgAnodeSurveyDepletion, details, characteristicCriteria);
@@ -269,7 +341,11 @@ namespace Aims.Application.Services
 
             var waveInDecks = _UnitOfWork.WaveInDeckRepository.GetWaveInDecks(platform.PlatformId);
             var waveInDeck = waveInDecks.FirstOrDefault(d => d.Description == WaveRecordDescriptions.AirGap);
-            var airGapData = _UnitOfWork.WaveInDeckRepository.GetAirGapData(waveInDeck);
+            AirGapData? airGapData = null;
+            if (waveInDeck != null)
+            {
+                airGapData = _UnitOfWork.WaveInDeckRepository.GetAirGapData(waveInDeck);
+            }
 
             foreach (var item in scoreWeights.Where(d => d.CategoryType == RBIAssesmentType.LOF))
             {
@@ -487,13 +563,13 @@ namespace Aims.Application.Services
             foreach (var item in assesmentDatas)
             {
                 var calcLofScore = CalcLofScore(item, null);
-                var calcCofScore = CalcCofScore(item, null, item.AssesmentRun.PlatformMethodologyID);
+                var calcCofScore = CalcCofScore(item, null, item.AssesmentRun?.PlatformMethodologyID ?? 0);
                 //grouping.Add(Tuple.Create((lof == null ? 0 : lof.Bin), (lof == null ? 0 : cof.Bin)));
-                string name;
+                string? name;
                 if (!platforms.TryGetValue(item.PlatformId, out name))
                     name = "";
 
-                grouping.Add(new RiskData { Cof = (calcCofScore == null ? "I" : calcCofScore.BinLetter), Lof = (calcLofScore == null ? 0 : calcLofScore.Bin), PlatformName = name });
+                grouping.Add(new RiskData { Cof = (calcCofScore == null ? "I" : calcCofScore.BinLetter), Lof = (calcLofScore == null ? 0 : calcLofScore.Bin), PlatformName = name ?? "" });
                 //Tuple.Create((lof == null ? 0 : lof.Bin), (lof == null ? 0 : cof.Bin)));
 
             }

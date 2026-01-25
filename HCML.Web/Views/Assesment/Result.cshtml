@@ -1,6 +1,16 @@
 ﻿@model AssesmentDataDto
 @{
-    var inspInt = int.Parse(Model.InspectionInterval);
+    // Parse InspectionInterval safely - handle formats like "5 Years" or just "5"
+    int inspInt = 5; // default value
+    if (!string.IsNullOrEmpty(Model.InspectionInterval))
+    {
+        // Extract number from string (e.g., "5 Years" -> 5)
+        var match = System.Text.RegularExpressions.Regex.Match(Model.InspectionInterval, @"\d+");
+        if (match.Success && int.TryParse(match.Value, out int parsedValue))
+        {
+            inspInt = parsedValue;
+        }
+    }
     int yearnow = DateTime.Now.Year;
     PlatformMethodology methodlogy = (PlatformMethodology)ViewBag.PlatformMethodology;
 }

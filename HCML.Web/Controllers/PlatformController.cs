@@ -70,12 +70,12 @@ public class PlatformController : PlatformUserBaseController
         return View(platforms);
     }
 
-    private void SetViewBags(string funcloc = null)
+    private void SetViewBags(string? funcloc = null)
     {
         var _areas = _unitofwork.AreaRepository.Get().ToList();
         ViewBag.Areas = new SelectList(_areas, "ID", "Name");
 
-        var equipments = _unitofwork.Equipment.GetAllExcept(funcloc).ToList();
+        var equipments = _unitofwork.Equipment.GetAllExcept(funcloc ?? "").ToList();
         ViewBag.Equipments = new SelectList(equipments, "FuncLoc", "FuncLoc");
     }
 
@@ -93,28 +93,55 @@ public class PlatformController : PlatformUserBaseController
             var platformviewmodel = new PlatformViewModel();
             _mapper.Map(p, platformviewmodel);
             var plProduction = new PlatformProductionCalculation(p);
-            data.DesignData = _mapper.Map(p, data.DesignData);
+            
+            // Initialize DesignData if null before mapping
+            if (data.DesignData == null)
+            {
+                data.DesignData = new DesignDataDto();
+            }
+            data.DesignData = _mapper.Map(p, data.DesignData) ?? new DesignDataDto();
 
             var waterdepth = _unitofwork.WaterDepthRepository.Get(d => d.PlatformId == id).ToList();
             var calculatedMaxWaterDepth = _unitofwork.WaterDepthRepository.CalculateMaxWaterDepth(waterdepth, id);
-            waterdepth.Add(calculatedMaxWaterDepth);
-            data.DesignData.WaterDepth = _mapper.Map(waterdepth, new List<DesignWaterDepthDto>());
+            if (calculatedMaxWaterDepth != null)
+            {
+                waterdepth.Add(calculatedMaxWaterDepth);
+            }
+            
+            if (data.DesignData != null)
+            {
+                data.DesignData.WaterDepth = _mapper.Map(waterdepth, new List<DesignWaterDepthDto>());
 
-            var waverecord = _unitofwork.WaveRecordRepository.Get(d => d.PlatformId == id).ToList();
-            data.DesignData.WaveRecord = _mapper.Map(waverecord, new List<DesignWaveRecordDto>());
+                var waverecord = _unitofwork.WaveRecordRepository.Get(d => d.PlatformId == id).ToList();
+                data.DesignData.WaveRecord = _mapper.Map(waverecord, new List<DesignWaveRecordDto>());
+            }
 
-            data.ConsequenceData.ConsequenceRemarks = p.ConsequenceRemarks;
+            // Initialize ConsequenceData if null
+            if (data.ConsequenceData == null)
+            {
+                data.ConsequenceData = new ConsequenceOfFailureDto();
+            }
+            
+            data.ConsequenceData.ConsequenceRemarks = p.ConsequenceRemarks ?? "";
             data.ConsequenceData.TotalProductionNDependencies = plProduction.TotalProductionIncDependants;
             //_unitofwork.ConsequenceOfFailure.TotalProductionIncDependants(id);
 
             var inspectiondtos = _unitofwork.InspectionDataRepository.GetByPlatformId(id);
 
-            data.InspectionDatas = inspectiondtos.ToList();
-            data.StructureData = _mapper.Map(p, data.StructureData);
+            data.InspectionDatas = inspectiondtos?.ToList() ?? new List<InspectionDataViewModel>();
+            
+            // Initialize StructureData if null
+            if (data.StructureData == null)
+            {
+                data.StructureData = new StructureDataDto();
+            }
+            
+            data.StructureData = _mapper.Map(p, data.StructureData) ?? new StructureDataDto();
+            
             var weightchange = _unitofwork.PlatformWeightChangeRepository.CalculateWeightChange(data.PlatformId);
             var seismic = _unitofwork.SeismicDataRepository.MaxSeismicData(data.PlatformId);
             data.SeismicZone = seismic;
-            data.TotalModificationWeight = weightchange.Item1;
+            data.TotalModificationWeight = weightchange?.Item1 ?? 0;
             return View(data);
         }
 
@@ -189,10 +216,14 @@ public class PlatformController : PlatformUserBaseController
     public ActionResult Edit(int id)
     {
         var data = _unitofwork.PlatformRepository.GetById(id);
+        if (data == null)
+        {
+            return NotFound();
+        }
         var dto = new PlatformDto();
         _mapper.Map(data, dto);
 
-        SetViewBags(data.FuncLoc);
+        SetViewBags(data.FuncLoc ?? "");
 
         return View(dto);
     }
@@ -272,6 +303,10 @@ public class PlatformController : PlatformUserBaseController
         try
         {
             var datamodel = _unitofwork.PlatformRepository.GetById(id);
+            if (datamodel == null)
+            {
+                return NotFound();
+            }
             var dto = new PlatformDto();
             _mapper.Map(datamodel, dto);
 
@@ -292,6 +327,10 @@ public class PlatformController : PlatformUserBaseController
     public IActionResult Productiondetail(int id)
     {
         var plat = _unitofwork.PlatformRepository.GetById(id);
+        if (plat == null)
+        {
+            return NotFound();
+        }
         var platform = plat;
         platform.GasProduction = plat.GasProduction - plat.GasLift;
         return Ok(platform);
@@ -338,14 +377,20 @@ public class PlatformController : PlatformUserBaseController
         {
             summaries = _unitofwork.AssesmentDataRepository.AssetOverview(_unitofwork.AssesmentRunRepository);
             var lastrun =
-                _unitofwork.AssesmentDataRepository.LastAssesmentOnPlatforms().First()
-                    .Item2; //summaries.FirstOrDefault().AssesmentDataID
-            rbiRun = _unitofwork.AssesmentRunRepository.GetById(lastrun);
+                _unitofwork.AssesmentDataRepository.LastAssesmentOnPlatforms().FirstOrDefault();
+            if (lastrun != null)
+            {
+                rbiRun = _unitofwork.AssesmentRunRepository.GetById(lastrun.Item2) ?? new st.AssessmentRun { Title = "Latest" };
+            }
+            else
+            {
+                rbiRun = new st.AssessmentRun { Title = "Latest" };
+            }
         }
         else
         {
             summaries = _unitofwork.AssesmentDataRepository.AssetOverview(runId);
-            rbiRun = _unitofwork.AssesmentRunRepository.GetById(runId);
+            rbiRun = _unitofwork.AssesmentRunRepository.GetById(runId) ?? new st.AssessmentRun { Title = "Latest" };
         }
 
         var stream = new MemoryStream();

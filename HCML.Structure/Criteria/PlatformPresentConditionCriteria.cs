@@ -37,6 +37,20 @@ namespace HCML.Structure.Criteria
         IEnumerable<AssesmentDataDetail> assesmentDataDetails,
              PlatformCharacteristicCriteria characteristicCriteria)
         {
+            // Null check for parameters
+            if (assesmentData == null)
+                throw new ArgumentNullException(nameof(assesmentData));
+            if (lastInspection == null)
+                throw new ArgumentNullException(nameof(lastInspection));
+            if (platform == null)
+                throw new ArgumentNullException(nameof(platform));
+            if (lOfCategory == null)
+                throw new ArgumentNullException(nameof(lOfCategory));
+            if (characteristicCriteria == null)
+                throw new ArgumentNullException(nameof(characteristicCriteria));
+            if (assesmentDataDetails == null)
+                assesmentDataDetails = new List<AssesmentDataDetail>();
+
             // LastInspection = lastInspection;
             // this.unitofwork = unitofwork;
             // this.assesmentData = data;
@@ -50,33 +64,79 @@ namespace HCML.Structure.Criteria
 
             var flooded = details.FirstOrDefault(d => d.Criteria == LofCriteria.FloodedMembers);
 
-            int bracingScore = decimal.ToInt32(characteristicCriteria.BracingCombination.Score);
+            // Null check for characteristicCriteria.BracingCombination
+            int bracingScore = 0;
+            if (characteristicCriteria.BracingCombination != null)
+            {
+                bracingScore = decimal.ToInt32(characteristicCriteria.BracingCombination.Score);
+            }
+
             decimal floodedScore = lOfCategory.ScoreFloodedMembers(lastInspection.NumOfFloodedMembers);
             lOfCategory.FloodedMembersScores.TryGetValue(decimal.ToInt32(floodedScore), out category);
-            FloodedMembers = new FloodedMembers(lastInspection.NumOfFloodedMembers,
-                category,
-                bracingScore,
-                floodedScore,
-                flooded.Criteria,
-                flooded.Score,
-                flooded.Weight ?? 0);
+            
+            if (flooded != null)
+            {
+                FloodedMembers = new FloodedMembers(lastInspection.NumOfFloodedMembers,
+                    category,
+                    bracingScore,
+                    floodedScore,
+                    flooded.Criteria,
+                    flooded.Score,
+                    flooded.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if flooded is null
+                FloodedMembers = new FloodedMembers(lastInspection.NumOfFloodedMembers,
+                    category,
+                    bracingScore,
+                    floodedScore,
+                    LofCriteria.FloodedMembers,
+                    0,
+                    0);
+            }
 
             var maxDepth = maxScourSurveyDepth;// unitofwork.InspectionDataScourSurveyRepository.MaxScourDepth(lastInspection.InspectionDataID);
             var scour = details.FirstOrDefault(d => d.Criteria == LofCriteria.Scour);
-            lOfCategory.ScourSurveyScores.TryGetValue(decimal.ToInt32(scour.Score), out category);
-            var ratio = maxDepth / (platform.ScourDepth == 0 ? 0.0000001M : platform.ScourDepth);
-            Scour = new Scour(maxDepth, platform.ScourDepth, ratio, category, scour.Criteria, scour.Score, scour.Weight ?? 0);
+            if (scour != null)
+            {
+                lOfCategory.ScourSurveyScores.TryGetValue(decimal.ToInt32(scour.Score), out category);
+                var ratio = maxDepth / (platform.ScourDepth == 0 ? 0.0000001M : platform.ScourDepth);
+                Scour = new Scour(maxDepth, platform.ScourDepth, ratio, category, scour.Criteria, scour.Score, scour.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if scour is null
+                var ratio = maxDepth / (platform.ScourDepth == 0 ? 0.0000001M : platform.ScourDepth);
+                Scour = new Scour(maxDepth, platform.ScourDepth, ratio, "", LofCriteria.Scour, 0, 0);
+            }
 
 
            // var ratios = unitofwork.InspectionDataMarineGrowthRepository.Ratios(lastInspection.InspectionDataID);
             var marine = details.FirstOrDefault(d => d.Criteria == LofCriteria.MarineGrowth);
-            lOfCategory.MarineGrowthScores.TryGetValue(decimal.ToInt32(marine.Score), out category);
-            MarineGrowth = new MarineGrowth(ratios, category, marine.Criteria, marine.Score, marine.Weight ?? 0);
+            if (marine != null)
+            {
+                lOfCategory.MarineGrowthScores.TryGetValue(decimal.ToInt32(marine.Score), out category);
+                MarineGrowth = new MarineGrowth(ratios, category, marine.Criteria, marine.Score, marine.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if marine is null
+                MarineGrowth = new MarineGrowth(ratios, "", LofCriteria.MarineGrowth, 0, 0);
+            }
 
             var lowestRatio = lowestInpectionWallThicknessRatio;// unitofwork.InspectionDataWallThicknesRepository.MinRatioMeasurement(lastInspection.InspectionDataID);
             var wallthickness = details.FirstOrDefault(d => d.Criteria == LofCriteria.RemainingWallThickness);
-            lOfCategory.WallThicknessScores.TryGetValue(decimal.ToInt32(wallthickness.Score), out category);
-            WallThickness = new WallThickness(lowestRatio, category, wallthickness.Criteria, wallthickness.Score, wallthickness.Weight ?? 0);
+            if (wallthickness != null)
+            {
+                lOfCategory.WallThicknessScores.TryGetValue(decimal.ToInt32(wallthickness.Score), out category);
+                WallThickness = new WallThickness(lowestRatio, category, wallthickness.Criteria, wallthickness.Score, wallthickness.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if wallthickness is null
+                WallThickness = new WallThickness(lowestRatio, "", LofCriteria.RemainingWallThickness, 0, 0);
+            }
 
 
 
@@ -91,21 +151,50 @@ namespace HCML.Structure.Criteria
             lOfCategory.AnodeDepletionScores.TryGetValue(decimal.ToInt32(anode), out anodeCategory);
 
             var corrosion = details.FirstOrDefault(d => d.Criteria == LofCriteria.Corrosion);
-            Corrosion = new Corrosion(avgCp, avgCPCategory, avgAnode, anodeCategory, cpScore, anode, corrosion.Criteria, corrosion.Score, corrosion.Weight ?? 0);
+            if (corrosion != null)
+            {
+                Corrosion = new Corrosion(avgCp, avgCPCategory, avgAnode, anodeCategory, cpScore, anode, corrosion.Criteria, corrosion.Score, corrosion.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if corrosion is null
+                Corrosion = new Corrosion(avgCp, avgCPCategory ?? "", avgAnode, anodeCategory ?? "", cpScore, anode, LofCriteria.Corrosion, 0, 0);
+            }
 
             var mechDamage = details.FirstOrDefault(d => d.Criteria == LofCriteria.MechanicalDamage);
-            var mechDamageScore = lOfCategory.ScoreMechanicalDamage(lastInspection.NumOfMechanicalDamage);
-            lOfCategory.MechanicalDamageScores.TryGetValue(decimal.ToInt32(mechDamageScore), out category);
-            //int bracingScore = int.Parse(characteristicCriteria.BracingCombination.Score.ToString());
-            MechanicalDamage = new MechanicalDamage(lastInspection.NumOfMechanicalDamage, category, bracingScore,
-                mechDamage.Criteria, mechDamage.Score, mechDamage.Weight ?? 0);
+            if (mechDamage != null)
+            {
+                var mechDamageScore = lOfCategory.ScoreMechanicalDamage(lastInspection.NumOfMechanicalDamage);
+                lOfCategory.MechanicalDamageScores.TryGetValue(decimal.ToInt32(mechDamageScore), out category);
+                //int bracingScore = int.Parse(characteristicCriteria.BracingCombination.Score.ToString());
+                MechanicalDamage = new MechanicalDamage(lastInspection.NumOfMechanicalDamage, category, bracingScore,
+                    mechDamage.Criteria, mechDamage.Score, mechDamage.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if mechDamage is null
+                var mechDamageScore = lOfCategory.ScoreMechanicalDamage(lastInspection.NumOfMechanicalDamage);
+                lOfCategory.MechanicalDamageScores.TryGetValue(decimal.ToInt32(mechDamageScore), out category);
+                MechanicalDamage = new MechanicalDamage(lastInspection.NumOfMechanicalDamage, category ?? "", bracingScore,
+                    LofCriteria.MechanicalDamage, 0, 0);
+            }
 
             var inspectionScore = details.FirstOrDefault(d => d.Criteria == LofCriteria.InspectionHistory);
-            InspectionHistory = new InspectionHistory(lastInspection.InspectionYear, lastInspection.InspectionLevel
-                , inspectionScore.Criteria, inspectionScore.Score, inspectionScore.Weight ?? 0);
+            if (inspectionScore != null)
+            {
+                InspectionHistory = new InspectionHistory(lastInspection.InspectionYear, lastInspection.InspectionLevel
+                    , inspectionScore.Criteria, inspectionScore.Score, inspectionScore.Weight ?? 0);
+            }
+            else
+            {
+                // Default values if inspectionScore is null
+                InspectionHistory = new InspectionHistory(lastInspection.InspectionYear, lastInspection.InspectionLevel ?? "",
+                    LofCriteria.InspectionHistory, 0, 0);
+            }
 
-            var dataChar = details.Where(d => LofCriteria.CriteriaPlatformPresentCondition.Contains(d.Criteria)).Select(d => new { CScore = (d.Score * d.Weight ?? 0) }).ToList();
-            TotalScore = dataChar.Sum(d => d.CScore);
+            var dataChar = details.Where(d => d != null && LofCriteria.CriteriaPlatformPresentCondition.Contains(d.Criteria) && d.Weight.HasValue)
+                .Select(d => new { CScore = (d.Score * d.Weight.Value) }).ToList();
+            TotalScore = dataChar.Any() ? dataChar.Sum(d => d.CScore) : 0;
 
 
 

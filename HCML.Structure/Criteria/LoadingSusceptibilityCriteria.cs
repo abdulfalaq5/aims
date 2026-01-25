@@ -23,8 +23,8 @@ namespace HCML.Structure.Criteria
         public LoadingSusceptibilityCriteria (
             //IUnitOfWork unitofwork,
             //FatiqueLifeAnalysis fatiqueLifeAnalysis,
-            WaveInDeckDto waveInDeck,
-            AirGapData airgapData,
+            WaveInDeckDto? waveInDeck,
+            AirGapData? airgapData,
             decimal maxSeismic,
             Tuple<decimal,decimal> weightIncrease,
             FatiqueLifeAnalysis minFatique,
@@ -44,31 +44,40 @@ namespace HCML.Structure.Criteria
             var details = assesmentDetails;
             var fatique = details.FirstOrDefault (d => d.Criteria == LofCriteria.Fatigue);
             //var minFatique = unitofwork.FatiqueLifeAnalysisRepository.MinFatiqueLife (assesmentData.PlatformId);
-            if (fatique != null)
+            if (fatique != null && minFatique != null && lastInspection != null)
             {
                 lOfCategory.FatiqueAnalysisScores.TryGetValue(decimal.ToInt32(fatique.Score), out category);
-                Fatique = new Fatique(minFatique.ActualYears, minFatique.TargetYears, lastInspection.Crack, category,
+                Fatique = new Fatique(minFatique.ActualYears, minFatique.TargetYears, lastInspection.Crack ?? "", category,
                     fatique.Criteria, fatique.Score, fatique.Weight ?? 0);
             }
 
             var seismic = details.FirstOrDefault (d => d.Criteria == LofCriteria.Seismic);
             //decimal maxSeismic = unitofwork.SeismicDataRepository.MaxSeismicData (assesmentData.PlatformId);
-            lOfCategory.SeismicScores.TryGetValue (decimal.ToInt32 (seismic.Score), out category);
-            Seismic = new Seismic (maxSeismic, category, seismic.Criteria, seismic.Score, seismic.Weight ?? 0);
+            if (seismic != null)
+            {
+                lOfCategory.SeismicScores.TryGetValue (decimal.ToInt32 (seismic.Score), out category);
+                Seismic = new Seismic (maxSeismic, category, seismic.Criteria, seismic.Score, seismic.Weight ?? 0);
+            }
 
             var airgap = details.FirstOrDefault (d => d.Criteria == LofCriteria.WaveinDeck);
-            lOfCategory.WaveinDecScores.TryGetValue (decimal.ToInt32 (airgap.Score), out category);
-           
-            // var waveindecks = unitofwork.WaveInDeckRepository.GetWaveInDecks (assesmentData.PlatformId);
-            // var airgapValue = waveInDecks.FirstOrDefault (d => d.Description == WaveRecordDescriptions.AirGap);
-            // var airgapData = unitofwork.WaveInDeckRepository.GetAirGapData (airgapValue);
+            if (airgap != null)
+            {
+                lOfCategory.WaveinDecScores.TryGetValue (decimal.ToInt32 (airgap.Score), out category);
+               
+                // var waveindecks = unitofwork.WaveInDeckRepository.GetWaveInDecks (assesmentData.PlatformId);
+                // var airgapValue = waveInDecks.FirstOrDefault (d => d.Description == WaveRecordDescriptions.AirGap);
+                // var airgapData = unitofwork.WaveInDeckRepository.GetAirGapData (airgapValue);
 
-            WaveInDeck = new WaveInDeckCriteria (waveInDeck, airgapData, category, airgap.Criteria, airgap.Score, airgap.Weight ?? 0);
+                WaveInDeck = new WaveInDeckCriteria (waveInDeck, airgapData, category, airgap.Criteria, airgap.Score, airgap.Weight ?? 0);
+            }
 
             var loadChanges = details.FirstOrDefault (d => d.Criteria == LofCriteria.PlatformLoadChanges);
-            //var weightIncrease = unitofwork.PlatformWeightChangeRepository.CalculateWeightChange (platform.PlatformId);
-            lOfCategory.WeightChangeScores.TryGetValue (decimal.ToInt32 (loadChanges.Score), out category);
-            PlatformLoadChanges = new PlatformLoadChanges (weightIncrease.Item2, category, loadChanges.Criteria, loadChanges.Score, loadChanges.Weight ?? 0);
+            if (loadChanges != null)
+            {
+                //var weightIncrease = unitofwork.PlatformWeightChangeRepository.CalculateWeightChange (platform.PlatformId);
+                lOfCategory.WeightChangeScores.TryGetValue (decimal.ToInt32 (loadChanges.Score), out category);
+                PlatformLoadChanges = new PlatformLoadChanges (weightIncrease.Item2, category, loadChanges.Criteria, loadChanges.Score, loadChanges.Weight ?? 0);
+            }
 
             var dataChar = details.Where (d => LofCriteria.CriteriaLoadSusceptibility.Contains (d.Criteria)).Select (d => new { CScore = (d.Score * d.Weight ?? 0) }).ToList ();
             TotalScore = dataChar.Sum (d => d.CScore);
@@ -138,7 +147,7 @@ namespace HCML.Structure.Criteria
 
     public class WaveInDeckCriteria : AssesmentDataDetail
     {
-        public WaveInDeckCriteria(WaveInDeckDto airgapValue, AirGapData airGapData, string category, string criteria, decimal score, decimal weight)
+        public WaveInDeckCriteria(WaveInDeckDto? airgapValue, AirGapData? airGapData, string category, string criteria, decimal score, decimal weight)
         {
             AirGapValue = airgapValue;
             AirGapData = airGapData;
@@ -150,10 +159,10 @@ namespace HCML.Structure.Criteria
         }
 
         [Display(Name = "Air Gap (ft)")]
-        public WaveInDeckDto AirGapValue { get; set; }
+        public WaveInDeckDto? AirGapValue { get; set; }
 
         [Display(Name = "Description")]
-        public AirGapData AirGapData { get; set; }
+        public AirGapData? AirGapData { get; set; }
         public string Category { get; set; }
 
     }

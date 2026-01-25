@@ -90,9 +90,9 @@ namespace Aims.Application.Repositories.Platforms
             string[] users = user.ToArray();
             if (users.Length > 0)
                 return users;
-            return null;
+            return null!; // Explicitly return null for empty array
         }
-        public AimsUser GetUser(string username, bool userIsOnline)
+        public AimsUser? GetUser(string username, bool userIsOnline)
         {
             var user = (from us in Db.Users
                         where username.ToLower()==us.UserName.ToLower()

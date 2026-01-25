@@ -35,25 +35,25 @@ namespace Aims.Application.Repositories.Platforms
 
             decimal? y5 = 0;
 
-            if (hat.Year5.HasValue)
+            if (hat.Year5.HasValue && msl.Year5.HasValue && storm.Year5.HasValue)
                 y5 = msl.Year5.Value + storm.Year5.Value + (1.0M * hat.Year5.Value);
             else
                 y5 = null;
 
             decimal? y10;
-            if (hat.Year10.HasValue)
+            if (hat.Year10.HasValue && msl.Year10.HasValue && storm.Year10.HasValue)
                 y10 = msl.Year10.Value + storm.Year10.Value + (1.0M * hat.Year10.Value);
             else
                 y10 = null;
 
             decimal? y100;
-            if (hat.Year100.HasValue)
+            if (hat.Year100.HasValue && msl.Year100.HasValue && storm.Year100.HasValue)
                 y100 = msl.Year100.Value + storm.Year100.Value + (1.0M * hat.Year100.Value);
             else
                 y100 = null;
 
             decimal? y1000;
-            if (hat.Year1000.HasValue)
+            if (hat.Year1000.HasValue && msl.Year1000.HasValue && storm.Year1000.HasValue)
                 y1000 = msl.Year1000.Value + storm.Year1000.Value + (1M * hat.Year1000.Value);
             else
                 y1000 = null;

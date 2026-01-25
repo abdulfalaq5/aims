@@ -18,7 +18,7 @@ public interface IAnomalyRegisterRepository
 
     void Delete(object id);
     void Delete(AnomalyRegister entityToDelete);
-    IEnumerable<AnomalyRegister> Get(Expression<Func<AnomalyRegister, bool>> filter = null, Func<IQueryable<AnomalyRegister>, IOrderedQueryable<AnomalyRegister>> orderBy = null, string includeProperties = "");
+    IEnumerable<AnomalyRegister> Get(Expression<Func<AnomalyRegister, bool>>? filter = null, Func<IQueryable<AnomalyRegister>, IOrderedQueryable<AnomalyRegister>>? orderBy = null, string includeProperties = "");
     AnomalyRegister GetById(object id);
     Task<AnomalyRegister> GetByIdAsync(int? id);
     void Insert(AnomalyRegister entity);

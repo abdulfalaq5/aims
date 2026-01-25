@@ -15,16 +15,16 @@ namespace Aims.Application.ViewModels
 
         [MaxLength(50)]
         [Display(Name = "Work Pack No.")]
-        public string WpNumber { get; set; }
+        public string? WpNumber { get; set; }
 
         [MaxLength(450)]
         [Display(Name = "Description")]
         [Required]
-        public string InstructionRemarks { get; set; }
+        public string InstructionRemarks { get; set; } = null!;
 
         [Display(Name = "Asset Type")]
         [MaxLength(50)]
-        public string AssetType { get; set; }
+        public string? AssetType { get; set; }
 
         //[Display(Name="Start Date")]
         //public DateTime? StartDate { get; set; }
@@ -39,16 +39,16 @@ namespace Aims.Application.ViewModels
 
         [Display(Name = "Equipment Func. Loc")]
         [Computed]
-        public string EquipmentFuncLoc { get; set; }
+        public string? EquipmentFuncLoc { get; set; }
 
         [Display(Name = "Equipment Description")]
         [Computed]
-        public string EquipmentDescription{ get; set; }
+        public string? EquipmentDescription{ get; set; }
 
 
         [Display(Name = "Inspection Scope")]
         [MaxLength(350)]
-        public string InspectionScope { get; set; }
+        public string? InspectionScope { get; set; }
 
         [Display(Name = "Finish Date")]
         [DisplayFormat(DataFormatString = "{0:MM/dd/yyyy}")]
@@ -89,7 +89,7 @@ namespace Aims.Application.ViewModels
 
         [Display(Name = "Create By")]
         [MaxLength(350)]
-        public string CreatedBy { get; set; }
+        public string? CreatedBy { get; set; }
 
         public DateTime? ModifiedOn { get; set; }
         [Computed]
@@ -102,7 +102,7 @@ namespace Aims.Application.ViewModels
         }
 
         [MaxLength(350)]
-        public string ModifiedBy { get; set; }
+        public string? ModifiedBy { get; set; }
 
 
         [Display(Name = "Expected number of people to work.")]
@@ -125,7 +125,7 @@ namespace Aims.Application.ViewModels
         }
 
         [MaxLength(50)]
-        public string Status
+        public string? Status
         {
             get;
             set;
@@ -139,11 +139,11 @@ namespace Aims.Application.ViewModels
         public (string, string, string) ThisYear = ("This Year", DateTimeUtil.CurrentStartYear.ToString("yyyy-MM-dd"), DateTimeUtil.CurrentEndYear.ToString("yyyy-MM-dd"));
     }
     public class AnomalyRegisterDateRangeVm : DateRangeDataModel { 
-        public List<AnomalyRegisterDto> Data { get;set;}
+        public List<AnomalyRegisterDto>? Data { get;set;}
         }
     public sealed class WorkPackList: DateRangeDataModel
     {
-        public List<WorkPackDto> Data {get;set;}
+        public List<WorkPackDto>? Data {get;set;}
        
 
 

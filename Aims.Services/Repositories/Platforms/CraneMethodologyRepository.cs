@@ -37,8 +37,8 @@ namespace Aims.Application.Repositories.Platforms
             return m;
         }
 
-        public new IEnumerable<CraneMethodologyViewModel> Get(  Expression<Func<CraneMethodology, bool>> filter = null,
-            Func<IQueryable<CraneMethodology>, IOrderedQueryable<CraneMethodology>> orderBy = null,
+        public new IEnumerable<CraneMethodologyViewModel> Get(  Expression<Func<CraneMethodology, bool>>? filter = null,
+            Func<IQueryable<CraneMethodology>, IOrderedQueryable<CraneMethodology>>? orderBy = null,
             string includeProperties = "" )
         {
             var data = base.Get(filter,orderBy,includeProperties);

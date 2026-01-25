@@ -16,8 +16,8 @@ namespace Aims.Application.Repositories.Platforms
         public CraneComponentInspectionRepository(AimsDb dbcontext, IMapper mapper) : base(dbcontext, mapper)
         {
         }
-        public new IEnumerable<CraneCriticalComponentInspectionViewModel> Get(  Expression<Func<CraneCriticalComponentInspection, bool>> filter = null,
-            Func<IQueryable<CraneCriticalComponentInspection>, IOrderedQueryable<CraneCriticalComponentInspection>> orderBy = null,
+        public new IEnumerable<CraneCriticalComponentInspectionViewModel> Get(  Expression<Func<CraneCriticalComponentInspection, bool>>? filter = null,
+            Func<IQueryable<CraneCriticalComponentInspection>, IOrderedQueryable<CraneCriticalComponentInspection>>? orderBy = null,
             string includeProperties = "" )
         {
             var data = base.Get(filter,orderBy,includeProperties);

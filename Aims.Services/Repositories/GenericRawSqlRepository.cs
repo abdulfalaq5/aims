@@ -32,7 +32,7 @@ namespace Aims.Application.Repositories
             return res;
 
         }
-        public IEnumerable<TEntity> Query(string sql, object param= null)
+        public IEnumerable<TEntity> Query(string sql, object? param= null)
         {
             IEnumerable<TEntity>  res;
             using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -44,7 +44,7 @@ namespace Aims.Application.Repositories
             return res;
         }
 
-        public int ExecuteNonQuery(string sql, object param = null)
+        public int ExecuteNonQuery(string sql, object? param = null)
         {
             int res;
             using (SqlConnection connection = new SqlConnection(ConnectionString))
@@ -56,7 +56,7 @@ namespace Aims.Application.Repositories
             return res;
         }
 
-        public int ExecuteNonQueryBulk(string sql, object[] param = null)
+        public int ExecuteNonQueryBulk(string sql, object[]? param = null)
         {
             int res;
             using (SqlConnection connection = new SqlConnection(ConnectionString))

@@ -261,7 +261,7 @@ public class RiskCalculatorController : BaseController
     {
         try
         {
-            var CreatedBy = User.Identity.Name;
+            var CreatedBy = User.Identity?.Name ?? "System";
             //_calc.Enqueue<Runner>(x => x.CalculatePipelineAsync(data.PipelineMethodologyId, CreatedBy));
 
 

@@ -140,10 +140,21 @@ namespace Aims.Application.Repositories.Platforms
                             where p.PlatformId == platformId
                             select p
                     ).TagWith("GetOne(platformId) ").FirstOrDefault();
-            Mapper.Map(platform, model);
+            
+            // Null check for platform
+            if (platform != null)
+            {
+                Mapper.Map(platform, model);
+            }
+            else
+            {
+                // Return empty model if platform not found
+                model.PlatformId = platformId;
+            }
+            
             return model;
         }
-        public Platform GetById(int id)
+        public Platform? GetById(int id)
         {
             var platform = (from p in Context.Platforms.Include(d => d.PlatformDependencies)
 
@@ -156,6 +167,10 @@ namespace Aims.Application.Repositories.Platforms
         public PlatformLifeExtension LifeExtension(int platformId)
         {
             var plat = GetById(platformId);
+            if (plat == null)
+            {
+                throw new InvalidOperationException($"Platform with ID {platformId} not found.");
+            }
             var le = new PlatformLifeExtension(plat);
             return le;
         }
@@ -196,6 +211,10 @@ namespace Aims.Application.Repositories.Platforms
         public int UpdateImageUrl(PlatformViewModel platform)
         {
             var pl = base.GetById(platform.PlatformId);
+            if (pl == null)
+            {
+                return 0; // Platform not found
+            }
             pl.ImageUrl = platform.ImageUrl;
             base.Update(pl);
             return Context.SaveChanges();
@@ -204,6 +223,10 @@ namespace Aims.Application.Repositories.Platforms
         public int Edit(int id, PlatformViewModel collection)
         {
             var model = base.GetById(id);
+            if (model == null)
+            {
+                return 0; // Platform not found
+            }
             model.Name = collection.Name;
             model.PlatformType = collection.PlatformType;
             model.PlatformFunction = collection.PlatformFunction;
@@ -252,6 +275,10 @@ namespace Aims.Application.Repositories.Platforms
         public int EditCof(PlatformViewModel platform)
         {
             var p = base.GetById(platform.PlatformId);
+            if (p == null)
+            {
+                return 0; // Platform not found
+            }
             p.NumOfPeopleOnBoardDescription = platform.NumOfPeopleOnBoardDescription;
             p.EnvironmentalDescription = platform.EnvironmentalDescription;
             p.EnvironmentalImpact = platform.EnvironmentalImpact;
@@ -281,6 +308,10 @@ namespace Aims.Application.Repositories.Platforms
         public int EditReportRemarks(ReportFileViewModel reportFileViewModel)
         {
             var platform = GetById(reportFileViewModel.PlatformId);
+            if (platform == null)
+            {
+                return 0; // Platform not found
+            }
             platform.ReportFilesRemarks = reportFileViewModel.ReportFilesRemarks;
             base.Update(platform);
             int res = Context.SaveChanges();

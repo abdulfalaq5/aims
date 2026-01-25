@@ -22,8 +22,8 @@ public interface IMechanicalStaticRepository
     IEnumerable<FluidHMBDataViewModel> GetFluidHmbData();
     // IEnumerable<HCFluidPropertiesViewModel> GetFluidProperties();
     IEnumerable<MechanicalComponent> Get(
-        Expression<Func<MechanicalComponent, bool>> filter = null,
-        Func<IQueryable<MechanicalComponent>, IOrderedQueryable<MechanicalComponent>> orderBy = null,
+        Expression<Func<MechanicalComponent, bool>>? filter = null,
+        Func<IQueryable<MechanicalComponent>, IOrderedQueryable<MechanicalComponent>>? orderBy = null,
         string includeProperties = "");
 
     MechanicalComponentViewModel GetFluidData(MechanicalComponentViewModel model);

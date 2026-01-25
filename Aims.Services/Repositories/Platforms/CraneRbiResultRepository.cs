@@ -127,7 +127,14 @@ namespace Aims.Application.Repositories.Platforms
                     where r.ID== assesmentid
                     select r
                 ).FirstOrDefault();
-            RiskGrouping result = new RiskGrouping() { Lof=data.ScoreLofBin, Cof = data.ScoreCofBinLetter, PlatformNames=string.Empty, TotalPl=0 };
+            
+            // Null check for data
+            if (data == null)
+            {
+                return new RiskGrouping() { Lof = 1, Cof = "E", PlatformNames = string.Empty, TotalPl = 0 };
+            }
+            
+            RiskGrouping result = new RiskGrouping() { Lof=data.ScoreLofBin, Cof = data.ScoreCofBinLetter ?? "E", PlatformNames=string.Empty, TotalPl=0 };
             return result;
         }
 

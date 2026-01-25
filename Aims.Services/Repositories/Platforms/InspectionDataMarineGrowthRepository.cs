@@ -13,7 +13,7 @@ namespace Aims.Application.Repositories.Platforms
         {
         }
 
-        public IEnumerable<MarineGrowthDataMeasurement> Ratios(int inspectiondataid )
+        public IEnumerable<MarineGrowthDataMeasurement>? Ratios(int inspectiondataid )
         {
             var ins = Context.Platform_InspectionDatas.Find(inspectiondataid);
             if(ins==null)

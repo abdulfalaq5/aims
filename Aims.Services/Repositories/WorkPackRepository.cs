@@ -171,7 +171,13 @@ namespace Aims.Application.Repositories
         public List<WorkPackViewModel> GetByDate(DateTime start, DateTime end, string status)
         {
 
-            var data = (from w in Context.WorkPacks.Include(d => d.Equipment)
+            var workPacks = Context.WorkPacks;
+            if (workPacks == null)
+            {
+                return new List<WorkPackViewModel>();
+            }
+
+            var data = (from w in workPacks.Include(d => d.Equipment)
                         where w.TargetDate >= start && w.TargetDate <= end
                         && w.Status == status
                         select w
@@ -204,8 +210,14 @@ namespace Aims.Application.Repositories
             //     }).TagWith(tags).ToList();
             // equipmentIdMechanical.ForEach(d=> ids.Add(d.FuncLoc));
 
+            var workPacks = Context.WorkPacks;
+            if (workPacks == null)
+            {
+                return new List<WorkPackViewModel>();
+            }
+
             var integrity = (from p in Context.AssetIntegrityStatuses
-                             join w in Context.WorkPacks on p.WorkPackId equals w.ID
+                             join w in workPacks on p.WorkPackId equals w.ID
                              select new { w.WpNumber }
                 ).TagWith(tags).ToList();
             integrity.ForEach(d => ids.Add(d.WpNumber));
@@ -236,13 +248,17 @@ namespace Aims.Application.Repositories
         /// <returns></returns>
         internal int SetStatus(int workPackId, string status)
         {
-            WorkPack w = GetById(workPackId);
+            WorkPack? w = GetById(workPackId);
+            if (w == null)
+            {
+                return 0; // Return 0 if WorkPack not found
+            }
             w.Status = status;
             Update(w);
             return Context.SaveChanges();
         }
 
-        public AssetIntegrityStatusViewModel GetIntegrityStatus(WorkPackViewModel workpack)
+        public AssetIntegrityStatusViewModel? GetIntegrityStatus(WorkPackViewModel workpack)
         {
             if (workpack.EquipmentId is null)
             {

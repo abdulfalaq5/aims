@@ -8,5 +8,5 @@ public interface IAssetIntegrityRawSqlRepository
         DateTime dtstart, DateTime dtend, string assetType,string strategyType,string status);
     DataTableResponse<AssetIntegrityStatusViewModel> Query( DataTableRequest req, DateTime dtstart, DateTime dtend);
 
-    IEnumerable<AssetIntegrityStatusViewModel> Query(string field, string wkcenter);
+    IEnumerable<AssetIntegrityStatusViewModel>? Query(string field, string wkcenter);
 }

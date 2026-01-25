@@ -84,7 +84,7 @@ namespace Aims.Application.Repositories.Pipelines
             return vm;
         }
 
-        public new IEnumerable<PipelineViewModel> Get(Expression<Func<Pipeline, bool>> filter = null, Func<IQueryable<Pipeline>, IOrderedQueryable<Pipeline>> orderBy = null, string includeProperties = "")
+        public new IEnumerable<PipelineViewModel> Get(Expression<Func<Pipeline, bool>>? filter = null, Func<IQueryable<Pipeline>, IOrderedQueryable<Pipeline>>? orderBy = null, string includeProperties = "")
         {
             IQueryable<Pipeline> data = Context.Pipelines;
 

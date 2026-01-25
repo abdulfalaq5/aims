@@ -14,8 +14,8 @@ public interface IEquipmentRepository
     IEnumerable<EquipmentViewModel> GetAllExcept(string funcLoc);
     IEnumerable<EquipmentViewModel> Get(string field, string wkCenter);
 
-    IEnumerable<Equipment> Get(Expression<Func<Equipment, bool>> filter = null,
-        Func<IQueryable<Equipment>, IOrderedQueryable<Equipment>> orderBy = null,
+    IEnumerable<Equipment> Get(Expression<Func<Equipment, bool>>? filter = null,
+        Func<IQueryable<Equipment>, IOrderedQueryable<Equipment>>? orderBy = null,
         string includeProperties = "");
 
     IEnumerable<AssetGrouping> GetMenus();

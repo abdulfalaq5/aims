@@ -46,12 +46,17 @@ namespace HCML.Web.Models
         {
             this.label = label;
             _Data = data;
+            type = "bar"; // Default type
+            backgroundColor = ""; // Default empty
+            yAxisID = ""; // Default empty
         }
         public ChartDataSet(string label, decimal[] data, string _backgroundcolor)
         {
             this.label = label;
             _Data = data;
             backgroundColor = _backgroundcolor;
+            type = "bar"; // Default type
+            yAxisID = ""; // Default empty
         }
 
         public ChartDataSet(string label,string axisid, string _type, decimal[] data, string _backgroundcolor)
@@ -64,13 +69,13 @@ namespace HCML.Web.Models
         }
 
         public bool fill { get; set; } = false;
-        public string type { get; private set; }
-        public string label { get; private set; }
-        public string backgroundColor { get; private set; }
+        public string type { get; private set; } = "";
+        public string label { get; private set; } = "";
+        public string backgroundColor { get; private set; } = "";
         public string borderColor {
             get { return backgroundColor; }
          }
-        public string yAxisID { get; set; }
+        public string yAxisID { get; set; } = "";
         public IReadOnlyCollection<decimal> Data
         {
             get { return _Data; }
@@ -82,7 +87,7 @@ namespace HCML.Web.Models
     {
         [Display(Name = "ITPM csv file")]
         [Required]
-        public IFormFile ItpFile { get; set; }
+        public IFormFile? ItpFile { get; set; }
     }
     
 
@@ -90,7 +95,7 @@ namespace HCML.Web.Models
     {
         [Display(Name = "Equipment Excel File")]
         [Required]
-        public  IFormFile EquipmentFile { get; set; }
+        public  IFormFile? EquipmentFile { get; set; }
     }
     public class FuncLocUploadViewModel
     {

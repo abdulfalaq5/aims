@@ -1,10 +1,9 @@
 using System.Linq.Expressions;
-using Aims.Application.Services;
 using Aims.Application.Services.Contracts;
+using Aims.Application.Services;
 using Aims.DataPersistence;
 using AutoMapper;
 using HCML.Data.Models;
-using Aims.Application.Services;
 using Aims.Application.ViewModels;
 using HCML.Mechanical.Constant;
 using HCML.Mechanical.Models;
@@ -297,6 +296,10 @@ namespace Aims.Application.Repositories.MechanicalStatics
         public int UpdateInspection(MechanicalComponentInspectionViewModel inspectionViewModel)
         {
             var componentdata = GetById(inspectionViewModel.StaticComponentID);
+            if (componentdata == null)
+            {
+                return 0; // Component not found
+            }
 
             componentdata.Internal_Thinning_MeasuredThickness = inspectionViewModel.InternalThinningMeasuredThickness;
             componentdata.Internal_Thinning_LastInspectionDate =
@@ -335,6 +338,10 @@ namespace Aims.Application.Repositories.MechanicalStatics
         {
             var data = new MechanicalComponent();
             var area = _areaRepository.GetById(mechanicalComponent.AreaID);
+            if (area == null)
+            {
+                return 0; // Area not found
+            }
             mechanicalComponent.Area = area.Name;
 
             _mapper.Map(mechanicalComponent, data);
@@ -348,7 +355,15 @@ namespace Aims.Application.Repositories.MechanicalStatics
         {
             var equipment = _equipmentRepository.Get(d => d.FuncLoc == mechanicalComponent.FuncLoc).FirstOrDefault();
             var data = GetById(mechanicalComponent.StaticComponentID);
+            if (data == null)
+            {
+                return 0; // Component not found
+            }
             var area = _areaRepository.GetById(mechanicalComponent.AreaID);
+            if (area == null)
+            {
+                return 0; // Area not found
+            }
             mechanicalComponent.Area = area.Name;
 
             mechanicalComponent.FluidHmbData = _fluidHmbDataRepository.GetFluidData(mechanicalComponent.HMB);

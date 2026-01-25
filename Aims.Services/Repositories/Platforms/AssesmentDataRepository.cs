@@ -6,12 +6,32 @@ using HCML.Structure.Models;
 using HCML.Structure.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
+using System.Text.RegularExpressions;
 
 namespace Aims.Application.Repositories.Platforms
 {
     public class AssesmentDataRepository : GenericRepository<AssesmentData>
     {
         private readonly ILogger logger;
+
+        /// <summary>
+        /// Safely parse InspectionInterval string to integer.
+        /// Handles formats like "5 Years", "5", or invalid formats.
+        /// </summary>
+        private static int ParseInspectionInterval(string inspectionInterval)
+        {
+            if (string.IsNullOrEmpty(inspectionInterval))
+                return 5; // default value
+
+            // Extract number from string (e.g., "5 Years" -> 5)
+            var match = Regex.Match(inspectionInterval, @"\d+");
+            if (match.Success && int.TryParse(match.Value, out int parsedValue))
+            {
+                return parsedValue;
+            }
+
+            return 5; // default value if parsing fails
+        }
 
         //private AssesmentRunRepository _assesmentRunRepository;
 
@@ -281,7 +301,7 @@ namespace Aims.Application.Repositories.Platforms
                             AreaName = gp.Key.AreaName,
                             COFSummary = gp.Key.CofCategory,
                             LOFSummary = gp.Key.LofCategory,
-                            InspectionPlan = int.Parse(gp.Key.InspectionInterval),
+                            InspectionPlan = 0, // Will be set after query execution
                             NumOfLegs = gp.Key.NoOfLegs,
                             PlatformName = gp.Key.PlatformName,
                             PlatformId = gp.Key.PlatformId,
@@ -308,6 +328,21 @@ namespace Aims.Application.Repositories.Platforms
                             L3 = gp.Key.L3,
                             L4 = gp.Key.L4,
                         }).TagWith("ini overview platform").ToList();
+            
+            // Parse InspectionInterval after query execution (EF Core can't translate instance methods to SQL)
+            var inspectionIntervalsDict = (from a in Context.Platform_RBIAssesments
+                                          where assesmentids.Contains(a.AssesmentDataID)
+                                          select new { a.AssesmentDataID, a.InspectionInterval })
+                                          .ToDictionary(x => x.AssesmentDataID, x => x.InspectionInterval);
+            
+            foreach (var item in data)
+            {
+                if (inspectionIntervalsDict.ContainsKey(item.AssesmentDataID))
+                {
+                    item.InspectionPlan = ParseInspectionInterval(inspectionIntervalsDict[item.AssesmentDataID]);
+                }
+            }
+            
             data.ForEach(da => da.AssesmentDataInspectionDetails = Context.Platform_RBIAssesmentInspectionDetails.Where(d => d.AssesmentDataID == da.AssesmentDataID).ToArray());
             
             logger.Information("AssesmentDataRepository - [End] AssetOverviewOnLatestAssesment");
@@ -358,7 +393,7 @@ namespace Aims.Application.Repositories.Platforms
                             AreaName = gp.Key.AreaName,
                             COFSummary = gp.Key.CofCategory,
                             LOFSummary = gp.Key.LofCategory,
-                            InspectionPlan = int.Parse(gp.Key.InspectionInterval),
+                            InspectionPlan = 0, // Will be set after query execution
                             NumOfLegs = gp.Key.NoOfLegs,
                             PlatformName = gp.Key.PlatformName,
                             PlatformId = gp.Key.PlatformId,
@@ -385,6 +420,22 @@ namespace Aims.Application.Repositories.Platforms
                             L3 = gp.Key.L3,
                             L4 = gp.Key.L4,
                         }).TagWith("ini overview").ToList();
+            
+            // Parse InspectionInterval after query execution (EF Core can't translate instance methods to SQL)
+            var assesmentIds = data.Select(d => d.AssesmentDataID).ToList();
+            var inspectionIntervalsDict = (from a in Context.Platform_RBIAssesments
+                                          where assesmentIds.Contains(a.AssesmentDataID)
+                                          select new { a.AssesmentDataID, a.InspectionInterval })
+                                          .ToDictionary(x => x.AssesmentDataID, x => x.InspectionInterval);
+            
+            foreach (var item in data)
+            {
+                if (inspectionIntervalsDict.ContainsKey(item.AssesmentDataID))
+                {
+                    item.InspectionPlan = ParseInspectionInterval(inspectionIntervalsDict[item.AssesmentDataID]);
+                }
+            }
+            
             data.ForEach(da => da.AssesmentDataInspectionDetails = Context.Platform_RBIAssesmentInspectionDetails.Where(d => d.AssesmentDataID == da.AssesmentDataID).ToArray());
 
             return data;
@@ -437,7 +488,7 @@ namespace Aims.Application.Repositories.Platforms
                             AreaName = gp.Key.AreaName,
                             COFSummary = gp.Key.CofCategory,
                             LOFSummary = gp.Key.LofCategory,
-                            InspectionPlan = int.Parse(gp.Key.InspectionInterval ?? "0"),
+                            InspectionPlan = 0, // Will be set after query execution
                             NumOfLegs = gp.Key.NoOfLegs,
                             PlatformName = gp.Key.PlatformName,
                             PlatformId = gp.Key.PlatformId,
@@ -464,6 +515,21 @@ namespace Aims.Application.Repositories.Platforms
                             L3 = gp.Key.L3,
                             L4 = gp.Key.L4,
                         }).TagWith("ini overview").ToList();
+
+            // Parse InspectionInterval after query execution (EF Core can't translate instance methods to SQL)
+            var assesmentIds2 = data.Select(d => d.AssesmentDataID).ToList();
+            var inspectionIntervalsDict2 = (from a in Context.Platform_RBIAssesments
+                                           where assesmentIds2.Contains(a.AssesmentDataID)
+                                           select new { a.AssesmentDataID, a.InspectionInterval })
+                                           .ToDictionary(x => x.AssesmentDataID, x => x.InspectionInterval);
+            
+            foreach (var item in data)
+            {
+                if (inspectionIntervalsDict2.ContainsKey(item.AssesmentDataID))
+                {
+                    item.InspectionPlan = ParseInspectionInterval(inspectionIntervalsDict2[item.AssesmentDataID]);
+                }
+            }
 
             data.ForEach(da => da.AssesmentDataInspectionDetails = Context.Platform_RBIAssesmentInspectionDetails.Where(d => d.AssesmentDataID == da.AssesmentDataID).ToArray());
             return data;

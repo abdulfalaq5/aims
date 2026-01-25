@@ -38,6 +38,13 @@ namespace Aims.Application.Repositories.Platforms
                         where p.PlatformId == platformId
                         select new { p.Weight }).Sum(d => d.Weight);
             var platform= Context.Platforms.Find(platformId);
+            
+            // Null check for platform
+            if (platform == null)
+            {
+                return Tuple.Create(0M, 0M);
+            }
+            
             var totalweight = platform.SubStructreWeight+platform.EquipmentWeight+ platform.PileWeight+platform.TopsideWeight;
             var data = Tuple.Create(additionalWeight, totalweight ==0 ? 0: (additionalWeight/ totalweight));
             return data;
