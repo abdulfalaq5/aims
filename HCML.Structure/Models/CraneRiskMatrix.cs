@@ -20,24 +20,28 @@ namespace HCML.Structure.Models
             if (r == null)
                 r = new Matrix("E", 1, "L");
 
-            if (r.Value == "I")
-                r.Value = "Intolerable";
-            else if (r.Value == "H")
-                r.Value = "High";
-            else if (r.Value == "M")
-                r.Value = "Medium";
-            else if (r.Value == "L")
-                r.Value = "Low";
-
+            // Risk Level sesuai HCML Risk Matrix baru: 1, 2, atau 3
+            // Risk Level 1 = Low Risk (Green) -> "L"
+            // Risk Level 2 = Medium Risk (Yellow) -> "M"
+            // Risk Level 3 = High Risk (Red) -> "H"
+            // Matrix array sudah menggunakan "L", "M", "H" langsung, jadi tidak perlu konversi lagi
             return r;
         }
+        // HCML Risk Matrix baru berdasarkan gambar:
+        // Severity (1-5) x Likelihood (A-E, dengan A=Frequent, E=Remote)
+        // Risk Level: 1 (Low/Green), 2 (Medium/Yellow), 3 (High/Red)
         private Matrix[] Risk = new Matrix[]
           {
+                // E (Remote) - semua severity = Risk Level 1 (Low)
                 new Matrix("E",1,"L"),new Matrix("E",2,"L"),new Matrix("E",3,"L"),new Matrix("E",4,"L"),new Matrix("E",5,"L"),
+                // D (Unlikely) - severity 1-3 = Risk Level 1 (Low), severity 4-5 = Risk Level 2 (Medium)
                 new Matrix("D",1,"L"),new Matrix("D",2,"L"),new Matrix("D",3,"L"),new Matrix("D",4,"M"),new Matrix("D",5,"M"),
-                new Matrix("C",1,"L"),new Matrix("C",2,"L"),new Matrix("C",3,"M"),new Matrix("C",4,"M"),new Matrix("C",5,"H"),
-                new Matrix("B",1,"M"),new Matrix("B",2,"M"),new Matrix("B",3,"M"),new Matrix("B",4,"H"),new Matrix("B",5,"H"),
-                new Matrix("A",1,"M"),new Matrix("A",2,"M"),new Matrix("A",3,"H"),new Matrix("A",4,"H"),new Matrix("A",5,"H"),
+                // C (Possible) - severity 1 = Risk Level 1 (Low), severity 2-3 = Risk Level 2 (Medium), severity 4-5 = Risk Level 3 (High)
+                new Matrix("C",1,"L"),new Matrix("C",2,"M"),new Matrix("C",3,"M"),new Matrix("C",4,"H"),new Matrix("C",5,"H"),
+                // B (Probable) - severity 1 = Risk Level 1 (Low), severity 2-3 = Risk Level 2 (Medium), severity 4-5 = Risk Level 3 (High)
+                new Matrix("B",1,"L"),new Matrix("B",2,"M"),new Matrix("B",3,"M"),new Matrix("B",4,"H"),new Matrix("B",5,"H"),
+                // A (Frequent) - semua severity = Risk Level 3 (High)
+                new Matrix("A",1,"H"),new Matrix("A",2,"H"),new Matrix("A",3,"H"),new Matrix("A",4,"H"),new Matrix("A",5,"H"),
           };
 
         private Matrix[] Interval = new Matrix[]

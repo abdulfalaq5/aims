@@ -5,8 +5,8 @@
     var id = ViewData["id"];
     Layout = null;
     List<CraneInspectionSummary> scopes = new List<CraneInspectionSummary>();
-    if(Model.Any())
-    {   scopes= Model.FirstOrDefault().InspectionDataDetails;}
+    if(Model != null && Model.Any())
+    {   scopes= Model.FirstOrDefault()?.InspectionDataDetails ?? new List<CraneInspectionSummary>();}
 }
 
 <div class="box box-default">
@@ -43,7 +43,14 @@
                     <td> @item.ItemNo</td>
                     <td> @item.PlatformName</td>
 
-                    <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                    @if (item.RiskProfile != null)
+                    {
+                        <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                    }
+                    else
+                    {
+                        <td class="low_green"> Low</td>
+                    }
                     @foreach (var s in item.InspectionDataDetails)
                     {
                         <td>
@@ -62,7 +69,7 @@
 
                 </tr>
             }
-            @if (Model.Any() == false)
+            @if (Model == null || Model.Any() == false)
             {
                 <tr>
                     <td colspan="4"> no data. </td>

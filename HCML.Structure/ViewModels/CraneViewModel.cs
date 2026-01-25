@@ -725,7 +725,9 @@ namespace HCML.Structure.ViewModels
             NextInspectionDate = craneRbiResultViewModel.NextInspectionYear.ToString();
             NextInspectionInterval = craneRbiResultViewModel.NextInspectionYear.ToString();
 
-            RiskProfile = craneRbiResultViewModel.GetMatrix.Ranking;
+            // Null check untuk GetMatrix dan Ranking
+            var matrix = craneRbiResultViewModel?.GetMatrix;
+            RiskProfile = matrix?.Ranking ?? RiskRanking.Low; // Default ke Low jika null
 
             SetInspectionSummary(craneRbiResultViewModel);
         }

@@ -24,17 +24,65 @@ public class AssesmentController : BaseController
 
     private RiskGrouping GetRiskGrouping(AssesmentDataViewModel data)
     {
+        // Null check for data
+        if (data == null)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = "" };
+        }
+
+        // Null check for PlatformId
+        if (data.PlatformId <= 0)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = "" };
+        }
+
         var platform = _unitofwork.PlatformRepository.GetOne(data.PlatformId);
+        
+        // Null check for platform
+        if (platform == null)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = "" };
+        }
 
         var _riskCalculator = rc.RiskCalculator.GetInstance(platform, _unitofwork, _mapper);
 
+        // Null check for riskCalculator
+        if (_riskCalculator == null)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = platform.Name ?? "" };
+        }
+
         var minCofScore = _unitofwork.AssessmentDataDetailRepository.GetMinimalCofScore(data.AssesmentDataID);
+        
+        // Null check for AssesmentRunID
+        if (data.AssesmentRunID <= 0)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = platform.Name ?? "" };
+        }
+
         var run = _unitofwork.AssesmentRunRepository.GetOne(data.AssesmentRunID);
+        
+        // Null check for run
+        if (run == null)
+        {
+            return new RiskGrouping { Cof = "E", Lof = 1, TotalPl = 0, PlatformNames = platform.Name ?? "" };
+        }
 
         var cofscore = _riskCalculator.CalcCofScore(data, minCofScore, run.PlatformMethodologyID);
         var lofscore = _riskCalculator.CalcLofScore(data, run);
+        
+        // Null check for cofscore and lofscore
+        string cofBinLetter = cofscore?.BinLetter ?? "E";
+        int lofBin = lofscore?.Bin ?? 1;
+        
         var riskGrouping = new RiskGrouping
-            { Cof = cofscore.BinLetter, Lof = lofscore.Bin, TotalPl = 1, PlatformNames = platform.Name };
+        {
+            Cof = cofBinLetter,
+            Lof = lofBin,
+            TotalPl = 1,
+            PlatformNames = platform.Name ?? ""
+        };
+        
         return riskGrouping;
     }
 

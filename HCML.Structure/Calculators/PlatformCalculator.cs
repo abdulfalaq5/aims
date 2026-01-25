@@ -2,6 +2,7 @@
 using HCML.Structure.Impacts;
 using HCML.Structure.Models;
 using HCML.Structure.ViewModels;
+using System;
 
 namespace HCML.Structure.Calculators
 {
@@ -38,42 +39,77 @@ namespace HCML.Structure.Calculators
             get
             {
                 AssesmentDataViewModel res = new AssesmentDataViewModel();
-                res = cofCaculation.Result(res);
-                res = lofCalculation.Result(res);
-                res.Platform=platform;
-                res.PlatformId = platform.PlatformId;
-
-                var riskLevel = matrix.GetMatrix(res.LofBin, res.CofBin);
-                var interval = matrix.GetInterval(res.LofBin, res.CofBin);
-
                 
-                res.LastInspectionYear = activeInspection.InspectionYear;
-                res.LastInspectionLevel = activeInspection.InspectionLevel;
+                // Null check for cofCaculation
+                if (cofCaculation != null)
+                {
+                    res = cofCaculation.Result(res);
+                }
+                
+                // Null check for lofCalculation
+                if (lofCalculation != null)
+                {
+                    res = lofCalculation.Result(res);
+                }
+                
+                // Null check for platform
+                if (platform != null)
+                {
+                    res.Platform = platform;
+                    res.PlatformId = platform.PlatformId;
+                }
+
+                // Ensure we have valid LofBin and CofBin before getting matrix
+                int lofBin = res.LofBin > 0 ? res.LofBin : 1;
+                string cofBin = !string.IsNullOrEmpty(res.CofBin) ? res.CofBin : "E";
+
+                var riskLevel = matrix.GetMatrix(lofBin, cofBin);
+                var interval = matrix.GetInterval(lofBin, cofBin);
+
+                // Null check for activeInspection
+                if (activeInspection != null)
+                {
+                    res.LastInspectionYear = activeInspection.InspectionYear;
+                    res.LastInspectionLevel = activeInspection.InspectionLevel;
+                }
 
                 res.L1 = true;
                 res.L2 = true;
-                
 
-                res.RiskLevel = riskLevel.Value;
-                res.InspectionInterval = interval.Value;
-                AssesmentDataInspectionDetailDto[] inspectionDetails = new AssesmentDataInspectionDetailDto[int.Parse(interval.Value)];
-                for (int i = 1; i <= int.Parse(interval.Value); i++)
+                // Null check for riskLevel and interval
+                if (riskLevel != null)
                 {
-                    var inspdetail = new AssesmentDataInspectionDetailDto
-                    {
-                        //AssesmentDataID = data.AssesmentDataID,
-                        Year = activeInspection.InspectionYear + i,
-                        Inspected = false,
-                        InspectionLevel = "L1"
-                    };
-                    if (i == int.Parse(interval.Value))
-                        inspdetail.InspectionLevel = "L1,L2";
-
-                    inspectionDetails[i - 1] = inspdetail;
+                    res.RiskLevel = riskLevel.Value;
                 }
-                res.IsActive = true;
-                res.AssesmentDataInspectionDetails = inspectionDetails;
+                
+                if (interval != null && !string.IsNullOrEmpty(interval.Value))
+                {
+                    res.InspectionInterval = interval.Value;
+                    
+                    // Parse interval value safely
+                    if (int.TryParse(interval.Value, out int intervalValue) && intervalValue > 0)
+                    {
+                        AssesmentDataInspectionDetailDto[] inspectionDetails = new AssesmentDataInspectionDetailDto[intervalValue];
+                        int startYear = activeInspection?.InspectionYear ?? DateTime.Now.Year;
+                        
+                        for (int i = 1; i <= intervalValue; i++)
+                        {
+                            var inspdetail = new AssesmentDataInspectionDetailDto
+                            {
+                                Year = startYear + i,
+                                Inspected = false,
+                                InspectionLevel = "L1"
+                            };
+                            if (i == intervalValue)
+                                inspdetail.InspectionLevel = "L1,L2";
 
+                            inspectionDetails[i - 1] = inspdetail;
+                        }
+                        res.AssesmentDataInspectionDetails = inspectionDetails;
+                    }
+                }
+
+                res.IsActive = true;
 
                 return res;
             }

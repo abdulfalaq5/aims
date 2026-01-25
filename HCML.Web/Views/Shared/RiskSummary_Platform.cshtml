@@ -6,10 +6,14 @@
     Layout = null;
     string[] Levels = new string[]{ };
     int span = 0;
-    if (Model.Any())
+    if (Model != null && Model.Any())
     {
-        Levels= Model.FirstOrDefault().NextInspectionPlan.Split(',');
-        span = Levels.Length;
+        var firstItem = Model.FirstOrDefault();
+        if (firstItem != null && !string.IsNullOrEmpty(firstItem.NextInspectionPlan))
+        {
+            Levels= firstItem.NextInspectionPlan.Split(',');
+            span = Levels.Length;
+        }
     }
 }
 <div class="box box-default">
@@ -47,7 +51,14 @@
                 {
                     <tr>
                         <td> @item.PlatformName</td>
-                        <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                        @if (item.RiskProfile != null)
+                        {
+                            <td class="@item.RiskProfile.Color"> @item.RiskProfile.Rank</td>
+                        }
+                        else
+                        {
+                            <td class="low_green"> Low</td>
+                        }
                         @foreach (var i in Levels)
                         {
                             if (i == "L1")
@@ -61,7 +72,7 @@
                         }
                     </tr>
                 }
-                @if (Model.Any() == false)
+                @if (Model == null || Model.Any() == false)
                 {
                     <tr>
                         <td colspan="4"> no data. </td>

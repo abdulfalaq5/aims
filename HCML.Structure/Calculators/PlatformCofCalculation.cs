@@ -27,12 +27,18 @@ namespace HCML.Structure.Calculators
 
         private AssesmentDataViewModel CalcCofData(IEnumerable<PlatformScoreWeight> scoreWeights, AssesmentDataViewModel data)
         {
+            // Initialize AssesmentDataDetails if null
+            if (data.AssesmentDataDetails == null)
+            {
+                data.AssesmentDataDetails = new List<AssesmentDataDetailDto>();
+            }
+
             if(scoreWeights is null)
             {
                 return data;
             }
             // var aDetails = new List<AssesmentDataDetail>();
-            foreach (var item in scoreWeights.Where(d => d.CategoryType == RBIAssesmentType.COF))
+            foreach (var item in scoreWeights.Where(d => d != null && d.CategoryType == RBIAssesmentType.COF))
             {
 
                 var details = new AssesmentDataDetailDto();
@@ -86,14 +92,47 @@ namespace HCML.Structure.Calculators
 
         public AssesmentDataViewModel Result(AssesmentDataViewModel data)
         {
+            // Initialize AssesmentDataDetails if null
+            if (data.AssesmentDataDetails == null)
+            {
+                data.AssesmentDataDetails = new List<AssesmentDataDetailDto>();
+            }
 
             data = CalcCofData(_Methodology.PlatformScoreWeights, data);
-            var dataConsequence = data.AssesmentDataDetails.Where(d => CofCriteria.CriteriaConsequence.Contains(d.Criteria) && d.Score >= 0).Select(d => d.ScoreLetter).ToList();
+            
+            // Get COF scores from assessment details
+            var dataConsequence = data.AssesmentDataDetails
+                .Where(d => d != null && CofCriteria.CriteriaConsequence.Contains(d.Criteria) && d.Score >= 0)
+                .Select(d => d.ScoreLetter)
+                .Where(s => !string.IsNullOrEmpty(s))
+                .ToList();
+            
+            // Check if we have any COF scores
+            if (dataConsequence == null || !dataConsequence.Any())
+            {
+                // Default to "E" (Slight Effect) if no COF scores found
+                dataConsequence = new List<string> { "E" };
+            }
+            
             string _MinCofScore = dataConsequence.Min();
 
-            var rbiscore = _Methodology.RBIAssesmentScores.Where(d => d.AssesmentType == RBIAssesmentType.COF && d.BinLetter == _MinCofScore).FirstOrDefault();
-            data.CofCategory = rbiscore.Description;
-            data.CofBin = rbiscore.BinLetter;
+            // Null check for RBIAssesmentScores and find matching score
+            var rbiscore = _Methodology?.RBIAssesmentScores?
+                .Where(d => d != null && d.AssesmentType == RBIAssesmentType.COF && d.BinLetter == _MinCofScore)
+                .FirstOrDefault();
+
+            if (rbiscore != null)
+            {
+                data.CofCategory = rbiscore.Description;
+                data.CofBin = rbiscore.BinLetter;
+            }
+            else
+            {
+                // Default values if no matching RBIAssesmentScore found
+                data.CofCategory = "Slight Effect";
+                data.CofBin = "E";
+            }
+            
             return data;
         }
     }
