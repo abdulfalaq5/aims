@@ -113,14 +113,18 @@ public class HomeController : BaseController
                 .OrderByDescending(d => d.Year)
                 .Select(d => new PlatformInspectionSummary(d.Year.ToString(), d.InspectionLevel))
                 .ToList();
-            if (inspection.Any())
-            {
-                var p = new PlatformSummaryDashboardViewModel(inspection.First().Scope,
-                    inspection.First().InspectionInterval, new RiskRanking(item.PlatformRisk),
+            //if (inspection.Any())
+            //{
+                string scope = inspection.Any() ? inspection.First().Scope : "-";
+                // Use default or reasonable fallback if inspection is empty
+                string interval = inspection.Any() ? inspection.First().InspectionInterval : item.InspectionPlan.ToString(); 
+                
+                var p = new PlatformSummaryDashboardViewModel(scope,
+                    interval, new RiskRanking(item.PlatformRisk),
                     item.PlatformName, item.AreaName, item.PlatformId);
                 p.InspectionDataDetails = inspection;
                 result.Add(p);
-            }
+            //}
         }
 
         return result;
