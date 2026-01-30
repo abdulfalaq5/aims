@@ -11,6 +11,8 @@ namespace Aims.Application.Repositories
     public interface IUnitOfWork : IDisposable
     {
         SapNotificationRepository SapNotification { get;}
+        GenericRepository<SapNotificationV2> SapNotificationV2 { get;}
+        GenericRepository<ReliabilityData> ReliabilityData { get;}
         ItpmAllAssetRepository ItpmAllAsset { get;}
         ItpmFpsoRepository ItpmFpso { get;}
         WorkPackRepository WorkPack{get;}

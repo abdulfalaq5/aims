@@ -1,80 +1,43 @@
-
 @{
     Layout = null;
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
 }
 
-<div class="col-md-10">
-    <table class="table table-bordered risk-table" id="risk">
+        
+<div class="col-auto">
+
+    
+<div class="box box-default">
+    <div class="box-body">
+
+    <table class="table table-bordered" id="@id">
         <caption class="text-center">
-            <h4>Risk Matrix</h4>
-                <small>RCM</small>
+            <h4>@titel</h4>
         </caption>
         <thead>
-
+            <tr>
+                <th>Risk</th>
+                <th> RBI</th>
+                </tr>
         </thead>
         <tbody>
-            
-
-           <tr>
-                <td colspan="2"></td>
-                <td colspan="5" class="text-center">Likelihood of Occurrence (LOF)</td>
+            <tr>
+                <td class="low_green text-putih">Low</td>
+                <td data-coords="L"></td>
             </tr>
             <tr>
-                <td width="10%" colspan="2"></td>
-
-                <td width="15%" style="text-align: center">1</td>
-                <td width="15%" style="text-align: center">2</td>
-                <td width="15%" style="text-align: center">3</td>
-                <td width="15%" style="text-align: center">4</td>
-                <td width="15%" style="text-align: center">5</td>
-
-            </tr>
-            
-        <tr>
-             <td rowspan="5" class="text-center"><span class="vertical">Potential Severity (SEV)</span></td>
-            <td >E</td>
-            <td  class="low_green" data-coords="1_E">8</td>
-            <td  class="low_green" data-coords="2_E">7</td>
-            <td  class="low_green" data-coords="3_E">6</td>
-            <td  class="medium_blue" data-coords="4_E">5</td>
-            <td  class="medium_blue" data-coords="5_E">4</td>
-        </tr>
-            <tr>
-                <td align="center">D</td>
-                <td align="center" class="low_green" data-coords="1_D">7</td>
-                <td align="center" class="medium_blue" data-coords="2_D">5</td>
-                <td align="center" class="medium_blue" data-coords="3_D">4</td>
-                <td align="center" class="medium_blue" data-coords="4_D">4</td>
-                <td align="center" class="high_yellow" data-coords="5_D">3</td>
+                <td class="high_yellow text-putih">Medium</td>
+                <td data-coords="M"></td>
             </tr>
             <tr>
-                <td align="center">C</td>
-                <td align="center" class="low_green" data-coords="1_C">6</td>
-                <td align="center" class="medium_blue" data-coords="2_C">4</td>
-                <td align="center" class="high_yellow" data-coords="3_C">3</td>
-                <td align="center" class="high_yellow" data-coords="4_C">2</td>
-                <td align="center" class="high_yellow" data-coords="5_C">2</td>
-            </tr>
-            <tr>
-                <td align="center">B</td>
-                <td align="center" class="medium_blue" data-coords="1_B">5</td>
-                <td align="center" class="medium_blue" data-coords="2_B">4</td>
-                <td align="center" class="high_yellow" data-coords="3_B">2</td>
-                <td align="center" class="extreme_red" data-coords="4_B"><small>Mitigation Required</small></td>
-                <td align="center" class="extreme_red" data-coords="5_B"><small>Mitigation Required</small></td>
-            </tr>
-            <tr>
-                <td align="center">A</td>
-                <td align="center" class="medium_blue" data-coords="1_A">4</td>
-                <td align="center" class="high_yellow" data-coords="2_A">3</td>
-                <td align="center" class="high_yellow" data-coords="3_A">2</td>
-                <td align="center" class="extreme_red" data-coords="4_A"><small>Mitigation Required</small></td>
-                <td align="center" class="extreme_red" data-coords="5_A"><small>Mitigation Required</small></td>
+                <td class="extreme_red text-putih">High</td>
+                <td data-coords="H"></td>
             </tr>
         </tbody>
-        <tfoot>
 
-        </tfoot>
     </table>
+        </div>
+    </div>
 
 </div>

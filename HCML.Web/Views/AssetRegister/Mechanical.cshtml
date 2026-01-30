@@ -52,6 +52,9 @@
                             <th>
                                 @Html.DisplayNameFor(m => m.RiskRankingPlanDateWithInspection)
                             </th>
+                            <th>
+                                @Html.DisplayNameFor(m => m.FSS_Summary)
+                            </th>
                             
                         </tr>
                     </thead>
@@ -72,6 +75,7 @@
                             <td>@item.RiskRankingRbiDate</td>
                             <td>@item.RiskRankingPlanDate</td>
                             <td>@item.RiskRankingPlanDateWithInspection</td>
+                            <td style="white-space: pre-line;">@item.FSS_Summary</td>
                             </tr>
                         }
                     </tbody>

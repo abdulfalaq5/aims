@@ -93,6 +93,56 @@ namespace Aims.Application.Repositories.Pipelines
             Context.SaveChanges();
         }
 
+          public IEnumerable<PipelineRbiRunListViewModel> ListItemPipeline()
+        {
+            try
+            {
+                var result = (from d in Context.Pipeline_RbiRuns
+                            join p in Context.Pipelines on d.PipelineMethodologyId equals p.PipelineId into pipelineGroup
+                            from p in pipelineGroup.DefaultIfEmpty()
+                            select new PipelineRbiRunListViewModel
+                            {
+                                ID = d.ID,
+                                Title = d.Title,
+                                CreatedBy = d.CreatedBy,
+                                FFS_Summary = d.FFS_Summary,
+                                PipelineName = p.PipelineName
+                            }).ToList();
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                throw; // atau bisa handle sesuai kebutuhan
+            }
+        }
+
+        public int GetLatestIdByPipelineMethodologyId(int methodologyId)
+        {
+            var latestId = Context.Pipeline_RbiRuns
+                .Where(x => x.PipelineMethodologyId == methodologyId)
+                .OrderByDescending(x => x.ID)
+                .Select(x => x.ID)
+                .FirstOrDefault();
+
+            return latestId;
+        }
+
+        public void UpdateFssSummary(int id, string summary)
+        {
+            var entity = new PipelineRbiRun
+            {
+                ID = id, // pastikan ini adalah primary key
+                FFS_Summary = summary
+            };
+
+            Context.Pipeline_RbiRuns.Attach(entity);
+            Context.Entry(entity).Property(x => x.FFS_Summary).IsModified = true;
+        }
+
+
+
         public List<PipelineRbiRunViewModel> List()
         {
             var data = (from s in Context.Pipeline_RbiRuns

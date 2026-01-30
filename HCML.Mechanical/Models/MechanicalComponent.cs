@@ -282,6 +282,11 @@ namespace HCML.Mechanical.Models
         [MaxLength(10)]
         public string Cracking_Min_InspectionEffectiveness { get; set; }
 
+
+        [Display(Name = "FSS Summary")]
+        [MaxLength(50)]
+        public string FSS_Summary { get; set; }
+
         #endregion
     }
 

@@ -1,0 +1,68 @@
+@model IEnumerable<HCML.Pipeline.Models.PipelineFFS>
+
+@{
+    ViewData["Title"] = "Pipeline FFS";
+}
+
+<section class="content-header">
+    <h1>
+        @ViewData["Title"]
+        <small>@*Optional description*@</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li class="active"><a asp-action="Index" asp-controller="PipelineFFS"><i class="fa fa-dashboard"></i>Pipeline FFS</a></li>
+
+        <li class="active">Pipeline FFS</li>
+    </ol>
+</section>
+
+
+<section class="content">
+    <div class="box box-default">
+        <div class="box-header">
+
+        </div>
+        <div class="box-body">
+
+            <p>
+
+                    <a asp-action="Create" class="btn btn-primary">Create New</a>
+            </p>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pipeline</th>
+                        <th>Level 0</th>
+                        <th>Level 1</th>
+                        <th>Level 2</th>
+                        <th>Created On</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                   @foreach (var item in ViewBag.Data)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td>@item.PipelineName</td>
+                            <td>@item.pit_int_conc</td>
+                            <td>@item.eval_w_ori / @item.eval_w_mod</td>
+                            <td>@item.eval2</td>
+                            <td>@item.CreatedOn.ToString("dd-MMM-yyyy")</td>
+                            <td>
+                            <form  method="post" asp-action="Delete" asp-route-id="@item.Id">
+
+                                    <div class="input-group-btn">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-default">Details</a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a> 
+                                    </div>
+                                </form >
+                                </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

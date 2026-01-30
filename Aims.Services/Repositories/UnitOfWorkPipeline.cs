@@ -1,4 +1,5 @@
 ﻿using Aims.Application.Repositories.Pipelines;
+using HCML.Data.Models;
 
 namespace Aims.Application.Repositories
 {
@@ -160,5 +161,28 @@ namespace Aims.Application.Repositories
                 return _sapNotificationRepository;
             }
         }
+
+        private GenericRepository<SapNotificationV2> _sapNotificationV2Repository;
+        public GenericRepository<SapNotificationV2> SapNotificationV2
+        {
+            get
+            {
+                if(_sapNotificationV2Repository==null)
+                    _sapNotificationV2Repository = new GenericRepository<SapNotificationV2>(_context, _mapper);
+                return _sapNotificationV2Repository;
+            }
+        }
+
+        private GenericRepository<ReliabilityData> _reliabilityDataRepository;
+        public GenericRepository<ReliabilityData> ReliabilityData
+        {
+            get
+            {
+                if(_reliabilityDataRepository==null)
+                    _reliabilityDataRepository = new GenericRepository<ReliabilityData>(_context, _mapper);
+                return _reliabilityDataRepository;
+            }
+        }
+
     }
 }

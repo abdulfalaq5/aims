@@ -1,0 +1,373 @@
+@model HCML.Pipeline.Models.PipelineFFS
+@{
+    ViewBag.Title = "Pipeline FFS Details";
+}
+
+<section class="content-header">
+    <h2>Pipeline FFS Details</h2>
+    <ol class="breadcrumb">
+        <li><a asp-action="Index" asp-controller="PipelineFFS">Pipeline FFS</a></li>
+        <li class="active">Details</li>
+    </ol>
+</section>
+
+<section class="content">
+
+<div class="box">
+    <div class="box-header"><h4>PIPELINE DATA</h4></div>
+    <div class="box-body">
+        <div class="row">
+
+            <div class="col-md-4">
+                <label>Pipeline</label>
+                <input type="text" class="form-control" readonly value="@ViewBag.PipelineName" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Nominal Pipe Size</label>
+                <input type="text" class="form-control" readonly value="@Model.nominal_pipe" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Schedule (SCH)</label>
+                <input type="text" class="form-control" readonly value="@Model.nominal_pipe_th" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Material Yield Strength (SMYS)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.material_yield" />
+                    <span class="form-control text-center">MPa</span>
+                    <input class="form-control text-center" readonly value="@Model.material_yield2" />
+                    <span class="form-control text-center">Psi</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Outside Diameter (OD)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.od" />
+                    <span class="form-control text-center">mm</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Standard Thickness</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.standard_tc" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.standard_tc2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Spec. Pipe Thickness</label>
+                <input class="form-control" readonly value="@Model.spec_pipe" />
+            </div>
+
+            <div class="col-md-4">
+                <label>MAOP</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.pipeMax" />
+                    <span class="form-control text-center">MPa</span>
+                    <input class="form-control text-center" readonly value="@Model.pipeMax2" />
+                    <span class="form-control text-center">Psi</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Maximum Operating Temperature</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.max_oper" />
+                    <span class="form-control text-center">C</span>
+                    <input class="form-control text-center" readonly value="@Model.max_oper2" />
+                    <span class="form-control text-center">F</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Safety Factor</label>
+                <input class="form-control" readonly value="@Model.safety_factor" />
+            </div>
+
+            <div class="col-md-12">
+                <label>Pipe Material Category</label>
+                <input class="form-control" readonly value="@Model.pipe_material_cat" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- =================== LEVEL 0 ASSESSMENT ================== -->
+<!-- ========================================================= -->
+
+<div class="box">
+    <div class="box-header"><h4>LEVEL 0 ASSESSMENT</h4></div>
+    <div class="box-body">
+        <div class="row">
+
+            <div class="col-md-4">
+                <label>Maximum Depth (d)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.max_depth" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.max_depth2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Thickness Loss</label>
+                <input class="form-control text-center" readonly value="@Model.thick_loss" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Longitudinal Extent (L)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.long_ex" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.long_ex2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Pit Interaction Criteria (3t)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.pit_int" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.pit_int2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Nearest Pit Distance</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.distance_nea" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.distance_nea2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Pit Interaction Conclusion</label>
+                <input class="form-control text-center" readonly value="@Model.pit_int_conc" />
+            </div>
+
+        </div>
+
+        <br />
+        <h4><strong>Combined Pit (if applicable)</strong></h4>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <label>Maximum Depth (d2)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.maximum_depth" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.maximum_depth2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Longitudinal Extent Combined</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.long_ext_pit" />
+                    <span class="form-control text-center">mm</span>
+                    <input class="form-control text-center" readonly value="@Model.long_ext_pit2" />
+                    <span class="form-control text-center">inch</span>
+                </div>
+            </div>
+
+        </div>
+
+        <br />
+        <div class="row">
+            <div class="col-md-4">
+                <label>Selected Table</label>
+                <input class="form-control" readonly value="@Model.selec_res" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Pit Depth Considered</label>
+                <input class="form-control" readonly value="@Model.pit_depth_cons" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Wall Thickness Considered</label>
+                <input class="form-control" readonly value="@Model.wall_thick" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Max Allowable Long. Extent</label>
+                <input class="form-control" readonly value="@Model.max_allow_long" />
+            </div>
+        </div>
+
+        <br />
+        <h4><strong>Conclusion (Level 0)</strong></h4>
+        <div class="form-group">
+            <input class="form-control text-center bg-warning" readonly value="@Model.conc" />
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- ===================== LEVEL 1 =========================== -->
+<!-- ========================================================= -->
+
+<div class="box">
+    <div class="box-header"><h4>LEVEL 1 ASSESSMENT</h4></div>
+    <div class="box-body">
+        <div class="row">
+
+            <div class="col-md-4">
+                <label>Local Original Metal Area (Ao)</label>
+                <input class="form-control text-center" readonly value="@Model.ao" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Z Factor (Original / Modified)</label>
+                <input class="form-control text-center" readonly value="@Model.z_factor_ori" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Hoop Stress (So)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.so" />
+                    <span class="form-control text-center">MPa</span>
+                    <input class="form-control text-center" readonly value="@Model.so2" />
+                    <span class="form-control text-center">Psi</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>Flow Stress (Sflow)</label>
+                <div class="d-grid" style="grid-template-columns: 4fr 1fr 4fr 1fr;">
+                    <input class="form-control text-center" readonly value="@Model.sflow" />
+                    <span class="form-control text-center">MPa</span>
+                    <input class="form-control text-center" readonly value="@Model.sflow2" />
+                    <span class="form-control text-center">Psi</span>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <label>PF1</label>
+                <input class="form-control text-center" readonly value="@Model.pf1" />
+            </div>
+
+            <div class="col-md-4">
+                <label>PF2</label>
+                <input class="form-control text-center" readonly value="@Model.pf2" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Bulging Stress (M)</label>
+                <input class="form-control text-center" readonly value="@Model.bulg_m" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Original Failure Stress (Sf)</label>
+                <input class="form-control text-center" readonly value="@Model.sf" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Modified Failure Stress (Sf-MOD)</label>
+                <input class="form-control text-center" readonly value="@Model.sf_mod" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Evaluate with B31G (Original)</label>
+                <input class="form-control text-center" readonly value="@Model.eval_ori_b31g" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Evaluate with B31G (Modified)</label>
+                <input class="form-control text-center" readonly value="@Model.eval_mod_b31g" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Safe Operating Pressure</label>
+                <input class="form-control text-center" readonly value="@Model.safe_opert" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Reduced Safe Operating Pressure</label>
+                <input class="form-control text-center" readonly value="@Model.safe_rev_b31g" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Conclusion (Original)</label>
+                <input class="form-control text-center bg-warning" readonly value="@Model.eval_w_ori" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Conclusion (Modified)</label>
+                <input class="form-control text-center bg-warning" readonly value="@Model.eval_w_mod" />
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- ===================== LEVEL 2 =========================== -->
+<!-- ========================================================= -->
+
+<div class="box">
+    <div class="box-header"><h4>LEVEL 2 ASSESSMENT</h4></div>
+    <div class="box-body">
+
+        <div class="row">
+
+            <div class="col-md-6">
+                <label>Local Original Metal Area (Ao)</label>
+                <input class="form-control text-center" readonly value="@Model.local_original" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Local Metal Loss Area (A)</label>
+                <input class="form-control text-center" readonly value="@Model.local_metal" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Bulging M (Level 2)</label>
+                <input class="form-control text-center" readonly value="@Model.bulging_m" />
+            </div>
+
+            <div class="col-md-6">
+                <label>Failure Stress (Sf)</label>
+                <input class="form-control text-center" readonly value="@Model.mod_sf" />
+            </div>
+
+            <div class="col-md-12">
+                <label>Evaluation Level 2 (B31G)</label>
+                <input class="form-control text-center bg-warning" readonly value="@Model.eval2" />
+            </div>
+
+        </div>
+
+        <hr />
+        <h4><strong>Metal Loss Profile (26 Points)</strong></h4>
+
+        <textarea class="form-control" rows="5" readonly>@Model.distanceRow</textarea>
+        <textarea class="form-control mt-2" rows="5" readonly>@Model.pit_depthRow</textarea>
+
+    </div>
+</div>
+
+<div class="form-group">
+    <a asp-action="Index" class="btn btn-default">Back to List</a>
+</div>
+
+</section>

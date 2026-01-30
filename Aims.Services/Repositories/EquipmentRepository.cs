@@ -210,13 +210,27 @@ namespace Aims.Application.Repositories
             {
                 data = _context.Equipments.ToList();
             }
-            else if(string.IsNullOrEmpty(wkcenter))
+            else if (string.IsNullOrEmpty(wkcenter))
             {
-                data = _context.Equipments.Where(d => d.FuncLoc.Contains(field)).ToList();
+                if (field == "MDA")
+                {
+                    data = _context.Equipments.Where(d => d.FuncLoc.Contains("MDA") || d.FuncLoc.Contains("LEV")).ToList();
+                }
+                else
+                {
+                    data = _context.Equipments.Where(d => d.FuncLoc.Contains(field)).ToList();
+                }
             }
             else
             {
-                data = _context.Equipments.Where(d => d.FuncLoc.Contains(field) && d.MainWorkCenter == wkcenter).ToList();
+                if (field == "MDA")
+                {
+                    data = _context.Equipments.Where(d => (d.FuncLoc.Contains("MDA") || d.FuncLoc.Contains("LEV")) && d.MainWorkCenter == wkcenter).ToList();
+                }
+                else
+                {
+                    data = _context.Equipments.Where(d => d.FuncLoc.Contains(field) && d.MainWorkCenter == wkcenter).ToList();
+                }
             }
             
             lis = MapEquipments(data);
@@ -252,22 +266,43 @@ namespace Aims.Application.Repositories
 
         public IEnumerable<AssetGrouping> GetMenus()
         {
+
             var data = (from e in _context.Equipments
-                    group e by new { Floc = e.FuncLoc.Substring(8, 2), Platform = e.FuncLoc.Substring(11, 3), e.MainWorkCenter } into grouped
-                    select new { FuncLoc = grouped.Key.Floc, grouped.Key.Platform, WkCenter = grouped.Key.MainWorkCenter }
-                ).ToList();
+            select new 
+            {
+                Floc = e.FuncLoc.Substring(0, 2) == "PA" 
+                        ? "HK" 
+                        : e.FuncLoc.Substring(8, 2),
+
+                Platform = e.FuncLoc.Substring(0, 2) == "PA" 
+                        ? "MBH" 
+                        : (e.FuncLoc.Substring(11, 3) == "LEV" ? "MDA" : e.FuncLoc.Substring(11, 3)),
+
+                e.MainWorkCenter
+            } into grouped
+            group grouped by new { grouped.Floc, grouped.Platform, grouped.MainWorkCenter } into finalGroup
+            select new 
+            { 
+                FuncLoc = finalGroup.Key.Floc, 
+                Platform = finalGroup.Key.Platform, 
+                WkCenter = finalGroup.Key.MainWorkCenter 
+            }).ToList();
+
+
 
             var res = new List<AssetGrouping>();
             foreach (var i in data.Select(d => d.FuncLoc).Distinct())
             {
 
-                string modifiedFuncLoc = (i == "HK") ? "2M" : i; 
-
+                string modifiedFuncLoc = (i == "HK" || i == "PA") ? "2M" : i; 
+                // string modifiedFuncLoc = (i == "HK") ? "2M" : i; 
+                
                 var field = new AssetGrouping(modifiedFuncLoc, modifiedFuncLoc);
                 var platforms = data.Where(d => d.FuncLoc == i).Select(d => d.Platform).Distinct().ToList();
                 foreach (var pl in platforms)
                 {
                     var items = data.Where(da => da.FuncLoc == i && da.Platform == pl).Select(d => new WkCenterGroup(d.WkCenter, d.WkCenter)).ToList();
+
                     var newpl = new Platformgroup(pl, pl, items);
                     field.SubGroup.Add(newpl);
                 }
@@ -283,18 +318,20 @@ namespace Aims.Application.Repositories
 
         public IEnumerable<EquipmentSummaryViewModel> GetSummary(string field, string platform)
         {
+            
             var data = (from e in _context.Equipments
-                    where e.FuncLoc.Contains(platform)
-                    group e by new
-                    {
-                        Floc = e.FuncLoc.Substring(8, 2),
-                        Platform = e.FuncLoc.Substring(11, 3),
-                        e.MainWorkCenter
-                    } into grouped
-                    select new EquipmentSummaryViewModel(grouped.Key.Platform,
-                        grouped.Key.MainWorkCenter, grouped.Count())
+            where e.FuncLoc.Substring(11, 3) == platform // Ambil 2 karakter dari posisi ke-8
+            group e by new
+            {
+                Floc = e.FuncLoc.Substring(8, 2),
+                Platform = e.FuncLoc.Substring(11, 3),
+                e.MainWorkCenter
+            } into grouped
+            select new EquipmentSummaryViewModel(grouped.Key.Platform,
+                grouped.Key.MainWorkCenter, grouped.Count())
+            ).ToList();
 
-                ).ToList();
+
             return data;
         }
     }

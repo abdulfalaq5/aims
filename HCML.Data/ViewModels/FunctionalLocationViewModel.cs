@@ -132,6 +132,10 @@ namespace HCML.Data.ViewModels
                     return "Mechanical";
                 else if (wkCenterName.ToLower().Contains("inst"))
                     return "Instrument";
+                else if (wkCenterName.ToLower().Contains("pipe"))
+                    return "Pipeline";
+                else if (wkCenterName.ToLower().Contains("plat"))
+                    return "Platform";
                 else
                     return wkCenterName;
             }

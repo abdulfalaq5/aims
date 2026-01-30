@@ -1,0 +1,2330 @@
+@{
+    ViewData["Title"] = "FFS Calculator";
+}
+
+<section class="content-header">
+    <h1>
+        Page Header
+        <small>Optional description</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Level</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+<section class="content container-fluid">
+    <div class="box box-body">
+        <div class="text-center">
+            <h1 class="display-4">FSS Calculator</h1>
+            <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+        </div>
+        <div class="nav-tabs-custom">
+            <ul class="nav nav-tabs">
+                <li class="active"><a href="#ffs-pipeline" data-toggle="tab">Pipeline</a> </li>
+                <li> <a href="#ffs-piping-gm" data-toggle="tab">Piping (General)</a> </li>
+                <li> <a href="#ffs-piping-lm" data-toggle="tab">Piping (Local)</a> </li>
+                <li> <a href="#ffs-pv-gm" data-toggle="tab">Pressure Vessel (General)</a> </li>
+                <li> <a href="#ffs-pv-lm" data-toggle="tab">Pressure Vessel (Local)</a> </li>
+            </ul>
+            <div class="tab-content">
+                <div id="ffs-pipeline" class="tab-pane active">
+                    <div class="box">
+                        <div class="box-header">
+                            BASIC INPUT DATA
+                        </div>
+                        <div class="box-body">
+
+                            <!-- Row 1 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-1</strong></h4>
+                                    <span class="pb-3">Determine pipe diameter and nominal wall thickness from
+                                        appropriate records
+                                        or direct measurement of the pipe.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Pipe Size</label>
+                                        <select class="form-control">
+                                            <option selected>24</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Material Yield Strength (SMYS)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="358.53" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="52000.00" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Outside Diameter (OD)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="609.6" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Pipe Thickness</label>
+
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <select class="form-control">
+                                                <option value="5s">5s</option>
+                                                <option value="10">10</option>
+                                                <option value="10s">10s</option>
+                                                <option value="20" selected>20</option>
+                                                <option value="30">30</option>
+                                                <option value="40s">40s</option>
+                                                <option value="40">40</option>
+                                                <option value="60">60</option>
+                                                <option value="80s">80s</option>
+                                                <option value="XS">XS</option>
+                                                <option value="100">100</option>
+                                                <option value="120">120</option>
+                                                <option value="140">140</option>
+                                                <option value="160">160</option>
+                                            </select>
+                                            <input type="text" class="form-control text-center" value="SCH" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Material Ultimate Tensile Strength (SUT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="500" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="72519.00" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Standard Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="9.600" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.378" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pipe Max. Allowable Operating Pressure (MAOP)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="6.73" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="976" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Maximum Operating Temperature</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="70" />
+                                            <input type="text" class="form-control text-center" value="C" disabled />
+                                            <input type="text" class="form-control text-center" value="158" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Safety Factor</label>
+                                        <input type="text" class="form-control" value="1.39" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pipe Material Category</label>
+                                        <select class="form-control">
+                                            <option>1. Plain Carbon Steel</option>
+                                            <option selected>2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa</option>
+                                            <option>3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-2</strong></h4>
+                                    <span class="pb-3">Determine Actual Site Thickness and applicable pipe material
+                                        properties</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Actual Pipe Thickness as per TML</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="7.950" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.313" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+                                    <div class="form-group">
+                                        <label>Thickness difference between actual and spec</label>
+                                        <input type="text" class="form-control text-warning" value="17% THK. LOSS"
+                                            disabled />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            LEVEL 0 ASSESSMENT
+                        </div>
+                        <div class="box-body">
+
+                            <!-- Row 1 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-3</strong></h4>
+                                    <span class="pb-3">Measure the maximum depth of the corroded area, d, and
+                                        longitudinal extent of the corroded area,
+                                        L, as shown in Fig. 2.1-1.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Maximum Depth of the Corroded Area (d)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="4.826" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.190" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Thickness Loss from Corrosion</label>
+                                        <input type="text" class="form-control text-center" value="61% THK. LOSS" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Longitudinal Extent of the Corroded Area (L)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="25.4" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="1.000" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pit Interaction Criteria (3t)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="23.8506" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.939" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Distance of Nearest Pit (Edge-to-Edge)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="25.4" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="1.000" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pit Interaction Conclusion</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="No Pit Interaction Present, Proceed to Step 4" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Maximum Depth of the Combined Pit (d2)</label>
+
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="4.826" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.19" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+                                    <div class="form-group">
+                                        <label>Longitudinal Extent of the Combined Pit</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="251.46" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="9.9" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="https://hcml-gis.aksala.id/ffs/pipeline-1.png" alt="pipeline-1"
+                                        srcset="pipeline-1" class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="https://hcml-gis.aksala.id/ffs/pipeline-2.png" alt="pipeline-2"
+                                        srcset="pipeline-2" class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="https://hcml-gis.aksala.id/ffs/pipeline-3.png" alt="pipeline-3"
+                                        srcset="pipeline-3" class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="https://hcml-gis.aksala.id/ffs/pipeline-4.png" alt="pipeline-3"
+                                        srcset="pipeline-3" class="img-responsive" />
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-4</strong></h4>
+                                    <span class="pb-3">Locate the table corresponding to the size of the pipe, D.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Selection of Respective Table:</label>
+                                        <input type="text" class="form-control text-center" value="Table 3-6M" />
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pit Depth Considered</label>
+                                        <input type="text" class="form-control text-center" value="" />
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+
+                                    <div class="form-group">
+                                        <label>Wall Thickness Considered</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="7.9" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                        </div>
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Max. Allowable Long. Extent of Corroded Area</label>
+                                        <input type="text" class="form-control text-center" value="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">LEVEL 1 ASSESSMENT</div>
+                        <div class="box-body">
+
+                            <h4><strong class="bg-primary">STEP-3</strong></h4>
+                            <p>Determine applicable pipe material properties from appropriate records.</p>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Local Original Metal Area (Ao)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR!"
+                                                disabled />
+                                            <input type="text" class="form-control text-center" value="mm2" disabled />
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Z factor for Original and Modified B31G</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Hoop Stress at the Operating Pressure (So)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="258.0" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="37418.53" />
+                                            <input type="text" class="form-control text-center" value="psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Flow Stress for T < 120 C (Sflow)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="427.5" />
+                                                    <input type="text" class="form-control text-center" value="MPa"
+                                                        disabled />
+                                                    <input type="text" class="form-control text-center"
+                                                        value="62000.01" />
+                                                    <input type="text" class="form-control text-center" value="psi"
+                                                        disabled />
+                                                </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Estimated Failure Pressure, Original B31G (P<sub>F1</sub>)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Estimated Failure Pressure, Original B31G (P<sub>F2</sub>)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4><strong class="bg-primary">STEP-4</strong></h4>
+                            <p>Select Evaluation Method and Calculate the Estimated Failure Stress (Sf).</p>
+
+                            <div class="row">
+                                <div class="col-md-6">
+
+                                    <h5>(a) Evaluate with Original B31G Method</h5>
+                                    <div class="form-group">
+                                        <label>Bulging Stress Magnification Factor (M)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Original B31G Failure Stress Level (Sf)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <h5>(b) Evaluate with Modified B31G Method</h5>
+                                    <div class="form-group">
+                                        <label>Bulging Stress Magnification Factor (M)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Modified B31G Failure Stress Level (Sf)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4>Flaw Evaluation Using Level 1 B31G Method</h4>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="form-group">
+                                        <label>(a) Evaluate with Original B31G Method</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>(b) Evaluate with Modified B31G Method</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <h4><strong class="bg-primary">STEP-5</strong></h4>
+                            <p>Reduce Pressure by using ASME B31G Methods.</p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Safe Operating Pressure, Original B31G (P<sub>s</sub>)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                    </div>
+                                    <p>Final Check SF #ERROR! SF X SO</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Safe Operating Pressure, Revised B31G (P<sub>s</sub>)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong>CONCLUSION</strong></h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <p>(a) Evaluate with Original B31G Method</p>
+                                    <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                </div>
+                                <div class="col-md-6">
+
+                                    <p>(b) Evaluate with Modified B31G Method</p>
+                                    <input type="text" class="form-control text-center" value="#ERROR!" disabled />
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="box">
+                        <div class="box-header">
+                            LEVEL 2 ASSESSMENT
+                        </div>
+                        <div class="box-body">
+
+                            <!-- Row 1 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-4</strong></h4>
+                                    <p class="pb-3">Evaluations as per Effective Area Methodologies</p>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-4A</strong></h4>
+                                    <p class="pb-3">Register the profile of metal loss area</p>
+                                </div>
+                                <div class="col-md-12">
+                                    <table class="table table-bordered table-striped">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Distance (mm)</th>
+                                                <th>Pit Depth (mm)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>0</td>
+                                                <td>0</td>
+                                            </tr>
+                                            <tr>
+                                                <td>0.05</td>
+                                                <td>4.826</td>
+                                            </tr>
+                                            <tr>
+                                                <td>0.5</td>
+                                                <td>4.826</td>
+                                            </tr>
+                                            <tr>
+                                                <td>25.3</td>
+                                                <td>4.826</td>
+                                            </tr>
+                                            <tr>
+                                                <td>25.4</td>
+                                                <td>0</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-4B</strong></h4>
+                                    <p class="pb-3">Evaluate with Modified B31G Method</p>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="form-group">
+                                        <label>Bulging Stress Magnification factor (M)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+
+                                    <div class="form-group">
+                                        <label>Modified B31G Failure Stress Level (Sf)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="#ERROR" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <h4><strong class="bg-primary">STEP-5</strong></h4>
+                                    <p class="pb-3">Conclusion</p>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong class="text-primary">CONCLUSION</strong></h4>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Evaluate with B31G Method Level 2</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <h4><strong class="text-primary">Fail Safe Criterion</strong></h4>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Normalized Defect Depth (d/t)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Normalized Defect Length (2c/Rt^0.5)</label>
+                                        <input type="text" class="form-control text-center" value="#ERROR" />
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-header bg-dark text-white">
+                                            Notes
+                                        </div>
+                                        <div class="card-body">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item">1. Please input values in input</li>
+                                                <li class="list-group-item">2. Please refer to the ASME B 31G Code (Year
+                                                    2023) for Eligibility Criteria and Limitations.</li>
+                                                <li class="list-group-item">3. This spreadsheet covers pipe sizes up to
+                                                    NPS 60" only. All units are in millimeters.</li>
+                                                <li class="list-group-item">4. For revisions in pipe schedule thickness,
+                                                    update the Pipe Data Sheet.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ffs-piping-gm" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            GENERAL DATA
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>Tag Number</label>
+                                    <input type="text" class="form-control text-center" value="" />
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Assessment Location</label>
+                                        <select class="form-control">
+                                            <option selected>Straight Pipe</option>
+                                            <option>Pipe Bends</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Material</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="ASTM A - 53 Grade B" />
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Year Built</label>
+                                        <input type="text" class="form-control text-center" value="" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Pressure (P)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="950" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Supplementl loads</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type=" text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Mechanical Allowance (MA)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Temperature (DT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="175" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pipe Bend Radius (Rb)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Joint Efficiency (E)</label>
+                                        <input type="text" class="form-control text-center" value="1" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Weight</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="lbs" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Outside Diameter (Do)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="12.75" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0.375" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Allowable Stress (S)</label>
+                                        <input type="text" class="form-control text-center" value="20000" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove width (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove Radius (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove length (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            DATA FOR ASSESSMENT
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label>Component Type Classification</label>
+                                        <select class="form-control">
+                                            <option selected>Type A</option>
+                                            <option>Type B Class 1</option>
+                                            <option>Type B Class 2</option>
+                                        </select>
+                                        <textarea class="form-control" rows="5">- Straight sections of piping systems and elbows or pipe bends that satisfy the criteria</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Corrosion Rate</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="-" />
+                                                    <input type="text" class="form-control text-center"
+                                                        value="inch/year" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Uniform Metal Loss (LOSS)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.000" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Thickness average (tam)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="0.343" />
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Remaining Strength Factor (RSFa)</label>
+                                                <input type="text" class="form-control text-center" value="0.9" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Future Corr. Allowance (FCA)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.010" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>FCA in local metal loss area</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.010" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Distance to Nearest Structural Disc. (Lmsd)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center"
+                                                        value="32.000" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Metal Loss Category</label>
+                                                <input type="text"
+                                                    class="form-control text-center bg-warning text-dark fw-bold"
+                                                    value="Local Metal Loss" disabled />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">CALCULATION</div>
+                        <div class="box-body">
+                            <div class="bg-primary text-white p-2 fw-bold">LEVEL 1 ASSESSMENT</div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.280" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Dml</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="12.020" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Rt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0.740" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>-</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="2.761" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tsam</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="-" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tcam</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="-" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FCAm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.270" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="2343.875" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Longitudinal Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Longitudinal extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Circumferential Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The circumferential extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Level 1 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 1 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="bg-primary text-white p-2 fw-bold mt-4">LEVEL 2 ASSESSMENT</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FC</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.270" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="136.133" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Level 2 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 2 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>RECOMMENDATION</label>
+                                    <textarea class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="ffs-piping-lm" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            GENERAL DATA
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>Tag Number</label>
+                                    <input type="text" class="form-control text-center" value="" />
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Item Description</label>
+                                        <input type="text" class="form-control text-center" value="Piping Elbow" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Assessment Location</label>
+                                        <select class="form-control">
+                                            <option >Straight Pipe</option>
+                                            <option selected>Pipe Bends</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Material</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="SA 516 Gr 70" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Pressure (P)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="600" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Supplementl loads</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type=" text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Wall Thickness (schedule)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="40" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Temperature (DT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="150" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pipe Bend Radius (Rb)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="18" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Joint Efficiency (E)</label>
+                                        <input type="text" class="form-control text-center" value="1" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Weight</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="lbs" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Outside Diameter (Do)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="12.75" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0.406" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Allowable Stress (S)</label>
+                                        <input type="text" class="form-control text-center" value="20000" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove width (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove Radius (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove length (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            DATA FOR ASSESSMENT
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label>Component Type Classification</label>
+                                        <select class="form-control">
+                                            <option selected>Type A</option>
+                                            <option>Type B Class 1</option>
+                                            <option>Type B Class 2</option>
+                                        </select>
+                                        <textarea class="form-control"
+                                            rows="5">- Straight sections of piping systems and elbows or pipe bends that satisfy the criteria</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Distance to Nearesr Structural Disc. (Lmsd)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="32.000" />
+                                                    <input type="text" class="form-control text-center"
+                                                        value="inch/year" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Uniform Metal Loss (LOSS)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.000" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Thickness average (tam)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="0.343" />
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Remaining Strength Factor (RSFa)</label>
+                                                <input type="text" class="form-control text-center" value="0.9" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Future Corr. Allowance (FCA)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.050" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>FCA in local metal loss area</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.050" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Metal Loss Category</label>
+                                                <input type="text"
+                                                    class="form-control text-center bg-warning text-dark fw-bold"
+                                                    value="Local Metal Loss" disabled />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">CALCULATION</div>
+                        <div class="box-body">
+                            <div class="bg-primary text-white p-2 fw-bold">LEVEL 1 ASSESSMENT</div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tc</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.356" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tmm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.180" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>D</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="12.038" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Rt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0.365" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>-</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="4.035" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="2.617" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FCAm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.130" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="1310.149" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Longitudinal Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Longitudinal extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Circumferential Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The circumferential extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Level 1 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 1 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="bg-primary text-white p-2 fw-bold mt-4">LEVEL 2 ASSESSMENT</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FC</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.270" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="136.133" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Level 2 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 2 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>RECOMMENDATION</label>
+                                    <textarea class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="ffs-pv-gm" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            GENERAL DATA
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>Tag Number</label>
+                                    <input type="text" class="form-control text-center" value="" />
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Item Description</label>
+                                        <input type="text" class="form-control text-center" value="Vertical Pressure Vessel" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Assessment Location</label>
+                                        <select class="form-control">
+                                            <option selected>Cylindrical</option>
+                                            <option >Spherical</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Type of Head</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="2:1 Elipsoidal Head" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Pressure (P)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="300" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Supplementl loads</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type=" text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pressure Vessel Component</label>
+                                        <select class="form-control">
+                                            <option >HEAD</option>
+                                            <option selected>SHELL</option>
+                                            <option >NOZZLE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Temperature (DT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="350" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Vessel High</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="10" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Joint Efficiency (E)</label>
+                                        <input type="text" class="form-control text-center" value="0.85" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Vessel Weight (F)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="lbs" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Material</label>
+                                        <input type="text" class="form-control text-center" value="SA 516 70" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0.75" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Allowable Stress (S)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="20000" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Inside Diameter</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="48" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove width (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove Radius (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove length (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            DATA FOR ASSESSMENT
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label>Component Type Classification</label>
+                                        <select class="form-control">
+                                            <option selected>Type A</option>
+                                            <option>Type B Class 1</option>
+                                            <option>Type B Class 2</option>
+                                            <option>Type C</option>
+                                        </select>
+                                        <textarea class="form-control"
+                                            rows="5">- Pressure vessel cylindrical and conical with dimentions that satisfy criteria
+- Spherical pressure vessel and storage spheres
+- Spherical, elliptical, and torispherical formed heads
+- Straight sections of piping systems and elbows or pipe bends that satisfy the criteria
+- Cylindrical atmospheric storage tank shell courses</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Corrosion Rate</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.020" />
+                                                    <input type="text" class="form-control text-center"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Uniform Metal Loss (LOSS)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.000" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Thickness average (tam)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="0.651" />
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Remaining Strength Factor (RSFa)</label>
+                                                <input type="text" class="form-control text-center" value="0.9" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Future Corr. Allowance (FCA)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.100" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>FCA in local metal loss area</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.025" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>FCA in local metal loss area</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="60.000" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Metal Loss Category</label>
+                                                <input type="text"
+                                                    class="form-control text-center bg-warning text-dark fw-bold"
+                                                    value="Local Metal Loss" disabled />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">CALCULATION</div>
+                        <div class="box-body">
+                            <div class="bg-primary text-white p-2 fw-bold">LEVEL 1 ASSESSMENT</div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.360" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Dml</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="48.200" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Rt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.515" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>-</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="2.411" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tsam</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="-" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tcam</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="-" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FCAm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.335" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="451.205" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Longitudinal Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Longitudinal extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Circumferential Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The circumferential extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Level 1 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 1 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="bg-primary text-white p-2 fw-bold mt-4">LEVEL 2 ASSESSMENT</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tmm - FC</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.335" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.687" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Level 2 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 2 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>RECOMMENDATION</label>
+                                    <textarea class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="ffs-pv-lm" class="tab-pane">
+                    <div class="box">
+                        <div class="box-header">
+                            GENERAL DATA
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <label>Tag Number</label>
+                                    <input type="text" class="form-control text-center" value="" />
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Item Description</label>
+                                        <input type="text" class="form-control text-center" value="Vertical Pressure Vessel" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Assessment Location</label>
+                                        <select class="form-control">
+                                            <option selected>Cylindrical</option>
+                                            <option >Spherical</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Type of Head</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="2:1 Elipsoidal Head" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Pressure (P)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="300" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Supplementl loads</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type=" text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pressure Vessel Component</label>
+                                        <select class="form-control">
+                                            <option >HEAD</option>
+                                            <option selected>SHELL</option>
+                                            <option >NOZZLE</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Design Temperature (DT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="650" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Vessel High</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="280" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Joint Efficiency (E)</label>
+                                        <input type="text" class="form-control text-center" value="1" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Vessel Weight (F)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="lbs" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Material</label>
+                                        <input type="text" class="form-control text-center" value="SA 516 Gr 70" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="1.25" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Allowable Stress (S)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="17500" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Inside Diameter</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="96" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove width (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove Radius (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Groove length (if any)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="0" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            DATA FOR ASSESSMENT
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-4">
+
+                                    <div class="form-group">
+                                        <label>Component Type Classification</label>
+                                        <select class="form-control">
+                                            <option selected>Type A</option>
+                                            <option>Type B Class 1</option>
+                                            <option>Type B Class 2</option>
+                                            <option>Type C</option>
+                                        </select>
+                                        <textarea class="form-control"
+                                            rows="5">- Pressure vessel cylindrical and conical with dimentions that satisfy criteria
+- Spherical pressure vessel and storage spheres
+- Spherical, elliptical, and torispherical formed heads
+- Straight sections of piping systems and elbows or pipe bends that satisfy the criteria
+- Cylindrical atmospheric storage tank shell courses</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Distance to Nearesr Structural Disc. (Lmsd)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="60.000" />
+                                                    <input type="text" class="form-control text-center"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Uniform Metal Loss (LOSS)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.100" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Thickness average (tam)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="0.987" />
+                                                    <input type="text"
+                                                        class="form-control text-center bg-warning text-dark"
+                                                        value="inch" disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Remaining Strength Factor (RSFa)</label>
+                                                <input type="text" class="form-control text-center" value="0.9" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Future Corr. Allowance (FCA)</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.125" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>FCA in local metal loss area</label>
+                                                <div class="d-grid gap-1"
+                                                    style="display: grid; grid-template-columns: 4fr 1fr;">
+                                                    <input type="text" class="form-control text-center" value="0.025" />
+                                                    <input type="text" class="form-control text-center" value="inch"
+                                                        disabled />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label>Metal Loss Category</label>
+                                                <input type="text"
+                                                    class="form-control text-center bg-warning text-dark fw-bold"
+                                                    value="Local Metal Loss" disabled />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">CALCULATION</div>
+                        <div class="box-body">
+                            <div class="bg-primary text-white p-2 fw-bold">LEVEL 1 ASSESSMENT</div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>tc</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="1.025" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tmm</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.470" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Rt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.434" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>D</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="96.450" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>-</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.517" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>tmm - FCAml</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.445" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="451.205" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>RSF</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="0.930" />
+                                            <input type="text" class="form-control text-center" value="psig" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Longitudinal Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Longitudinal extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Circumferential Ext. Result</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The circumferential extent of the law is acceptable" />
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="form-group">
+                                    <label>Level 1 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 1 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="bg-primary text-white p-2 fw-bold mt-4">LEVEL 2 ASSESSMENT</div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Rt</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="3.217" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>-</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="1.394" />
+                                            <input type="text" class="form-control text-center" value="" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>MAWPr</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center bg-warning fw-bold"
+                                                value="49.209" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>Level 2 Assessment Summary</label>
+                                    <input type="text" class="form-control bg-warning text-dark fw-bold"
+                                        value="The Level 2 criteria are satisfy" />
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="form-group">
+                                    <label>RECOMMENDATION</label>
+                                    <textarea class="form-control"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

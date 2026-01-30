@@ -16,6 +16,8 @@ public interface IMechanicalStaticRepository
     IEnumerable<MechanicalComponentViewModel> GetByAreaId(int areaId);
     IEnumerable<MechanicalComponentViewModel> Get();
     IEnumerable<MechanicalComponentListItem> GetIndexData(int areaid=0);
+    IEnumerable<MechanicalComponentListItem> GetIndexDataCom(int areaid);
+    IEnumerable<MechanicalComponentListItem> GetIndexDataCategory(string[] categories, int areaid = 0);
     IEnumerable<MechanicalComponentViewModel> Get(int[] componentIds);
     IEnumerable<FluidHMBDataViewModel> GetFluidHmbData();
     // IEnumerable<HCFluidPropertiesViewModel> GetFluidProperties();
@@ -40,4 +42,5 @@ public interface IMechanicalStaticRepository
     List<MechanicalComponentListItem> GetByRank(string rank,string type);
     void Update(MechanicalComponent data);
     int Update(MechanicalComponentViewModel[] data);
+    void UpdateFssSummary(int staticComponentId, string fssSummary);
 }

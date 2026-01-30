@@ -1,0 +1,2218 @@
+@{
+    ViewData["Title"] = "Reliability Status Dashboard";
+}
+
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Reliability Status Dashboard
+        <small>SAP PM/CM Monitoring – HCML</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Dashboard</a></li>
+        <li class="active">Reliability Status</li>
+    </ol>
+</section>
+
+<!-- Main content -->
+<section class="content container-fluid">
+    <!-- Top Control Panel -->
+    <div class="row" style="margin-bottom: 20px;">
+        <div class="col-md-12">
+            <!-- Header Section: User Guideline (Left) and Action Buttons (Right) -->
+            <div class="row" style="margin-bottom: 20px;">
+                <div class="col-md-6">
+                    <a href="/ReliabilityStatus/UserGuideline" target="_blank" id="userGuidelineBanner" class="btn btn-primary" style="padding: 10px 20px; font-weight: bold; text-decoration: none;">
+                        <i class="fa fa-book" style="margin-right: 8px;"></i> User guideline
+                    </a>
+                </div>
+                <div class="col-md-6" style="text-align: right;">
+                    <button type="button" class="btn btn-primary" id="btnUpdateData" style="padding: 10px 20px; font-weight: bold; margin-right: 10px;">
+                        <i class="fa fa-refresh"></i> Update data from SAP
+                    </button>
+                    <button type="button" class="btn btn-default" id="btnImportCsvV2" style="padding: 10px 20px; font-weight: bold; border: 1px solid #ddd;">
+                            <i class="fa fa-upload"></i> Import CSV
+                        </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Guidance Panel (Hidden by default) -->
+    <div class="row" id="guidancePanel" style="display: none; margin-bottom: 20px;">
+        <div class="col-md-12">
+            <div class="box box-info">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-question-circle"></i> User Guideline</h3>
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" id="closeGuidanceBtn">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <ul>
+                        <li><strong>How to Filter PM/CM:</strong> Use the filters below to filter data by asset category, work center, PM/CM type, status, and date.</li>
+                        <li><strong>Priority:</strong> HIGH (Red), Medium (Yellow), Low (Green)</li>
+                        <li><strong>Work Order Status:</strong> Open (Red), In-Progress (Yellow), Completed (Green)</li>
+                        <li><strong>FLOC:</strong> Functional Location - functional location of asset in SAP</li>
+                        <li><strong>PM Type:</strong> Preventive Maintenance or Corrective Maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Section: KPI Cards + Filters (Left) and Asset Distribution Chart (Right) -->
+    <div class="row" style="margin-bottom: 20px;">
+        <!-- Left Section: KPI Cards (2x2) + Filters -->
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 550px;">
+                <div class="box-body" style="padding: 20px;">
+                    <!-- KPI Cards (2x2 Grid) -->
+                    <div class="row" style="margin-bottom: 20px;">
+                        <div class="col-md-6" style="margin-bottom: 15px; padding-right: 7px;">
+                            <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                                <div style="width: 50px; height: 50px; background-color: #00a65a; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                                <div style="flex: 1;">
+                                    <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiTotalPM">0</h2>
+                                    <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Total PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" style="margin-bottom: 15px; padding-left: 7px;">
+                            <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                                <div style="width: 50px; height: 50px; background-color: #00a65a; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                                <div style="flex: 1;">
+                                    <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiTotalCM">0</h2>
+                                    <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Total CM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" style="margin-bottom: 15px; padding-right: 7px;">
+                            <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                                <div style="width: 50px; height: 50px; background-color: #f39c12; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                                <div style="flex: 1;">
+                                    <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiNotClosedPMCM">0</h2>
+                                    <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Not Closed PM-CM</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" style="margin-bottom: 15px; padding-left: 7px;">
+                            <div style="background-color: #f4f4f4; padding: 15px; border-radius: 5px; min-height: 100px; display: flex; align-items: center; border: 1px solid #ddd;">
+                                <div style="width: 50px; height: 50px; background-color: #f39c12; border-radius: 3px; margin-right: 15px; flex-shrink: 0;"></div>
+                                <div style="flex: 1;">
+                                    <h2 style="font-size: 32px; font-weight: bold; margin: 0; line-height: 1; color: #333;" id="kpiClosedPMCM">0</h2>
+                                    <p style="font-size: 14px; margin-top: 5px; margin-bottom: 0; color: #666;">Closed PM-CM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-top: 0; margin-bottom: 15px; font-weight: bold;"><i class="fa fa-filter"></i> Filters</h4>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <div class="input-group">
+                                        <div class="input-group-addon">
+                                            <i class="fa fa-search"></i>
+                                        </div>
+                                        <input type="text" class="form-control" id="filterKeyword" placeholder="Search..." />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">Asset Type</label>
+                                    <select class="form-control" id="filterAssetType" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="BD">BD</option>
+                                        <option value="MBH">MBH</option>
+                                        <option value="MDA">MDA</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">Asset Category</label>
+                                    <select class="form-control" id="filterAssetCategory" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="Mech">Mechanical</option>
+                                        <option value="Elect">Electrical</option>
+                                        <option value="Inst">Instrumentation</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">Work Center</label>
+                                    <select class="form-control" id="filterWorkCenter" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="Mech">Mech</option>
+                                        <option value="Elect">Elect</option>
+                                        <option value="Inst">Inst</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">PM/CM Type</label>
+                                    <select class="form-control" id="filterPmCmType" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="PM">PM</option>
+                                        <option value="CM">CM</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">Status</label>
+                                    <select class="form-control" id="filterStatus" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="Open">Open</option>
+                                        <option value="CLSD">CLSD</option>
+                                        <option value="TECO">TECO</option>
+                                        <option value="REL">REL</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group" style="margin-bottom: 15px;">
+                                    <label style="font-weight: normal; font-size: 13px;">Priority</label>
+                                    <select class="form-control" id="filterPriority" style="font-size: 13px;">
+                                        <option value="">All</option>
+                                        <option value="HIGH">HIGH</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div style="display: flex;">
+                                    <button type="button" class="btn btn-primary" id="btnApplyFilter" style="flex: 1; padding: 10px; font-size: 14px; font-weight: bold; margin-right: 10px;">
+                                        <i class="fa fa-check"></i> Apply
+                                    </button>
+                                    <button type="button" class="btn btn-default" id="btnResetFilter" style="flex: 1; padding: 10px; font-size: 14px; font-weight: bold;">
+                                        <i class="fa fa-refresh"></i> Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Asset Distribution Donut Chart -->
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 550px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Asset Distribution <span id="fieldLabel">FIELD</span></h3>
+                </div>
+                <div class="box-body" style="min-height: 500px; padding: 20px;">
+                    <div class="row">
+                        <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
+                            <div style="position: relative; width: 100%; max-width: 550px; height: 550px;">
+                                <canvas id="assetDistributionChart"></canvas>
+                                <div id="assetDistributionTotal" style="position: absolute; pointer-events: none; text-align: center; white-space: nowrap; z-index: 10;">
+                                    <div style="font-weight: bold; color: #333;">
+                                        <div id="assetDistributionTotalLabel" style="color: #666; font-weight: normal; margin-bottom: 5px; font-size: 16px;">Total</div>
+                                        <div id="assetDistributionTotalValue" style="line-height: 1.2; font-weight: bold; font-size: 42px;">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div style="padding-top: 30px;">
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #e74c3c; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Electrical</strong>
+                                    </div>
+                                    <div id="electricalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #f39c12; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Mechanical</strong>
+                                    </div>
+                                    <div id="mechanicalPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #00a65a; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Instrument</strong>
+                                    </div>
+                                    <div id="instrumentPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">HSE</strong>
+                                    </div>
+                                    <div id="hsePercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Charts Section (Optional, can be shown/hidden) -->
+    <div class="row" id="additionalChartsSection" style="display: none; margin-bottom: 20px;">
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Distribution by Work Center</h3>
+                </div>
+                <div class="box-body">
+                    <canvas id="distributionChart" style="height: 250px;"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title">CM Trend (Monthly)</h3>
+                </div>
+                <div class="box-body">
+                    <canvas id="trendChart" style="height: 250px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Detail Table -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-table"></i> Work Detail</h3>
+                </div>
+                <div class="box-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" id="workOrderTable">
+                            <thead>
+                                <tr>
+                                    <th>ORDER_NUMBER</th>
+                                    <th>ORDER_DESCRIPTION</th>
+                                    <th>FUNCTIONAL_LOCATION</th>
+                                    <th>FUNCTLOC_DESCRP</th>
+                                    <th>MAIN_WORK_CTR</th>
+                                    <th>ORDER_PRIORITY</th>
+                                    <th>PM_ACT_TYPE</th>
+                                    <th>ACTIVITY_CODE_TEXT</th>
+                                    <th>ACTIVITY_TEXT</th>
+                                    <th>ORDER_ACT_STRT_DATE</th>
+                                    <th>ORDER_ACT_STRT_TIME</th>
+                                    <th>ORDER_ACT_FIN_DATE</th>
+                                    <th>ORDER_ACT_FIN_TIME</th>
+                                    <th>ORDER_SYS_STATUS</th>
+                                    <th>ORDER_USR_STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded via DataTables -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reliability Status Layout - Charts Section (Side by Side) -->
+    <div class="row" style="margin-bottom: 20px;">
+        <!-- Left: Pareto Chart - Failure Modes -->
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 470px;">
+                <div class="box-header with-border">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h3 class="box-title" style="font-weight: bold;">Failure Modes ISO 14224</h3>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <label style="margin: 0; font-weight: normal; font-size: 12px;">Asset Type:</label>
+                            <select id="filterAssetTypeChart" class="form-control" style="min-width: 120px; font-size: 12px;">
+                                <option value="">All</option>
+                                <option value="BD">BD</option>
+                                <option value="MBH">MBH</option>
+                                <option value="MDA">MDA</option>
+                            </select>
+                            <label style="margin: 0; font-weight: normal; font-size: 12px;">MnWkCtr:</label>
+                            <select id="filterMnWkCtr" class="form-control" style="min-width: 150px; font-size: 12px;">
+                                <option value="">All</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-body" style="position: relative; height: 400px;">
+                    <canvas id="failureModesParetoChartBar" style="height: 400px !important; position: absolute; top: 0; left: 0;"></canvas>
+                    <canvas id="failureModesParetoChartLine" style="height: 400px !important; position: absolute; top: 0; left: 0; z-index: 10;"></canvas>
+                </div>
+            </div>
+        </div>
+                    
+        <!-- Right: Donut Chart - Consequence Effect Distribution -->
+        <div class="col-md-6">
+            <div class="box box-default" style="background-color: white; border-radius: 5px; min-height: 470px;">
+                <div class="box-header with-border">
+                    <h3 class="box-title" style="font-weight: bold;">Consequence Effect Distribution</h3>
+                </div>
+                <div class="box-body" style="padding: 20px;">
+                    <div class="row">
+                        <div class="col-md-7" style="display: flex; align-items: center; justify-content: center;">
+                            <div style="position: relative; width: 100%; max-width: 350px; height: 465px;">
+                                <canvas id="consequenceEffectPieChart"></canvas>
+                                <div id="consequenceEffectTotal" style="position: absolute; pointer-events: none; text-align: center; white-space: nowrap; z-index: 10;">
+                                    <div style="font-weight: bold; color: #333;">
+                                        <div id="consequenceEffectTotalLabel" style="color: #666; font-weight: normal; margin-bottom: 5px; font-size: 16px;">Total</div>
+                                        <div id="consequenceEffectTotalValue" style="line-height: 1.2; font-weight: bold; font-size: 42px;">0</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div style="padding-top: 30px;">
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #e74c3c; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">People</strong>
+                                    </div>
+                                    <div id="peoplePercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #00a65a; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Environment</strong>
+                                    </div>
+                                    <div id="environmentPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #3c8dbc; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Reputation</strong>
+                                    </div>
+                                    <div id="reputationPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                                <div style="margin-bottom: 18px;">
+                                    <div style="display: flex; align-items: center; margin-bottom: 5px;">
+                                        <span style="display: inline-block; width: 18px; height: 18px; background-color: #f39c12; margin-right: 10px; vertical-align: middle; border-radius: 3px;"></span>
+                                        <strong style="font-size: 14px;">Asset/Production</strong>
+                                    </div>
+                                    <div id="assetProductionPercent" style="font-size: 16px; color: #333; font-weight: bold; margin-left: 28px;">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reliability Summary Table -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-success">
+                <div class="box-header with-border">
+                    <h3 class="box-title"><i class="fa fa-table"></i> Reliability Summary</h3>
+                </div>
+                <div class="box-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped" id="reliabilitySummaryTable">
+                            <thead>
+                                <tr>
+                                    <th>FUNCTIONAL_LOCATION</th>
+                                    <th>FUNCTLOC_DESCRP</th>
+                                    <th>MAIN_WORK_CTR</th>
+                                    <th>ASSET CLASS</th>
+                                    <th>MTBF</th>
+                                    <th>MTTR</th>
+                                    <th>FAILURE DESC</th>
+                                    <th>FAILURE DETAIL DESC</th>
+                                    <th>FAILURE CAUSE DESC</th>
+                                    <th>ASSET REPLACE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data will be loaded via DataTables -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal Import CSV -->
+<div class="modal fade" id="importCsvModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-upload"></i> Import CSV from SAP</h4>
+            </div>
+            <div class="modal-body">
+                <form id="importCsvForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="csvFile">Select CSV File</label>
+                        <input type="file" class="form-control" id="csvFile" name="csvFile" accept=".csv" required />
+                        <small class="help-block">Format: CSV with semicolon delimiter (;)</small>
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Expected CSV Format:</strong><br>
+                        NOTIF_NUMBER;NOTIF_DESCRIPTION;NOTIF_SYSTEM_STATUS;NOTIF_USER_STATUS;FUNCTIONAL_LOCATION;FUNCTLOC_DESCRP;EQUIPMENT;EQUIPMENT_DESCRP;ORDER_NUMBER;ORDER_TYPE;ORDER_DESCRIPTION;PM_ACT_TYPE;ORDER_START_DATE;ORDER_START_TIME;ORDER_FINISH_DATE;ORDER_FINISH_TIME;ORDER_USR_STATUS;ORDER_SYS_STATUS;WORKPACK NO;NOTIF_LONGTXT;ORDER_ACT_STRT_DATE;ORDER_ACT_STRT_TIME;ORDER_ACT_FIN_DATE;ORDER_ACT_FIN_TIME
+                    </div>
+                </form>
+                <div id="importCsvResult" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" id="btnSubmitImport">
+                    <i class="fa fa-upload"></i> Import
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Import CSV Format Baru (V2) -->
+<div class="modal fade" id="importCsvV2Modal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #f39c12; color: white;">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white; opacity: 0.8;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title" style="font-weight: bold;">
+                    <i class="fa fa-upload"></i> Import CSV New Format from SAP
+                </h4>
+            </div>
+            <div class="modal-body" style="padding: 20px;">
+                <!-- Download Template Section -->
+                <div class="alert alert-info" style="margin-bottom: 20px; border-left: 4px solid #3498db;">
+                    <div style="display: flex; align-items: center; justify-content: space-between;">
+                        <div>
+                            <i class="fa fa-info-circle" style="margin-right: 8px;"></i>
+                            <strong>Download Template CSV</strong>
+                            <p style="margin: 5px 0 0 0; font-size: 13px;">Gunakan template berikut untuk memastikan format CSV sesuai dengan yang diharapkan.</p>
+                        </div>
+                        <a href="/ReliabilityStatus/DownloadSapNotificationV2Template" class="btn btn-info btn-sm" download style="white-space: nowrap;">
+                            <i class="fa fa-download"></i> Download Template
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Upload File Section -->
+                <form id="importCsvV2Form" enctype="multipart/form-data">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="csvV2File" style="font-weight: bold; margin-bottom: 10px; display: block;">
+                            <i class="fa fa-file-csv"></i> Pilih File CSV untuk Diimport
+                        </label>
+                        <div class="input-group" style="box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                            <span class="input-group-addon" style="background-color: #ecf0f1; border-right: none;">
+                                <i class="fa fa-file"></i>
+                            </span>
+                            <input type="file" class="form-control" id="csvV2File" name="csvV2File" accept=".csv" required 
+                                   style="border-left: none; height: 40px;" />
+                        </div>
+                        <small class="help-block" style="margin-top: 8px; color: #7f8c8d;">
+                            <i class="fa fa-info-circle"></i> Format: CSV dengan delimiter koma (,). Maksimal ukuran file: 10MB
+                        </small>
+                    </div>
+
+                    <!-- Information Box -->
+                    <div class="alert alert-warning" style="margin-top: 20px; border-left: 4px solid #f39c12;">
+                        <strong><i class="fa fa-exclamation-triangle"></i> Catatan Penting:</strong>
+                        <ul style="margin: 10px 0 0 0; padding-left: 20px;">
+                            <li>Pastikan file CSV menggunakan format yang sesuai dengan template</li>
+                            <li>Kolom header harus sesuai dengan template yang didownload</li>
+                            <li>Gunakan delimiter koma (,) untuk memisahkan kolom</li>
+                            <li>File akan divalidasi sebelum proses import dimulai</li>
+                        </ul>
+                    </div>
+                </form>
+
+                <!-- Result Message -->
+                <div id="importCsvV2Result" style="display: none; margin-top: 15px;"></div>
+            </div>
+            <div class="modal-footer" style="padding: 15px 20px; background-color: #f8f9fa; border-top: 1px solid #dee2e6;">
+                <button type="button" class="btn btn-default" data-dismiss="modal" style="min-width: 100px;">
+                    <i class="fa fa-times"></i> Batal
+                </button>
+                <button type="button" class="btn btn-warning" id="btnSubmitImportV2" style="min-width: 120px; font-weight: bold;">
+                    <i class="fa fa-upload"></i> Import CSV
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Reliability Data Form -->
+<div class="modal fade" id="reliabilityDataModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title"><i class="fa fa-edit"></i> Reliability Data</h4>
+            </div>
+            <div class="modal-body">
+                <form id="reliabilityDataForm">
+                    <input type="hidden" id="reliabilityDataId" />
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>FuncLoc <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="funcLoc" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>FuncLoc Desc <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="funcLocDesc" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Asset Class <span class="text-muted">(From SAP)</span></label>
+                                <input type="text" class="form-control" id="assetClass" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Installed Year <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="installedYear" min="1900" max="2100" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Criticality <span class="text-muted">(From RCM Menu)</span></label>
+                                <input type="text" class="form-control" id="criticality" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Risk <span class="text-muted">(From RCM Menu)</span></label>
+                                <input type="text" class="form-control" id="risk" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Failure mode <span class="text-muted">(Follow category ISO 14224, maximum 2 selections)</span></label>
+                                <select class="form-control" id="failureMode" multiple size="6" style="min-height: 120px;">
+                                    <option value="">-- Select Failure Mode --</option>
+                                </select>
+                                <small class="help-block text-muted">Select maximum 2 failure modes. Use Ctrl/Cmd + Click to select multiple.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Failure Cause <span class="text-muted">(Follow category ISO 14224)</span></label>
+                                <select class="form-control" id="failureCause">
+                                    <option value="">-- Select Failure Cause --</option>
+                                    <option value="People">People</option>
+                                    <option value="Environment">Environment</option>
+                                    <option value="Reputation">Reputation</option>
+                                    <option value="Asset/Production">Asset/Production</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>No. of Failure <span class="text-muted">(Calculated from SAP)</span></label>
+                                <input type="number" class="form-control" id="noOfFailure" readonly />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTF OREDA</label>
+                                <input type="number" class="form-control" id="mttfOreda" step="0.01" placeholder="Enter MTTF OREDA" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTR OREDA</label>
+                                <input type="number" class="form-control" id="mttrOreda" step="0.01" placeholder="Enter MTTR OREDA" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTBF <span class="text-muted">(Calculated from start act and act finish date and time)</span></label>
+                                <input type="number" class="form-control" id="mtbf" readonly />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>MTTR <span class="text-muted">(Calculated from start act and act finish date and time)</span></label>
+                                <input type="number" class="form-control" id="mttr" readonly />
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div id="reliabilityDataResult" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btnSaveReliabilityData">
+                    <i class="fa fa-save"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <script>
+        // Wait for Chart.js to be loaded
+        if (typeof Chart === 'undefined') {
+            console.error('Chart.js is not loaded');
+        }
+        $(function () {
+            // No date range picker - show all data without date filter
+
+            // User guideline banner now opens in new tab via link, no JavaScript needed
+
+            // User guidance panel toggle (for info button if exists)
+            $('#infoBtn').on('click', function () {
+                $('#guidancePanel').slideToggle();
+            });
+
+            $('#closeGuidanceBtn').on('click', function () {
+                $('#guidancePanel').slideUp();
+            });
+
+            // Filter section is now always visible, no toggle needed
+
+            // Update last updated time
+            updateLastUpdatedTime();
+
+            // Initialize DataTable for Work Detail
+            var table = $('#workOrderTable').DataTable({
+                processing: true,
+                serverSide: true,
+                dom: 'lrtip', // l = length menu, r = processing, t = table, i = info, p = pagination (no search box)
+                ajax: {
+                    url: '/ReliabilityStatus/GetWorkOrders',
+                    type: 'POST',
+                    data: function (d) {
+                        d.assetCategory = $('#filterAssetCategory').val() || '';
+                        d.workCenter = $('#filterWorkCenter').val() || '';
+                        d.pmCmType = $('#filterPmCmType').val() || '';
+                        d.status = $('#filterStatus').val() || '';
+                        d.priority = $('#filterPriority').val() || '';
+                        d.keyword = $('#filterKeyword').val() || '';
+                        d.assetType = $('#filterAssetType').val() || '';
+                        // No date range filter - show all data
+                        d.startDate = '';
+                        d.endDate = '';
+                    }
+                },
+                columns: [
+                    { data: 'orderNumber', name: 'OrderNumber', title: 'ORDER_NUMBER' },
+                    { data: 'orderDescription', name: 'OrderDescription', title: 'ORDER_DESCRIPTION' },
+                    { data: 'functionalLocation', name: 'FunctionalLocation', title: 'FUNCTIONAL_LOCATION' },
+                    { data: 'flocDescription', name: 'FlocDescription', title: 'FUNCTLOC_DESCRP' },
+                    { data: 'workCenter', name: 'WorkCenter', title: 'MAIN_WORK_CTR' },
+                    { data: 'priority', name: 'Priority', title: 'ORDER_PRIORITY' },
+                    { data: 'pmActType', name: 'PmActType', title: 'PM_ACT_TYPE' },
+                    { data: 'activityCode', name: 'ActivityCode', title: 'ACTIVITY_CODE_TEXT' },
+                    { data: 'activityText', name: 'ActivityText', title: 'ACTIVITY_TEXT' },
+                    { 
+                        data: 'actualStartDateTime', 
+                        name: 'ActualStartDateTime',
+                        title: 'ORDER_ACT_STRT_DATE',
+                        render: function (data, type, row) {
+                            if (!data) return '-';
+                            try {
+                                var date = new Date(data);
+                                if (!isNaN(date.getTime())) {
+                                    var year = date.getFullYear();
+                                    var month = String(date.getMonth() + 1).padStart(2, '0');
+                                    var day = String(date.getDate()).padStart(2, '0');
+                                    return year + '-' + month + '-' + day;
+                                }
+                            } catch (e) {}
+                            return data ? data.split('T')[0] : '-';
+                        }
+                    },
+                    { 
+                        data: 'actualStartDateTime', 
+                        name: 'ActualStartDateTime',
+                        title: 'ORDER_ACT_STRT_TIME',
+                        render: function (data, type, row) {
+                            if (!data) return '-';
+                            try {
+                                var date = new Date(data);
+                                if (!isNaN(date.getTime())) {
+                                    var hours = String(date.getHours()).padStart(2, '0');
+                                    var minutes = String(date.getMinutes()).padStart(2, '0');
+                                    var seconds = String(date.getSeconds()).padStart(2, '0');
+                                    return hours + ':' + minutes + ':' + seconds;
+                                }
+                            } catch (e) {}
+                            if (data.includes('T')) {
+                                return data.split('T')[1] ? data.split('T')[1].split('.')[0] : '-';
+                            }
+                            return '-';
+                        }
+                    },
+                    { 
+                        data: 'actualFinishDateTime', 
+                        name: 'ActualFinishDateTime',
+                        title: 'ORDER_ACT_FIN_DATE',
+                        render: function (data, type, row) {
+                            if (!data) return '-';
+                            try {
+                                var date = new Date(data);
+                                if (!isNaN(date.getTime())) {
+                                    var year = date.getFullYear();
+                                    var month = String(date.getMonth() + 1).padStart(2, '0');
+                                    var day = String(date.getDate()).padStart(2, '0');
+                                    return year + '-' + month + '-' + day;
+                                }
+                            } catch (e) {}
+                            return data ? data.split('T')[0] : '-';
+                        }
+                    },
+                    { 
+                        data: 'actualFinishDateTime', 
+                        name: 'ActualFinishDateTime',
+                        title: 'ORDER_ACT_FIN_TIME',
+                        render: function (data, type, row) {
+                            if (!data) return '-';
+                            try {
+                                var date = new Date(data);
+                                if (!isNaN(date.getTime())) {
+                                    var hours = String(date.getHours()).padStart(2, '0');
+                                    var minutes = String(date.getMinutes()).padStart(2, '0');
+                                    var seconds = String(date.getSeconds()).padStart(2, '0');
+                                    return hours + ':' + minutes + ':' + seconds;
+                                }
+                            } catch (e) {}
+                            if (data.includes('T')) {
+                                return data.split('T')[1] ? data.split('T')[1].split('.')[0] : '-';
+                            }
+                            return '-';
+                        }
+                    },
+                    { data: 'systemStatus', name: 'SystemStatus', title: 'ORDER_SYS_STATUS' },
+                    { data: 'userStatus', name: 'UserStatus', title: 'ORDER_USR_STATUS' }
+                ],
+                order: [[0, 'asc']],
+                pageLength: 20,
+                lengthMenu: [[10, 20], [10, 20]],
+                language: {
+                    processing: "Loading...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+
+            // Apply filter button
+            $('#btnApplyFilter').on('click', function () {
+                table.ajax.reload();
+                loadWorkCenterCounts();
+                loadKPIData();
+                loadAssetDistribution();
+                loadCharts();
+            });
+
+            // Reset filter button
+            $('#btnResetFilter').on('click', function () {
+                $('#filterKeyword').val('');
+                $('#filterAssetType').val('');
+                $('#filterAssetCategory').val('');
+                $('#filterWorkCenter').val('');
+                $('#filterPmCmType').val('');
+                $('#filterStatus').val('');
+                $('#filterPriority').val('');
+                // No date range filter
+                table.ajax.reload();
+                loadWorkCenterCounts();
+                loadKPIData();
+                loadAssetDistribution();
+                loadCharts();
+            });
+
+            // Load Work Center counts by Asset Type
+            function loadWorkCenterCounts() {
+                try {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetWorkCenterCountsByAssetType',
+                    type: 'GET',
+                    data: {
+                            assetType: $('#filterAssetType').val() || ''
+                    },
+                    success: function (data) {
+                            // Check if elements exist before updating
+                            if ($('#workCenterMech').length) {
+                        $('#workCenterMech').text(data.mech || 0);
+                            }
+                            if ($('#workCenterElect').length) {
+                        $('#workCenterElect').text(data.elect || 0);
+                            }
+                            if ($('#workCenterInst').length) {
+                        $('#workCenterInst').text(data.inst || 0);
+                            }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading work center counts:', error);
+                            // Check if elements exist before updating
+                            if ($('#workCenterMech').length) {
+                        $('#workCenterMech').text('0');
+                            }
+                            if ($('#workCenterElect').length) {
+                        $('#workCenterElect').text('0');
+                            }
+                            if ($('#workCenterInst').length) {
+                        $('#workCenterInst').text('0');
+                            }
+                    }
+                });
+                } catch (e) {
+                    console.error('Error in loadWorkCenterCounts:', e);
+                }
+            }
+
+            // Asset Type filter change event
+            $('#filterAssetType').on('change', function () {
+                var assetType = $(this).val();
+                $('#fieldLabel').text(assetType ? assetType : 'FIELD');
+                table.ajax.reload();
+                loadWorkCenterCounts();
+                loadKPIData();
+                loadAssetDistribution();
+                loadCharts();
+            });
+
+            // Keyword search on Enter key
+            $('#filterKeyword').on('keypress', function (e) {
+                if (e.which === 13) { // Enter key
+                    e.preventDefault();
+                    table.ajax.reload();
+                    loadKPIData();
+                    loadAssetDistribution();
+                    loadCharts();
+                }
+            });
+
+            // Detail button click
+            $(document).on('click', '.btn-detail', function () {
+                var id = $(this).data('id');
+                // TODO: Implement detail modal
+                alert('Detail untuk Work Order ID: ' + id);
+            });
+
+            // Load KPI data
+            function loadKPIData() {
+                try {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetKPIData',
+                    type: 'GET',
+                    data: {
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            assetType: $('#filterAssetType').val() || '',
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
+                    },
+                    success: function (data) {
+                            if (data) {
+                        $('#kpiTotalPM').text(data.totalPM || 0);
+                        $('#kpiTotalCM').text(data.totalCM || 0);
+                                // Not Closed PM-CM = Open CM (PM dan CM yang belum closed)
+                                $('#kpiNotClosedPMCM').text(data.openCM || 0);
+                                // Closed PM-CM = Closed CM (PM dan CM yang sudah closed)
+                                $('#kpiClosedPMCM').text(data.closedCM || 0);
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading KPI data:', error);
+                            // Set default values on error
+                            $('#kpiTotalPM').text('0');
+                            $('#kpiTotalCM').text('0');
+                            $('#kpiNotClosedPMCM').text('0');
+                            $('#kpiClosedPMCM').text('0');
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadKPIData:', e);
+                }
+            }
+
+            // Load Asset Distribution for Pie Chart
+            function loadAssetDistribution() {
+                try {
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetAssetDistribution',
+                        type: 'GET',
+                        data: {
+                            assetType: $('#filterAssetType').val() || '',
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
+                        },
+                    success: function (data) {
+                        var electrical = data.electrical || 0;
+                        var mechanical = data.mechanical || 0;
+                        var instrument = data.instrument || 0;
+                        var hse = data.hse || 0;
+                        
+                        var total = electrical + mechanical + instrument + hse;
+                        
+                        // Calculate percentages
+                        var electricalPercent = total > 0 ? Math.round((electrical / total) * 100) : 0;
+                        var mechanicalPercent = total > 0 ? Math.round((mechanical / total) * 100) : 0;
+                        var instrumentPercent = total > 0 ? Math.round((instrument / total) * 100) : 0;
+                        var hsePercent = total > 0 ? Math.round((hse / total) * 100) : 0;
+                        
+                        // Update percentage labels
+                        $('#electricalPercent').text(electricalPercent + '%');
+                        $('#mechanicalPercent').text(mechanicalPercent + '%');
+                        $('#instrumentPercent').text(instrumentPercent + '%');
+                        $('#hsePercent').text(hsePercent + '%');
+                        
+                        // Update total value (only update text, keep structure intact)
+                        $('#assetDistributionTotalValue').text(total);
+                        // Adjust position and font size after updating
+                        setTimeout(function() {
+                            adjustTotalLabelPosition();
+                        }, 100);
+                        
+                        // Update donut chart
+                        if (typeof Chart !== 'undefined') {
+                            var ctx = document.getElementById('assetDistributionChart');
+                            if (ctx) {
+                                var ctxContext = ctx.getContext('2d');
+                                if (window.assetDistributionChart && typeof window.assetDistributionChart.destroy === 'function') {
+                                    window.assetDistributionChart.destroy();
+                                }
+                                window.assetDistributionChart = new Chart(ctxContext, {
+                                    type: 'doughnut',
+                                    data: {
+                                        labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
+                                        datasets: [{
+                                            data: [electrical, mechanical, instrument, hse],
+                                            backgroundColor: ['#e74c3c', '#f39c12', '#00a65a', '#3c8dbc'],
+                                            borderColor: ['#c0392b', '#e08e0b', '#008d4c', '#357ca5'],
+                                            borderWidth: 3
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: true,
+                                        cutout: '60%',
+                                        animation: {
+                                            onComplete: function() {
+                                                setTimeout(function() {
+                                                    adjustTotalLabelPosition();
+                                                }, 100);
+                                            }
+                                        },
+                                        plugins: {
+                                            legend: {
+                                                display: false
+                                            },
+                                            tooltip: {
+                                                callbacks: {
+                                                    label: function(context) {
+                                                        var label = context.label || '';
+                                                        var value = context.parsed || 0;
+                                                        var percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                                        return label + ': ' + value + ' (' + percentage + '%)';
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                });
+                                
+                                // Adjust position after chart is rendered
+                                setTimeout(function() {
+                                    adjustTotalLabelPosition();
+                                }, 300);
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading asset distribution:', error);
+                        // Set default values on error
+                        $('#electricalPercent').text('0%');
+                        $('#mechanicalPercent').text('0%');
+                        $('#instrumentPercent').text('0%');
+                        $('#hsePercent').text('0%');
+                        
+                        // Update total value on error (only update text, keep structure intact)
+                        $('#assetDistributionTotalValue').text('0');
+                        setTimeout(function() {
+                            adjustTotalLabelPosition();
+                        }, 100);
+                        
+                        // Show empty chart on error
+                        if (typeof Chart !== 'undefined') {
+                            var ctx = document.getElementById('assetDistributionChart');
+                            if (ctx) {
+                                var ctxContext = ctx.getContext('2d');
+                                if (window.assetDistributionChart && typeof window.assetDistributionChart.destroy === 'function') {
+                                    window.assetDistributionChart.destroy();
+                                }
+                                window.assetDistributionChart = new Chart(ctxContext, {
+                                    type: 'doughnut',
+                                    data: {
+                                        labels: ['Electrical', 'Mechanical', 'Instrument', 'HSE'],
+                                        datasets: [{
+                                            data: [0, 0, 0, 0],
+                                            backgroundColor: ['#e74c3c', '#f39c12', '#00a65a', '#3c8dbc'],
+                                            borderColor: ['#c0392b', '#e08e0b', '#008d4c', '#357ca5'],
+                                            borderWidth: 3
+                                        }]
+                                    },
+                                    options: {
+                                        responsive: true,
+                                        maintainAspectRatio: true,
+                                        cutout: '60%',
+                                        plugins: {
+                                            legend: {
+                                                display: false
+                                            }
+                                        }
+                                    }
+                                });
+                            }
+                        }
+                    }
+                    });
+                } catch (e) {
+                    console.error('Error in loadAssetDistribution:', e);
+                }
+            }
+
+            // Load charts
+            function loadCharts() {
+                try {
+                // Check if Chart.js is loaded
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded. Please wait for the library to load.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/ReliabilityStatus/GetChartData',
+                    type: 'GET',
+                    data: {
+                            assetCategory: $('#filterAssetCategory').val() || '',
+                            workCenter: $('#filterWorkCenter').val() || '',
+                            pmCmType: $('#filterPmCmType').val() || '',
+                            status: $('#filterStatus').val() || '',
+                            priority: $('#filterPriority').val() || '',
+                            assetType: $('#filterAssetType').val() || '',
+                            startDate: '', // No date filter - show all data
+                            endDate: '' // No date filter - show all data
+                    },
+                    success: function (data) {
+                        // Distribution Chart
+                        var ctx1 = document.getElementById('distributionChart');
+                        if (!ctx1) {
+                            console.warn('Distribution chart canvas not found');
+                            return;
+                        }
+                        
+                        var ctx1Context = ctx1.getContext('2d');
+                        if (window.distributionChart && typeof window.distributionChart.destroy === 'function') {
+                            window.distributionChart.destroy();
+                        }
+                        window.distributionChart = new Chart(ctx1Context, {
+                            type: 'doughnut',
+                            data: {
+                                labels: data.distributionLabels || [],
+                                datasets: [{
+                                    data: data.distributionData || [],
+                                    backgroundColor: ['#3c8dbc', '#f39c12', '#00a65a']
+                                }]
+                            }
+                        });
+
+                        // Trend Chart
+                        var ctx2 = document.getElementById('trendChart');
+                        if (!ctx2) {
+                            console.warn('Trend chart canvas not found');
+                            return;
+                        }
+                        
+                        var ctx2Context = ctx2.getContext('2d');
+                        if (window.trendChart && typeof window.trendChart.destroy === 'function') {
+                            window.trendChart.destroy();
+                        }
+                        window.trendChart = new Chart(ctx2Context, {
+                            type: 'line',
+                            data: {
+                                labels: data.trendLabels || [],
+                                datasets: [{
+                                    label: 'CM',
+                                    data: data.trendData || [],
+                                    borderColor: '#e74c3c',
+                                    backgroundColor: 'rgba(231, 76, 60, 0.1)'
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false
+                            }
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error loading chart data:', error);
+                    }
+                });
+                } catch (e) {
+                    console.error('Error in loadCharts:', e);
+                }
+            }
+
+            // Update last updated time
+            function updateLastUpdatedTime() {
+                $.ajax({
+                    url: '/ReliabilityStatus/GetLastUpdatedTime',
+                    type: 'GET',
+                    success: function (data) {
+                        $('#lastUpdatedTime').text(data.lastUpdated || 'N/A');
+                    }
+                });
+            }
+
+            // Load MnWkCtr dropdown options
+            function loadMnWkCtrOptions() {
+                try {
+                    var $dropdown = $('#filterMnWkCtr');
+                    if ($dropdown.length === 0) {
+                        console.warn('Filter MnWkCtr dropdown not found');
+                        return;
+                    }
+
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetMnWkCtrOptions',
+                        type: 'GET',
+                        success: function (data) {
+                            // Clear existing options except "All"
+                            $dropdown.find('option:not(:first)').remove();
+                            
+                            // Add options from data
+                            if (data && data.length > 0) {
+                                $.each(data, function(index, value) {
+                                    if (value) {
+                                        $dropdown.append($('<option></option>').attr('value', value).text(value));
+                                    }
+                                });
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading MnWkCtr options:', error);
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadMnWkCtrOptions:', e);
+                }
+            }
+
+            // Load Reliability Status Charts
+            function loadReliabilityStatusCharts() {
+                try {
+                    var mnWkCtr = '';
+                    var assetType = '';
+                    var $filterDropdown = $('#filterMnWkCtr');
+                    var $assetTypeDropdown = $('#filterAssetTypeChart');
+                    
+                    if ($filterDropdown.length > 0) {
+                        mnWkCtr = $filterDropdown.val() || '';
+                    }
+                    
+                    if ($assetTypeDropdown.length > 0) {
+                        assetType = $assetTypeDropdown.val() || '';
+                    }
+
+                    $.ajax({
+                        url: '/ReliabilityStatus/GetReliabilityStatusCharts',
+                        type: 'GET',
+                        data: {
+                            mnWkCtr: mnWkCtr,
+                            assetType: assetType
+                        },
+                        success: function (data) {
+                            // Render Pareto Chart - Failure Modes
+                            renderFailureModesParetoChart(data.failureModes);
+                            
+                            // Render Pie Chart - Consequence Effect Distribution
+                            renderConsequenceEffectPieChart(data.consequenceEffect);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error loading reliability status charts:', error);
+                        }
+                    });
+                } catch (e) {
+                    console.error('Error in loadReliabilityStatusCharts:', e);
+                }
+            }
+
+            // Render Pareto Chart untuk Failure Modes menggunakan dua canvas terpisah
+            function renderFailureModesParetoChart(data) {
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded');
+                    return;
+                }
+
+                var ctxBar = document.getElementById('failureModesParetoChartBar');
+                var ctxLine = document.getElementById('failureModesParetoChartLine');
+                
+                if (!ctxBar || !ctxLine) {
+                    console.warn('Failure Modes Pareto chart canvas not found');
+                    return;
+                }
+
+                var ctxBarContext = ctxBar.getContext('2d');
+                var ctxLineContext = ctxLine.getContext('2d');
+                
+                // Destroy existing charts if any
+                if (window.failureModesParetoChartBar && typeof window.failureModesParetoChartBar.destroy === 'function') {
+                    window.failureModesParetoChartBar.destroy();
+                }
+                if (window.failureModesParetoChartLine && typeof window.failureModesParetoChartLine.destroy === 'function') {
+                    window.failureModesParetoChartLine.destroy();
+                }
+
+                var labels = data.labels || [];
+                var counts = data.counts || [];
+                var cumulativePercentages = data.cumulativePercentages || [];
+                var functLocDescripMap = data.functLocDescripMap || {};
+
+                // Chart untuk Bar (di belakang)
+                window.failureModesParetoChartBar = new Chart(ctxBarContext, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Number of Events',
+                            data: counts,
+                            backgroundColor: '#3c8dbc',
+                            borderColor: '#3c8dbc',
+                            borderWidth: 1,
+                            yAxisID: 'y',
+                            barPercentage: 0.6,
+                            categoryPercentage: 0.8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'index',
+                            intersect: true,
+                        },
+                        onHover: function(event, activeElements) {
+                            event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
+                        },
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            tooltip: {
+                                enabled: true,
+                                callbacks: {
+                                    title: function(context) {
+                                        var label = context[0].label || '';
+                                        var functLocDescrip = functLocDescripMap[label] || label;
+                                        return functLocDescrip;
+                                    },
+                                    label: function(context) {
+                                        return 'Number of Events: ' + context.parsed.y + ' events';
+                                    },
+                                    afterTitle: function(context) {
+                                        var label = context[0].label || '';
+                                        return 'Failure Mode: ' + label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                display: true,
+                                ticks: {
+                                    autoSkip: false,
+                                    maxRotation: 45,
+                                    minRotation: 45
+                                }
+                            },
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: {
+                                    display: true,
+                                    text: 'Number of Events'
+                                },
+                                beginAtZero: true
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: {
+                                    display: true,
+                                    text: 'Cumulative Percentage (%)'
+                                },
+                                beginAtZero: true,
+                                max: 100,
+                                grid: {
+                                    drawOnChartArea: false
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Chart untuk Line (di depan)
+                window.failureModesParetoChartLine = new Chart(ctxLineContext, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Cumulative Percentage',
+                            data: cumulativePercentages,
+                            borderColor: '#e74c3c',
+                            backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                            borderWidth: 5,
+                            fill: false,
+                            yAxisID: 'y1',
+                            tension: 0.4,
+                            pointRadius: 7,
+                            pointHoverRadius: 9,
+                            pointBackgroundColor: '#e74c3c',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 3,
+                            stepped: false,
+                            spanGaps: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {
+                            mode: 'point',
+                            intersect: true,
+                        },
+                        onHover: function(event, activeElements) {
+                            event.native.target.style.cursor = activeElements.length > 0 ? 'pointer' : 'default';
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                enabled: true,
+                                callbacks: {
+                                    title: function(context) {
+                                        var label = context[0].label || '';
+                                        return functLocDescripMap[label] || label;
+                                    },
+                                    label: function(context) {
+                                        var labels = [];
+                                        // Tambahkan informasi Number of Events dari bar chart
+                                        var index = context.dataIndex;
+                                        if (counts && counts[index] !== undefined) {
+                                            labels.push('Number of Events: ' + counts[index] + ' events');
+                                        }
+                                        // Tambahkan Cumulative Percentage
+                                        labels.push('Cumulative Percentage: ' + context.parsed.y.toFixed(2) + '%');
+                                        return labels;
+                                    },
+                                    afterTitle: function(context) {
+                                        var label = context[0].label || '';
+                                        return 'Failure Mode: ' + label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                display: false
+                            },
+                            y: {
+                                display: false
+                            },
+                            y1: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+                
+                // Atur pointer-events pada line chart canvas agar event mouse bisa tembus ke bar chart
+                // Hanya aktifkan pointer-events di area titik line
+                ctxLine.style.pointerEvents = 'none';
+                
+                // Event listener untuk mendeteksi hover di area titik line
+                var lineChartContainer = ctxLine.parentElement;
+                var isHoveringLinePoint = false;
+                
+                lineChartContainer.addEventListener('mousemove', function(event) {
+                    var chart = window.failureModesParetoChartLine;
+                    if (!chart) return;
+                    
+                    var rect = ctxLine.getBoundingClientRect();
+                    var x = event.clientX - rect.left;
+                    var y = event.clientY - rect.top;
+                    
+                    // Cek apakah mouse berada di area titik line (dalam radius 25px)
+                    var isNearPoint = false;
+                    var meta = chart.getDatasetMeta(0);
+                    for (var i = 0; i < meta.data.length; i++) {
+                        var point = meta.data[i];
+                        var pointX = point.x;
+                        var pointY = point.y;
+                        var distance = Math.sqrt(Math.pow(x - pointX, 2) + Math.pow(y - pointY, 2));
+                        if (distance < 25) {
+                            isNearPoint = true;
+                            break;
+                        }
+                    }
+                    
+                    // Jika di area titik line, aktifkan pointer-events untuk line chart
+                    if (isNearPoint && !isHoveringLinePoint) {
+                        ctxLine.style.pointerEvents = 'auto';
+                        isHoveringLinePoint = true;
+                    } else if (!isNearPoint && isHoveringLinePoint) {
+                        // Jika tidak di area titik line, nonaktifkan pointer-events dan trigger event pada bar chart
+                        ctxLine.style.pointerEvents = 'none';
+                        isHoveringLinePoint = false;
+                        // Trigger event pada bar chart
+                        if (window.failureModesParetoChartBar) {
+                            var barEvent = new MouseEvent('mousemove', {
+                                clientX: event.clientX,
+                                clientY: event.clientY,
+                                bubbles: true,
+                                cancelable: true
+                            });
+                            ctxBar.dispatchEvent(barEvent);
+                        }
+                    } else if (!isNearPoint) {
+                        // Jika tidak di area titik line, trigger event pada bar chart
+                        if (window.failureModesParetoChartBar) {
+                            var barEvent = new MouseEvent('mousemove', {
+                                clientX: event.clientX,
+                                clientY: event.clientY,
+                                bubbles: true,
+                                cancelable: true
+                            });
+                            ctxBar.dispatchEvent(barEvent);
+                        }
+                    }
+                });
+            }
+
+            // Render Donut Chart untuk Consequence Effect Distribution
+            function renderConsequenceEffectPieChart(data) {
+                if (typeof Chart === 'undefined') {
+                    console.error('Chart.js is not loaded');
+                    return;
+                }
+
+                var ctx = document.getElementById('consequenceEffectPieChart');
+                if (!ctx) {
+                    console.warn('Consequence Effect Pie chart canvas not found');
+                    return;
+                }
+
+                var ctxContext = ctx.getContext('2d');
+                
+                // Destroy existing chart if any
+                if (window.consequenceEffectPieChart && typeof window.consequenceEffectPieChart.destroy === 'function') {
+                    window.consequenceEffectPieChart.destroy();
+                }
+
+                var people = data.people || 0;
+                var environment = data.environment || 0;
+                var reputation = data.reputation || 0;
+                var assetProduction = data.assetProduction || 0;
+                var total = data.total || 0;
+
+                // Calculate percentages
+                var peoplePercent = total > 0 ? Math.round((people / total) * 100) : 0;
+                var environmentPercent = total > 0 ? Math.round((environment / total) * 100) : 0;
+                var reputationPercent = total > 0 ? Math.round((reputation / total) * 100) : 0;
+                var assetProductionPercent = total > 0 ? Math.round((assetProduction / total) * 100) : 0;
+
+                // Update total value (only update text, keep structure intact)
+                $('#consequenceEffectTotalValue').text(total);
+                // Adjust position and font size after updating
+                setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 100);
+
+                // Update percentage labels
+                $('#peoplePercent').text(peoplePercent + '%');
+                $('#environmentPercent').text(environmentPercent + '%');
+                $('#reputationPercent').text(reputationPercent + '%');
+                $('#assetProductionPercent').text(assetProductionPercent + '%');
+
+                window.consequenceEffectPieChart = new Chart(ctxContext, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['People', 'Environment', 'Reputation', 'Asset/Production'],
+                        datasets: [{
+                            data: [people, environment, reputation, assetProduction],
+                            backgroundColor: [
+                                '#e74c3c',  // People - Red
+                                '#00a65a',  // Environment - Green
+                                '#3c8dbc',  // Reputation - Blue
+                                '#f39c12'   // Asset/Production - Orange
+                            ],
+                            borderColor: [
+                                '#c0392b',
+                                '#008d4c',
+                                '#357ca5',
+                                '#e08e0b'
+                            ],
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        cutout: '60%',
+                        animation: {
+                            onComplete: function() {
+                                setTimeout(function() {
+                                    adjustTotalLabelPosition();
+                                }, 100);
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        var label = context.label || '';
+                                        var value = context.parsed || 0;
+                                        var total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        var percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                        return label + ': ' + value + ' (' + percentage + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+                
+                // Adjust position after chart is rendered
+                setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 300);
+            }
+
+            // Function to position and adjust total label based on actual canvas position
+            function adjustTotalLabelPosition() {
+                // Adjust Asset Distribution Total
+                var assetCanvas = document.getElementById('assetDistributionChart');
+                var assetLabel = document.getElementById('assetDistributionTotal');
+                if (assetCanvas && assetLabel && assetCanvas.offsetWidth > 0 && assetCanvas.offsetHeight > 0) {
+                    var canvasRect = assetCanvas.getBoundingClientRect();
+                    var containerRect = assetCanvas.parentElement.getBoundingClientRect();
+                    
+                    // Calculate center of canvas relative to container
+                    var canvasCenterX = canvasRect.left - containerRect.left + (canvasRect.width / 2);
+                    var canvasCenterY = canvasRect.top - containerRect.top + (canvasRect.height / 2);
+                    
+                    // Only update if values are valid
+                    if (canvasCenterX > 0 && canvasCenterY > 0 && canvasRect.width > 0 && canvasRect.height > 0) {
+                        // Set position
+                        $(assetLabel).css({
+                            'position': 'absolute',
+                            'left': canvasCenterX + 'px',
+                            'top': canvasCenterY + 'px',
+                            'transform': 'translate(-50%, -50%)',
+                            'margin': '0',
+                            'pointer-events': 'none'
+                        });
+                        
+                        // Adjust font size based on canvas size
+                        var minSize = Math.min(canvasRect.width, canvasRect.height);
+                        var totalFontSize = Math.max(24, Math.min(42, minSize * 0.08));
+                        var labelFontSize = Math.max(12, Math.min(16, minSize * 0.03));
+                        
+                        $('#assetDistributionTotalLabel').css('font-size', labelFontSize + 'px');
+                        $('#assetDistributionTotalValue').css('font-size', totalFontSize + 'px');
+                    }
+                }
+                
+                // Adjust Consequence Effect Total
+                var consequenceCanvas = document.getElementById('consequenceEffectPieChart');
+                var consequenceLabel = document.getElementById('consequenceEffectTotal');
+                if (consequenceCanvas && consequenceLabel && consequenceCanvas.offsetWidth > 0 && consequenceCanvas.offsetHeight > 0) {
+                    var canvasRect = consequenceCanvas.getBoundingClientRect();
+                    var containerRect = consequenceCanvas.parentElement.getBoundingClientRect();
+                    
+                    // Calculate center of canvas relative to container
+                    var canvasCenterX = canvasRect.left - containerRect.left + (canvasRect.width / 2);
+                    var canvasCenterY = canvasRect.top - containerRect.top + (canvasRect.height / 2);
+                    
+                    // Only update if values are valid
+                    if (canvasCenterX > 0 && canvasCenterY > 0 && canvasRect.width > 0 && canvasRect.height > 0) {
+                        // Set position
+                        $(consequenceLabel).css({
+                            'position': 'absolute',
+                            'left': canvasCenterX + 'px',
+                            'top': canvasCenterY + 'px',
+                            'transform': 'translate(-50%, -50%)',
+                            'margin': '0',
+                            'pointer-events': 'none'
+                        });
+                        
+                        // Adjust font size based on canvas size
+                        var minSize = Math.min(canvasRect.width, canvasRect.height);
+                        var totalFontSize = Math.max(24, Math.min(42, minSize * 0.08));
+                        var labelFontSize = Math.max(12, Math.min(16, minSize * 0.03));
+                        
+                        $('#consequenceEffectTotalLabel').css('font-size', labelFontSize + 'px');
+                        $('#consequenceEffectTotalValue').css('font-size', totalFontSize + 'px');
+                    }
+                }
+            }
+            
+            // Keep old function name for backward compatibility
+            function adjustTotalLabelFontSize() {
+                adjustTotalLabelPosition();
+            }
+            
+            // Call adjustTotalLabelPosition after chart is rendered and on window resize
+            var resizeTimeout;
+            $(window).on('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    adjustTotalLabelPosition();
+                }, 150);
+            });
+
+            // Initial load
+            loadWorkCenterCounts();
+            loadKPIData();
+            loadAssetDistribution();
+            loadCharts();
+            loadMnWkCtrOptions();
+            loadReliabilityStatusCharts();
+            
+            // Adjust position after initial load
+            setTimeout(function() {
+                adjustTotalLabelPosition();
+            }, 800);
+
+            // Event handler untuk filter MnWkCtr dropdown
+            $(document).on('change', '#filterMnWkCtr', function () {
+                loadReliabilityStatusCharts();
+            });
+
+            // Event handler untuk filter Asset Type dropdown di chart
+            $(document).on('change', '#filterAssetTypeChart', function () {
+                loadReliabilityStatusCharts();
+            });
+
+            // Import CSV button
+            $('#btnImportCsv').on('click', function () {
+                $('#importCsvModal').modal('show');
+                $('#importCsvForm')[0].reset();
+                $('#importCsvResult').hide();
+            });
+
+            // Import CSV V2 button (Format Baru)
+            $('#btnImportCsvV2').on('click', function () {
+                $('#importCsvV2Modal').modal('show');
+                $('#importCsvV2Form')[0].reset();
+                $('#importCsvV2Result').hide();
+            });
+
+            // Submit Import CSV
+            $('#btnSubmitImport').on('click', function () {
+                var fileInput = $('#csvFile')[0];
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert('Please select a CSV file first.');
+                    return;
+                }
+
+                var formData = new FormData();
+                formData.append('csvFile', fileInput.files[0]);
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Importing...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/ImportCsvFromSap',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            $('#importCsvResult')
+                                .removeClass('alert-danger')
+                                .addClass('alert alert-success')
+                                .html('<strong>Success!</strong> ' + response.message)
+                                .show();
+                            
+                            // Reload data setelah 2 detik
+                            setTimeout(function () {
+                                $('#importCsvModal').modal('hide');
+                                updateLastUpdatedTime();
+                            }, 2000);
+                        } else {
+                            $('#importCsvResult')
+                                .removeClass('alert-success')
+                                .addClass('alert alert-danger')
+                                .html('<strong>Error!</strong> ' + response.message)
+                                .show();
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'An error occurred while importing file.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#importCsvResult')
+                            .removeClass('alert-success')
+                            .addClass('alert alert-danger')
+                            .html('<strong>Error!</strong> ' + errorMsg)
+                            .show();
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import');
+                    }
+                });
+            });
+
+            // Submit Import CSV V2 (Format Baru)
+            $('#btnSubmitImportV2').on('click', function () {
+                var fileInput = $('#csvV2File')[0];
+                if (!fileInput.files || fileInput.files.length === 0) {
+                    alert('Please select a CSV file first.');
+                    return;
+                }
+
+                var formData = new FormData();
+                formData.append('csvFile', fileInput.files[0]);
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Importing...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/ImportCsvFromSapV2',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            $('#importCsvV2Result')
+                                .removeClass('alert-danger')
+                                .addClass('alert alert-success')
+                                .html('<strong>Success!</strong> ' + response.message)
+                                .show();
+                            
+                            // Reload data setelah 2 detik
+                            setTimeout(function () {
+                                $('#importCsvV2Modal').modal('hide');
+                                updateLastUpdatedTime();
+                                // Reload tabel dan chart jika perlu
+                                if (typeof table !== 'undefined') {
+                                    table.ajax.reload();
+                                }
+                                loadKPIData();
+                                loadAssetDistribution();
+                                loadCharts();
+                            }, 2000);
+                        } else {
+                            $('#importCsvV2Result')
+                                .removeClass('alert-success')
+                                .addClass('alert alert-danger')
+                                .html('<strong>Error!</strong> ' + response.message)
+                                .show();
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import New Format');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'An error occurred while importing file.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#importCsvV2Result')
+                            .removeClass('alert-success')
+                            .addClass('alert alert-danger')
+                            .html('<strong>Error!</strong> ' + errorMsg)
+                            .show();
+                        $btn.prop('disabled', false).html('<i class="fa fa-upload"></i> Import New Format');
+                    }
+                });
+            });
+
+            // Update Data button
+            $('#btnUpdateData').on('click', function () {
+                if (!confirm('Are you sure you want to process data update from SAP? This process will update Asset Integrity Status, Work Pack, and Anomaly Register.')) {
+                    return;
+                }
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/UpdateDataFromSap',
+                    type: 'POST',
+                    success: function (response) {
+                        if (response.success) {
+                            alert('Success! ' + response.message);
+                            // Reload data
+                            table.ajax.reload();
+                            loadKPIData();
+                            loadAssetDistribution();
+                            loadCharts();
+                            updateLastUpdatedTime();
+                        } else {
+                            alert('Error: ' + response.message);
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data from SAP');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'An error occurred while processing data update.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        alert('Error: ' + errorMsg);
+                        $btn.prop('disabled', false).html('<i class="fa fa-refresh"></i> Update Data from SAP');
+                    }
+                });
+            });
+
+            // Initialize Reliability Summary DataTable
+            var reliabilityTable = $('#reliabilitySummaryTable').DataTable({
+                processing: true,
+                serverSide: true,
+                dom: 'lrtip', // l = length menu, r = processing, t = table, i = info, p = pagination (no search box)
+                ajax: {
+                    url: '/ReliabilityStatus/GetReliabilitySummary',
+                    type: 'POST'
+                },
+                columns: [
+                    { 
+                        data: 'functionalLocation', 
+                        name: 'FunctionalLocation', 
+                        title: 'FUNCTIONAL_LOCATION',
+                        render: function (data, type, row) {
+                            return '<a href="#" class="func-loc-link" data-funcloc="' + (data || '') + '" style="cursor: pointer; color: #3c8dbc; text-decoration: underline;">' + (data || '-') + '</a>';
+                        }
+                    },
+                    { data: 'functLocDescrip', name: 'FunctLocDescrip', title: 'FUNCTLOC_DESCRP' },
+                    { data: 'mainWorkCenter', name: 'MainWorkCenter', title: 'MAIN_WORK_CTR' },
+                    { data: 'assetClass', name: 'AssetClass', title: 'ASSET CLASS' },
+                    { 
+                        data: 'mtbf', 
+                        name: 'Mtbf', 
+                        title: 'MTBF',
+                        render: function (data, type, row) {
+                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
+                        }
+                    },
+                    { 
+                        data: 'mttr', 
+                        name: 'Mttr', 
+                        title: 'MTTR',
+                        render: function (data, type, row) {
+                            return data && data !== 0 ? parseFloat(data).toFixed(2) : '0';
+                        }
+                    },
+                    { 
+                        data: 'failureDesc', 
+                        name: 'FailureDesc', 
+                        title: 'FAILURE DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureDetailDesc', 
+                        name: 'FailureDetailDesc', 
+                        title: 'FAILURE DETAIL DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'failureCauseDesc', 
+                        name: 'FailureCauseDesc', 
+                        title: 'FAILURE CAUSE DESC',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    },
+                    { 
+                        data: 'assetReplace', 
+                        name: 'AssetReplace', 
+                        title: 'ASSET REPLACE',
+                        render: function (data, type, row) {
+                            return data || '-';
+                        }
+                    }
+                ],
+                order: [[0, 'asc']],
+                pageLength: 20,
+                lengthMenu: [[10, 20], [10, 20]],
+                language: {
+                    processing: "Loading...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    infoEmpty: "Showing 0 to 0 of 0 entries",
+                    infoFiltered: "(filtered from _MAX_ total entries)",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+
+            // Function to load failure modes dropdown
+            function loadFailureModesDropdown(mainWorkCenter, selectedValues) {
+                // Clear existing options
+                $('#failureMode').empty();
+                
+                if (!mainWorkCenter) {
+                    return;
+                }
+                
+                $.ajax({
+                    url: '/ReliabilityStatus/GetFailureModesByWorkCenter',
+                    type: 'GET',
+                    data: { mainWorkCenter: mainWorkCenter },
+                    success: function (response) {
+                        if (response.success && response.failureModes) {
+                            var failureModes = response.failureModes;
+                            
+                            // Parse selected values (bisa string dengan delimiter atau array)
+                            var selectedArray = [];
+                            if (selectedValues) {
+                                if (typeof selectedValues === 'string') {
+                                    // Split by semicolon or comma
+                                    selectedArray = selectedValues.split(/[;,]/).map(function(v) { return v.trim(); }).filter(function(v) { return v.length > 0; });
+                                } else if (Array.isArray(selectedValues)) {
+                                    selectedArray = selectedValues;
+                                }
+                            }
+                            
+                            // Populate dropdown
+                            $.each(failureModes, function (index, item) {
+                                var option = $('<option></option>')
+                                    .attr('value', item.code)
+                                    .text(item.code + ' - ' + item.description);
+                                
+                                // Check if this code is in selected array
+                                if (selectedArray.indexOf(item.code) !== -1) {
+                                    option.attr('selected', 'selected');
+                                }
+                                
+                                $('#failureMode').append(option);
+                            });
+                        }
+                    },
+                    error: function (xhr) {
+                        console.error('Error loading failure modes:', xhr);
+                    }
+                });
+            }
+
+            // Limit maximum selection to 2 for failure mode dropdown
+            $(document).on('change', '#failureMode', function() {
+                var selected = $(this).val() || [];
+                if (selected.length > 2) {
+                    alert('Maximum 2 failure modes can be selected.');
+                    // Remove the last selected item
+                    var lastSelected = selected.pop();
+                    $(this).find('option[value="' + lastSelected + '"]').prop('selected', false);
+                }
+            });
+
+            // Handle click on FUNCTIONAL_LOCATION column
+            $(document).on('click', '.func-loc-link', function (e) {
+                e.preventDefault();
+                var funcLoc = $(this).data('funcloc');
+                if (!funcLoc) {
+                    alert('Functional Location not found');
+                    return;
+                }
+
+                // Reset form
+                $('#reliabilityDataForm')[0].reset();
+                $('#reliabilityDataResult').hide();
+                
+                // Clear failure mode dropdown
+                $('#failureMode').empty();
+
+                // Show modal
+                $('#reliabilityDataModal').modal('show');
+
+                // Load data
+                $.ajax({
+                    url: '/ReliabilityStatus/GetReliabilityDetail',
+                    type: 'GET',
+                    data: { functionalLocation: funcLoc },
+                    success: function (response) {
+                        if (response.success && response.data) {
+                            var data = response.data;
+                            
+                            $('#reliabilityDataId').val(data.id || '');
+                            $('#funcLoc').val(data.funcLoc || '');
+                            $('#funcLocDesc').val(data.funcLocDesc || '');
+                            $('#assetClass').val(data.assetClass || '');
+                            $('#installedYear').val(data.installedYear || '');
+                            $('#criticality').val(data.criticality || '');
+                            $('#risk').val(data.risk || '');
+                            $('#failureCause').val(data.failureCause || '');
+                            $('#noOfFailure').val(data.noOfFailure || 0);
+                            $('#mttfOreda').val(data.mttfOreda || '');
+                            $('#mttrOreda').val(data.mttrOreda || '');
+                            $('#mtbf').val(data.mtbf || 0);
+                            $('#mttr').val(data.mttr || 0);
+                            
+                            // Load failure modes dropdown berdasarkan MAIN_WORK_CTR
+                            var mainWorkCenter = response.mainWorkCenter || '';
+                            loadFailureModesDropdown(mainWorkCenter, data.failureMode || '');
+                        } else {
+                            alert('Failed to load data: ' + (response.message || 'Unknown error'));
+                            $('#reliabilityDataModal').modal('hide');
+                        }
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'An error occurred while loading data.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        alert('Error: ' + errorMsg);
+                        $('#reliabilityDataModal').modal('hide');
+                    }
+                });
+            });
+
+            // Handle save reliability data
+            $('#btnSaveReliabilityData').on('click', function () {
+                var funcLoc = $('#funcLoc').val();
+                if (!funcLoc) {
+                    alert('Functional Location cannot be empty');
+                    return;
+                }
+
+                // Get selected failure modes (multiple select)
+                var selectedFailureModes = $('#failureMode').val() || [];
+                // Join with semicolon delimiter
+                var failureModeValue = selectedFailureModes.length > 0 ? selectedFailureModes.join(';') : '';
+
+                var model = {
+                    id: $('#reliabilityDataId').val() || null,
+                    funcLoc: funcLoc,
+                    funcLocDesc: $('#funcLocDesc').val(),
+                    assetClass: $('#assetClass').val(),
+                    installedYear: $('#installedYear').val() ? parseInt($('#installedYear').val()) : null,
+                    failureMode: failureModeValue,
+                    failureCause: $('#failureCause').val(),
+                    mttfOreda: $('#mttfOreda').val() ? parseFloat($('#mttfOreda').val()) : null,
+                    mttrOreda: $('#mttrOreda').val() ? parseFloat($('#mttrOreda').val()) : null
+                };
+
+                var $btn = $(this);
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Saving...');
+
+                $.ajax({
+                    url: '/ReliabilityStatus/SaveReliabilityData',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(model),
+                    success: function (response) {
+                        if (response.success) {
+                            $('#reliabilityDataResult')
+                                .removeClass('alert-danger')
+                                .addClass('alert alert-success')
+                                .html('<strong>Success!</strong> ' + (response.message || 'Data saved successfully'))
+                                .show();
+                            
+                            // Reload table dan charts setelah 2 detik
+                            setTimeout(function () {
+                                $('#reliabilityDataModal').modal('hide');
+                                reliabilityTable.ajax.reload();
+                                loadReliabilityStatusCharts();
+                            }, 2000);
+                        } else {
+                            $('#reliabilityDataResult')
+                                .removeClass('alert-success')
+                                .addClass('alert alert-danger')
+                                .html('<strong>Error!</strong> ' + (response.message || 'Failed to save data'))
+                                .show();
+                        }
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Save');
+                    },
+                    error: function (xhr) {
+                        var errorMsg = 'An error occurred while saving data.';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMsg = xhr.responseJSON.message;
+                        }
+                        $('#reliabilityDataResult')
+                            .removeClass('alert-success')
+                            .addClass('alert alert-danger')
+                            .html('<strong>Error!</strong> ' + errorMsg)
+                            .show();
+                        $btn.prop('disabled', false).html('<i class="fa fa-save"></i> Save');
+                    }
+                });
+            });
+        });
+    </script>
+}
+

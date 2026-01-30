@@ -1,4 +1,4 @@
-@model IEnumerable<HCML.Pipeline.ViewModels.PipelineRbiRunViewModel>
+@model IEnumerable<HCML.Pipeline.ViewModels.PipelineRbiRunListViewModel>
 
 @{
     ViewBag.Title = "Risk Calculator for Pipeline";
@@ -29,6 +29,8 @@
                 <thead>
                     <tr>
                         <th>Title</th>
+                        <th>Pipeline</th>
+                        <th>FFS Summary</th>
 
                         <th>Run by</th>
                         <th>#</th>
@@ -42,6 +44,12 @@
                                 <a href="@Url.Action("PipelinePostProcessingDetail","RiskCalculator", new { id=item.ID  })">
                                     @item.Title
                                 </a>
+                            </td>
+                             <td>
+                                 @item.PipelineName   
+                            </td>
+                             <td style="white-space: pre-line;">
+                                 @item.FFS_Summary   
                             </td>
 
                             <td>@item.CreatedBy</td>

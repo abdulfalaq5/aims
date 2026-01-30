@@ -240,16 +240,17 @@ public class RiskCalculatorController : BaseController
 
     public IActionResult PipelinePostProcessing(int id)
     {
-        var data = _unitofwork.PipelineRbiRunRepository.List();
+        var data = _unitofwork.PipelineRbiRunRepository.ListItemPipeline();
         return View(data);
     }
 
     public IActionResult RunPipeline()
     {
         var methodologies = _unitofwork.PipelineMethodologyRepository.List();
-        var
-            data = new PipelineRbiRunViewModel();
+        var pipelines = _unitofwork.PipelineRepository.GetData().ToList();
+        var data = new PipelineRbiRunViewModel();
         ViewBag.Methodologies = new SelectList(methodologies, "ID", "MethodologyName");
+        ViewBag.Pipelines = new SelectList(pipelines, "PipelineId", "PipelineName");
 
         return View(data);
     }

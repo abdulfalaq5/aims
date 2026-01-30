@@ -1,5 +1,6 @@
 ﻿using HCML.Mechanical.Models;
 using HCML.Mechanical.ViewModels;
+using System;
 
 namespace HCML.Mechanical.Calculator
 {
@@ -28,33 +29,41 @@ namespace HCML.Mechanical.Calculator
         public string RPN(int occurence, int detecttability, int severity)
         {
             int _lofNumber = occurence * detecttability;
-            int lof = 0;
+            string lof = string.Empty;
             if (_lofNumber >= 1 && _lofNumber <= 20)
-                lof = 1;
+                lof = "A";
             else if (_lofNumber >= 21 && _lofNumber <= 40)
-                lof = 2;
+                lof = "B";
             else if (_lofNumber >= 41 && _lofNumber <= 60)
-                lof = 3;
+                lof = "C";
             else if (_lofNumber >= 61 && _lofNumber <= 80)
-                lof = 4;
+                lof = "D";
             else if (_lofNumber >= 81 && _lofNumber <= 100)
-                lof = 5;
+                lof = "E";
 
-            string cofSev = string.Empty;
+            int cofSev = 0 ;
             if (severity >= 1 && severity <= 2)
-                cofSev = "E";
+                cofSev = 1;
             else if (severity >= 3 && severity <= 4)
-                cofSev = "D";
+                cofSev = 2;
             else if (severity >= 5 && severity <= 6)
-                cofSev = "C";
+                cofSev = 3;
             else if (severity >= 7 && severity <= 8)
-                cofSev = "B";
+                cofSev = 4;
             else if (severity >= 9 && severity <= 10)
-                cofSev = "A";
+                cofSev = 5;
+string rpni = $"{cofSev},{lof}";
+RCMAsset.RPNi = rpni;
 
-            string rpni = $"{cofSev},{lof}";
-            RCMAsset.RPNi = rpni;
+var matrix = RcmMatrix.GetMatrix(lof, cofSev); // 1x saja
+
+Console.WriteLine($"[DEBUG] Matrix found: LOF={lof}");
+Console.WriteLine($"[DEBUG] Matrix found: cofSev={cofSev}");
+
+Console.WriteLine($"[DEBUG] Matrix found: COF={matrix.COF}, POF={matrix.POF}, Rank={matrix.Ranking?.Rank}, Code={matrix.Ranking?.Code}, IntValue={matrix.IntValue}");
+
             RCMAsset.SetMatrix(RcmMatrix.GetMatrix(lof, cofSev));
+
 
             return rpni;
         }

@@ -2,6 +2,92 @@
 @{
     ViewData["Title"] = "Risk Summary";
 }
+
+<style>
+
+.small-box {
+  min-height: 140px;
+}
+
+.small-box .inner {
+  display: flex;     
+  height: 40px;   
+  flex-direction: row;     /* 👉 arah ke samping */
+  align-items: center;     /* vertikal tengah */
+  gap: 0.5rem;
+  height: 100%;
+  text-align: left;
+}
+
+.bg-putih{
+ background: #ffffff;     
+}
+
+.box{
+    border-top: 0;
+}
+
+.extreme_red {
+     color: #ffffff;
+}
+
+.high_yellow {
+     color: #ffffff;
+}
+
+
+.low_green {
+     color: #ffffff;
+}
+
+
+.small-box .box-number h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.small-box .box-text p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.small-box .box-text small {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.details-link {
+  margin-top: 10px;
+  display: block;
+  color: #ffffff;             /* Font putih */
+  text-align: left;
+  padding: 10px 16px;         /* Atas-bawah: 10px, Kiri-kanan: 16px */
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.details-link-black {
+  margin-top: 10px;
+  display: block;
+  color: #000000;            
+  text-align: left;
+  padding: 10px 16px;         /* Atas-bawah: 10px, Kiri-kanan: 16px */
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.details-link:hover {
+  color: #f1f1f1;             /* Hover putih lebih terang (opsional) */
+  text-decoration: underline;
+}
+
+</style>
 <!-- Content Header (Page header) -->
 <section class="content-header">
     <h1>
@@ -29,104 +115,103 @@
     <div class="row">
 
         <div class="col-md-12 col-xs-12">
-            <div class="col-md-8">
+            <div class="col-md-4">
                 @{ ViewData["titel"] = "Platform"; }
 
                 <partial name="RiskSummary_Platform" view-data="ViewData" model="@Model.PlatformSummary"/>
 
-                @{ ViewData["titel"] = "Crane"; }
-                <partial name="RiskSummary_Crane" view-data="ViewData" model="@Model.CraneSummary"/>
-
-                @{ ViewData["titel"] = "Pipeline"; }
-                <partial name="RiskSummary_Pipeline" view-data="ViewData" model="@Model.PipelineSummary"/>
-            </div>
-
-            <div class="col-md-4">
-                <div class="col-md-12">
-
-                    @{
+                @{
                         ViewData["titel"] = "Mechanical Static";
                         ViewData["id"] = "Mechanical";
-                    }
+                }
+                <partial name="RiskSummary_Mechanical" view-data="ViewData"/>
 
-                    <partial name="RiskSummary_Mechanical" view-data="ViewData"/>
-                </div>
 
-                <div class="col-md-6">
                     @{
                         ViewData["titel"] = "RCM ";
                         ViewData["id"] = "RCM";
                     }
 
                     <partial name="RiskSummary_RCM" view-data="ViewData"/>
-                </div>
+                
 
             </div>
-        </div>
 
-
-        <!-- ITPM -->
-        <div class="col-lg-12 col-xs-12">
-            <div class="box box-default">
-                <div class="box-header">
-                    <h3 class="box-title">ITPM Summary</h3>
+            <div class="col-md-8">
+                <div class="col-md-12">
+                @{ ViewData["titel"] = "Crane"; }
+                <partial name="RiskSummary_Crane" view-data="ViewData" model="@Model.CraneSummary"/>
+                    
                 </div>
-                <div class="box-body">
-                    <div class="nav-tabs-custom">
-                        <ul class="nav nav-tabs">
-                            <li class="active">
-                                <a href="#fpso" data-toggle="tab">FPSO</a>
-                            </li>
 
-                            <li>
-                                @*<a href="#platform" data-toggle="tab">BD (WHP	&amp; GMS)</a>*@
-                                <a href="#platform" data-toggle="tab">BD</a>
+                <div class="col-md-12">
+                @{ ViewData["titel"] = "Pipeline"; }
+                <partial name="RiskSummary_Pipeline" view-data="ViewData" model="@Model.PipelineSummary"/>
+                </div>
 
-                            </li>
-
-                        </ul>
-
-                        <div class="tab-content">
-                            <div id="fpso" class="tab-pane row active">
-                                <div class="col-md-12 col-xs-12">
-                                    <div>
-                                        <label>Year</label>
-                                        <select id="itpmYear">
-                                            @*<option></option>
-                                            <option>2019</option>
-                                            <option>2020</option>
-                                            <option>2021</option>*@
-
-                                        </select>
-                                    </div>
-                                    <canvas id="itpm"></canvas>
-                                </div>
-                            </div>
-                            <div id="platform" class="tab-pane row">
-                                <div class="col-md-12 col-xs-12">
-                                    <div>
-                                        <label>Year</label>
-                                        <select id="itpmPlatformYear">
-                                            @*<option></option>
-                                            <option>2019</option>
-                                            <option>2020</option>
-                                            <option>2021</option>*@
-
-                                        </select>
-                                    </div>
-                                    <canvas id="itpm-platform"></canvas>
-                                </div>
-
-                            </div>
-
-                        </div>
+                 <div class="col-md-12">
+                    <div class="box box-default">
+                    <div class="box-header">
+                        <h3 class="box-title">ITPM Summary</h3>
                     </div>
+                    <div class="box-body">
+                        <div class="nav-tabs-custom">
+                            <ul class="nav nav-tabs">
+                                <li class="active">
+                                    <a href="#fpso" data-toggle="tab">FPSO</a>
+                                </li>
+
+                                <li>
+                                    @*<a href="#platform" data-toggle="tab">BD (WHP	&amp; GMS)</a>*@
+                                    <a href="#platform" data-toggle="tab">BD</a>
+
+                                </li>
+
+                            </ul>
+
+                            <div class="tab-content">
+                                <div id="fpso" class="tab-pane row active">
+                                    <div class="col-md-12 col-xs-12">
+                                        <div>
+                                            <label>Year</label>
+                                            <select id="itpmYear">
+                                                @*<option></option>
+                                                <option>2019</option>
+                                                <option>2020</option>
+                                                <option>2021</option>*@
+
+                                            </select>
+                                        </div>
+                                        <canvas id="itpm"></canvas>
+                                    </div>
+                                </div>
+                                <div id="platform" class="tab-pane row">
+                                    <div class="col-md-12 col-xs-12">
+                                        <div>
+                                            <label>Year</label>
+                                            <select id="itpmPlatformYear">
+                                                @*<option></option>
+                                                <option>2019</option>
+                                                <option>2020</option>
+                                                <option>2021</option>*@
+
+                                            </select>
+                                        </div>
+                                        <canvas id="itpm-platform"></canvas>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
 
 
+                    </div>
                 </div>
+                </div>
+
             </div>
         </div>
-
     </div>
 
 </section>

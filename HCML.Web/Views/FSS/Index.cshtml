@@ -1,0 +1,351 @@
+@{
+    ViewData["Title"] = "FSS Calculator";
+}
+
+<section class="content-header">
+    <h1>
+        Page Header
+        <small>Optional description</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li><a href="#"><i class="fa fa-dashboard"></i> Level</a></li>
+        <li class="active">Here</li>
+    </ol>
+</section>
+<section class="content container-fluid">
+    <div class="box box-body">
+        <div class="text-center">
+            <h1 class="display-4">Welcome</h1>
+            <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+        </div>
+        <div class="nav-tabs-custom">
+            <ul class="nav nav-tabs">
+                <li class="active"><a href="#fss-pipeline" data-toggle="tab">Pipeline</a> </li>
+                <li> <a href="#fss-pressure-vessel" data-toggle="tab">Pressure Vessel</a> </li>
+                <li> <a href="#fss-piping" data-toggle="tab">Piping</a> </li>
+            </ul>
+            <div class="tab-content">
+                <div id="fss-pipeline" class="tab-pane active">
+                    <div class="box">
+                        <div class="box-header">
+                            BASIC INPUT DATA
+                        </div>
+                        <div class="box-body">
+
+                            <!-- Row 1 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4><strong>STEP-1</strong></h4>
+                                    <span class="pb-3">Determine pipe diameter and nominal wall thickness from
+                                        appropriate records
+                                        or direct measurement of the pipe.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Pipe Size</label>
+                                        <select class="form-control">
+                                            <option selected>24</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Material Yield Strength (SMYS)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="358.53" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="52000.00" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Outside Diameter (OD)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="609.6" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Nominal Pipe Thickness</label>
+
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <select class="form-control">
+                                                <option value="5s">5s</option>
+                                                <option value="10">10</option>
+                                                <option value="10s">10s</option>
+                                                <option value="20" selected>20</option>
+                                                <option value="30">30</option>
+                                                <option value="40s">40s</option>
+                                                <option value="40">40</option>
+                                                <option value="60">60</option>
+                                                <option value="80s">80s</option>
+                                                <option value="XS">XS</option>
+                                                <option value="100">100</option>
+                                                <option value="120">120</option>
+                                                <option value="140">140</option>
+                                                <option value="160">160</option>
+                                            </select>
+                                            <input type="text" class="form-control text-center" value="SCH" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Material Ultimate Tensile Strength (SUT)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="500" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="72519.00" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Standard Thickness</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="9.600" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.378" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Pipe Max. Allowable Operating Pressure (MAOP)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="6.73" />
+                                            <input type="text" class="form-control text-center" value="MPa" disabled />
+                                            <input type="text" class="form-control text-center" value="976" />
+                                            <input type="text" class="form-control text-center" value="Psi" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Maximum Operating Temperature</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="70" />
+                                            <input type="text" class="form-control text-center" value="C" disabled />
+                                            <input type="text" class="form-control text-center" value="158" />
+                                            <input type="text" class="form-control text-center" value="F" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Safety Factor</label>
+                                        <input type="text" class="form-control" value="1.39" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pipe Material Category</label>
+                                        <select class="form-control">
+                                            <option>1. Plain Carbon Steel</option>
+                                            <option selected>2. Plain Carbon & Low Alloy Steel, SMYS < 483 Mpa</option>
+                                            <option>3. Plain Carbon & Low Alloy Steel, SMYS < 551 Mpa</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong>STEP-2</strong></h4>
+                                    <span class="pb-3">Determine Actual Site Thickness and applicable pipe material
+                                        properties</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Actual Pipe Thickness as per TML</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="7.950" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.313" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+                                    <div class="form-group">
+                                        <label>Thickness difference between actual and spec</label>
+                                        <input type="text" class="form-control text-warning" value="17% THK. LOSS"
+                                            disabled />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-header">
+                            LEVEL 0 ASSESSMENT
+                        </div>
+                        <div class="box-body">
+
+                            <!-- Row 1 -->
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4><strong>STEP-3</strong></h4>
+                                    <span class="pb-3">Measure the maximum depth of the corroded area, d, and
+                                        longitudinal extent of the corroded area,
+                                        L, as shown in Fig. 2.1-1.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Maximum Depth of the Corroded Area (d)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="4.826" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.190" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Thickness Loss from Corrosion</label>
+                                        <input type="text" class="form-control text-center" value="61% THK. LOSS" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Longitudinal Extent of the Corroded Area (L)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="25.4" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="1.000" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pit Interaction Criteria (3t)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="23.8506" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.939" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Distance of Nearest Pit (Edge-to-Edge)</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="25.4" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="1.000" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Pit Interaction Conclusion</label>
+                                        <input type="text" class="form-control text-center"
+                                            value="No Pit Interaction Present, Proceed to Step 4" />
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Maximum Depth of the Combined Pit (d2)</label>
+
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="4.826" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="0.19" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+                                    <div class="form-group">
+                                        <label>Longitudinal Extent of the Combined Pit</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="251.46" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                            <input type="text" class="form-control text-center" value="9.9" />
+                                            <input type="text" class="form-control text-center" value="inch" disabled />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="~/img/fss/pipeline-1.png" alt="pipeline-1" srcset="pipeline-1"
+                                        class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="~/img/fss/pipeline-2.png" alt="pipeline-2" srcset="pipeline-2"
+                                        class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="~/img/fss/pipeline-3.png" alt="pipeline-3" srcset="pipeline-3"
+                                        class="img-responsive" />
+                                </div>
+                                <div class="col-md-6">
+                                    <img src="~/img/fss/pipeline-4.png" alt="pipeline-3" srcset="pipeline-3"
+                                        class="img-responsive" />
+                                </div>
+                                <div class="col-md-12">
+                                    <h4><strong>STEP-4</strong></h4>
+                                    <span class="pb-3">Locate the table corresponding to the size of the pipe, D.</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label>Selection of Respective Table:</label>
+                                        <input type="text" class="form-control text-center" value="Table 3-6M" />
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Pit Depth Considered</label>
+                                        <input type="text" class="form-control text-center" value="" />
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 offset-md-4">
+
+                                    <div class="form-group">
+                                        <label>Wall Thickness Considered</label>
+                                        <div class="d-grid gap-1"
+                                            style="display: grid; grid-template-columns: 4fr 1fr;">
+                                            <input type="text" class="form-control text-center" value="7.9" />
+                                            <input type="text" class="form-control text-center" value="mm" disabled />
+                                        </div>
+                                        <span>(As per ASME B 31G Tables)</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Max. Allowable Long. Extent of Corroded Area</label>
+                                        <input type="text" class="form-control text-center" value="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fss-pressure-vessel" class="tab-pane">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Pressure</label>
+                                <input class="form-control" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="fss-piping" class="tab-pane">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Piping</label>
+                                <input class="form-control" disabled />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

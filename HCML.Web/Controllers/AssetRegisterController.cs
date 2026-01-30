@@ -11,6 +11,7 @@ using HCML.Web.Providers;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using NPOI.SS.UserModel;
+using System.Text.Json;
 
 namespace HCML.Web.Controllers;
 
@@ -96,7 +97,7 @@ public class AssetRegisterController : BaseController
     {
         var path = Path.Combine(
             Directory.GetCurrentDirectory(),
-            "files", "template", "upload_equipment.xls");
+            "files", "template", "upload_equipment.xlsx");
         var memory = new MemoryStream();
         using (var stream = new FileStream(path, FileMode.Open))
         {
@@ -118,10 +119,7 @@ public class AssetRegisterController : BaseController
     {
         var funcLoc = row.GetCell(0).ToString();
         var desc = row.GetCell(1).ToString();
-        var sapNumber =
-            row.GetCell(2)
-                .ToString(); //(row.GetCell(2) == null ? "" : row.GetCell(2).ToString());// row.GetCell(2).ToString();
-
+        var sapNumber = row.GetCell(2) == null ? "" : row.GetCell(2).ToString();
         var _class = row.GetCell(3) == null ? "" : row.GetCell(3).ToString();
         var objectType = row.GetCell(4) == null ? "" : row.GetCell(4).ToString();
         var manufacturer = row.GetCell(5) == null ? "" : row.GetCell(5).ToString();

@@ -34,6 +34,10 @@ namespace HCML.Pipeline.ViewModels
         public int PipelineMethodologyId { get; set; }
         public PipelineMethodologyViewModel PipelineMethodology { get; set; }
 
+
+        public int PipelineId { get; set; }
+        public PipelineViewModel Pipeline { get; set; }
+
         //[Key]
         //public int ID { get; set; }
         //[MaxLength(250)]
@@ -49,6 +53,17 @@ namespace HCML.Pipeline.ViewModels
         //public int PipelineMethodologyId { get; set; }
         //public PipelineMethodology PipelineMethodology { get; set; }
     }
+
+    public class PipelineRbiRunListViewModel
+    {
+        public int ID { get; set; }
+        public string Title { get; set; }
+        public string CreatedBy { get; set; }
+        public string PipelineName { get; set; }
+        public string FFS_Summary { get; set; }
+    }
+
+
     public class PipelineRbiRunItemViewModel
     {
         [Key]

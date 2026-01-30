@@ -242,9 +242,10 @@ namespace Aims.Application.Repositories.MechanicalStatics
 
         public MechanicalComponentViewModel GetData(int staticComponentId)
         {
-            MechanicalComponent data = (from a in Context.MeComponents
-                where a.StaticComponentID == staticComponentId
-                select a).FirstOrDefault();
+            MechanicalComponent data = Context.MeComponents
+            .Where(a => a.StaticComponentID != null && a.StaticComponentID == staticComponentId)
+            .FirstOrDefault();
+            
             if (data is null)
                 return null;
             MechanicalComponentViewModel model = new MechanicalComponentViewModel();
@@ -474,6 +475,19 @@ namespace Aims.Application.Repositories.MechanicalStatics
             return r;
         }
 
+        public void UpdateFssSummary(int id, string summary)
+        {
+            var entity = new MechanicalComponent
+            {
+                StaticComponentID = id,
+                FSS_Summary = summary
+            };
+
+            Context.MeComponents.Attach(entity);
+            Context.Entry(entity).Property(x => x.FSS_Summary).IsModified = true;
+        }
+
+
         public int Remove(int id)
         {
             var mechanicalComponent = GetById(id);
@@ -520,7 +534,53 @@ namespace Aims.Application.Repositories.MechanicalStatics
                     RiskRankingPlanDate = x.RiskRankingPlanDate,
                     RiskRankingPlanDateWithInspection = x.RiskRankingPlanDateWithInspection,
                     RiskRankingRbiDate = x.RiskRankingRbiDate,
-                    Internal_Thinning_MeasuredThickness = x.Internal_Thinning_MeasuredThickness
+                    Internal_Thinning_MeasuredThickness = x.Internal_Thinning_MeasuredThickness,
+                    FSS_Summary = x.FSS_Summary
+                });
+            if (areaid != 0)
+            {
+                data = data.Where(x => x.AreaID == 0);
+            }
+
+            return data;
+        }
+
+        public IEnumerable<MechanicalComponentListItem> GetIndexDataCom(int areaid)
+        {
+            var data = Context.MeComponents
+                .Where(x => x.StaticComponentID == areaid)
+                .Select(x => new MechanicalComponentListItem
+                {
+                    DesignPressure = x.DesignPressure,
+                    DesignTemperature = x.DesignTemperature,
+                    MaterialSpec = x.MaterialSpec,
+                    FurnishedThickness = x.FurnishedThickness
+                });
+
+            return data;
+        }
+
+
+        public IEnumerable<MechanicalComponentListItem> GetIndexDataCategory(string[] categories,int areaid = 0)
+        {
+            var data = Context.MeComponents.Where(d => categories.Contains(d.ComponentCategory))
+                .Select(x => new MechanicalComponentListItem
+                {
+                    Area = x.Area,
+                    AreaID = x.AreaID,
+                    SiteName = x.SiteName,
+                    FacilityName = x.FacilityName,
+                    SystemID = x.SystemID,
+                    PipingID = x.PipingID,
+                    PipingTagNo = x.PipingTagNo,
+                    ComponentCategory = x.ComponentCategory,
+                    ComponentType = x.ComponentType,
+                    StaticComponentID = x.StaticComponentID,
+                    RiskRankingPlanDate = x.RiskRankingPlanDate,
+                    RiskRankingPlanDateWithInspection = x.RiskRankingPlanDateWithInspection,
+                    RiskRankingRbiDate = x.RiskRankingRbiDate,
+                    Internal_Thinning_MeasuredThickness = x.Internal_Thinning_MeasuredThickness,
+                    FSS_Summary = x.FSS_Summary
                 });
             if (areaid != 0)
             {

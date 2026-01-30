@@ -774,6 +774,10 @@ namespace HCML.Mechanical.ViewModels
         [MaxLength(50)]
         public string RiskRankingPlanDateWithInspection { get; set; }
 
+
+        [MaxLength(50)]
+        public string FSS_Summary { get; set; }
+
         [MaxLength(50)]
         public string RiskRankingPlanDate { get; set; }
     }

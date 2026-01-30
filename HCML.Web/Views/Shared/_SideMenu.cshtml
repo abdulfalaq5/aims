@@ -82,12 +82,32 @@
             @*<li><a asp-action="Export" asp-controller="Report">Export Data</a></li>*@
 
         </ul>
-
     </li>
         <li class=""><a asp-controller="GISDatabase" asp-action="Index">
         <i class="fa fa-map"></i> 
         <span>GIS Database</span></a>
     </li>
+
+      <li class="treeview">
+        <a href="#">
+            <i class="fa fa-calculator"></i> <span>FFS Calculator</span>
+            <span class="pull-right-container">
+                <i class="fa fa-angle-left pull-right"></i>
+            </span>
+        </a>
+        <ul class="treeview-menu">
+            <li><a asp-action="Index" asp-controller="PipelineFFS">Pipeline</a></li>
+            <li><a asp-action="Index" asp-controller="PipingFFS">Piping</a></li>
+            <li><a asp-action="Index" asp-controller="PVFFS">Pressure Vessel</a></li>
+        </ul>
+    </li>
+
+    </li>
+        <li class=""><a asp-controller="IntegrityInspection" asp-action="Index">
+        <i class="fa fa-cubes"></i> 
+        <span>Integrity Inspection Record</span></a>
+    </li>
+
     </li>
         <li class=""><a asp-controller="WorkPack" asp-action="Index">
         <i class="fa fa-cubes"></i> 

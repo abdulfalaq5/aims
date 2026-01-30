@@ -28,7 +28,7 @@ namespace HCML.Pipeline.Models
 
         public int PipelineMethodologyId { get; set; }
         public PipelineMethodology PipelineMethodology { get; set; }
-
+        public string FFS_Summary { get; set; }
     }
     public class PipelineRbiRunItem
     {
