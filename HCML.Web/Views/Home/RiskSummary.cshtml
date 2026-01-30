@@ -127,12 +127,13 @@
                 <partial name="RiskSummary_Mechanical" view-data="ViewData"/>
 
 
+
                     @{
                         ViewData["titel"] = "RCM ";
                         ViewData["id"] = "RCM";
                     }
 
-                    <partial name="RiskSummary_RCM" view-data="ViewData"/>
+                    <partial name="RiskMatrix_RCM" view-data="ViewData"/>
                 
 
             </div>
@@ -492,9 +493,18 @@
                     m.mapMatrixTableId({ totalAsset:data.totalAssetRbiDate, totalAssetPlanDate:data.totalAssetPlanDate, totalAssetPlanDateWithInspection: data.totalAssetPlanDateWithInspection, rank:data.rank, url:_url } ,'Mechanical')
                 });       
                  $.each(d.rcm,function(idx,data){
-                     var _url = '/AssetRegister/rcmdashboard?rank=' + data.rank + '&cof=' + data.cof;
-                     //let data = {  cof: data.cof, lof: data.lof, totalPl: data.totalAsset, ids: data.ids, url: _url };
-                     m.mapMatrixTableId({ totalAsset: data.totalAssetRbiDate, rank:data.rank, url:_url },'RCM')
+                     // Map Oi to A-E if it is number
+                     var lof = data.oi;
+                     if (!isNaN(lof)) {
+                        var map = ['','A','B','C','D','E'];
+                        if(lof >= 1 && lof <= 5) lof = map[lof];
+                     }
+                     var sev = data.si;
+                     var coords = lof + '_' + sev;
+                     // Update RCM table
+                     var cell = $('table#RCM td[data-coords="'+coords+'"]');
+                     cell.html('<strong>'+data.count+'</strong>');
+                     cell.addClass('cell-bold'); // Optional styling
                 });
             },
             error: function (msg) {

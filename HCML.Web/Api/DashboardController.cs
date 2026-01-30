@@ -92,23 +92,23 @@ namespace HCML.Web.Api
             return d;
         }
 
-        private IEnumerable<SimplifiedRiskSummary> RcmSummary()
+        private object RcmSummary()
         {
             var vm = _unitofwork.RcmRepository.Get();
-            //IEnumerable<RCMAssetViewModel> vm = new List<RCMAssetViewModel>();
-            //_mapper.Map(data, vm);
+            
             var da = vm
                 .GroupBy(d => new { 
-                    Rank=d.RiskCategory
-                    }
-                //COF = d.cof[0],
-                //LOF = d.cof[1],
-                )
+                   Si = d.Si,
+                   Oi = d.Oi
+                })
                 .Select(d =>
-                    new SimplifiedRiskSummary(new RiskRanking(d.Key.Rank).Code, d.Count())
+                    new {
+                        Si = d.Key.Si,
+                        Oi= d.Key.Oi,
+                        Count = d.Count()
+                    }
                 ).ToList();
-            //.Select(d => new AssetRisk(decimal.Parse(d.Key.LOF), d.Key.COF, d.Count(),
-            //    d.Select(d => d.id).ToArray()));
+            
             return da;
         }
 

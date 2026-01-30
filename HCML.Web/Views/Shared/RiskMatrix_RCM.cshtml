@@ -1,13 +1,14 @@
-
+@using HCML.Web.Models
 @{
     Layout = null;
+    var titel = ViewData["titel"];
+    var id = ViewData["id"];
 }
 
 <div class="col-md-10">
-    <table class="table table-bordered risk-table" id="risk">
+    <table class="table table-bordered risk-table" id="@id">
         <caption class="text-center">
-            <h4>Risk Matrix</h4>
-                <small>RCM</small>
+            <h4>@titel</h4>
         </caption>
         <thead>
 
