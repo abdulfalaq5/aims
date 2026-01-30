@@ -366,3 +366,9 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# build & assets
+HCML.Web/wwwroot/dist/
+HCML.Web/wwwroot/img/
+backups/
+*.bak
