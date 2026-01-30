@@ -369,3 +369,10 @@ FodyWeavers.xsd
 
 # for FTP
 data/
+
+# build & assets
+HCML.Web/wwwroot/dist/
+HCML.Web/wwwroot/img/
+backups/
+*.bak
+
