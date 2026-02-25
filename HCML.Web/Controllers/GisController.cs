@@ -159,7 +159,7 @@ namespace HCML.Web.Controllers
         }
 
         [HttpGet("inspeksi_point")]
-        public async Task<IActionResult> GetInspeksiPoints([FromQuery] string year = null, [FromQuery] string category = null)
+        public async Task<IActionResult> GetInspeksiPoints([FromQuery] string? year = null, [FromQuery] string? category = null)
         {
             try
             {
@@ -303,7 +303,7 @@ namespace HCML.Web.Controllers
         }
 
         [HttpGet("qgis/inspeksi")]
-        public async Task<IActionResult> QgisInspeksi([FromQuery] string year = null)
+        public async Task<IActionResult> QgisInspeksi([FromQuery] string? year = null)
         {
             try
             {
@@ -362,7 +362,7 @@ namespace HCML.Web.Controllers
         }
 
         [HttpGet("geo-json/inspection-points")]
-        public async Task<IActionResult> GeoJsonInspectionPoints([FromQuery] string layer_ids, [FromQuery] string point_category, [FromQuery] string point_year)
+        public async Task<IActionResult> GeoJsonInspectionPoints([FromQuery] string? layer_ids = null, [FromQuery] string? point_category = null, [FromQuery] string? point_year = null)
         {
             try
             {
@@ -445,7 +445,7 @@ namespace HCML.Web.Controllers
         }
 
         [HttpGet("geo-json/{layerName}")]
-        public async Task<IActionResult> GetGeoJsonByLayerName(string layerName, [FromQuery] string id)
+        public async Task<IActionResult> GetGeoJsonByLayerName(string layerName, [FromQuery] string? id = null)
         {
             try
             {
