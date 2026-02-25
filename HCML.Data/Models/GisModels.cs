@@ -84,6 +84,6 @@ namespace HCML.Data.Models
 
         [Column("description")]
         [StringLength(1000)]
-        public string Description { get; set; }
+        public string? Description { get; set; }
     }
 }

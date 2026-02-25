@@ -232,7 +232,7 @@ namespace HCML.Web.Controllers
         }
 
         [HttpPost("upload/image")]
-        public async Task<IActionResult> UploadImage([FromForm] int? id_point, [FromForm] string desc, IFormFile image)
+        public async Task<IActionResult> UploadImage([FromForm] int? id_point, [FromForm] string? desc, IFormFile image)
         {
             try
             {
