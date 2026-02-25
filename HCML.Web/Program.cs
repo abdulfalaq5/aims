@@ -147,6 +147,7 @@ if(app.Environment.IsDevelopment()){
     // redirect to https only in dev.
     app.UseHttpsRedirection();
 }
+app.UseDefaultFiles();
 app.UseStaticFiles();
 
 app.UseRouting();
