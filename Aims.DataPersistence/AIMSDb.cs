@@ -481,6 +481,12 @@ namespace Aims.DataPersistence
 
         #region crane
 
+        public DbSet<GisLayer> GisLayers { get; set; }
+        public DbSet<InspeksiPoint> InspeksiPoints { get; set; }
+        public DbSet<InspeksiGallery> InspeksiGalleries { get; set; }
+
+
+
         public DbSet<HCML.Structure.Models.Crane> Cranes { get; set; }
         
         public DbSet<CraneCriticalComponentInspection> CraneComponentInspections { get; set; }
