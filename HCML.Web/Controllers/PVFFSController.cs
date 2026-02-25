@@ -201,36 +201,66 @@ namespace HCML.Web.Controllers
         //     return View(model);
         // }
 
-        // // 🔹 Detail data
-        // public IActionResult Details(int id)
-        // {
-        //     var data = _context.Pipeline_FFS
-        //         .AsNoTracking()
-        //         .FirstOrDefault(x => x.Id == id);
+        // 🔹 Detail data
+        public IActionResult Details(int id)
+        {
+            // Ambil data PVFFS
+            var data = _context.PV_FFS
+                .FirstOrDefault(x => x.ID == id);
 
-        //     if (data == null) return NotFound();
-        //     return View(data);
-        // }
+            if (data == null)
+                return NotFound();
 
-        // // 🔹 Hapus data
-        // public IActionResult Delete(int id)
-        // {
-        //     var data = _context.Pipeline_FFS.Find(id);
-        //     if (data == null) return NotFound();
-        //     return View(data);
-        // }
+            // 🔥 Ambil kategori sama seperti index
+            string[] categories =
+            {
+                ComponentCategories.Column,
+                ComponentCategories.PressureVessel,
+                ComponentCategories.Filter,
+                ComponentCategories.FinFanCooler,
+                ComponentCategories.HeatExchangerShellSide,
+                ComponentCategories.HeatExchangerTubeSide,
+                ComponentCategories.AtmosphericCorrosion,
+                ComponentCategories.AtmosphericStorageTankFloor,
+                ComponentCategories.CUI,
+                ComponentCategories.NA
+            };
 
-        // [HttpPost, ActionName("Delete")]
-        // [ValidateAntiForgeryToken]
-        // public IActionResult DeleteConfirmed(int id)
-        // {
-        //     var data = _context.Pipeline_FFS.Find(id);
-        //     if (data != null)
-        //     {
-        //         _context.Pipeline_FFS.Remove(data);
-        //         _context.SaveChanges();
-        //     }
-        //     return RedirectToAction(nameof(Index));
-        // }
+            // 🔥 Ambil data komponen sama seperti index (PASTI MATCH)
+            var components = _unitofwork.MechanicalStaticRepository
+                .GetIndexDataCategory(categories)
+                .ToList();
+
+            // 🔥 Join untuk ambil TAG NUMBER
+            var comp = components
+                .FirstOrDefault(x => x.StaticComponentID == data.ComponentIds);
+
+            // Isi TagNumber ke model NON-MAPPED
+            data.TagNumber = comp?.PipingTagNo ?? "-";
+
+            return View(data);
+        }
+
+
+        // 🔹 Hapus data
+        public IActionResult Delete(int ID)
+        {
+            var data = _context.PV_FFS.Find(ID);
+            if (data == null) return NotFound();
+            return View(data);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int ID)
+        {
+            var data = _context.PV_FFS.Find(ID);
+            if (data != null)
+            {
+                _context.PV_FFS.Remove(data);
+                _context.SaveChanges();
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

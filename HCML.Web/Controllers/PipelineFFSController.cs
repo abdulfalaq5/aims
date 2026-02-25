@@ -154,36 +154,58 @@ namespace HCML.Web.Controllers
         //     return View(model);
         // }
 
-        // // 🔹 Detail data
-        // public IActionResult Details(int id)
-        // {
-        //     var data = _context.Pipeline_FFS
-        //         .AsNoTracking()
-        //         .FirstOrDefault(x => x.Id == id);
+        // 🔹 Detail data
+        public IActionResult Details(int id)
+        {
+            // 1️⃣ Ambil data FFS
+            var data = _context.Pipeline_FFS
+                .AsNoTracking()
+                .FirstOrDefault(x => x.Id == id);
 
-        //     if (data == null) return NotFound();
-        //     return View(data);
-        // }
+            if (data == null)
+                return NotFound();
 
-        // // 🔹 Hapus data
-        // public IActionResult Delete(int id)
-        // {
-        //     var data = _context.Pipeline_FFS.Find(id);
-        //     if (data == null) return NotFound();
-        //     return View(data);
-        // }
+            // 2️⃣ Ambil pipeline list dari repository (client side)
+            var pipelines = _unitofwork.PipelineRepository
+                .GetData()
+                .ToDictionary(x => x.PipelineId);
 
-        // [HttpPost, ActionName("Delete")]
-        // [ValidateAntiForgeryToken]
-        // public IActionResult DeleteConfirmed(int id)
-        // {
-        //     var data = _context.Pipeline_FFS.Find(id);
-        //     if (data != null)
-        //     {
-        //         _context.Pipeline_FFS.Remove(data);
-        //         _context.SaveChanges();
-        //     }
-        //     return RedirectToAction(nameof(Index));
-        // }
+            // 3️⃣ Manual join (tidak melalui EF)
+            var comp = pipelines.ContainsKey(data.PipelineId)
+                ? pipelines[data.PipelineId]
+                : null;
+
+            ViewBag.PipelineName = comp?.PipelineName ?? "-";
+
+            // Reuse Create view so detail layout is identical to Create.
+            var pipelineList = _unitofwork.PipelineRepository.GetData().ToList();
+            ViewBag.Pipelines = new SelectList(pipelineList, "PipelineId", "PipelineName", data.PipelineId);
+            ViewBag.IsDetail = true;
+
+            // 4️⃣ kirim data utama ke Create view dalam mode readonly
+            return View("Create", data);
+        }
+
+
+        // 🔹 Hapus data
+        public IActionResult Delete(int id)
+        {
+            var data = _context.Pipeline_FFS.Find(id);
+            if (data == null) return NotFound();
+            return View(data);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public IActionResult DeleteConfirmed(int id)
+        {
+            var data = _context.Pipeline_FFS.Find(id);
+            if (data != null)
+            {
+                _context.Pipeline_FFS.Remove(data);
+                _context.SaveChanges();
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

@@ -1,0 +1,472 @@
+@model HCML.Pipeline.Models.PVFFS
+
+@{
+    ViewBag.Title = "Pressure Vessel Assessment Detail";
+    var metalLossCategory = (Model.category ?? string.Empty).Trim();
+    var isGeneralMetalLoss = metalLossCategory.Equals("General Metal Loss", StringComparison.OrdinalIgnoreCase);
+    var isLocalMetalLoss = metalLossCategory.Equals("Local Metal Loss", StringComparison.OrdinalIgnoreCase);
+    var showGeneralSection = isGeneralMetalLoss || (!isGeneralMetalLoss && !isLocalMetalLoss);
+    var showLocalSection = isLocalMetalLoss || (!isGeneralMetalLoss && !isLocalMetalLoss);
+}
+
+<section class="content-header">
+    <h2>@ViewBag.Title</h2>
+    <ol class="breadcrumb">
+        <li><a asp-action="Index"><i class="fa fa-list"></i> Back to List</a></li>
+        <li class="active">Detail</li>
+    </ol>
+</section>
+
+<section class="content">
+
+    <!-- ================= PRESSURE VESSEL ================= -->
+    <div class="box box-primary">
+        <div class="box-header with-border">
+            <h3 class="box-title">Pressure Vessel</h3>
+        </div>
+        <div class="box-body">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Tag Number</label>
+                        <input class="form-control" value="@Model.TagNumber" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Item Description</label>
+                        <input class="form-control" value="@Model.item_desc" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Pressure Vessel Type</label>
+                        <input class="form-control" value="@Model.pvtype" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Type of Head</label>
+                        <input class="form-control" value="@Model.type_head" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Design Pressure (P)</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.designP" readonly />
+                            <input class="form-control" value="psi" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Supplemental Loads</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.supplementl_loads" readonly />
+                            <input class="form-control" value="inch" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Pressure Vessel Component</label>
+                        <input class="form-control" value="@Model.press_vesel" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Design Temperature (DT)</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.designT" readonly />
+                            <input class="form-control" value="F" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Vessel High</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.vh" readonly />
+                            <input class="form-control" value="Ft" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Joint Efficiency (E)</label>
+                        <input class="form-control" value="@Model.joint_e" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Vessel Weight (F)</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.VWF" readonly />
+                            <input class="form-control" value="lbs" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Material</label>
+                        <input class="form-control" value="@Model.material" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Nominal Thickness</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.nominal_t" readonly />
+                            <input class="form-control" value="inch" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Allowable Stress (S)</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.allow_stress" readonly />
+                            <input class="form-control" value="psi" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Inside Diameter</label>
+                        <div class="d-grid gap-1" style="display:grid;grid-template-columns:4fr 1fr">
+                            <input class="form-control" value="@Model.inside_diameter" readonly />
+                            <input class="form-control" value="inch" readonly />
+                        </div>
+                    </div>
+                </div>
+
+                @* Groove, grooveR, groove_length *@
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Groove width</label>
+                        <input class="form-control" value="@Model.groove" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Groove Radius</label>
+                        <input class="form-control" value="@Model.grooveR" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Groove Length</label>
+                        <input class="form-control" value="@Model.groove_length" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Half apex angle</label>
+                        <input class="form-control" value="@Model.half_apex" readonly />
+                    </div>
+                </div>
+
+                @* Load Controlled / Strain Controlled *@
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Load Controlled Allow. Stress</label>
+                        <input class="form-control" value="@Model.load_con" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Strain Controlled Allow. Stress</label>
+                        <input class="form-control" value="@Model.strain_con" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Elliptical Head Height</label>
+                        <input class="form-control" value="@Model.ellip_head" readonly />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ASSESSMENT INPUT ================= -->
+    <div class="box box-primary">
+        <div class="box-header with-border">
+            <h3 class="box-title">DATA FOR ASSESSMENT</h3>
+        </div>
+        <div class="box-body">
+            <div class="row">
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Component Type Classification</label>
+                        <input class="form-control" value="@Model.component_type" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Corrosion Rate</label>
+                        <input class="form-control" value="@Model.corrosion_rate" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Uniform Metal Loss</label>
+                        <input class="form-control" value="@Model.loss" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>tam</label>
+                        <input class="form-control bg-warning text-dark" value="@Model.tam" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Remaining Strength Factor (RSFa)</label>
+                        <input class="form-control" value="@Model.remaining_s" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>FCA</label>
+                        <input class="form-control" value="@Model.fca" readonly />
+                    </div>
+                </div>
+
+                @if (showLocalSection)
+                {
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>FCA Local</label>
+                            <input class="form-control" value="@Model.fca_local" readonly />
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label>Lmsd</label>
+                            <input class="form-control" value="@Model.lmsd" readonly />
+                        </div>
+                    </div>
+                }
+
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Metal Loss Category</label>
+                        <input class="form-control" value="@Model.category" readonly />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    @if (showGeneralSection)
+    {
+        <!-- ================= LEVEL 1 GENERAL ================= -->
+        <div class="box box-info">
+            <div class="box-header with-border">
+                <h3 class="box-title">LEVEL 1 ASSESSMENT - GENERAL</h3>
+            </div>
+            <div class="box-body">
+
+                <div class="row">
+
+                    <div class="col-md-4"><div class="form-group"><label>tmm</label><input class="form-control" value="@Model.tmm" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>Dml</label><input class="form-control" value="@Model.dL" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>Rt</label><input class="form-control" value="@Model.rtS" readonly /></div></div>
+
+                    <div class="col-md-4"><div class="form-group"><label>tml</label><input class="form-control" value="@Model.tml" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>tsam</label><input class="form-control" value="@Model.tsam" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>tcam</label><input class="form-control" value="@Model.tcam" readonly /></div></div>
+
+                    <div class="col-md-4"><div class="form-group"><label>tlmin</label><input class="form-control" value="@Model.tlmin" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>tcmin</label><input class="form-control" value="@Model.tcmin" readonly /></div></div>
+
+                    <div class="col-md-4"><div class="form-group"><label>MAWPr</label><input class="form-control bg-warning" value="@Model.mawpr" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>MAWPc</label><input class="form-control bg-warning" value="@Model.mawpc" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>Criteria</label><input class="form-control bg-warning" value="@Model.criteria" readonly /></div></div>
+
+                    <div class="col-md-4"><div class="form-group"><label>Thickness-Based</label><input class="form-control bg-warning" value="@Model.thickness_based" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>MAWP-Based</label><input class="form-control bg-warning" value="@Model.mawp_based" readonly /></div></div>
+                    <div class="col-md-4"><div class="form-group"><label>Minimum Thickness</label><input class="form-control bg-warning" value="@Model.minimum_thickness" readonly /></div></div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (showLocalSection)
+    {
+        <!-- ================= LEVEL 1 LOCAL ================= -->
+        <div class="box box-info">
+            <div class="box-header with-border">
+                <h3 class="box-title">LEVEL 1 ASSESSMENT - LOCAL</h3>
+            </div>
+            <div class="box-body">
+                <div class="row">
+
+                <div class="col-md-4"><div class="form-group"><label>tmm</label><input class="form-control" value="@Model.tmmlvl1local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>MAWPc</label><input class="form-control" value="@Model.mawpclvl1local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Rt</label><input class="form-control" value="@Model.rtSlvl1local" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Lambda</label><input class="form-control" value="@Model.lamda" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>MAWPl</label><input class="form-control" value="@Model.mawpllvl1local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Mt</label><input class="form-control" value="@Model.mtlvl1local" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>RSF</label><input class="form-control" value="@Model.rsflvl1local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>tlmin</label><input class="form-control" value="@Model.tlminlvl1local" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Longitudinal Result</label><input class="form-control bg-warning" value="@Model.long_result" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Circumferential Result</label><input class="form-control bg-warning" value="@Model.circum_result" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Limiting Flaw</label><input class="form-control bg-warning" value="@Model.limitlvl1local" readonly /></div></div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (showGeneralSection)
+    {
+        <!-- ================= LEVEL 2 GENERAL ================= -->
+        <div class="box box-success">
+            <div class="box-header with-border">
+                <h3 class="box-title">LEVEL 2 ASSESSMENT - GENERAL</h3>
+            </div>
+            <div class="box-body">
+                <div class="row">
+
+                <div class="col-md-4"><div class="form-group"><label>tmm (FCA)</label><input class="form-control" value="@Model.tmmFCA" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>tcmin</label><input class="form-control" value="@Model.tcminlvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>tmin</label><input class="form-control" value="@Model.tminlvl2" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>MAWPc</label><input class="form-control bg-warning" value="@Model.mawpclvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>MAWPl</label><input class="form-control bg-warning" value="@Model.mawpllvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>MAWPr</label><input class="form-control bg-warning" value="@Model.mawprA" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Criteria</label><input class="form-control" value="@Model.criterialvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Based on Avg Thickness</label><input class="form-control" value="@Model.based_aver" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>MAWP Criteria</label><input class="form-control" value="@Model.mawpc_criteria" readonly /></div></div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (showLocalSection)
+    {
+        <!-- ================= LEVEL 2 LOCAL ================= -->
+        <div class="box box-success">
+            <div class="box-header with-border">
+                <h3 class="box-title">LEVEL 2 ASSESSMENT - LOCAL</h3>
+            </div>
+            <div class="box-body">
+                <div class="row">
+
+                <div class="col-md-4"><div class="form-group"><label>tmm</label><input class="form-control" value="@Model.tmmlvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>MAWPc</label><input class="form-control" value="@Model.mawpclvl2local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Rt</label><input class="form-control" value="@Model.rtSlvl2" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Lambda</label><input class="form-control" value="@Model.lamdalvl2" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>MAWPl</label><input class="form-control" value="@Model.mawpllvl2local" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Ao</label><input class="form-control" value="@Model.aolvl2" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Ai</label><input class="form-control" value="@Model.ailvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>RSF Long</label><input class="form-control" value="@Model.rsf_longlvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>RSF Circ</label><input class="form-control" value="@Model.rsf_circumlvl2" readonly /></div></div>
+
+                <div class="col-md-4"><div class="form-group"><label>Longitudinal Result</label><input class="form-control bg-warning" value="@Model.long_resultlvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Circumferential Result</label><input class="form-control bg-warning" value="@Model.circum_resultlvl2" readonly /></div></div>
+                <div class="col-md-4"><div class="form-group"><label>Limiting Flaw</label><input class="form-control bg-warning" value="@Model.limitinglvl2" readonly /></div></div>
+
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- ================= FINAL SUMMARY ================= -->
+    <div class="box box-default">
+        <div class="box-header with-border">
+            <h3 class="box-title">FINAL OUTPUT</h3>
+        </div>
+        <div class="box-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Level 1 Result</label>
+                        <input class="form-control bg-warning" value="@Model.lvl1asses" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Level 2 Result</label>
+                        <input class="form-control bg-warning" value="@Model.lvl2asses" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label>Additional Note</label>
+                        <textarea class="form-control" readonly>@Model.additional_note</textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label>Recommendation</label>
+                        <textarea class="form-control" readonly>@Model.recommend</textarea>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Created By</label>
+                        <input class="form-control" value="@Model.CreatedBy" readonly />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Created On</label>
+                        <input class="form-control" value="@Model.CreatedOn" readonly />
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
