@@ -30,3 +30,7 @@ CREATE TABLE [inspeksi_gallery] (
     -- CONSTRAINT [FK_inspeksi_gallery_inspeksi_point] FOREIGN KEY ([id_inspeksi_point]) REFERENCES [inspeksi_point]([id_point]) ON DELETE CASCADE
 );
 GO
+
+ALTER TABLE [dbo].[inspeksi_point]
+ALTER COLUMN [name] NVARCHAR(MAX);
+

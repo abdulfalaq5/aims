@@ -46,7 +46,6 @@ namespace HCML.Data.Models
         public double Long { get; set; }
 
         [Column("name")]
-        [StringLength(255)]
         public string Name { get; set; }
 
         [Column("year")]
