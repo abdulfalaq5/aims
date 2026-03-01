@@ -285,9 +285,12 @@ namespace HCML.Mechanical.Calculator
         {
             get
             {
-                //decimal res = HseFlammabilityCof + HseToxicityCof + HseVceCof;
-                decimal[] re = new[] {HseFlammabilityCof, HseToxicityCof, HseVceCof};
-                decimal res = _componentViewModel.PopulationDensityFactor * re.Max();
+                // Formula: COF people = People Density x Consequence Area (m²) x Unit Cost
+                // Unit cost = max( HseFlammabilityCof, HseToxicityCof, HseVceCof )
+                decimal[] re = new[] { HseFlammabilityCof, HseToxicityCof, HseVceCof };
+                decimal res = _componentViewModel.PopulationDensityFactor
+                            * _componentViewModel.ConsequenceArea
+                            * re.Max();
                 return res;
             }
         }

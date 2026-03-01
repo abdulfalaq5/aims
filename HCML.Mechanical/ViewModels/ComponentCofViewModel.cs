@@ -20,11 +20,10 @@ namespace HCML.Mechanical.ViewModels
         public decimal DailyProductionLost { get; set; }
         public decimal RepairCost { get; set; }
         [Display(Name = "Population Density Factor")]
-        public decimal PopulationDensityFactor
-        {
-            get;set;
-            
-        }
+        public decimal PopulationDensityFactor { get; set; }
+
+        [Display(Name = "Consequence Area (m²)")]
+        public decimal ConsequenceArea { get; set; }
         #region HSE_COF
         [Display(Name = "FluidCategory Flammability")]
         [MaxLength(100)]

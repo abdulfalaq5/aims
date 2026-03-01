@@ -31,7 +31,7 @@ public class ComponentCofController : BaseController
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id,
         [Bind(
-            "StaticComponentID,HSE_COF_FluidCategory_Flammability,HSE_COF_FluidCategory_Toxicity,DaysToRepair,DailyProductionLost,RepairCost")]
+            "StaticComponentID,HSE_COF_FluidCategory_Flammability,HSE_COF_FluidCategory_Toxicity,DaysToRepair,DailyProductionLost,RepairCost,PopulationDensityFactor,ConsequenceArea")]
         ComponentCofViewModel componentPof)
     {
         if (id != componentPof.StaticComponentID) return NotFound();
@@ -46,7 +46,8 @@ public class ComponentCofController : BaseController
                 data.DaysToRepair = componentPof.DaysToRepair;
                 data.DailyProductionLost = componentPof.DailyProductionLost;
                 data.RepairCost = componentPof.RepairCost;
-                data.PopulationDensityFactor= componentPof.PopulationDensityFactor;
+                data.PopulationDensityFactor = componentPof.PopulationDensityFactor;
+                data.ConsequenceArea = componentPof.ConsequenceArea;
                 _unitofwork.MechanicalStaticRepository.Update(data);
                 _unitofwork.Save();
             }

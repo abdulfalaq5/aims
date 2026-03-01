@@ -94,6 +94,13 @@
             
                     </div>
             <div class="form-group">
+                <label asp-for="ConsequenceArea" class="control-label"></label>
+                <div class="input-group">
+                    <input value="@Html.DisplayFor(d => d.ConsequenceArea)" class="form-control" disabled />
+                    <span class="input-group-addon">m²</span>
+                </div>
+            </div>
+            <div class="form-group">
                 <label asp-for="VolumeofEquipment" class="control-label"></label>
                 <input value="@Html.DisplayFor(d => d.VolumeofEquipment)" class="form-control" disabled/>
     

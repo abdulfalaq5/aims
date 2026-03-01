@@ -1321,6 +1321,9 @@ namespace Aims.DataPersistence
                     b.Property<decimal>("PopulationDensityFactor")
                         .HasColumnType("decimal(12,3)");
 
+                    b.Property<decimal>("ConsequenceArea")
+                        .HasColumnType("decimal(12,3)");
+
                     b.Property<DateTime?>("RBIDate")
                         .HasColumnType("datetime");
 
@@ -1442,6 +1445,7 @@ namespace Aims.DataPersistence
                             PipingTagNo = "4-PG-A-019-HPS30-P",
                             PlanDate = new DateTime(2037, 6, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             PopulationDensityFactor = 0m,
+                            ConsequenceArea = 0m,
                             RBIDate = new DateTime(2019, 1, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             RepairCost = 0m,
                             SiteName = "BD",

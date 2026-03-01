@@ -12,7 +12,7 @@
         }
     }
     int yearnow = DateTime.Now.Year;
-    PlatformMethodology methodlogy = (PlatformMethodology)ViewBag.PlatformMethodology;
+    PlatformMethodology methodlogy = ViewBag.PlatformMethodology as PlatformMethodology;
 }
 <div class="col-md-6">
     <table class="table table-default">
@@ -59,17 +59,17 @@
                         <tbody>
                             <tr>
                                 <td>Characteristic Score</td>
-                                <td>@Model.PlatformCharacteristic.TotalScore</td>
+                                <td>@Model.PlatformCharacteristic?.TotalScore</td>
                                 <td rowspan=3>@Model.TotalLOFScore</td>
                                 <td rowspan=3>@Model.LofCategory</td>
                             </tr>
                             <tr>
                                 <td>Platform Condition Score</td>
-                                <td>@Model.PlatformPresentCondition.TotalScore</td>
+                                <td>@Model.PlatformPresentCondition?.TotalScore</td>
                             </tr>
                             <tr>
                                 <td>Loading Score</td>
-                                <td>@Model.PlatformLoadingSusceptibility.TotalScore</td>
+                                <td>@Model.PlatformLoadingSusceptibility?.TotalScore</td>
                             </tr>
                             <tr>
                                 <th>Consequence of Failure</th>
@@ -80,29 +80,29 @@
 
                             <tr>
                                 <td> People</td>
-                                <td>@Model.ConsequenceCriteria.PeopleScore</td>
+                                <td>@Model.ConsequenceCriteria?.PeopleScore</td>
                                 <td rowspan=6>@Model.WorstCOFScore</td>
                                 <td rowspan=6>@Model.CofCategory</td>
                             </tr>
                             @* <tr>
                                 <td>Safety</td>
-                                <td>@Model.ConsequenceCriteria.SafetyScore</td>
+                                <td>@Model.ConsequenceCriteria?.SafetyScore</td>
                             </tr> *@
                             <tr>
                                 <td>Environmental</td>
-                                <td>@Model.ConsequenceCriteria.EnvironmentalScore</td>
+                                <td>@Model.ConsequenceCriteria?.EnvironmentalScore</td>
                             </tr>
                             <tr>
                                 <td>Asset : Production Loss</td>
-                                <td>@Model.ConsequenceCriteria.ProductionScore</td>
+                                <td>@Model.ConsequenceCriteria?.ProductionScore</td>
                             </tr>
                             @* <tr> *@
                             @*     <td>Asset : Facility Loss</td> *@
-                            @*     <td>@Model.ConsequenceCriteria.FinancialScore</td> *@
+                            @*     <td>@Model.ConsequenceCriteria?.FinancialScore</td> *@
                             @* </tr> *@
                             <tr>
                                 <td>Business Reputation</td>
-                                <td>@Model.ConsequenceCriteria.BusinessRepScore</td>
+                                <td>@Model.ConsequenceCriteria?.BusinessRepScore</td>
                             </tr>
                         </tbody>
                     </table>
@@ -166,7 +166,10 @@
 </div>
 <form asp-action="UpdateInspectionLevel">
     <div class="col-md-12">
-        @await Html.PartialAsync("_Methodology", methodlogy)
+        @if (methodlogy != null)
+        {
+            @await Html.PartialAsync("_Methodology", methodlogy)
+        }
     </div>
     <div class="col-md-12">
         

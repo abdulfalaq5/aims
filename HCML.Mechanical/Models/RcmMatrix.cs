@@ -18,15 +18,20 @@ namespace HCML.Mechanical.Models
         public static string CofRating(decimal TotalCof)
         {
             string res = "E";
-            if (TotalCof < 10000M)
+            // COF 1: < 100,000 USD
+            if (TotalCof < 100000M)
                 res = "E";
-            else if (TotalCof >= 10000M && TotalCof < 100000M)
+            // COF 2: 100K to 1M USD
+            else if (TotalCof >= 100000M && TotalCof < 1000000M)
                 res = "D";
-            else if (TotalCof >= 100000M && TotalCof < 500000M)
+            // COF 3: 1M to 10M USD
+            else if (TotalCof >= 1000000M && TotalCof < 10000000M)
                 res = "C";
-            else if (TotalCof >= 500000M && TotalCof < 10000000M)
+            // COF 4: 10M to 100M USD
+            else if (TotalCof >= 10000000M && TotalCof < 100000000M)
                 res = "B";
-            else if (TotalCof >= 10000000)
+            // COF 5: > 100M USD
+            else if (TotalCof >= 100000000M)
                 res = "A";
             return res;
         }

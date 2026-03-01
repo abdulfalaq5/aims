@@ -102,16 +102,27 @@ function loadRBIAssesment(platformid) {
         method: 'GET',
         success: function (d) {
             $('#rbiAssesments').append('<option></option>');
+
+            var activeId = null;
+            var firstId = null;
+
             $.each(d, function (k, data) {
-                var opt = "<option value='" + data.assesmentDataID + "'>";
+                var opt = "<option value='" + data.assesmentDataID + "'";
                 if (data.isActive) {
-                    opt += data.title + " (Active) </option>";
+                    opt += " selected";
+                    activeId = data.assesmentDataID;
                 }
-                else {
-                    opt += data.title + "</option>";
-                }
+                opt += ">" + data.title + (data.isActive ? " (Active)" : "") + "</option>";
                 $('#rbiAssesments').append(opt);
+                if (firstId === null) firstId = data.assesmentDataID;
             });
+
+            // Auto-select active (or first) assessment and load its result
+            var selectedId = activeId !== null ? activeId : firstId;
+            if (selectedId !== null) {
+                $('#rbiAssesments').val(selectedId);
+                $('#rbiAssesments').trigger('change');
+            }
         },
         error: function (msg) {
             console.log(msg);

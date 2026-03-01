@@ -708,12 +708,11 @@ namespace HCML.Mechanical.ViewModels
         {
             get;
             set;
-            // get
-            // {
-            //     decimal res =  (4M / 2M) * 8M / 24M;
-            //     return res;
-            // }
         }
+
+        [Display(Name = "Consequence Area (m²)")]
+        [Column(TypeName = "decimal(12,3)")]
+        public decimal ConsequenceArea { get; set; }
         [Display(Name = "Volume of Equipment (feet^3)")]
         [DisplayFormat(DataFormatString = "{0:N4}")]
         public decimal VolumeofEquipment

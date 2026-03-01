@@ -143,6 +143,10 @@ namespace HCML.Mechanical.Models
         {
             get;set;
         }
+
+        /// <summary>Consequence Area (m²) — used in People COF calculation: COF_people = people_density x CA x cost</summary>
+        [Column(TypeName ="decimal(12,3)")]
+        public decimal ConsequenceArea { get; set; }
         #endregion
 
         #region POF
