@@ -237,12 +237,12 @@ public class RcmAssetController : BaseController
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id,
-        [Bind("ID,Si,Oi,Di,RdaSafety,RdaDetectability,RdaOperation,RdaEconomic")] RCMAssetViewModel dto)
+        [Bind("ID,Si,Oi,RdaSafety,RdaDetectability,RdaOperation,RdaEconomic")] RCMAssetViewModel dto)
     {
         if (ModelState.IsValid)
         {
             IRcmCalculation calculation = new RcmCalculation(dto);
-            calculation.RPN(dto.Oi, dto.Di, dto.Si);
+            calculation.RPN(dto.Oi, dto.Si);
 
             _rcmRepository.Update(id, dto);
 

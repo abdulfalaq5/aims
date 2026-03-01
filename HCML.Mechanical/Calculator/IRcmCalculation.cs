@@ -15,7 +15,7 @@ namespace HCML.Mechanical.Calculator
         /// <param name="Detectability">detectability value</param>
         /// <param name="severity">severity value</param>
         /// <returns>RPN value to map with matrix</returns>
-        string RPN(int occurence, int Detectability, int severity);
+        string RPN(int occurence, int severity);
     }
 
     public class RcmCalculation : IRcmCalculation
@@ -26,32 +26,22 @@ namespace HCML.Mechanical.Calculator
         }
         public RCMAssetViewModel RCMAsset { get; private set; }
 
-        public string RPN(int occurence, int detecttability, int severity)
+        public string RPN(int occurence, int severity)
         {
-            int _lofNumber = occurence * detecttability;
+            int _lofNumber = occurence;
             string lof = string.Empty;
-            if (_lofNumber >= 1 && _lofNumber <= 20)
-                lof = "A";
-            else if (_lofNumber >= 21 && _lofNumber <= 40)
-                lof = "B";
-            else if (_lofNumber >= 41 && _lofNumber <= 60)
-                lof = "C";
-            else if (_lofNumber >= 61 && _lofNumber <= 80)
-                lof = "D";
-            else if (_lofNumber >= 81 && _lofNumber <= 100)
+            if (_lofNumber == 1)
                 lof = "E";
+            else if (_lofNumber == 2)
+                lof = "D";
+            else if (_lofNumber == 3)
+                lof = "C";
+            else if (_lofNumber == 4)
+                lof = "B";
+            else if (_lofNumber >= 5)
+                lof = "A";
 
-            int cofSev = 0 ;
-            if (severity >= 1 && severity <= 2)
-                cofSev = 1;
-            else if (severity >= 3 && severity <= 4)
-                cofSev = 2;
-            else if (severity >= 5 && severity <= 6)
-                cofSev = 3;
-            else if (severity >= 7 && severity <= 8)
-                cofSev = 4;
-            else if (severity >= 9 && severity <= 10)
-                cofSev = 5;
+            int cofSev = severity;
 string rpni = $"{cofSev},{lof}";
 RCMAsset.RPNi = rpni;
 

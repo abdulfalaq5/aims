@@ -46,18 +46,25 @@
                     </div>
                     <div class="form-group">
                         <label asp-for="Si"></label>
-                        <input asp-for="Si" class="form-control" />
+                        <select asp-for="Si" class="form-control">
+                            <option value="5">5 (Multiple Fatalities)</option>
+                            <option value="4">4 (Single Fatality)</option>
+                            <option value="3">3 (Major Injury)</option>
+                            <option value="2">2 (Minor Injury)</option>
+                            <option value="1">1 (Slight Injury)</option>
+                        </select>
                         <span asp-validation-for="Si" class="text-danger"></span>
                     </div>
                     <div class="form-group">
                         <label asp-for="Oi"></label>
-                        <input asp-for="Oi" class="form-control" />
+                        <select asp-for="Oi" class="form-control">
+                            <option value="5">A (Frequent)</option>
+                            <option value="4">B (Probable)</option>
+                            <option value="3">C (Possible)</option>
+                            <option value="2">D (Unlikely)</option>
+                            <option value="1">E (Remote)</option>
+                        </select>
                         <span asp-validation-for="Oi" class="text-danger"></span>
-                    </div>
-                    <div class="form-group">
-                        <label asp-for="Di"></label>
-                        <input asp-for="Di" class="form-control" />
-                        <span asp-validation-for="Di" class="text-danger"></span>
                     </div>
                     <div class="form-group">
                         <label asp-for="RPNi"></label>

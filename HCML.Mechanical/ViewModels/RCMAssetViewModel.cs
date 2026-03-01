@@ -29,11 +29,11 @@ namespace HCML.Mechanical.ViewModels
         public string FuncLoc { get; set; }
         
         [Display(Name = "Severity ")]
-        [Range(1,10, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
+        [Range(1,5, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
         public int Si { get; set; }
         
         [Display(Name = "Occurrence ")]
-        [Range(1,10, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
+        [Range(1,5, ErrorMessage = "Value for {0} must be between {1} and {2}.")]
         public int Oi { get; set; }
         
         [Display(Name = "Detectability ")]
