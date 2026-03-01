@@ -135,11 +135,21 @@ public class HomeController : BaseController
     {
         var result = new List<PipelineSummaryDashboardViewModel>();
         logger.Information("Mapping pipeline.");
+        
+        var pipes = _unitofwork.PipelineRepository.GetData()?.ToList();
 
         foreach (var item in data)
         {
+            // Dynamically evaluate Pipeline MaximumRisk, ensuring Dashboard matches Pipeline Calculator accurately
+            var pvm = pipes?.FirstOrDefault(p => p.PipelineId == item.PipelineId);
+            string actualRiskRank = item.RiskProfile;
+            if (pvm != null && pvm.MaximumRisk != null && pvm.MaximumRisk.Ranking != null && !string.IsNullOrEmpty(pvm.MaximumRisk.Ranking.Rank))
+            {
+                actualRiskRank = pvm.MaximumRisk.Ranking.Rank;
+            }
+
             var sing = new PipelineSummaryDashboardViewModel(item.NextInspectionPlan,
-                item.NextInspectionDate, new RiskRanking(item.RiskProfile),
+                item.NextInspectionDate, new RiskRanking(actualRiskRank),
                 item.PipelineName, item.PipelineId);
             sing.InspectionDataDetails = item.InspectionDataDetails;
 
