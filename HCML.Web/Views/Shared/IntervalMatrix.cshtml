@@ -4,77 +4,70 @@
 }
 
 <div class="col-md-10">
-
     <table class="table table-bordered" id="interval">
         <caption class="text-center">
-            <h4>Interval Matrix</h4>
+            <h4>Inspection Interval Matrix (Years)</h4>
+            <small class="text-muted">RBUI Methodology 2025 &mdash; Based on LOF (POF) &times; COF Risk Matrix</small>
         </caption>
         <tbody>
-              <tr>
-                             <td width="10%" colspan="2"></td>
-
-                <td width="15%" style="text-align: center">A</td>
-                <td width="15%" style="text-align: center">B</td>
-                <td width="15%" style="text-align: center">C</td>
-                <td width="15%" style="text-align: center">D</td>
-                <td width="15%" style="text-align: center">E</td>
-
-            </tr>
-            @* <tr> *@
-            @*     <td rowspan="6" class="text-center"><span class="vertical">COF</span></td> *@
-            @* *@
-            @*     <td align="center">F</td> *@
-            @*     <td align="center" class="low_green" data-coords="1_F">L</td> *@
-            @*     <td align="center" class="low_green" data-coords="2_F">L</td> *@
-            @*     <td align="center" class="low_green" data-coords="3_F">L</td> *@
-            @*     <td align="center" class="low_green" data-coords="4_F">L</td> *@
-            @*     <td align="center" class="low_green" data-coords="5_F">L</td> *@
-            @* </tr> *@
             <tr>
-                <td rowspan="5" class="text-center"><span class="vertical">COF</span></td>
-                <td align="center">1</td>
-                <td align="center" class="low_green" data-coords="1_E">10</td>
-                <td align="center" class="low_green" data-coords="2_E">10</td>
-                <td align="center" class="low_green" data-coords="3_E">9</td>
-                <td align="center" class="high_yellow" data-coords="4_E">8</td>
-                <td align="center" class="high_yellow" data-coords="5_E">7</td>
+                <td width="10%" colspan="2" class="text-center text-bold"><small>COF &darr; / LOF &rarr;</small></td>
+                <td width="15%" style="text-align: center"><strong>1</strong></td>
+                <td width="15%" style="text-align: center"><strong>2</strong></td>
+                <td width="15%" style="text-align: center"><strong>3</strong></td>
+                <td width="15%" style="text-align: center"><strong>4</strong></td>
+                <td width="15%" style="text-align: center"><strong>5</strong></td>
             </tr>
             <tr>
-                <td align="center">2</td>
-                <td align="center" class="low_green" data-coords="1_D">10</td>
-                <td align="center" class="low_green" data-coords="2_D">9</td>
-                <td align="center" class="low_green" data-coords="3_D">8</td>
-                <td align="center" class="high_yellow" data-coords="4_D">7</td>
-                <td align="center" class="high_yellow" data-coords="5_D">6</td>
+                <td rowspan="5" class="text-center"><span class="vertical"><strong>COF</strong></span></td>
+                <td align="center"><strong>1</strong><br/><small>Slight Inj.</small></td>
+                <td align="center" class="low_green" data-coords="1_E"><strong>10</strong></td>
+                <td align="center" class="low_green" data-coords="2_E"><strong>10</strong></td>
+                <td align="center" class="low_green" data-coords="3_E"><strong>9</strong></td>
+                <td align="center" class="high_yellow" data-coords="4_E"><strong>8</strong></td>
+                <td align="center" class="high_yellow" data-coords="5_E"><strong>7</strong></td>
             </tr>
             <tr>
-                <td align="center">3</td>
-                <td align="center" class="low_green" data-coords="1_C">9</td>
-                <td align="center" class="low_green" data-coords="2_C">8</td>
-                <td align="center" class="high_yellow" data-coords="3_C">7</td>
-                <td align="center" class="high_yellow" data-coords="4_C">6</td>
-                <td align="center" class="extreme_red" data-coords="5_C">5</td>
+                <td align="center"><strong>2</strong><br/><small>Major Inj.</small></td>
+                <td align="center" class="low_green" data-coords="1_D"><strong>10</strong></td>
+                <td align="center" class="low_green" data-coords="2_D"><strong>9</strong></td>
+                <td align="center" class="low_green" data-coords="3_D"><strong>8</strong></td>
+                <td align="center" class="high_yellow" data-coords="4_D"><strong>7</strong></td>
+                <td align="center" class="high_yellow" data-coords="5_D"><strong>6</strong></td>
             </tr>
             <tr>
-                <td align="center">4</td>
-                <td align="center" class="low_green" data-coords="1_B">8</td>
-                <td align="center" class="high_yellow" data-coords="2_B">7</td>
-                <td align="center" class="high_yellow" data-coords="3_B">6</td>
-                <td align="center" class="extreme_red" data-coords="4_B">5</td>
-                <td align="center" class="extreme_red" data-coords="5_B">4</td>
+                <td align="center"><strong>3</strong><br/><small>Single Fat.</small></td>
+                <td align="center" class="low_green" data-coords="1_C"><strong>9</strong></td>
+                <td align="center" class="low_green" data-coords="2_C"><strong>8</strong></td>
+                <td align="center" class="high_yellow" data-coords="3_C"><strong>7</strong></td>
+                <td align="center" class="high_yellow" data-coords="4_C"><strong>6</strong></td>
+                <td align="center" class="extreme_red" data-coords="5_C"><strong>5</strong></td>
             </tr>
             <tr>
-                <td align="center">5</td>
-                <td align="center" class="low_green" data-coords="1_A">8</td>
-                <td align="center" class="high_yellow" data-coords="2_A">6</td>
-                <td align="center" class="extreme_red" data-coords="3_A">5</td>
-                <td align="center" class="extreme_red" data-coords="4_A">4</td>
-                <td align="center" class="extreme_red" data-coords="5_A">4</td>
+                <td align="center"><strong>4</strong><br/><small>Multi. Fat.</small></td>
+                <td align="center" class="low_green" data-coords="1_B"><strong>8</strong></td>
+                <td align="center" class="high_yellow" data-coords="2_B"><strong>7</strong></td>
+                <td align="center" class="high_yellow" data-coords="3_B"><strong>6</strong></td>
+                <td align="center" class="extreme_red" data-coords="4_B"><strong>5</strong></td>
+                <td align="center" class="extreme_red" data-coords="5_B"><strong>4</strong></td>
             </tr>
-
+            <tr>
+                <td align="center"><strong>5</strong><br/><small>Catastrophic</small></td>
+                <td align="center" class="low_green" data-coords="1_A"><strong>8</strong></td>
+                <td align="center" class="high_yellow" data-coords="2_A"><strong>6</strong></td>
+                <td align="center" class="extreme_red" data-coords="3_A"><strong>5</strong></td>
+                <td align="center" class="extreme_red" data-coords="4_A"><strong>4</strong></td>
+                <td align="center" class="extreme_red" data-coords="5_A"><strong>3</strong></td>
+            </tr>
         </tbody>
         <tfoot>
-
+            <tr>
+                <td colspan="7" class="text-muted" style="font-size:11px">
+                    <strong>LOF</strong>: 1=Remote, 2=Unlikely, 3=Possible, 4=Probable, 5=Frequent &nbsp;|&nbsp;
+                    <strong>COF</strong>: 1=Slight Injury, 2=Major Injury, 3=Single Fatality, 4=Multiple Fatalities, 5=Catastrophic &nbsp;|&nbsp;
+                    Highlighted cell = current assessment position
+                </td>
+            </tr>
         </tfoot>
     </table>
 </div>

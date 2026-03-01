@@ -239,34 +239,50 @@
             <thead>
                 <tr>
                     <th colspan="2">Last Underwater Inspection</th>
-                    <th colspan="@Model.InspectionInterval">Next Inspection Plan</th>
+                    <th colspan="@(inspInt > 0 ? inspInt : 1)">Next Inspection Plan (@inspInt Year Interval)</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Year</td>
                     <td>Scope</td>
-                    @for (int i = 1; i <= inspInt; i++)
+                    @if (Model.AssesmentDataInspectionDetails != null && Model.AssesmentDataInspectionDetails.Length >= inspInt && inspInt > 0)
                     {
-                        <td>
-                            @* @(Model.LastInspectionYear + i) *@
-                            @Model.AssesmentDataInspectionDetails[i - 1].Year
-                        </td>
+                        @for (int i = 1; i <= inspInt; i++)
+                        {
+                            <td>@Model.AssesmentDataInspectionDetails[i - 1].Year</td>
+                        }
+                    }
+                    else
+                    {
+                        @for (int i = 1; i <= inspInt; i++)
+                        {
+                            <td>@(Model.LastInspectionYear + i)</td>
+                        }
                     }
                 </tr>
                 <tr>
                     <td>@Model.LastInspectionYear</td>
                     <td>@Model.LastInspectionLevel</td>
-                    @for (int i = 1; i <= inspInt; i++)
+                    @if (Model.AssesmentDataInspectionDetails != null && Model.AssesmentDataInspectionDetails.Length >= inspInt && inspInt > 0)
                     {
-                        <td>
-                            <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].ID" value="@Model.AssesmentDataInspectionDetails[i-1].ID" />
-                            <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Year" value="@(Model.LastInspectionYear+i)" />
-                            <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].InspectionLevel" value="@(Model.AssesmentDataInspectionDetails[i-1].InspectionLevel)" />
-                            <input type="checkbox" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Inspected" />
-                            <label>@Model.AssesmentDataInspectionDetails[i - 1].InspectionLevel</label>
-                        </td>
-
+                        @for (int i = 1; i <= inspInt; i++)
+                        {
+                            <td>
+                                <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].ID" value="@Model.AssesmentDataInspectionDetails[i-1].ID" />
+                                <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Year" value="@(Model.LastInspectionYear+i)" />
+                                <input type="hidden" asp-for="@Model.AssesmentDataInspectionDetails[i-1].InspectionLevel" value="@(Model.AssesmentDataInspectionDetails[i-1].InspectionLevel)" />
+                                <input type="checkbox" asp-for="@Model.AssesmentDataInspectionDetails[i-1].Inspected" />
+                                <label>@Model.AssesmentDataInspectionDetails[i - 1].InspectionLevel</label>
+                            </td>
+                        }
+                    }
+                    else
+                    {
+                        @for (int i = 1; i <= inspInt; i++)
+                        {
+                            <td>Year @(Model.LastInspectionYear + i)</td>
+                        }
                     }
                 </tr>
             </tbody>

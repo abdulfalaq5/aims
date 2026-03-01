@@ -14,7 +14,8 @@ function mapCoordinates(data) {
     $.each(data, function (idx, value) {
         console.log(value);
         var initTemplate = "<strong class='initialValue' data-toggle='tooltip' data-placement='right'  title='" + value.platformNames + "'>" + value.totalPl + "</strong>", finalTemplate = "<h3 class='finalValue bold'>Final</h3>";
-        var initialSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']", finalSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']";
+        // data-coords format in HTML is 'lof_cof'
+        var initialSlug = "[data-coords='" + value.lof + "_" + value.cof + "']", finalSlug = "[data-coords='" + value.lof + "_" + value.cof + "']";
         // Place initial
         //  $("td" + initialSlug).addClass('cell-bold');
         $("td" + initialSlug).html(initTemplate);
@@ -25,8 +26,12 @@ function mapCoordinates(data) {
 function mapMatrix(value) {
     console.log('mapMatrix for :' + value.cof + ',' + value.lof);
     var initTemplate = "<strong class='initialValue'>" + value.totalPl + "</strong>", finalTemplate = "<h3 class='finalValue'>Final</h3>";
-    var initialSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']", finalSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']";
+    // data-coords format in HTML is 'lof_cof' (e.g. '1_E' means LOF=1, COF=E)
+    var initialSlug = "[data-coords='" + value.lof + "_" + value.cof + "']", finalSlug = "[data-coords='" + value.lof + "_" + value.cof + "']";
     $("table#risk td").each(function (e) {
+        $(this).removeClass(' cell-bold');
+    });
+    $("table#interval td").each(function (e) {
         $(this).removeClass(' cell-bold');
     });
     // Place coordinates
