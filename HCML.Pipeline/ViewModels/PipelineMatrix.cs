@@ -5,18 +5,18 @@ namespace HCML.Pipeline.ViewModels
 {
     public sealed class PipelineMatrix
     {
-        public static Matrix GetInterval(int pof, string cof)
+        public static Matrix GetInterval(string pof, int cof)
         {
-            Matrix x = Risk.FirstOrDefault(d => d.COF == cof && d.POF == pof);
+            Matrix x = Risk.FirstOrDefault(d => d.COF == pof && d.POF == cof);
             if (x != null)
                 return x;
             return Risk[0];
             //throw new System.NotImplementedException();
         }
 
-        public static Matrix GetMatrix(int pofCategory, string cofCategory)
+        public static Matrix GetMatrix(string pofCategory, int cofCategory)
         {
-            Matrix x = Risk.FirstOrDefault(d => d.COF == cofCategory && d.POF == pofCategory);
+            Matrix x = Risk.FirstOrDefault(d => d.COF == pofCategory && d.POF == cofCategory);
             if (x != null)
                 return x;
             return Risk[0];

@@ -19,12 +19,21 @@ namespace HCML.Pipeline.ViewModels
         }
 
         [Display(Name ="Max. Score")]
-        public int MaxPofScore
+        public string MaxPofScore
         {
             get
             {
                 var maxScore = MaxPof;
-                return decimal.ToInt32(maxScore.Item2);
+                var sc = decimal.ToInt32(maxScore.Item2);
+                switch(sc)
+                {
+                    case 1: return "E";
+                    case 2: return "D";
+                    case 3: return "C";
+                    case 4: return "B";
+                    case 5: return "A";
+                    default: return "E";
+                }
             }
         }
 
@@ -42,12 +51,20 @@ namespace HCML.Pipeline.ViewModels
         }
 
         [Display(Name ="Max. Score")]
-        public string MaxCofScore
+        public int MaxCofScore
         {
             get
             {
                 var cof = MaxCof.Item2;
-                return cof;
+                switch (cof)
+                {
+                    case "A": return 5;
+                    case "B": return 4;
+                    case "C": return 3;
+                    case "D": return 2;
+                    case "E": return 1;
+                    default: return 1;
+                }
             }
         }
 

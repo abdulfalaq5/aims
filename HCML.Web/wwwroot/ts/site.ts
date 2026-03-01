@@ -16,7 +16,7 @@ class ReportCategories {
 	static readonly Misc = "Misc";
 }
 function mapCoordinates(data: ISummaryData[]) {
-	console.log('mapCoordinates for :'+ data);
+	console.log('mapCoordinates for :' + data);
 
 	$(".initialValue, .finalValue").remove();
 
@@ -25,9 +25,9 @@ function mapCoordinates(data: ISummaryData[]) {
 		var initTemplate = "<strong class='initialValue' data-toggle='tooltip' data-placement='right'  title='" + value.platformNames + "'>" + value.totalPl + "</strong>",
 			finalTemplate = "<h3 class='finalValue bold'>Final</h3>";
 		var initialSlug =
-			"[data-coords= '" + value.lof + "_" + value.cof + "']",
+			"[data-coords= '" + value.cof + "_" + value.lof + "']",
 			finalSlug =
-				"[data-coords= '" + value.lof + "_" + value.cof + "']";
+				"[data-coords= '" + value.cof + "_" + value.lof + "']";
 
 		// Place initial
 		//  $("td" + initialSlug).addClass('cell-bold');
@@ -38,14 +38,14 @@ function mapCoordinates(data: ISummaryData[]) {
 	})
 }
 function mapMatrix(value: ISummaryData) {
-	console.log('mapMatrix for :'+ value.cof +',' + value.lof);
+	console.log('mapMatrix for :' + value.cof + ',' + value.lof);
 	var initTemplate = "<strong class='initialValue'>" + value.totalPl + "</strong>",
 		finalTemplate = "<h3 class='finalValue'>Final</h3>";
 	var initialSlug =
-		"[data-coords= '" + value.lof + "_" + value.cof + "']",
+		"[data-coords= '" + value.cof + "_" + value.lof + "']",
 		finalSlug =
-			"[data-coords= '" + value.lof + "_" + value.cof + "']";
-	$("table#risk td").each(function(e){
+			"[data-coords= '" + value.cof + "_" + value.lof + "']";
+	$("table#risk td").each(function (e) {
 		$(this).removeClass(' cell-bold');
 	});
 	// Place coordinates
@@ -53,26 +53,26 @@ function mapMatrix(value: ISummaryData) {
 	$("table#interval td" + initialSlug).addClass(' cell-bold');
 }
 function mapMatrixTableId(value: ISummaryData, tableId: string) {
-	console.log('mapMatrix Table '+tableId+'for :'+ value.cof +',' + value.lof);
-	var initTemplate = "<a href="+value.url+" class='dashboard-link' target='_blank'>" + value.totalPl + "</a>",
+	console.log('mapMatrix Table ' + tableId + 'for :' + value.cof + ',' + value.lof);
+	var initTemplate = "<a href=" + value.url + " class='dashboard-link' target='_blank'>" + value.totalPl + "</a>",
 		finalTemplate = "<h3 class='finalValue'>Final</h3>";
 	var initialSlug =
-		"[data-coords= '" + value.lof + "_" + value.cof + "']",
+		"[data-coords= '" + value.cof + "_" + value.lof + "']",
 		finalSlug =
-			"[data-coords= '" + value.lof + "_" + value.cof + "']";
-	$("table#risk td").each(function(e){
+			"[data-coords= '" + value.cof + "_" + value.lof + "']";
+	$("table#risk td").each(function (e) {
 		$(this).removeClass(' cell-bold');
 	});
 	// Place coordinates
-	$("table#"+tableId+" td" + initialSlug).html(initTemplate);
-	$("table#"+tableId+" td" + initialSlug).addClass(' cell-bold');
+	$("table#" + tableId + " td" + initialSlug).html(initTemplate);
+	$("table#" + tableId + " td" + initialSlug).addClass(' cell-bold');
 }
 function loadCraneMatrix(assesmentId: number) {
 	$.ajax({
 		url: '/crane/matrixdata?assesmentid=' + assesmentId,
 		method: 'GET',
 		success: function (d) {
-			let data ={ cof: d.cof, lof: d.lof, totalPl: d.totalPl, platformNames: d.platformNames };
+			let data = { cof: d.cof, lof: d.lof, totalPl: d.totalPl, platformNames: d.platformNames };
 			mapMatrix(data);
 		},
 		error: function (msg) {
@@ -131,10 +131,10 @@ function loadRBIAssesment(platformid: any) {
 
 			$.each(d, function (k, data) {
 				var opt = "<option value='" + data.assesmentDataID + "'>";
-				if(data.isActive){
+				if (data.isActive) {
 					opt += data.title + " (Active) </option>";
 				}
-				else{
+				else {
 					opt += data.title + "</option>";
 				}
 				$('#rbiAssesments').append(opt);
@@ -164,7 +164,7 @@ var _platformid = 0;
 var _inspectiondataid = 0;
 var _isedit = false;
 
-function renderDelete(url:string, editurl:string) {
+function renderDelete(url: string, editurl: string) {
 	var str = "<td><span class='btn-inline'><button class='btn btn-danger hapus' type='button'  data-url='" + url +
 		"'>Delete</button> ";
 	if (editurl) {
@@ -208,23 +208,23 @@ function loadDesignData(platformId: number, isEdit: boolean) {
 
 	})
 	$.ajax({
-	   method: 'GET',
-	   url: '/DesignData/CorrosionAllowance?platformid=' + platformId,
-	   success: function(d) {
-	       $.each(d, function(key, data) {
-	           var rows = '<tr><td>' + data.elevation + '</td><td>' + data.corrosionAllowance + '</td>';
-	           if (isEdit) {
-	               rows += renderDelete('/designdata/DeleteCorrosionAllowance?id=' + data.id,'/corrosionallowancedata/edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
-	           } else {
-	               //rows += "<td></td>";
-	           }
-	           rows += '</tr > ';
-	           $('table#CorrosionAllowance tbody').append(rows);
-	       });
-	   },
-	   error: function(msg) {
-	       alert(msg.responseText);
-	   }
+		method: 'GET',
+		url: '/DesignData/CorrosionAllowance?platformid=' + platformId,
+		success: function (d) {
+			$.each(d, function (key, data) {
+				var rows = '<tr><td>' + data.elevation + '</td><td>' + data.corrosionAllowance + '</td>';
+				if (isEdit) {
+					rows += renderDelete('/designdata/DeleteCorrosionAllowance?id=' + data.id, '/corrosionallowancedata/edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+				} else {
+					//rows += "<td></td>";
+				}
+				rows += '</tr > ';
+				$('table#CorrosionAllowance tbody').append(rows);
+			});
+		},
+		error: function (msg) {
+			alert(msg.responseText);
+		}
 	})
 
 	$.ajax({
@@ -235,7 +235,7 @@ function loadDesignData(platformId: number, isEdit: boolean) {
 				var rows = '<tr><td>' + data.description + '</td><td>' + data.year5 + '</td><td>' + data.year10 + '</td><td>' + data.year100 + '</td><td>' + data.year1000 + '</td>';
 				if (isEdit) {
 					rows += renderDelete('/designdata/DeleteWaterDepth?id=' + data.id
-						,null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						, null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -255,7 +255,7 @@ function loadDesignData(platformId: number, isEdit: boolean) {
 			$.each(d, function (key, data) {
 				var rows = '<tr><td>' + data.description + '</td><td>' + data.year5 + '</td><td>' + data.year10 + '</td><td>' + data.year100 + '</td><td>' + data.year1000 + '</td>';
 				if (isEdit) {
-					rows += renderDelete('/designdata/DeleteWaveRecord?id=' + data.id,null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+					rows += renderDelete('/designdata/DeleteWaveRecord?id=' + data.id, null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//   rows += "<td></td>";
 				}
@@ -274,7 +274,7 @@ function loadDesignData(platformId: number, isEdit: boolean) {
 			$.each(d, function (key, data) {
 				var rows = '<tr><td>' + data.condition + '</td><td>' + data.pga + '</td>';
 				if (isEdit) {
-					rows += renderDelete('/designdata/DeleteSeismicData?id=' + data.id,'/SeismicData/Edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+					rows += renderDelete('/designdata/DeleteSeismicData?id=' + data.id, '/SeismicData/Edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -288,23 +288,23 @@ function loadDesignData(platformId: number, isEdit: boolean) {
 	})
 
 	$.ajax({
-	   method: 'GET',
-	   url: '/DesignData/PileCapacity?platformid=' + platformId,
-	   success: function(d) {
-	       $.each(d, function(key, data) {
-	           var rows = '<tr><td>' + data.description + '</td><td>' + data.depth + '</td><td>' + data.ultimatePileCapacity + '</td>';
-	           if (isEdit) {
-	               rows += renderDelete('/designdata/DeletePileCapacity?id=' + data.id, '/pilecapacitydata/edit?id='+data.id);
-	           } else {
-	               //rows += "<td></td>";
-	           }
-	           rows += '</tr> ';
-	           $('table#pileCapacity tbody').append(rows);
-	       });
-	   },
-	   error: function(msg) {
-	       alert(msg.responseText);
-	   }
+		method: 'GET',
+		url: '/DesignData/PileCapacity?platformid=' + platformId,
+		success: function (d) {
+			$.each(d, function (key, data) {
+				var rows = '<tr><td>' + data.description + '</td><td>' + data.depth + '</td><td>' + data.ultimatePileCapacity + '</td>';
+				if (isEdit) {
+					rows += renderDelete('/designdata/DeletePileCapacity?id=' + data.id, '/pilecapacitydata/edit?id=' + data.id);
+				} else {
+					//rows += "<td></td>";
+				}
+				rows += '</tr> ';
+				$('table#pileCapacity tbody').append(rows);
+			});
+		},
+		error: function (msg) {
+			alert(msg.responseText);
+		}
 	})
 
 
@@ -383,7 +383,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 			$.each(d, function (key, data) {
 				var rows = '<tr><td>' + data.elevation + '</td><td>' + data.oC3 + '</td><td>' + data.oC6 + '</td><td>' + data.oC9 + '</td><td>' + data.oC12 + '</td><td>' + data.averageActual + '</td><td>' + data.allowableLevel + '</td>';
 				if (isEdit) {
-					rows += renderDelete('/inspectiondata/DeleteMarineGrowth?id=' + data.id,'/InspectionDataMarineGrowth/edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+					rows += renderDelete('/inspectiondata/DeleteMarineGrowth?id=' + data.id, '/InspectionDataMarineGrowth/edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -420,7 +420,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 				var rows = '<tr><td>' + data.componentId + '</td><td>' + data.location + '</td><td>' + data.rpReadingMin + '</td><td>' + data.rpReadingMax + '</td><td>' + data.avgReading + '</td>';
 				if (isEdit) {
 					rows += renderDelete('/inspectiondata/DeleteCathodicProtection?id=' + data.id,
-						'/InspectionDataCathodicProtection/Edit?id='+data.id );
+						'/InspectionDataCathodicProtection/Edit?id=' + data.id);
 					//"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
@@ -455,7 +455,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 				var rows = '<tr><td>' + data.componentId + '</td><td>' + data.location + '</td><td>' + data.condition + '</td><td>' + data.percentDepletion + '</td>';
 				if (isEdit) {
 					rows += renderDelete('/inspectiondata/DeleteAnodeSurvey?id=' + data.id,
-						'/InspectionDataAnodeSurvey/Edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						'/InspectionDataAnodeSurvey/Edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -489,7 +489,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 				var rows = '<tr><td>' + data.leg + '</td><td>' + data.depth + '</td>';
 				if (isEdit) {
 					rows += renderDelete('/inspectiondata/DeleteScourSurvey?id=' + data.id,
-						'/inspectiondatascoursurvey/edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						'/inspectiondatascoursurvey/edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -523,7 +523,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 				var rows = '<tr><td>' + data.componentId + '</td><td>' + data.location + '</td><td>' + data.measurement + '</td><td>' + data.position + '</td><td>' + data.nominal + '</td><td>' + data.ratioMeasurementNominal + '</td>';
 				if (isEdit) {
 					rows += renderDelete('/inspectiondata/DeleteWallThickness?id=' + data.id,
-						'/inspectiondatawallthicknes/edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						'/inspectiondatawallthicknes/edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -552,7 +552,7 @@ function loadInspectionData(inspectionDataID: number, isEdit: boolean) {
 
 }
 
-function reLoadConsequenceData(platformId:number, isEdit:boolean) {
+function reLoadConsequenceData(platformId: number, isEdit: boolean) {
 	$('table#platformDependencies tbody').html('');
 	_platformid = platformId;
 	_isedit = isEdit;
@@ -563,7 +563,7 @@ function reLoadConsequenceData(platformId:number, isEdit:boolean) {
 			$.each(d, function (key, data) {
 				var rows = '<tr><td>' + data.platformName + '</td><td>' + data.oilProduction + '</td><td>' + data.gasProduction + '</td>';
 				if (isEdit) {
-					rows += renderDelete('/Consequence/DeletePlatformDependency?id=' + data.id,null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+					rows += renderDelete('/Consequence/DeletePlatformDependency?id=' + data.id, null); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -579,7 +579,7 @@ function reLoadConsequenceData(platformId:number, isEdit:boolean) {
 }
 
 
-function reLoadReportFiles(platformId: number, isEdit:boolean) {
+function reLoadReportFiles(platformId: number, isEdit: boolean) {
 	_platformid = platformId;
 	_isedit = isEdit;
 	$('table#tbDesignReport tbody').html('');
@@ -596,7 +596,7 @@ function reLoadReportFiles(platformId: number, isEdit:boolean) {
 				var rows = '<tr><td>' + data.title + '</td><td>' + data.year + '</td>';
 				rows += "<td><a href='/ReportFiles/Download?id=" + data.id + "'>Download</a></td>";
 				if (_isedit) {
-					rows += renderDelete('/ReportFiles/DeleteFile?id=' + data.id,null);
+					rows += renderDelete('/ReportFiles/DeleteFile?id=' + data.id, null);
 				} else {
 					//rows += "<td></td>";
 				}
@@ -623,7 +623,7 @@ function reLoadReportFiles(platformId: number, isEdit:boolean) {
 	})
 }
 
-function reLoadStructureData(platformid:number, isedit:boolean) {
+function reLoadStructureData(platformid: number, isedit: boolean) {
 	_platformid = platformid;
 	_isedit = isedit;
 	$('table#pileCapacityAnalysis tbody').html('');
@@ -664,7 +664,7 @@ function reLoadStructureData(platformid:number, isedit:boolean) {
 				var rows = '<tr><td>' + data.jointID + '</td><td>' + data.member + '</td><td>' + data.memberType + '</td><td>' + data.location + '</td><td>' + data.actualYears + '</td><td>' + data.targetYears + '</td>';
 				if (_isedit) {
 					rows += renderDelete('/StructureAnalysis/DeleteFatiqueLifeAnalysis?id=' + data.id,
-						'/FatiqueLifeAnalysis/Edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						'/FatiqueLifeAnalysis/Edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -686,7 +686,7 @@ function reLoadStructureData(platformid:number, isedit:boolean) {
 				var rows = '<tr><td>' + data.year + '</td><td>' + data.description + '</td><td>' + data.weight + '</td>';
 				if (_isedit) {
 					rows += renderDelete('/StructureAnalysis/DeletePlatformWeightChange?id=' + data.id
-						,'/PlatformWeightChange/Edit?id='+data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
+						, '/PlatformWeightChange/Edit?id=' + data.id); //"<td><button class='btn btn-danger deleteRow' type='button'  data-url='/DesignData/DeleteMarineGrowth/"+data.id+"'>Delete</button></td>";
 				} else {
 					//rows += "<td></td>";
 				}
@@ -722,7 +722,7 @@ function reLoadStructureData(platformid:number, isedit:boolean) {
 		method: 'GET',
 		url: '/StructureAnalysis/LifeExtension?platformId=' + _platformid,
 		success: function (d) {
-			var r = '<tr><td> Year Build</td>'+
+			var r = '<tr><td> Year Build</td>' +
 				'<td><label>' + d.yearDesign + '</label></td></tr>';
 			r += '<tr><td>Design Life (years)</td>' +
 				'<td><label>' + d.designLife + '</label></td></tr>';
@@ -737,8 +737,8 @@ function reLoadStructureData(platformid:number, isedit:boolean) {
 
 			$('table#lifeExtension tbody').append(r);
 		},
-		error: function (msg) {}
+		error: function (msg) { }
 	})
-	}
+}
 
 
