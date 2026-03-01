@@ -27,11 +27,11 @@ namespace HCML.Pipeline.ViewModels
             get
             {
                 return new Dictionary<string, char>() {
-{"Slight Damage (<$10.000 & No disruption to operations)",  'E' },
-{"Minor Damage (<$100.000 & brief disruption)",'D'},
-{"Local Damage (<$500.000 & partial shut down)",'C' },
-{"Major Damage (<$10.000.000 & partial operation loss)",'B' },
-{" Extensive Damage(>$10.000.000 & substantial operational loss)",'A' }
+{"Slight Damage (<100K USD)",  'E' },
+{"Minor Damage (100K to 1M USD)",'D'},
+{"Local Damage (1M to 10M USD)",'C' },
+{"Major Damage (10M to 100M USD)",'B' },
+{"Extensive Damage (>100M USD)",'A' }
 
     };
             }
