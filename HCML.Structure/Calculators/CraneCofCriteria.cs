@@ -65,15 +65,15 @@ namespace HCML.Structure.Calculators
         public static Tuple<string, string> GetAssetProduction(decimal Price)
         {
             Tuple<string, string> res;
-            if (Price <= 10000M)
+            if (Price <= 100000M)
                 res = Tuple.Create<string, string>(CraneCofCategory.SlightDamage, "E");
-            else if (Price > 10000M && Price <= 100000M)
+            else if (Price > 100000M && Price <= 1000000M)
                 res = Tuple.Create(CraneCofCategory.MinorDamage, "D");
-            else if (Price > 100000 && Price <= 500000M)
+            else if (Price > 1000000M && Price <= 10000000M)
                 res = Tuple.Create(CraneCofCategory.LocalDamage, "C");
-            else if (Price > 500000 && Price <= 10000000)
+            else if (Price > 10000000M && Price <= 100000000M)
                 res = Tuple.Create(CraneCofCategory.MajorDamage, "B");
-            else if (Price > 10000000)
+            else if (Price > 100000000M)
                 res = Tuple.Create(CraneCofCategory.MassiveDamage, "A");
             else
                 res = Tuple.Create(string.Empty, string.Empty);
@@ -83,18 +83,16 @@ namespace HCML.Structure.Calculators
         {
             get
             {
-                // =IF(C51<10000,"Slight damage",IF(AND(C51>10000,C51<=100000),"Minor Damage",IF(AND(C51>100000,C51<=500000),"Local Damage",IF(AND(C51>500000,C51<=10000000),"MajorDamage",IF(C51>10000000,"Massive Damage")))))
-                //=IF(C51<10000,"E",IF(AND(C51>10000,C51<=100000),"D",IF(AND(C51>100000,C51<=500000),"C",IF(AND(C51>500000,C51<=10000000),"B",IF(C51>10000000,"A")))))
                 Tuple<string, string> res;
-                if (Crane.Price <= 10000M)
+                if (Crane.Price <= 100000M)
                     res = Tuple.Create<string, string>("Slight Damage", "E");
-                else if (Crane.Price > 10000M && Crane.Price <= 100000M)
+                else if (Crane.Price > 100000M && Crane.Price <= 1000000M)
                     res = Tuple.Create("Minor Damage", "D");
-                else if (Crane.Price > 100000 && Crane.Price <= 500000M)
+                else if (Crane.Price > 1000000M && Crane.Price <= 10000000M)
                     res = Tuple.Create("Local Damage", "C");
-                else if (Crane.Price > 500000 && Crane.Price <= 10000000)
+                else if (Crane.Price > 10000000M && Crane.Price <= 100000000M)
                     res = Tuple.Create("Major Damage", "B");
-                else if (Crane.Price > 10000000)
+                else if (Crane.Price > 100000000M)
                     res = Tuple.Create("Massive Damage", "A");
                 else
                     res = Tuple.Create(string.Empty, string.Empty);

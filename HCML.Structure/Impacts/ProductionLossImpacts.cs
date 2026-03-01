@@ -43,12 +43,11 @@ namespace HCML.Structure.Impacts
             get
             {
                 var data = new Dictionary<string, Tuple<string, string>>();
-                data.Add(Extensive_Damage.Item1, Tuple.Create("Asset/Production loss more than 10,000,000 USD", Extensive_Damage.Item2));
-                data.Add(Major_Damage.Item1, Tuple.Create("Asset/Production loss 500,000 to 10,000,000 USD", Major_Damage.Item2));
-                data.Add(Local_Damage.Item1, Tuple.Create("Asset/Production loss 100,000 to 500,000 USD", Local_Damage.Item2));
-                data.Add(Minor_Damage.Item1, Tuple.Create("Asset/Production loss 10,000 to 100,000 USD", Minor_Damage.Item2));
-                data.Add(Slight_Damage.Item1, Tuple.Create("Asset/Production loss 1 to 10,000 USD", Slight_Damage.Item2));
-                // data.Add(No_Damage.Item1, Tuple.Create("Asset/Production loss 0 USD", No_Damage.Item2));
+                data.Add(Extensive_Damage.Item1, Tuple.Create("Asset/Production loss > 100,000,000 USD", Extensive_Damage.Item2));
+                data.Add(Major_Damage.Item1, Tuple.Create("Asset/Production loss 10,000,000 to 100,000,000 USD", Major_Damage.Item2));
+                data.Add(Local_Damage.Item1, Tuple.Create("Asset/Production loss 1,000,000 to 10,000,000 USD", Local_Damage.Item2));
+                data.Add(Minor_Damage.Item1, Tuple.Create("Asset/Production loss 100,000 to 1,000,000 USD", Minor_Damage.Item2));
+                data.Add(Slight_Damage.Item1, Tuple.Create("Asset/Production loss < 100,000 USD", Slight_Damage.Item2));
 
                 return data;
             }
@@ -57,19 +56,18 @@ namespace HCML.Structure.Impacts
 
         public override string GetImpactCategory(decimal productionloss)
         {
-            var cat = Minor_Damage.Item1;
-            if (productionloss > 10000000)
+            var cat = Slight_Damage.Item1;
+            if (productionloss > 100000000)
                 cat = Extensive_Damage.Item1;
-            else if (productionloss > 500000 && productionloss <= 10000000)
+            else if (productionloss > 10000000 && productionloss <= 100000000)
                 cat = Major_Damage.Item1;
-            else if (productionloss > 100000 && productionloss <= 500000)
+            else if (productionloss > 1000000 && productionloss <= 10000000)
                 cat = Local_Damage.Item1;
-            else if (productionloss > 10000 && productionloss <= 100000)
+            else if (productionloss > 100000 && productionloss <= 1000000)
                 cat = Minor_Damage.Item1;
-            else if (productionloss >= 0 && productionloss <= 10000)
+            else if (productionloss >= 0 && productionloss <= 100000)
                 cat = Slight_Damage.Item1;
-            // else if (productionloss < 0)
-            //     cat = No_Damage.Item1;
+
             return cat;
         }
     }

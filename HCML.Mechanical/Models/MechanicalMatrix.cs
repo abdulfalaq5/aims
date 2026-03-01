@@ -8,10 +8,10 @@ namespace HCML.Mechanical.Models
 
         public static Matrix GetInterval(int pof, string cof)
         {
-            Matrix x = Risk.FirstOrDefault(d => d.COF == cof && d.POF == pof);
+            Matrix x = Interval.FirstOrDefault(d => d.COF == cof && d.POF == pof);
             if (x != null)
                 return x;
-            return Risk[0];
+            return Interval[0];
         }
 
         /// <summary>
@@ -81,6 +81,16 @@ namespace HCML.Mechanical.Models
             new Matrix("B",1,RiskRanking.Low),   new Matrix("B",2,RiskRanking.Medium), new Matrix("B",3,RiskRanking.Medium), new Matrix("B",4,RiskRanking.High),   new Matrix("B",5,RiskRanking.High),
             // COF row A (consequence 5 = highest)
             new Matrix("A",1,RiskRanking.Low),   new Matrix("A",2,RiskRanking.Medium), new Matrix("A",3,RiskRanking.High),   new Matrix("A",4,RiskRanking.High),   new Matrix("A",5,RiskRanking.High),
+        };
+
+        // HCML Interval Matrix (Years) sesuai RBUI Methodology 2025
+        private static Matrix[] Interval = new Matrix[]
+        {
+            new Matrix("E",1,"10"),new Matrix("E",2,"10"),new Matrix("E",3,"9"),new Matrix("E",4,"8"),new Matrix("E",5,"7"),
+            new Matrix("D",1,"10"),new Matrix("D",2,"9"),new Matrix("D",3,"8"),new Matrix("D",4,"7"),new Matrix("D",5,"6"),
+            new Matrix("C",1,"9"),new Matrix("C",2,"8"),new Matrix("C",3,"7"),new Matrix("C",4,"6"),new Matrix("C",5,"5"),
+            new Matrix("B",1,"8"),new Matrix("B",2,"7"),new Matrix("B",3,"6"),new Matrix("B",4,"5"),new Matrix("B",5,"4"),
+            new Matrix("A",1,"7"),new Matrix("A",2,"6"),new Matrix("A",3,"5"),new Matrix("A",4,"4"),new Matrix("A",5,"3"),
         };
     }
 }
