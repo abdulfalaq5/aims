@@ -238,15 +238,18 @@ namespace Aims.Application.Repositories.MechanicalStatics
             var vm = Get();
 
             var da = vm
+                .Where(d => !string.IsNullOrEmpty(d.RiskCategory))
                 .GroupBy(d => new {
                         Rank = d.RiskCategory
                     }
-                    //COF = d.cof[0],
-                    //LOF = d.cof[1],
                 )
-                .Select(d =>
-                    new SimplifiedRiskSummary(new RiskRanking(d.Key.Rank).Code, d.Count())
-                ).ToList();
+                .Select(d => {
+                    try {
+                        return new SimplifiedRiskSummary(new RiskRanking(d.Key.Rank).Code, d.Count());
+                    } catch {
+                        return new SimplifiedRiskSummary("L", d.Count());
+                    }
+                }).ToList();
             return da;
         }
 

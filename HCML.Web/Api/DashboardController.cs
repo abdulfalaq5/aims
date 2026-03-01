@@ -94,22 +94,7 @@ namespace HCML.Web.Api
 
         private object RcmSummary()
         {
-            var vm = _unitofwork.RcmRepository.Get();
-            
-            var da = vm
-                .GroupBy(d => new { 
-                   Si = d.Si,
-                   Oi = d.Oi
-                })
-                .Select(d =>
-                    new {
-                        Si = d.Key.Si,
-                        Oi= d.Key.Oi,
-                        Count = d.Count()
-                    }
-                ).ToList();
-            
-            return da;
+            return _unitofwork.RcmRepository.RcmSummary();
         }
 
 
