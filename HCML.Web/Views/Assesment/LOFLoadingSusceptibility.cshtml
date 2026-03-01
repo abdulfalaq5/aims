@@ -35,28 +35,28 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Fatique.ActualFatique)</td>
-            <td>@Model.Fatique.ActualFatique</td>
+            <td>@Model.Fatique?.ActualFatique</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Fatique.TargetLife)</td>
-            <td>@Model.Fatique.TargetLife</td>
+            <td>@Model.Fatique?.TargetLife</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Fatique.RatioActualTargetLife)</td>
-            <td>@Model.Fatique.RatioActualTargetLife</td>
+            <td>@Model.Fatique?.RatioActualTargetLife</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Fatique.Crack)</td>
-            <td>@Model.Fatique.Crack</td>
+            <td>@Model.Fatique?.Crack</td>
             <td></td>
             <td></td>
         </tr>
@@ -64,7 +64,7 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Fatique.Category)</td>
-            <td>@Model.Fatique.Category</td>
+            <td>@Model.Fatique?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -83,14 +83,14 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Seismic.Pga)</td>
-            <td>@Model.Seismic.Pga</td>
+            <td>@Model.Seismic?.Pga</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.Seismic.Category)</td>
-            <td>@Model.Seismic.Category</td>
+            <td>@Model.Seismic?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -120,23 +120,23 @@
                     <tbody>
                         <tr>
                             <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year1000)</td>
-                            <td>@Model.WaveInDeck.AirGapValue.Year1000</td>
-                            <td>@Model.WaveInDeck.AirGapData.Year1000</td>
+                            <td>@Model.WaveInDeck?.AirGapValue?.Year1000</td>
+                            <td>@Model.WaveInDeck?.AirGapData?.Year1000</td>
                         </tr>
                         <tr>
                             <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year100)</td>
-                            <td>@Model.WaveInDeck.AirGapValue.Year100</td>
-                            <td>@Model.WaveInDeck.AirGapData.Year100</td>
+                            <td>@Model.WaveInDeck?.AirGapValue?.Year100</td>
+                            <td>@Model.WaveInDeck?.AirGapData?.Year100</td>
                         </tr>
                         <tr>
                             <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year10)</td>
-                            <td>@Model.WaveInDeck.AirGapValue.Year10</td>
-                            <td>@Model.WaveInDeck.AirGapData.Year10</td>
+                            <td>@Model.WaveInDeck?.AirGapValue?.Year10</td>
+                            <td>@Model.WaveInDeck?.AirGapData?.Year10</td>
                         </tr>
                         <tr>
                             <td>@Html.LabelFor(d => d.WaveInDeck.AirGapData.Year1)</td>
-                            <td>@Model.WaveInDeck.AirGapValue.Year1</td>
-                            <td>@Model.WaveInDeck.AirGapData.Year1</td>
+                            <td>@Model.WaveInDeck?.AirGapValue?.Year1</td>
+                            <td>@Model.WaveInDeck?.AirGapData?.Year1</td>
                         </tr>
                     </tbody>
                 </table>
@@ -145,7 +145,7 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.WaveInDeck.Category)</td>
-            <td>@Model.WaveInDeck.Category</td>
+            <td>@Model.WaveInDeck?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -165,7 +165,7 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.PlatformLoadChanges.PlatformWeightPercentageIncrease)</td>
-            <td>@Model.PlatformLoadChanges.PlatformWeightPercentageIncrease</td>
+            <td>@Model.PlatformLoadChanges?.PlatformWeightPercentageIncrease</td>
             <td></td>
             <td></td>
         </tr>
@@ -173,7 +173,7 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.PlatformLoadChanges.Category)</td>
-            <td>@Model.PlatformLoadChanges.Category</td>
+            <td>@Model.PlatformLoadChanges?.Category</td>
             <td></td>
             <td></td>
         </tr>

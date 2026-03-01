@@ -274,11 +274,22 @@
     </div>
     <div>
         <div class="col-md-12">
-            @await Html.PartialAsync("LOFCharacteristic", Model.PlatformCharacteristic)
-            @await Html.PartialAsync("LOFPresentCondition", Model.PlatformPresentCondition)
-
-            @await Html.PartialAsync("LOFLoadingSusceptibility", Model.PlatformLoadingSusceptibility)
-            @await Html.PartialAsync("COFResult", Model.ConsequenceCriteria)
+            @if (Model.PlatformCharacteristic != null)
+            {
+                @await Html.PartialAsync("LOFCharacteristic", Model.PlatformCharacteristic)
+            }
+            @if (Model.PlatformPresentCondition != null)
+            {
+                @await Html.PartialAsync("LOFPresentCondition", Model.PlatformPresentCondition)
+            }
+            @if (Model.PlatformLoadingSusceptibility != null)
+            {
+                @await Html.PartialAsync("LOFLoadingSusceptibility", Model.PlatformLoadingSusceptibility)
+            }
+            @if (Model.ConsequenceCriteria != null)
+            {
+                @await Html.PartialAsync("COFResult", Model.ConsequenceCriteria)
+            }
         </div>
         <div class="col-md-6">
             <div class="box">

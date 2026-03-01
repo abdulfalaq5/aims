@@ -34,14 +34,14 @@
         <tr>
             <td></td>
             <td>Last Inspection (year)</td>
-            <td>@Model.InspectionHistory.LastInspectionYear</td>
+            <td>@Model.InspectionHistory?.LastInspectionYear</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Inspection Level</td>
-            <td>@Model.InspectionHistory.LastInspectionLevel</td>
+            <td>@Model.InspectionHistory?.LastInspectionLevel</td>
             <td></td>
             <td></td>
         </tr>
@@ -59,21 +59,21 @@
         <tr>
             <td></td>
             <td>Number of Damaged Member</td>
-            <td>@Model.MechanicalDamage.NumOfDamagedMember</td>
+            <td>@Model.MechanicalDamage?.NumOfDamagedMember</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Category</td>
-            <td>@Model.MechanicalDamage.Category</td>
+            <td>@Model.MechanicalDamage?.Category</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Adjust with Bracing Combination Factor</td>
-            <td>@Model.MechanicalDamage.BracingCombinationScore</td>
+            <td>@Model.MechanicalDamage?.BracingCombinationScore</td>
             <td></td>
             <td></td>
         </tr>
@@ -92,42 +92,42 @@
         <tr>
             <td></td>
             <td>CP Function</td>
-            <td>@Model.Corrosion.AvgCpScore</td>
+            <td>@Model.Corrosion?.AvgCpScore</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Average CP Readings (-mV)</td>
-            <td>@Model.Corrosion.AvgCpReadings</td>
+            <td>@Model.Corrosion?.AvgCpReadings</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>CP Category</td>
-            <td>@Model.Corrosion.AvgCpCategory</td>
+            <td>@Model.Corrosion?.AvgCpCategory</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Anode Depletion</td>
-            <td>@Model.Corrosion.AvgAnodeScore</td>
+            <td>@Model.Corrosion?.AvgAnodeScore</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Average Anode Depletion (%)</td>
-            <td>@Model.Corrosion.AvgAnodeDepletion</td>
+            <td>@Model.Corrosion?.AvgAnodeDepletion</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Anode Category</td>
-            <td>@Model.Corrosion.AvgAnodeCategory</td>
+            <td>@Model.Corrosion?.AvgAnodeCategory</td>
             <td></td>
             <td></td>
         </tr>
@@ -147,14 +147,14 @@
         <tr>
             <td></td>
             <td>Lowest ratio measured / nominal WT</td>
-            <td>@Model.WallThickness.LowestRatio</td>
+            <td>@Model.WallThickness?.LowestRatio</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Category</td>
-            <td>@Model.WallThickness.Category</td>
+            <td>@Model.WallThickness?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -183,7 +183,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if (Model.MarineGrowth.Ratios != null)
+                        @if (Model.MarineGrowth?.Ratios != null)
                         {
                             @foreach (var item in Model.MarineGrowth.Ratios)
                             {
@@ -203,14 +203,14 @@
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.MarineGrowth.MaxRatio)</td>
-            <td>@Model.MarineGrowth.MaxRatio</td>
+            <td>@Model.MarineGrowth?.MaxRatio</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>@Html.LabelFor(d => d.MarineGrowth.Category)</td>
-            <td>@Model.MarineGrowth.Category</td>
+            <td>@Model.MarineGrowth?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -227,28 +227,28 @@
         <tr>
             <td></td>
             <td>Max measured scour depth (ft)</td>
-            <td>@Model.Scour.MaxMeasuredScoureDepth</td>
+            <td>@Model.Scour?.MaxMeasuredScoureDepth</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Allowable scour depth (ft)</td>
-            <td>@Model.Scour.AllowableScourDepth</td>
+            <td>@Model.Scour?.AllowableScourDepth</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Ratio measured / allowable</td>
-            <td>@Model.Scour.Ratio</td>
+            <td>@Model.Scour?.Ratio</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Category</td>
-            <td>@Model.Scour.Category</td>
+            <td>@Model.Scour?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -268,20 +268,20 @@
             <td></td>
             <td>Number of flooded members</td>
             <td></td>
-            <td>@Model.FloodedMembers.FloodedMembersScore</td>
+            <td>@Model.FloodedMembers?.FloodedMembersScore</td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Number of flooded members</td>
-            <td>@Model.FloodedMembers.NumofFloodedMember</td>
+            <td>@Model.FloodedMembers?.NumofFloodedMember</td>
             <td></td>
             <td></td>
         </tr>
         <tr>
             <td></td>
             <td>Category</td>
-            <td>@Model.FloodedMembers.Category</td>
+            <td>@Model.FloodedMembers?.Category</td>
             <td></td>
             <td></td>
         </tr>
@@ -289,7 +289,7 @@
             <td></td>
             <td>Adjust with Bracing Configuration Factor</td>
             <td></td>
-            <td>@Model.FloodedMembers.BracingScore</td>
+            <td>@Model.FloodedMembers?.BracingScore</td>
             <td></td>
         </tr>
     </tbody>
