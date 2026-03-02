@@ -12,28 +12,16 @@ namespace HCML.Web.Controllers
             _configuration = configuration;
         }
 
-        public IActionResult Index()
+        [Route("gis")]
+        public IActionResult Index(bool fullscreen = false)
         {
-            bool useNewGis = true; // Default true jika tidak ditemukan
-            if (!string.IsNullOrEmpty(_configuration["AimsAppSetting:UseNewGis"])) 
+            if (fullscreen)
             {
-                bool.TryParse(_configuration["AimsAppSetting:UseNewGis"], out useNewGis);
+                return Redirect("/gis_ui/");
             }
 
-            if (useNewGis)
-            {
-                return Redirect("/gis/");
-            }
-            else
-            {
-                var existingGisUrl = _configuration["AimsAppSetting:ExistingGisUrl"];
-                if (string.IsNullOrEmpty(existingGisUrl)) {
-                    // Fallback URL, jika belum diset
-                    existingGisUrl = "/";
-                }
-                
-                return Redirect(existingGisUrl);
-            }
+            ViewData["Title"] = "GIS Database";
+            return View();
         }
     }
 }
