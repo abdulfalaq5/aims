@@ -51,7 +51,7 @@
                         <td>Likelihood of Failure</td>
                         <td>:</td>
                         <td colspan="2">
-                            @Html.DisplayFor(model => model.ScoreLofBin)
+                            @Html.DisplayFor(model => model.ScoreLofLetter)
                             &nbsp;
                             @Html.DisplayFor(model => model.ScoreLofDescription)
                         </td>
@@ -61,7 +61,7 @@
                         <td>Consequence of Failure</td>
                         <td>:</td>
                         <td colspan="2">
-                            @Html.DisplayFor(model => model.ScoreCofBinLetter)
+                            @Html.DisplayFor(model => model.ScoreCofNumber)
                             &nbsp;
                             @Html.DisplayFor(model => model.ScoreCofDescription)
                         </td>
@@ -185,10 +185,9 @@
 
         </div>
         <div class="col-md-4">
-            @await Html.PartialAsync("RiskMatrix")
+            @await Html.PartialAsync("RiskMatrix_Crane")
 
             @await Html.PartialAsync("IntervalMatrix_Crane")
-
         </div>
         <div class="col-md-12">
             <table class="table table-bordered">
@@ -223,7 +222,7 @@
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.SafeWorkingLoad)  </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.SafeWorkingLoad.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.SafeWorkingLoad.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.SafeWorkingLoad) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.SafeWorkingLoad ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.SafeWorkingLoad) </td>
                         <td rowspan="3">@Html.DisplayFor(d => d.TotalDesign) </td>
                     </tr>
@@ -231,7 +230,7 @@
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.DynamicCoeficient) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.DynamicCoeficient.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.DynamicCoeficient.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.DynamicCoeficient) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.DynamicCoeficient ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.DynamicCoeficient) </td>
                     </tr>
                     <tr>
@@ -240,7 +239,7 @@
                         </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.EnvironmentalData.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.EnvironmentalData.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.EnvironmentalData) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.EnvironmentalData ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.EnvironmentalData) </td>
                     </tr>
                     <tr>
@@ -250,7 +249,7 @@
                         </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.FatiqueDamage.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.FatiqueDamage.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.FatiqueDamage) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.FatiqueDamage ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.FatiqueDamage) </td>
                         <td rowspan="3">@Html.DisplayFor(d => d.TotalCondition) </td>
                     </tr>
@@ -258,14 +257,14 @@
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.WallThickness) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.WallThickness.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.WallThickness.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.WallThickness) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.WallThickness ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.WallThickness) </td>
                     </tr>
                     <tr>
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.CriticalComponent) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.CriticalComponent.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.CriticalComponent.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.CriticalComponent) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.CriticalComponent ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.CriticalComponent) </td>
                     </tr>
                     <tr>
@@ -275,7 +274,7 @@
                         </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.SeismicZone.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.SeismicZone.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.SeismicZone) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.SeismicZone ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.SeismicZone) </td>
                         <td rowspan="3">@Html.DisplayFor(d => d.TotalLoading) </td>
                     </tr>
@@ -283,14 +282,14 @@
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.TypeOfInstallation) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.TypeOfInstallation.Item1) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.TypeOfInstallation.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.TypeOfInstallation) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.TypeOfInstallation ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.TypeOfInstallation) </td>
                     </tr>
                     <tr>
                         <td>@Html.DisplayNameFor(d => d.CraneLofCriteria.HazardousInventory) </td>
-                        <td>@Model.CraneLofCriteria.HazardousInventory.Item1.ToString() </td>
+                        <td>@(Model.CraneLofCriteria.HazardousInventory.Item1.ToString()) </td>
                         <td>@Html.DisplayFor(d => d.CraneLofCriteria.HazardousInventory.Item2)  </td>
-                        <td>@Html.DisplayFor(d => d.CraneRbiRun.Methodology.HazardousInventory) </td>
+                        <td>@(Model.CraneRbiRun?.Methodology?.HazardousInventory ?? 0) </td>
                         <td>@Html.DisplayFor(d => d.HazardousInventory) </td>
                     </tr>
                 </tbody>
@@ -303,7 +302,7 @@
                     <tr>
                         <td colspan="2"></td>
                         <td colspan="4" class="text-right">Likelihood of failure category</td>
-                        <td>@Html.DisplayFor(d => d.ScoreLofBin) </td>
+                        <td>@Html.DisplayFor(d => d.ScoreLofLetter) </td>
                     </tr>
                     <tr>
                         <td colspan="2"></td>
@@ -327,22 +326,22 @@
                     <tr>
                         <td>People</td>
                         <td> @Html.DisplayFor(d => d.PeopleDesc) </td>
-                        <td> @Html.DisplayFor(d => d.PeopleCategory) </td>
+                        <td> @Html.DisplayFor(d => d.PeopleCategoryNumber) </td>
                     </tr>
                     <tr>
                         <td>Asset / Production</td>
                         <td> @Html.DisplayFor(d => d.AssetDesc) </td>
-                        <td> @Html.DisplayFor(d => d.AssetCategory) </td>
+                        <td> @Html.DisplayFor(d => d.AssetCategoryNumber) </td>
                     </tr>
                     <tr>
                         <td>Environment</td>
                         <td> @Html.DisplayFor(d => d.EnvironmentDesc) </td>
-                        <td> @Html.DisplayFor(d => d.EnvironmentCategory) </td>
+                        <td> @Html.DisplayFor(d => d.EnvironmentCategoryNumber) </td>
                     </tr>
                     <tr>
                         <td>Reputation</td>
                         <td> @Html.DisplayFor(d => d.ReputationDesc) </td>
-                        <td> @Html.DisplayFor(d => d.ReputationCategory) </td>
+                        <td> @Html.DisplayFor(d => d.ReputationCategoryNumber) </td>
                     </tr>
                 </tbody>
             </table>

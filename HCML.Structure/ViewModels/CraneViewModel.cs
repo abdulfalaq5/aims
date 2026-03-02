@@ -573,6 +573,24 @@ namespace HCML.Structure.ViewModels
         [MaxLength(100)] public string ReputationDesc { get; set; }
         [MaxLength(10)] public string ReputationCategory { get; set; }
 
+        #region formatting_helpers
+        public static string CofToNumber(string binLetter) => binLetter switch
+        {
+            null => string.Empty,
+            "E" => "1",
+            "D" => "2",
+            "C" => "3",
+            "B" => "4",
+            "A" => "5",
+            _ => binLetter
+        };
+
+        public string PeopleCategoryNumber => CofToNumber(PeopleCategory);
+        public string AssetCategoryNumber => CofToNumber(AssetCategory);
+        public string EnvironmentCategoryNumber => CofToNumber(EnvironmentCategory);
+        public string ReputationCategoryNumber => CofToNumber(ReputationCategory);
+        #endregion
+
         #region score_result
 
         public int ScoreLofBin { get; set; }
@@ -582,8 +600,27 @@ namespace HCML.Structure.ViewModels
         [MaxLength(5)] public string ScoreCofBinLetter { get; set; }
 
         [MaxLength(350)] public string ScoreCofDescription { get; set; }
-        //[MaxLength(100)]
-        //public string ScoreAssesmentType { get; set; }
+
+        public string ScoreLofLetter => ScoreLofBin switch
+        {
+            1 => "A",
+            2 => "B",
+            3 => "C",
+            4 => "D",
+            5 => "E",
+            _ => ScoreLofBin.ToString()
+        };
+
+        public string ScoreCofNumber => ScoreCofBinLetter switch
+        {
+            null => string.Empty,
+            "E" => "1",
+            "D" => "2",
+            "C" => "3",
+            "B" => "4",
+            "A" => "5",
+            _ => ScoreCofBinLetter
+        };
 
         #endregion
 
@@ -595,7 +632,7 @@ namespace HCML.Structure.ViewModels
             get
             {
                 string risklevel =
-                    $"{GetMatrix.Ranking.Rank}\nCOF :{ScoreCofBinLetter} - {ScoreCofDescription}\nLOF :{ScoreLofBin} - {ScoreLofDescription}";
+                    $"{GetMatrix.Ranking.Rank}\nCOF :{ScoreCofNumber} - {ScoreCofDescription}\nLOF :{ScoreLofLetter} - {ScoreLofDescription}";
                 return risklevel;
             }
         }
