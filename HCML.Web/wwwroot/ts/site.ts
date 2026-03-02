@@ -44,9 +44,9 @@ function mapMatrix(value: ISummaryData) {
 		finalTemplate = "<h3 class='finalValue'>Final</h3>";
 	// data-coords format in HTML is 'lof_cof' (e.g. '1_E' means LOF=1, COF=E)
 	var initialSlug =
-		"[data-coords='" + value.lof + "_" + value.cof + "']",
+		"[data-coords='" + value.cof + "_" + value.lof + "']",
 		finalSlug =
-			"[data-coords='" + value.lof + "_" + value.cof + "']";
+			"[data-coords='" + value.cof + "_" + value.lof + "']";
 	$("table#risk td").each(function (e) {
 		$(this).removeClass(' cell-bold');
 	});

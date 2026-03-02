@@ -97,11 +97,17 @@
                 <td>
                     @if (item.AssesmentType == RBIAssesmentType.LOF)
                     {
-                        @item.Bin
+                        var lofLetter = item.Bin switch {
+                            1 => "A", 2 => "B", 3 => "C", 4 => "D", 5 => "E", _ => item.Bin.ToString()
+                        };
+                        @lofLetter
                     }
                     else
                     {
-                        @item.BinLetter
+                        var cofNumber = item.BinLetter switch {
+                            "A" => "5", "B" => "4", "C" => "3", "D" => "2", "E" => "1", _ => item.BinLetter
+                        };
+                        @cofNumber
                     }
                 </td>
                 @* <td> *@
@@ -153,11 +159,17 @@
                 <td>
                     @if (item.AssesmentType == RBIAssesmentType.LOF)
                     {
-                        @item.Bin
+                        var lofLetter = item.Bin switch {
+                            1 => "A", 2 => "B", 3 => "C", 4 => "D", 5 => "E", _ => item.Bin.ToString()
+                        };
+                        @lofLetter
                     }
                     else
                     {
-                        @item.BinLetter
+                        var cofNumber = item.BinLetter switch {
+                            "A" => "5", "B" => "4", "C" => "3", "D" => "2", "E" => "1", _ => item.BinLetter
+                        };
+                        @cofNumber
                     }
                 </td>
                 <td>
