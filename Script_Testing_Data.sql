@@ -93,12 +93,12 @@ FROM Pipeline_MethodologyInspections
 WHERE InspectionMethod = 'CIPS/DCVG (Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test')
 UNION ALL
-SELECT ID, 'Medium', 6, 'Years'
+SELECT ID, 'Medium', 4, 'Years'
 FROM Pipeline_MethodologyInspections 
 WHERE InspectionMethod = 'CIPS/DCVG (Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test')
 UNION ALL
-SELECT ID, 'High', 4, 'Years'
+SELECT ID, 'High', 2, 'Years'
 FROM Pipeline_MethodologyInspections 
 WHERE InspectionMethod = 'CIPS/DCVG (Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test');
@@ -112,17 +112,17 @@ WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test';
 -- Insert Inspection Intervals untuk Method 2
 INSERT INTO Pipeline_MethodologyInspectionIntervals (PipelineMethodologyInspectionId, MaximumRisk, Interval, TimeUnit)
 SELECT 
-    ID, 'Low', 8, 'Years'
+    ID, 'Low', 4, 'Years'
 FROM Pipeline_MethodologyInspections 
 WHERE InspectionMethod = 'UT Thickness (Riser & Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test')
 UNION ALL
-SELECT ID, 'Medium', 6, 'Years'
+SELECT ID, 'Medium', 2, 'Years'
 FROM Pipeline_MethodologyInspections 
 WHERE InspectionMethod = 'UT Thickness (Riser & Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test')
 UNION ALL
-SELECT ID, 'High', 4, 'Years'
+SELECT ID, 'High', 1, 'Years'
 FROM Pipeline_MethodologyInspections 
 WHERE InspectionMethod = 'UT Thickness (Riser & Onshore)' 
     AND PipelineMethodologyId IN (SELECT ID FROM Pipeline_Methodologies WHERE MethodologyName = 'HCML Pipeline Risk Matrix Test');
