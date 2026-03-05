@@ -4,7 +4,7 @@
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
 # js + lib result build gulp
-HCML.Web/wwwroot/js
+# HCML.Web/wwwroot/js  <-- dihapus dari ignore agar JS files masuk git dan ter-deploy ke server
 HCML.Web/wwwroot/lib
 HCML.Web/files/repository
 
