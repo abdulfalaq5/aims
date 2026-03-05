@@ -34,8 +34,7 @@ namespace HCML.Utility
             get
             {
                 DateTime supposedDates = DateTime.Now.AddMonths(1);
-                //DateTime startDate = DateTime.Parse($"{supposedDates.Month}/01/{supposedDates.Year}", CultureInfo.CurrentCulture);
-                DateTime startDate = DateTime.Parse($"01/{supposedDates.Month}/{supposedDates.Year}", CultureInfo.CurrentCulture);
+                DateTime startDate = new DateTime(supposedDates.Year, supposedDates.Month, 1);
                 return startDate;
             }
         }
@@ -52,8 +51,7 @@ namespace HCML.Utility
             get
             {
                 DateTime supposedDates = DateTime.Now;
-                //DateTime startDate = DateTime.Parse($"{supposedDates.Month}/01/{supposedDates.Year}", CultureInfo.CurrentCulture);
-                DateTime startDate = DateTime.Parse($"01/{supposedDates.Month}/{supposedDates.Year}", CultureInfo.CurrentCulture);
+                DateTime startDate = new DateTime(supposedDates.Year, supposedDates.Month, 1);
                 return startDate;
             }
         }
@@ -68,31 +66,24 @@ namespace HCML.Utility
         }
         public static DateTime StartYear(int year)
         {
-            DateTime startYear = DateTime.Parse($"01-01-{year}");
-            return startYear;
+            return new DateTime(year, 1, 1);
         }
         public static DateTime EndYear(int year)
         {
-            //DateTime endyear = DateTime.Parse($"12-31-{year}");
-            DateTime endyear = DateTime.Parse($"31-12-{year}");
-            return endyear;
+            return new DateTime(year, 12, 31, 23, 59, 59);
         }
         public static DateTime CurrentStartYear
         {
             get
             {
-                DateTime startYear = DateTime.Parse($"01-01-{DateTime.Now.Year}");
-                return startYear;
-                
+                return new DateTime(DateTime.Now.Year, 1, 1);
             }
         }
         public static DateTime CurrentEndYear
         {
             get
             {
-                //DateTime endyear = DateTime.Parse($"12-31-{DateTime.Now.Year}");
-                DateTime endyear = DateTime.Parse($"31-12-{DateTime.Now.Year}");
-                return endyear;
+                return new DateTime(DateTime.Now.Year, 12, 31, 23, 59, 59);
             }
         }
 
