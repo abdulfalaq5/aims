@@ -40,7 +40,7 @@ namespace HCML.Structure.ViewModels
             {
                 return new Dictionary<string, int>()
                 {
-                    {"Not applicable",0},
+                    {"Not applicable",1},
                     {"No thinning",	1},
                     {"Ratio of measured / design wall thickness <= 0.9",	2},
                     {"0.9 < Ratio of measured / design wall thickness <= 0.8",	3},

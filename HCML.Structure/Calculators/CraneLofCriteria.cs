@@ -14,7 +14,7 @@ namespace HCML.Structure.Calculators
         {
             logger = Log.ForContext<CraneCofCriteria>();
         }
-        private Tuple<string, int> Empty = Tuple.Create(string.Empty, 0);
+        private Tuple<string, int> Empty = Tuple.Create(string.Empty, 1);
         private readonly ILogger logger;
 
         public CraneMethodologyScoreViewModel Score

@@ -67,7 +67,11 @@
                     <span asp-validation-for="RPNi" class="text-danger"></span>
                 </div>
 
-                <partial name="RiskMatrix_RCM" />
+                @{
+                    ViewData["id"] = "risk";
+                    ViewData["titel"] = "Risk Matrix";
+                }
+                <partial name="RiskMatrix_RCM" view-data="ViewData" />
 
             </div>
             <div class="col-md-6 col-xs-12">

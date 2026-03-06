@@ -31,15 +31,15 @@ namespace HCML.Mechanical.Calculator
             int _lofNumber = occurence;
             string lof = string.Empty;
             if (_lofNumber == 1)
-                lof = "E";
+                lof = "A";
             else if (_lofNumber == 2)
-                lof = "D";
+                lof = "B";
             else if (_lofNumber == 3)
                 lof = "C";
             else if (_lofNumber == 4)
-                lof = "B";
+                lof = "D";
             else if (_lofNumber >= 5)
-                lof = "A";
+                lof = "E";
 
             int cofSev = severity;
 string rpni = $"{cofSev},{lof}";
