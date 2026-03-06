@@ -56,10 +56,15 @@ namespace HCML.Pipeline.ViewModels
             get
             {
                 var cof = MaxCof?.Item2;
-                if (int.TryParse(cof, out int result)) {
-                    return result;
+                switch (cof)
+                {
+                    case "A": return 1;
+                    case "B": return 2;
+                    case "C": return 3;
+                    case "D": return 4;
+                    case "E": return 5;
+                    default: return 1;
                 }
-                return 1;
             }
         }
 
@@ -70,6 +75,7 @@ namespace HCML.Pipeline.ViewModels
                 var scores = new[] {_cof.PeopleScore, _cof.AssetProductionScore,
                     _cof.EnvironmentScore, _cof.ReputationScore};
                 
+                // Letters are A(lowest)→E(highest), so Max() on string gives highest letter
                 var validScores = scores.Where(d => !string.IsNullOrEmpty(d.Item2)).ToList();
                 if (validScores.Any())
                 {
@@ -77,7 +83,7 @@ namespace HCML.Pipeline.ViewModels
                     return validScores.FirstOrDefault(d => d.Item2 == cof);
                 }
                 
-                return Tuple.Create("-", "1", "-");
+                return Tuple.Create("-", "A", "-");
             }
         }
 
