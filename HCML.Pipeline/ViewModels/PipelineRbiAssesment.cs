@@ -70,11 +70,14 @@ namespace HCML.Pipeline.ViewModels
                 var scores = new[] {_cof.PeopleScore, _cof.AssetProductionScore,
                     _cof.EnvironmentScore, _cof.ReputationScore};
                 
-                string cof = scores.Where(d => !string.IsNullOrEmpty(d.Item2)).Max(d => d.Item2);
-                if (string.IsNullOrEmpty(cof)) cof = "1";
-
-                var score = scores.FirstOrDefault(d => d.Item2 == cof);
-                return score;
+                var validScores = scores.Where(d => !string.IsNullOrEmpty(d.Item2)).ToList();
+                if (validScores.Any())
+                {
+                    string cof = validScores.Max(d => d.Item2);
+                    return validScores.FirstOrDefault(d => d.Item2 == cof);
+                }
+                
+                return Tuple.Create("-", "1", "-");
             }
         }
 
