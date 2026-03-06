@@ -6,63 +6,63 @@ namespace HCML.Pipeline.ViewModels
         
         #region CONSEQUENCE OF FAILURE
 
-        public static Dictionary<string, char> People
+        public static Dictionary<string, int> People
         {
             get
             {
-                return new Dictionary<string, char>()
+                return new Dictionary<string, int>()
                 {
-{"Slight injury/ Slight health effect" ,'E'},
-{"Minor injury/ Minor health effect"   ,'D'},
-{"Major injury/ Major health effect"   ,'C'},
-{"Single fatality/ Permanent total disability to single fatality" , 'B' },
-{"Multiple fatalities", 'A' }
+{"Slight injury/ Slight health effect" , 1},
+{"Minor injury/ Minor health effect"   , 2},
+{"Major injury/ Major health effect"   , 3},
+{"Single fatality/ Permanent total disability to single fatality" , 4 },
+{"Multiple fatalities", 5 }
 
                 };
             }
         }
 
-        public static Dictionary<string, char> Asset_Production
+        public static Dictionary<string, int> Asset_Production
         {
             get
             {
-                return new Dictionary<string, char>() {
-{"Slight Damage (<100K USD)",  'E' },
-{"Minor Damage (100K to 1M USD)",'D'},
-{"Local Damage (1M to 10M USD)",'C' },
-{"Major Damage (10M to 100M USD)",'B' },
-{"Extensive Damage (>100M USD)",'A' }
+                return new Dictionary<string, int>() {
+{"Slight Damage (<100K USD)",  1 },
+{"Minor Damage (100K to 1M USD)", 2},
+{"Local Damage (1M to 10M USD)", 3 },
+{"Major Damage (10M to 100M USD)", 4 },
+{"Extensive Damage (>100M USD)", 5 }
 
     };
             }
         }
 
-        public static Dictionary<string, char> Environment
+        public static Dictionary<string, int> Environment
         {
             get
             {
-                return new Dictionary<string, char>
+                return new Dictionary<string, int>
                 {
-{"Slight Effect (within fence, no exceedance)",'E' },
-{"Minor Effect (temporary contamination/ single exceedance)",'D'},
-{"Local Effect (recoverable environmental loss/ repeated exceedance)",'C'},
-{"Major Effect (severe damage recoverable/ extended exceedance)",'B'},
-{"Masive Effect (widespeed, chronic effects/ constant high exceedance)",'A'}
+{"Slight Effect (within fence, no exceedance)", 1 },
+{"Minor Effect (temporary contamination/ single exceedance)", 2},
+{"Local Effect (recoverable environmental loss/ repeated exceedance)", 3},
+{"Major Effect (severe damage recoverable/ extended exceedance)", 4},
+{"Masive Effect (widespeed, chronic effects/ constant high exceedance)", 5}
 
                 };
             }
         }
-        public static Dictionary<string, char> Reputation
+        public static Dictionary<string, int> Reputation
         {
             get
             {
-                return new Dictionary<string, char>
+                return new Dictionary<string, int>
                 {
-{"Slight Impact (Public awareness)",            'E'},
-{"Limited Impact (local public/media)",             'D'},
-{"Considerable Impact(region/ state public/ media)",'C'},
-{"National Impact(extensive adverse media)",        'B'},
-{"International Impact(extensive adverse media)",   'A'}
+{"Slight Impact (Public awareness)",            1},
+{"Limited Impact (local public/media)",             2},
+{"Considerable Impact(region/ state public/ media)", 3},
+{"National Impact(extensive adverse media)",        4},
+{"International Impact(extensive adverse media)",   5}
 
                 };
             }

@@ -214,7 +214,8 @@
     $(function(){
         let plot = '@Model.RPNi';
         var spl=plot.split(',',2);
-         mapMatrix({ cof: spl[0], lof: spl[1], totalPl: 0 });
+         // Swap arguments so mapMatrix builds value.cof + "_" + value.lof as B_5 instead of 5_B
+         mapMatrix({ cof: spl[1], lof: spl[0], totalPl: 0 });
     })
     </script>
 }

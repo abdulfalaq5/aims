@@ -206,7 +206,9 @@
                         method: 'GET',
                         success: function (d) {
                             console.log(d);
-                            mapMatrix({ cof: d.maxCofScore, lof: d.maxPofScore, totalPl: 1 });
+                            // Risk matrix data-coords are LOF_COF e.g A_1.
+                            // mapMatrix uses value.cof + '_' + value.lof, so we swap them.
+                            mapMatrix({ cof: d.maxPofScore, lof: d.maxCofScore, totalPl: 1 });
                         },
                         error: function (msg) {
                             alert('error:'+msg.responseText);
