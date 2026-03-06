@@ -42,10 +42,10 @@ namespace HCML.Mechanical.Calculator
                 lof = "E";
 
             int cofSev = severity;
-string rpni = $"{cofSev},{lof}";
-RCMAsset.RPNi = rpni;
+            string rpni = $"{lof},{cofSev}";
+            RCMAsset.RPNi = rpni;
 
-var matrix = RcmMatrix.GetMatrix(lof, cofSev); // 1x saja
+            var matrix = RcmMatrix.GetMatrix(lof, cofSev); // 1x saja
 
 Console.WriteLine($"[DEBUG] Matrix found: LOF={lof}");
 Console.WriteLine($"[DEBUG] Matrix found: cofSev={cofSev}");

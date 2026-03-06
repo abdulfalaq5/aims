@@ -53,11 +53,11 @@
                 <div class="form-group">
                     <label asp-for="Oi"></label>
                     <select asp-for="Oi" class="form-control" disabled>
-                        <option value="5">A (Frequent)</option>
-                        <option value="4">B (Probable)</option>
+                        <option value="1">A (Frequent)</option>
+                        <option value="2">B (Probable)</option>
                         <option value="3">C (Possible)</option>
-                        <option value="2">D (Unlikely)</option>
-                        <option value="1">E (Remote)</option>
+                        <option value="4">D (Unlikely)</option>
+                        <option value="5">E (Remote)</option>
                     </select>
                     <span asp-validation-for="Oi" class="text-danger"></span>
                 </div>
@@ -217,9 +217,16 @@
     <script type="text/javascript">
     $(function(){
         let plot = '@Model.RPNi';
-        var spl=plot.split(',',2);
-         // Swap arguments so mapMatrix builds value.cof + "_" + value.lof as B_5 instead of 5_B
-         mapMatrix({ cof: spl[1], lof: spl[0], totalPl: 0 });
+        if (plot && plot.indexOf(',') > -1) {
+            var spl = plot.split(',', 2);
+            var p0 = spl[0].trim();
+            var p1 = spl[1].trim();
+            var lof = isNaN(p0) ? p0 : p1;
+            var sev = isNaN(p0) ? p1 : p0;
+            // mapMatrix builds value.cof + "_" + value.lof 
+            // We pass cof: lof (e.g. 'A', 'B'), lof: sev (e.g. '1', '2')
+            mapMatrix({ cof: lof, lof: sev, totalPl: 0 });
+        }
     })
     </script>
 }
