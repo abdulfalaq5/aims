@@ -70,7 +70,8 @@ var PipelineAsset = /** @class */ (function () {
             error: function (d) {
                 console.log(d);
                 alert(d.responseText);
-            }, success: function (msg) {
+            },
+            success: function (msg) {
                 $('#pipelineRbiRuns').html('');
                 $.each(msg, function (k, val) {
                     console.log('data-->' + val);

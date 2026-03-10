@@ -131,29 +131,28 @@ namespace HCML.Web.Controllers
             }
 
 
-            if (ModelState.IsValid)
+            try
             {
-                try
+                model.CreatedOn = GetIndonesiaNow();
+                model.CreatedBy ??= User?.Identity?.Name ?? "system";
+                _context.PV_FFS.Add(model);
+                _context.SaveChanges();
+
+                if (model.ComponentIds.HasValue)
                 {
-                    model.CreatedOn = DateTime.Now;
-                    _context.PV_FFS.Add(model);
-                    _context.SaveChanges();
-
-
-                    Console.WriteLine($"✅ Data FFS berhasil disimpan ID={model.ID}");
-                    TempData["Success"] = "Data FFS berhasil disimpan.";
-
-                    return RedirectToAction(nameof(Index));
+                    var summary = BuildFssSummary(model.lvl1asses, model.lvl2asses);
+                    _unitofwork.MechanicalStaticRepository.UpdateFssSummary(model.ComponentIds.Value, summary);
+                    _unitofwork.Save();
                 }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"❌ ERROR Create: {ex.Message}");
-                    ModelState.AddModelError("", "Gagal menyimpan data: " + ex.Message);
-                }
+
+                Console.WriteLine($"✅ Data FFS berhasil disimpan ID={model.ID}");
+                TempData["Success"] = "Data FFS berhasil disimpan.";
+                return RedirectToAction(nameof(Index));
             }
-            else
+            catch (Exception ex)
             {
-               Console.WriteLine("⚠️ ModelState invalid");
+                Console.WriteLine($"❌ ERROR Create: {ex.Message}");
+                ModelState.AddModelError("", "Gagal menyimpan data: " + ex.Message);
             }
                         string[] categories;
                         categories = new[]
@@ -261,6 +260,43 @@ namespace HCML.Web.Controllers
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        private static string BuildFssSummary(string? lvl1, string? lvl2)
+        {
+            var l1 = (lvl1 ?? string.Empty).Trim();
+            var l2 = (lvl2 ?? string.Empty).Trim();
+
+            if (!string.IsNullOrEmpty(l2) && !string.IsNullOrEmpty(l1))
+            {
+                return $"L1: {l1} | L2: {l2}";
+            }
+
+            if (!string.IsNullOrEmpty(l2))
+            {
+                return l2;
+            }
+
+            if (!string.IsNullOrEmpty(l1))
+            {
+                return l1;
+            }
+
+            return "-";
+        }
+
+        private static DateTime GetIndonesiaNow()
+        {
+            try
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById("Asia/Jakarta");
+                return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz);
+            }
+            catch (TimeZoneNotFoundException)
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
+                return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz);
+            }
         }
     }
 }

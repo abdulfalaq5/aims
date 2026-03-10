@@ -152,7 +152,8 @@ var MechanicalAsset = /** @class */ (function () {
                     rows += "</tr>";
                     $('table#tbReportFile tbody').append(rows);
                 });
-            }, error: function (msg) {
+            },
+            error: function (msg) {
                 console.log(msg);
                 alert(msg.responseText);
             }
@@ -160,15 +161,22 @@ var MechanicalAsset = /** @class */ (function () {
     };
     MechanicalAsset.prototype.mapMatrixTableId = function (value, tableId) {
         console.log('mapMatrix Table ID:' + tableId + 'for :' + value.rank + ',' + value.totalAsset);
-        var initTemplate = "<a href=" + value.url + " class='dashboard-link' target='_blank'>" + value.totalAsset + "</a>";
+        var initTemplate = "<a href='" + (value.url + '&type=rbi') + "' class='dashboard-link' target='_blank'>" + value.totalAsset + "</a>";
+        //"<a href=" + value.url + " class='dashboard-link' target='_blank'>" + value.totalAsset + "</a>";
         var initialSlug = "[data-coords= '" + value.rank + "']";
+        var planSlug = "[data-coords= '" + value.rank + "-plan']";
+        var planTemplate = "<a href='" + (value.url + '&type=plandate') + "' class='dashboard-link' target='_blank'> " + value.totalAssetPlanDate + "</a>";
+        //"<a href=" + value.url + " class='dashboard-link' target='_blank'>" + value.totalAssetPlanDate + "</a>";
+        var planInspectionSlug = "[data-coords= '" + value.rank + "-plan-inspection']";
+        var planInspectionTemplate = "<a href='" + (value.url + '&type=plandate-inspection') + "' class='dashboard-link' target='_blank'>" + value.totalAssetPlanDateWithInspection + "</a>";
         $("table#risk td").each(function (e) {
             $(this).removeClass(' cell-bold');
         });
         // Place coordinates
-        $("table#" + tableId + " td" + initialSlug).html(initTemplate);
-        $("table#" + tableId + " td" + initialSlug).addClass('');
+        $("table#" + tableId + " td" + initialSlug).html(initTemplate).addClass('');
+        // $("table#" + tableId + " td" + initialSlug).addClass('');
+        $("table#" + tableId + " td" + planSlug).html(planTemplate);
+        $("table#" + tableId + " td" + planInspectionSlug).html(planInspectionTemplate);
     };
     return MechanicalAsset;
 }());
-export {};

@@ -88,8 +88,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="material_yield" asp-for="material_yield"
-                    value="" step="any"
+                    id="material_yield" asp-for="material_yield" step="any"
   
                   />
                   <input
@@ -178,8 +177,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="material_ultimate" asp-for="material_ultimate"
-                    value="" step="any"
+                    id="material_ultimate" asp-for="material_ultimate" step="any"
                   />
                   <input
                     type="text"
@@ -212,8 +210,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="standard_tc" asp-for="standard_tc"
-                    value="" step="any"
+                    id="standard_tc" asp-for="standard_tc" step="any"
                     readonly
                   />
                   <input
@@ -240,7 +237,7 @@
               </div>
               <div class="form-group">
                 <label>Spec. Pipe Thickness (If nominal thickness not conform to standard schedule)</label>
-                <input type="number" id="spec_pipe" asp-for="spec_pipe" class="form-control" value="" step="any" />
+                <input type="number" id="spec_pipe" asp-for="spec_pipe" class="form-control" step="any" />
                 <p>(leave empty if you want to retrieve data from the schedule)</p>
                   <span asp-validation-for="spec_pipe" class="text-danger"></span>
               </div>
@@ -255,8 +252,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="pipeMax" asp-for="pipeMax"
-                    value="" step="any"
+                    id="pipeMax" asp-for="pipeMax" step="any"
                   />
                   <input
                     type="text"
@@ -289,8 +285,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="max_oper" asp-for="max_oper"
-                    value="" step="any"
+                    id="max_oper" asp-for="max_oper" step="any"
                   />
                   <input
                     type="text"
@@ -316,7 +311,7 @@
               </div>
               <div class="form-group">
                 <label>Safety Factor</label>
-                <input type="number" id="safety_factor" asp-for="safety_factor" class="form-control" value="" step="any" />
+                <input type="number" id="safety_factor" asp-for="safety_factor" class="form-control" step="any" />
                   <span asp-validation-for="safety_factor" class="text-danger"></span>
               </div>
             </div>
@@ -354,8 +349,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="actual_pipe" asp-for="actual_pipe"
-                    value="" step="any"
+                    id="actual_pipe" asp-for="actual_pipe" step="any"
                   />
                   <input
                     type="text"
@@ -386,8 +380,7 @@
                 <input
                   type="text"
                   class="form-control text-warning"
-                  id="thick_diff" asp-for="thick_diff"
-                  value="" step="any"
+                  id="thick_diff" asp-for="thick_diff" step="any"
                   readonly
                 />
               </div>
@@ -418,8 +411,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="max_depth" asp-for="max_depth"
-                    value="" step="any"
+                    id="max_depth" asp-for="max_depth" step="any"
                   />
                   <input
                     type="text"
@@ -448,8 +440,7 @@
                 <input
                   type="text"
                   class="form-control text-center"
-                  id="thick_loss" asp-for="thick_loss"
-                  value="" step="any"
+                  id="thick_loss" asp-for="thick_loss" step="any"
                   readonly
                 />
               </div>
@@ -464,8 +455,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="long_ex" asp-for="long_ex"
-                    value="" step="any"
+                    id="long_ex" asp-for="long_ex" step="any"
                   />
                   <input
                     type="text"
@@ -534,8 +524,7 @@
                   <input
                     type="text"
                     class="form-control text-center"
-                    id="distance_nea" asp-for="distance_nea"
-                    value="" step="any"
+                    id="distance_nea" asp-for="distance_nea" step="any"
                   />
                   <input
                     type="text"
@@ -567,8 +556,7 @@
                   type="text"
                   class="form-control text-center"
                   id="pit_int_conc" 
-                  asp-for="pit_int_conc"
-                  value="" step="any"
+                  asp-for="pit_int_conc" step="any"
                   readonly
                 />
               </div>
@@ -585,8 +573,7 @@
                   <input
                     type="text"
                     class="form-control text-center"
-                    id="maximum_depth" asp-for="maximum_depth"
-                    value="" step="any"
+                    id="maximum_depth" asp-for="maximum_depth" step="any"
                   />
                   <input
                     type="text"
@@ -691,7 +678,7 @@
               </div>
               <div class="form-group">
                 <label>Pit Depth Considered</label>
-                <input type="text" class="form-control text-center" id="pit_depth_cons" asp-for="pit_depth_cons" value="" step="any" readonly />
+                <input type="text" class="form-control text-center" id="pit_depth_cons" asp-for="pit_depth_cons" step="any" readonly />
               </div>
             </div>
             <div class="col-md-4 offset-md-4">
@@ -704,8 +691,7 @@
                   <input
                     type="text"
                     class="form-control text-center"
-                    id="wall_thick" asp-for="wall_thick"
-                    value="" step="any"
+                    id="wall_thick" asp-for="wall_thick" step="any"
                     readonly
                   />
                   <input
@@ -718,7 +704,7 @@
               </div>
               <div class="form-group">
                 <label>Max. Allowable Long. Extent of Corroded Area</label>
-                <input type="text" class="form-control text-center" id="max_allow_long" asp-for="max_allow_long" value="" step="any" readonly />
+                <input type="text" class="form-control text-center" id="max_allow_long" asp-for="max_allow_long" step="any" readonly />
               </div>
             </div>
   
@@ -742,8 +728,7 @@
                   type="text"
                   class="form-control text-center"
                   id="conc"
-                  asp-for="conc"
-                  value="" step="any"
+                  asp-for="conc" step="any"
                   readonly
                 />
               </div
@@ -770,8 +755,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="ao" asp-for="ao"
-                    value="" step="any"
+                    id="ao" asp-for="ao" step="any"
                     readonly
                   />
                   <input
@@ -789,8 +773,7 @@
                 <input
                   type="number"
                   class="form-control text-center"
-                  id="z_factor_ori" asp-for="z_factor_ori"
-                  value="" step="any"
+                  id="z_factor_ori" asp-for="z_factor_ori" step="any"
                   readonly
                 />
               </div>
@@ -805,8 +788,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="so" asp-for="so"
-                    value="" step="any"
+                    id="so" asp-for="so" step="any"
                     readonly
                   />
                   <input
@@ -841,8 +823,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="sflow" asp-for="sflow"
-                    value="" step="any"
+                    id="sflow" asp-for="sflow" step="any"
                     readonly
                   />
                   <input
@@ -880,8 +861,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="pf1" asp-for="pf1"
-                    value="" step="any"
+                    id="pf1" asp-for="pf1" step="any"
                     readonly
                   />
                   <input
@@ -919,8 +899,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="pf2" asp-for="pf2"
-                    value="" step="any"
+                    id="pf2" asp-for="pf2" step="any"
                     readonly
                   />
                   <input
@@ -961,7 +940,7 @@
                 <input
                   type="number"
                   class="form-control text-center"
-                  value="" step="any"
+                  step="any"
                   id="bulg_m" asp-for="bulg_m"
                   readonly
                 />
@@ -976,8 +955,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="sf" asp-for="sf"
-                    value="" step="any"
+                    id="sf" asp-for="sf" step="any"
                     readonly
                   />
                   <input
@@ -1008,8 +986,7 @@
                 <input
                   type="number"
                   class="form-control text-center"
-                  id="bulg_stress_m" asp-for="bulg_stress_m"
-                  value="" step="any"
+                  id="bulg_stress_m" asp-for="bulg_stress_m" step="any"
                   readonly
                 />
               </div>
@@ -1023,8 +1000,7 @@
                   <input
                     type="number"
                     class="form-control text-center"
-                    id="sf_mod" asp-for="sf_mod"
-                    value="" step="any"
+                    id="sf_mod" asp-for="sf_mod" step="any"
                     readonly
                   />
                   <input
@@ -1068,8 +1044,7 @@
                 <input
                   type="text"
                   class="form-control text-center"
-                  id="eval_ori_b31g" asp-for="eval_ori_b31g"
-                  value="" step="any"
+                  id="eval_ori_b31g" asp-for="eval_ori_b31g" step="any"
                   readonly
                 />
               </div>
@@ -1090,8 +1065,7 @@
                 <input
                   type="text"
                   class="form-control text-center"
-                  id="eval_mod_b31g" asp-for="eval_mod_b31g"
-                  value="" step="any"
+                  id="eval_mod_b31g" asp-for="eval_mod_b31g" step="any"
                   readonly
                 />
               </div>
@@ -1123,8 +1097,7 @@
                 <input
                   type="number"
                   class="form-control text-center"
-                  id="safe_opert" asp-for="safe_opert"
-                  value="" step="any"
+                  id="safe_opert" asp-for="safe_opert" step="any"
                   readonly
                 />
                   <input
@@ -1161,8 +1134,7 @@
                 <input
                   type="text"
                   class="form-control text-center"
-                  id="safe_rev_b31g" asp-for="safe_rev_b31g"
-                  value="" step="any"
+                  id="safe_rev_b31g" asp-for="safe_rev_b31g" step="any"
                   readonly
                 />
                   <input
@@ -1217,8 +1189,7 @@
                 type="text"
                 class="form-control text-center"
                 id="eval_w_ori"
-                asp-for="eval_w_ori"
-                value="" step="any"
+                asp-for="eval_w_ori" step="any"
                 readonly
               />
             </div>
@@ -1228,8 +1199,7 @@
                 type="text"
                 class="form-control text-center"
                 id="eval_w_mod"
-                asp-for="eval_w_mod"
-                value="" step="any"
+                asp-for="eval_w_mod" step="any"
                 readonly
               />
             </div>
@@ -1537,8 +1507,34 @@
   let data3elevenM = [];
   let data3twelveM = [];
   let thick_loss_val = 0;
+  const minusAlertMessage = 'Some values entered are negative. Please check your input again.';
+
+  function enforceNonNegative(inputElement) {
+    if (!inputElement) return;
+    if (inputElement.readOnly || inputElement.disabled) return;
+    const rawValue = inputElement.value;
+    if (rawValue === '' || rawValue === '-' || rawValue === '.' || rawValue === '-.') return;
+
+    const parsedValue = Number(rawValue);
+    if (!Number.isFinite(parsedValue)) return;
+
+    if (parsedValue < 0) {
+      inputElement.value = Math.abs(parsedValue);
+      if (inputElement.dataset.minusAlertShown !== '1') {
+        alert(minusAlertMessage);
+        inputElement.dataset.minusAlertShown = '1';
+      }
+    } else {
+      inputElement.dataset.minusAlertShown = '0';
+    }
+  }
   
   $(document).ready(function () {
+    const numericSelector = 'input[type="number"], input[type="text"]';
+    $(document).on('input change blur', numericSelector, function () {
+      enforceNonNegative(this);
+    });
+
     getNormalized();
     $("#pipeMax").change(function () {
           val = $(this).val();

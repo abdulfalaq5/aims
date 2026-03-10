@@ -97,30 +97,21 @@ namespace HCML.Web.Controllers
             }
 
 
-            if (ModelState.IsValid)
+            try
             {
-                try
-                {
-                    model.CreatedOn = DateTime.Now;
-                    _context.Pipeline_FFS.Add(model);
-                    _context.SaveChanges();
+                model.CreatedOn = GetIndonesiaNow();
+                model.CreatedBy ??= User?.Identity?.Name ?? "system";
+                _context.Pipeline_FFS.Add(model);
+                _context.SaveChanges();
 
-
-
-                    Console.WriteLine($"✅ Data FFS berhasil disimpan ID={model.Id}");
-                    TempData["Success"] = "Data FFS berhasil disimpan.";
-
-                    return RedirectToAction(nameof(Index));
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"❌ ERROR Create: {ex.Message}");
-                    ModelState.AddModelError("", "Gagal menyimpan data: " + ex.Message);
-                }
+                Console.WriteLine($"✅ Data FFS berhasil disimpan ID={model.Id}");
+                TempData["Success"] = "Data FFS berhasil disimpan.";
+                return RedirectToAction(nameof(Index));
             }
-            else
+            catch (Exception ex)
             {
-               Console.WriteLine("⚠️ ModelState invalid");
+                Console.WriteLine($"❌ ERROR Create: {ex.Message}");
+                ModelState.AddModelError("", "Gagal menyimpan data: " + ex.Message);
             }
 
             var pipelines = _context.Pipelines.ToList();
@@ -206,6 +197,20 @@ namespace HCML.Web.Controllers
                 _context.SaveChanges();
             }
             return RedirectToAction(nameof(Index));
+        }
+
+        private static DateTime GetIndonesiaNow()
+        {
+            try
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById("Asia/Jakarta");
+                return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz);
+            }
+            catch (TimeZoneNotFoundException)
+            {
+                var tz = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
+                return TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, tz);
+            }
         }
     }
 }

@@ -41,7 +41,7 @@ function mapMatrix(value) {
 function mapMatrixTableId(value, tableId) {
     console.log('mapMatrix Table ' + tableId + 'for :' + value.cof + ',' + value.lof);
     var initTemplate = "<a href=" + value.url + " class='dashboard-link' target='_blank'>" + value.totalPl + "</a>", finalTemplate = "<h3 class='finalValue'>Final</h3>";
-    var initialSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']", finalSlug = "[data-coords= '" + value.lof + "_" + value.cof + "']";
+    var initialSlug = "[data-coords= '" + value.cof + "_" + value.lof + "']", finalSlug = "[data-coords= '" + value.cof + "_" + value.lof + "']";
     $("table#risk td").each(function (e) {
         $(this).removeClass(' cell-bold');
     });
@@ -107,10 +107,8 @@ function loadRBIAssesment(platformid) {
         method: 'GET',
         success: function (d) {
             $('#rbiAssesments').append('<option></option>');
-
             var activeId = null;
             var firstId = null;
-
             $.each(d, function (k, data) {
                 var opt = "<option value='" + data.assesmentDataID + "'";
                 if (data.isActive) {
@@ -119,10 +117,10 @@ function loadRBIAssesment(platformid) {
                 }
                 opt += ">" + data.title + (data.isActive ? " (Active)" : "") + "</option>";
                 $('#rbiAssesments').append(opt);
-                if (firstId === null) firstId = data.assesmentDataID;
+                if (firstId === null)
+                    firstId = data.assesmentDataID;
             });
-
-            // Auto-select active (or first) assessment and load its result
+            // Auto-select active (or first) assessment and trigger load
             var selectedId = activeId !== null ? activeId : firstId;
             if (selectedId !== null) {
                 $('#rbiAssesments').val(selectedId);

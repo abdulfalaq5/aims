@@ -14,6 +14,7 @@
 <section class="content container-fluid">
 
   <form asp-action="Create" method="post">
+  @Html.AntiForgeryToken()
   <div class="box-body">
     <div class="text-center">
       <h1 class="display-4">Piping</h1>
@@ -94,7 +95,7 @@
                           type="number"
                           id="long_grid"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                         />
                       </div>
                       </div>
@@ -110,7 +111,7 @@
                               type="number"
                               id="circ_grid"
                               class="form-control text-center"
-                              value="" step="any"
+                              step="any"
                             />
                           </div>
                         </div>
@@ -149,7 +150,7 @@
                           type="number"
                           id="grid"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                         />
                       </div>
                       </div>
@@ -165,7 +166,7 @@
                               type="number"
                               id="gridSpacing"
                               class="form-control text-center"
-                              value="" step="any"
+                              step="any"
                             />
                           </div>
                         </div>
@@ -182,7 +183,7 @@
                           type="number"
                           id="grid_spacing"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                         />
                       </div>
                       </div>
@@ -198,7 +199,7 @@
                               type="number"
                               id="long_grid_spacing"
                               class="form-control text-center"
-                              value="" step="any"
+                              step="any"
                             />
                           </div>
                         </div>
@@ -218,11 +219,15 @@
             <div class="box-body">
               <div class="row">
                 <div class="col-md-4">
-                  <label>Tag Number</label>
-                  <select
-                  asp-items="@ViewBag.MechanicalComponents"
-                  asp-for="ComponentIds"
-                  class="form-control select2" id="tag_number"></select>
+                  <div class="form-group">
+                    <label>Tag Number</label>
+                    <select
+                      asp-items="@ViewBag.MechanicalComponents"
+                      asp-for="ComponentIds"
+                      class="form-control select2"
+                      id="tag_number"
+                    ></select>
+                  </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group">
@@ -250,11 +255,11 @@
                   <div class="form-group">
                     <label>Year Built</label>
                     <input
-                      type="text"
+                      type="number"
                       class="form-control text-center"
                       id="year_built"
                       asp-for="year_built"
-                      value="" step="any"
+                      step="1"
                     />
                     <span asp-validation-for="year_built" class="text-danger"></span>
                   </div>
@@ -271,7 +276,7 @@
                         id="design_p"
                         asp-for="design_p"
                         class="form-control text-center"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -291,7 +296,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" id="supplementl_loads" 
-                        asp-for="supplementl_loads" class="form-control text-center" value="" step="any" />
+                        asp-for="supplementl_loads" class="form-control text-center" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
@@ -312,8 +317,7 @@
                       <input
                         type="number"
                         class="form-control text-center"
-                        id="ma" asp-for="ma"
-                        value="" step="any"
+                        id="ma" asp-for="ma" step="any"
                       />
                       <input
                         type="text"
@@ -337,7 +341,7 @@
                         id="designT"
                         asp-for="designT"
                         class="form-control text-center"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -360,8 +364,7 @@
                         type="number"
                         class="form-control text-center"
                         id="rb"
-                        asp-for="rb"
-                        value="" step="any"
+                        asp-for="rb" step="any"
                       />
                       <input
                         type="text"
@@ -377,7 +380,7 @@
                   <div class="form-group">
                     <label>Joint Efficiency (E)</label>
                     <input type="number" id="joint_e" 
-                        asp-for="joint_e" class="form-control text-center" value="" step="any" />
+                        asp-for="joint_e" class="form-control text-center" step="any" />
                       <span asp-validation-for="joint_e" class="text-danger"></span>
                   </div>
                 </div>
@@ -388,7 +391,7 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="number" class="form-control text-center" id="weight" asp-for="weight" value="" step="any" />
+                      <input type="number" class="form-control text-center" id="weight" asp-for="weight" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
@@ -410,7 +413,7 @@
                         type="number"
                         id="outside_d" asp-for="outside_d"
                         class="form-control text-center"
-                        value="" step="any"
+                        step="any"
                       />
                       <input
                         type="text"
@@ -434,7 +437,7 @@
                         id="nominal_t"
                         asp-for="nominal_t"
                         class="form-control text-center"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -458,7 +461,7 @@
                         id="allow_stress"
                         asp-for="allow_stress"
                         class="form-control text-center"
-                        value="" step="any"
+                        step="any"
                       />
                       <input
                         type="text"
@@ -478,7 +481,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" class="form-control text-center" id="groove" 
-                      asp-for="groove" value="" step="any" />
+                      asp-for="groove" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
@@ -498,12 +501,12 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" class="form-control text-center" id="half_apex" 
-                      asp-for="half_apex" value="" step="any" />
+                      asp-for="half_apex" step="any" />
 
                       <input
                         type="text"
                         class="form-control text-center"
-                        value="degress"
+                        value="degrees"
                         readonly
                       />
                       <span asp-validation-for="half_apex" class="text-danger"></span>
@@ -520,7 +523,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" class="form-control text-center" id="load_con" 
-                      asp-for="load_con" value="" step="any" />
+                      asp-for="load_con" step="any" />
 
                       <input
                         type="text"
@@ -542,7 +545,7 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" class="form-control text-center" id="strain_con" 
-                      asp-for="strain_con" value="" step="any" />
+                      asp-for="strain_con" step="any" />
 
                       <input
                         type="text"
@@ -564,12 +567,12 @@
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
                       <input type="number" class="form-control text-center" id="piping_bend" 
-                      asp-for="piping_bend" value="" step="any" />
+                      asp-for="piping_bend" step="any" />
 
                       <input
                         type="text"
                         class="form-control text-center"
-                        value="degress"
+                        value="degrees"
                         readonly
                       />
                       <span asp-validation-for="piping_bend" class="text-danger"></span>
@@ -584,7 +587,7 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="number" class="form-control text-center" id="grooveR"  asp-for="grooveR" value="" step="any"  />
+                      <input type="number" class="form-control text-center" id="grooveR"  asp-for="grooveR" step="any"  />
                       <input
                         type="text"
                         class="form-control text-center"
@@ -602,7 +605,7 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="number" class="form-control text-center" id="groove_length" asp-for="groove_length" value="" step="any" />
+                      <input type="number" class="form-control text-center" id="groove_length" asp-for="groove_length" step="any" />
                       <input
                         type="text"
                         class="form-control text-center"
@@ -622,7 +625,7 @@
                       class="d-grid gap-1"
                       style="display: grid; grid-template-columns: 4fr 1fr"
                     >
-                      <input type="text" class="form-control text-center" id="pipe_mat" asp-for="pipe_mat" value="" step="any" />
+                      <input type="text" class="form-control text-center" id="pipe_mat" asp-for="pipe_mat" step="any" />
                       <span asp-validation-for="pipe_mat" class="text-danger"></span>
                     </div>
                   </div>
@@ -662,7 +665,7 @@
                             type="number"
                             id="corrosion_rate" asp-for="corrosion_rate"
                             class="form-control text-center"
-                            value="" step="any"
+                            step="any"
                           />
                           <input
                             type="text"
@@ -686,7 +689,7 @@
                             id="loss"
                             asp-for="loss"
                             class="form-control text-center"
-                            value="" step="any"
+                            step="any"
                           />
                           <input
                             type="text"
@@ -708,7 +711,7 @@
                           <input
                             type="number"
                             class="form-control text-center bg-warning text-dark"
-                            value="" step="any"
+                            step="any"
                             id="tam"
                             asp-for="tam"
                             readonly
@@ -729,8 +732,7 @@
                           type="number"
                           class="form-control text-center"
                           id="remaining_s" 
-                          asp-for="remaining_s"
-                          value="" step="any"
+                          asp-for="remaining_s" step="any"
                         />
                         <span asp-validation-for="remaining_s" class="text-danger"></span>
                       </div>
@@ -745,7 +747,7 @@
                           <input
                             type="number"
                             class="form-control text-center"
-                            value="" step="any"
+                            step="any"
                             id="fca"
                             asp-for="fca"
                           />
@@ -770,8 +772,7 @@
                             type="number"
                             class="form-control text-center"
                             id="fca_local"
-                            asp-for="fca_local"
-                            value="" step="any"
+                            asp-for="fca_local" step="any"
                           />
                           <input
                             type="text"
@@ -795,7 +796,7 @@
                             id="lmsd"
                             asp-for="lmsd"
                             class="form-control text-center"
-                            value="" step="any"
+                            step="any"
                           />
                           <input
                             type="text"
@@ -813,8 +814,7 @@
                           type="text"
                           class="form-control text-center bg-warning text-dark fw-bold"
                           id="category"
-                            asp-for="category"
-                          value="" step="any"
+                            asp-for="category" step="any"
                           readonly
                         />
                       </div>
@@ -867,7 +867,7 @@
                           type="number"
                           id="tmm" asp-for="tmm"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -890,7 +890,7 @@
                           type="number"
                           id="dL" asp-for="dL"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -911,7 +911,7 @@
                           type="number"
                           id="rtS" asp-for="rtS"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -933,7 +933,7 @@
                           type="number"
                           id="tml" asp-for="tml"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -957,7 +957,7 @@
                           type="number"
                           id="tsam" asp-for="tsam"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -979,7 +979,7 @@
                           type="number"
                           id="tcam" asp-for="tcam"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -992,7 +992,7 @@
                     </div>
 
                     <div class="form-group">
-                      <label>tlimin</label>
+                      <label>tlmin</label>
                       <div
                         class="d-grid gap-1"
                         style="display: grid; grid-template-columns: 4fr 1fr"
@@ -1001,7 +1001,7 @@
                           type="number"
                           id="tlmin" asp-for="tlmin"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1023,7 +1023,7 @@
                           type="number"
                           id="tcmin" asp-for="tcmin"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1045,7 +1045,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="mawpr" asp-for="mawpr" readonly
                         />
                         <input
@@ -1068,7 +1068,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="mawpc" asp-for="mawpc" readonly
                         />
                         <input
@@ -1091,7 +1091,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="criteria" asp-for="criteria" readonly
                         />
                       </div>
@@ -1105,7 +1105,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="thickness_based" asp-for="thickness_based" readonly
                     />
                   </div>
@@ -1116,7 +1116,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="mawp_based" asp-for="mawp_based" readonly
                     />
                   </div>
@@ -1127,7 +1127,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="minimum_thickness" asp-for="minimum_thickness" readonly
                     />
                   </div>
@@ -1147,7 +1147,7 @@
                           type="number"
                           id="tmmlvl1local" asp-for="tmmlvl1local"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1170,7 +1170,7 @@
                           type="number"
                           id="mawpclvl1local" asp-for="mawpclvl1local"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1191,7 +1191,7 @@
                           type="number"
                           id="rtSlvl1local" asp-for="rtSlvl1local"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                       </div>
@@ -1209,7 +1209,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="lamda" asp-for="lamda" readonly
                         />
                       </div>
@@ -1225,7 +1225,7 @@
                           type="number"
                           id="mawpllvl1local" asp-for="mawpllvl1local"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1248,7 +1248,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="mtlvl1local" asp-for="mtlvl1local" readonly
                         />
                       </div>
@@ -1266,7 +1266,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="rsflvl1local" asp-for="rsflvl1local" readonly
                         />
                       </div>
@@ -1283,7 +1283,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="tlminlvl1local" asp-for="tlminlvl1local" readonly
                         />
                         <input
@@ -1304,7 +1304,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="long_result" asp-for="long_result" readonly
                     />
                   </div>
@@ -1315,7 +1315,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="circum_result" asp-for="circum_result" readonly
                     />
                   </div>
@@ -1327,7 +1327,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="limitlvl1local" asp-for="limitlvl1local"  readonly
                     />
                   </div>
@@ -1340,7 +1340,7 @@
                   <input
                     type="text"
                     class="form-control bg-warning text-dark fw-bold"
-                    value="" step="any" 
+                    step="any" 
                     id="lvl1asses"  asp-for="lvl1asses" readonly
                   />
                 </div>
@@ -1362,7 +1362,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tmmFCA" asp-for="tmmFCA"
                         readonly
                       />
@@ -1385,7 +1385,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tcminlvl2" asp-for="tcminlvl2"
                         readonly
                       />
@@ -1409,7 +1409,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tminlvl2" asp-for="tminlvl2"
                         readonly
                       />
@@ -1426,7 +1426,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawpclvl2" asp-for="mawpclvl2"
                         readonly
                       />
@@ -1449,7 +1449,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawpllvl2" asp-for="mawpllvl2"
                         readonly
                       />
@@ -1472,7 +1472,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawprA" asp-for="mawprA"
                         readonly
                       />
@@ -1495,7 +1495,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="criterialvl2" asp-for="criterialvl2" readonly
                       />
                     </div>
@@ -1508,7 +1508,7 @@
                   <input
                     type="text"
                     class="form-control bg-warning text-dark fw-bold"
-                    value="" step="any"
+                    step="any"
                     id="based_aver"  asp-for="based_aver" readonly
                   />
                 </div>
@@ -1519,7 +1519,7 @@
                   <input
                     type="text"
                     class="form-control bg-warning text-dark fw-bold"
-                    value="" step="any"
+                    step="any"
                     id="mawpc_criteria" asp-for="mawpc_criteria"  readonly
                   />
                 </div>
@@ -1540,7 +1540,7 @@
                           type="number"
                           id="tmmlvl2" asp-for="tmmlvl2"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1563,7 +1563,7 @@
                           type="number"
                           id="mawpclvl2local"  asp-for="mawpclvl2local"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1584,7 +1584,7 @@
                           type="number"
                           id="rtSlvl2" asp-for="rtSlvl2"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                       </div>
@@ -1602,7 +1602,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="lamdalvl2" asp-for="lamdalvl2" readonly
                         />
                       </div>
@@ -1618,7 +1618,7 @@
                           type="number"
                           id="mawpllvl2local" asp-for="mawpllvl2local"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1640,7 +1640,7 @@
                           type="number"
                           id="aolvl22" asp-for="aolvl22"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -1661,7 +1661,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="ailvl2" asp-for="ailvl2" readonly
                         />
                         <input
@@ -1683,7 +1683,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="rsf_longlvl2" asp-for="rsf_longlvl2" readonly
                         />
                       </div>
@@ -1701,7 +1701,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="rsf_circumlvl2" asp-for="rsf_circumlvl2" readonly
                         />
                       </div>
@@ -1715,7 +1715,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="long_resultlvl2" asp-for="long_resultlvl2" readonly
                     />
                   </div>
@@ -1726,7 +1726,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="circum_resultlvl2" asp-for="circum_resultlvl2" readonly
                     />
                   </div>
@@ -1738,7 +1738,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="limitinglvl2" asp-for="limitinglvl2" readonly
                     />
                   </div>
@@ -1751,7 +1751,7 @@
                 <input
                   type="text"
                   class="form-control bg-warning text-dark fw-bold"
-                  value="" step="any"
+                  step="any"
                   id="lvl2asses" asp-for="lvl2asses"
                   readonly
                 />
@@ -1764,7 +1764,7 @@
                 <input
                   type="text"
                   class="form-control bg-warning text-dark fw-bold"
-                  value="" step="any"
+                  step="any"
                   id="additional_note"  asp-for="additional_note"
                   readonly
                 />
@@ -1794,7 +1794,6 @@
                         type="text"
                         id="tag_number_breakdown" name="tag_number"
                         class="form-control text-center"
-                        value="" step="any"
                         readonly
                       />
                   </div>
@@ -1867,24 +1866,24 @@
                           <th>@($"M{m}")</th>
                           @for (int c = 1; c <= 12; c++) {
                           <td>
-                            <input type="number" value="" step="any"
+                            <input type="number" step="any"
                             name="cip[@($"M{m}")][@($"C{c}")]" 
                             id="cip_M@(m)_C@(c)"
                             class="form-control text-center" readonly />
                           </td>
                           }
                           <td>
-                            <input type="number"  value="" step="any"
+                            <input type="number"  step="any"
                             name="ctp[@($"M{m}")]" id="ctp_M@(m)" class="form-control
                             text-center" readonly />
                           </td>
                             <td>
-                              <input type="number"  value="" step="any"
+                              <input type="number"  step="any"
                               name="ctpMetal[@($"M{m}")]" id="ctp_MetalC@(m)" class="form-control
                               text-center" readonly />
                             </td>
                           <td>
-                            <input type="number"  value="" step="any" id="gridS_M@(m)"
+                            <input type="number"  step="any" id="gridS_M@(m)"
                             name="grid[@($"M{m}")]" class="form-control
                             text-center" readonly />
                           </td>
@@ -1896,7 +1895,7 @@
                           <td>Ltdnl</td>
                           @for (int c = 1; c <= 12; c++) {
                           <td>
-                            <input type="number" value="" step="any"
+                            <input type="number" step="any"
                             name="ltdnl[@($"C{c}")]" id="ctp_C@(c)" class="form-control
                             text-center" readonly />
                           </td>
@@ -1910,7 +1909,7 @@
                             <td>Ltdnl Metal</td>
                             @for (int c = 1; c <= 12; c++) {
                             <td>
-                              <input type="number" value="" step="any"
+                              <input type="number" step="any"
                               name="ltdnlMetal[@($"C{c}")]" id="ctp_MetalM@(c)" class="form-control
                               text-center" readonly />
                             </td>
@@ -1951,7 +1950,7 @@
                       type="text"
                       id="componentTypeA"
                       class="form-control text-center"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -1966,7 +1965,7 @@
                       type="text"
                       id="assessment"
                       class="form-control text-center"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -2005,7 +2004,7 @@
                         id="Lloss"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2030,7 +2029,7 @@
                         id="fcaB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2055,7 +2054,7 @@
                         id="tnomB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2080,7 +2079,7 @@
                         id="trdB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2105,7 +2104,7 @@
                         id="tcB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2137,7 +2136,7 @@
                         id="tmmB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2162,7 +2161,7 @@
                         id="cB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2187,7 +2186,7 @@
                         id="sB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2212,7 +2211,7 @@
                         id="grooveRa"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2244,7 +2243,7 @@
                         id="fcaB4"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2270,7 +2269,7 @@
                         id="rTB4"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2289,7 +2288,7 @@
                         id="v70"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2313,7 +2312,7 @@
                         id="RTB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2328,7 +2327,7 @@
                           id="tmmFB"
                           class="form-control text-center"
                           style="width: 50%; display: inline-block;"
-                          value="" step="any"
+                          step="any"
                           readonly
                       />
                       ≥0,05
@@ -2341,7 +2340,7 @@
                               id="tmmFCAB"
                               class="form-control text-center"
                               style="width: 70%"
-                              value="" step="any"
+                              step="any"
                               readonly
                           />
                       </div>
@@ -2359,7 +2358,7 @@
                         id="u75"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2377,7 +2376,7 @@
                         id="lmsdB"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2402,7 +2401,7 @@
                         id="dTC"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
 
@@ -2434,7 +2433,7 @@
                         id="LU83"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2449,7 +2448,7 @@
                           id="LJ85"
                           class="form-control text-center"
                           style="width: 50%; display: inline-block;"
-                          value="" step="any"
+                          step="any"
                           readonly
                       />
                   </label>
@@ -2461,7 +2460,7 @@
                               id="Lu85"
                               class="form-control text-center"
                               style="width: 70%"
-                              value="" step="any"
+                              step="any"
                               readonly
                           />
                       </div>
@@ -2486,7 +2485,7 @@
                         id="LU91"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2503,7 +2502,7 @@
                         id="LU93"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2527,7 +2526,7 @@
                         id="LU95"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2552,7 +2551,7 @@
                         id="LU97"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2576,7 +2575,7 @@
                         id="LU99"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2602,7 +2601,7 @@
                         id="Lu101"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2626,7 +2625,7 @@
                         id="LuN103"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2650,7 +2649,7 @@
                         id="LuN105"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2674,7 +2673,7 @@
                         id="LuN108"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2691,7 +2690,7 @@
                         id="LuN113"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2710,7 +2709,7 @@
                         id="Lu103"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2734,7 +2733,7 @@
                         id="LuN118"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2759,7 +2758,7 @@
                         id="Lu105"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2784,7 +2783,7 @@
                         id="Lu108"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -2813,7 +2812,7 @@
                         id="Bv101"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2832,7 +2831,7 @@
                         id="Bv103"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2851,7 +2850,7 @@
                         id="Bv105"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2870,7 +2869,7 @@
                         id="Bv106"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2891,7 +2890,7 @@
                         id="Bv110"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2909,7 +2908,7 @@
                         id="Bv111"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2924,7 +2923,7 @@
                     type="text"
                     class="form-control text-center"
                     id="resultLvl1"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -2949,7 +2948,7 @@
                         id="LU136"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -2967,7 +2966,7 @@
                           id="LU141"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -2992,7 +2991,7 @@
                           id="LU148"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -3016,7 +3015,7 @@
                           id="LU150"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -3041,7 +3040,7 @@
                           id="LU152"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -3065,7 +3064,7 @@
                           id="LU156"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                       </div>
@@ -3083,7 +3082,7 @@
                           id="LU159"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -3109,7 +3108,7 @@
                         id="Bv132"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3122,7 +3121,7 @@
                     <input
                     type="text"
                     class="form-control text-center"
-                    value="" step="any"
+                    step="any"
                     id="resultLvl12" readonly
                   />
                   </div>
@@ -3134,7 +3133,7 @@
                     <input
                     type="text"
                     class="form-control text-center"
-                    value="" step="any"
+                    step="any"
                     id="resultLvl1Ass" readonly
                   />
                   </div>
@@ -3161,7 +3160,7 @@
                         id="LV176"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3186,7 +3185,7 @@
                         id="Bw146"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3211,7 +3210,7 @@
                         id="Bw147"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3236,7 +3235,7 @@
                         id="Bw148"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3261,7 +3260,7 @@
                         id="Bw149"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3291,7 +3290,7 @@
                         id="Bw153"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3316,7 +3315,7 @@
                         id="Bw154"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3341,7 +3340,7 @@
                         id="Bw155"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3366,7 +3365,7 @@
                         id="LV187"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3395,7 +3394,7 @@
                         id="Bw159"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3421,7 +3420,7 @@
                         id="Bw161"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3440,7 +3439,7 @@
                         id="Bw162"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3465,7 +3464,7 @@
                         id="Bw163"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3488,7 +3487,7 @@
                         id="Bw168"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3503,7 +3502,7 @@
                           id="Bi169"
                           class="form-control text-center"
                           style="width: 50%; display: inline-block;"
-                          value="" step="any"
+                          step="any"
                           readonly
                       /> 
                       ≥ 0.05</label
@@ -3515,7 +3514,7 @@
                         id="Bw169"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3533,7 +3532,7 @@
                         id="Bw170"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3551,7 +3550,7 @@
                         id="Bw172"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
 
@@ -3577,7 +3576,7 @@
                         id="Bw173"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
 
@@ -3607,7 +3606,7 @@
                         id="LV212"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3623,7 +3622,7 @@
                           id="LK214"
                           class="form-control text-center"
                           style="width: 10%; display: inline-block;"
-                          value="" step="any"
+                          step="any"
                           readonly
                       /></label
                   >
@@ -3634,7 +3633,7 @@
                         id="LV124"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3653,7 +3652,7 @@
                         id="LV217"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3672,7 +3671,7 @@
                         id="LV220"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3686,7 +3685,7 @@
                     type="text"
                     class="form-control text-center"
                     id="desicionL"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
               </div>
@@ -3705,7 +3704,7 @@
                         id="LV228"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3737,7 +3736,7 @@
                         id="LV237"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3762,7 +3761,7 @@
                         id="LV239"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3788,7 +3787,7 @@
                         id="LV241"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3814,7 +3813,7 @@
                         id="LV243"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3836,7 +3835,7 @@
                         id="LV246"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3854,7 +3853,7 @@
                         id="LV250"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3871,7 +3870,7 @@
                         id="LV254"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3885,7 +3884,7 @@
                     type="text"
                     class="form-control text-center"
                     id="resultLvl2"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -3909,7 +3908,7 @@
                         id="LV262"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3928,7 +3927,7 @@
                         id="LV266"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -3946,7 +3945,7 @@
                         id="LV268"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3973,7 +3972,7 @@
                         id="LV271"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -3997,7 +3996,7 @@
                         id="LV274"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4023,7 +4022,7 @@
                         id="LV276"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4048,7 +4047,7 @@
                         id="LV279"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4072,7 +4071,7 @@
                         id="LV282"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4096,7 +4095,7 @@
                         id="LV284"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4121,7 +4120,7 @@
                         id="LV286"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -4139,7 +4138,7 @@
                         id="LV288"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4165,7 +4164,7 @@
                         id="LV292"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4191,7 +4190,7 @@
                         id="LV296"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4215,7 +4214,7 @@
                         id="LV297"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4242,7 +4241,7 @@
                         id="LV300"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4266,7 +4265,7 @@
                         id="LV304"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4291,7 +4290,7 @@
                         id="LV305"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4316,7 +4315,7 @@
                         id="LV307"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -4334,7 +4333,7 @@
                         id="LV311"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -4351,7 +4350,7 @@
                         id="LU237"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4375,7 +4374,7 @@
                         id="LV317"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4400,7 +4399,7 @@
                         id="LV322"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4425,7 +4424,7 @@
                         id="LV325"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4677,7 +4676,7 @@
                         id="LV363"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4701,7 +4700,7 @@
                         id="LV366"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4725,7 +4724,7 @@
                         id="LV371"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4749,7 +4748,7 @@
                         id="LV375"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4773,7 +4772,7 @@
                         id="LV378"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4797,7 +4796,7 @@
                         id="LV382"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4824,7 +4823,7 @@
                         id="LV386"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4852,7 +4851,7 @@
                         id="LV391"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4880,7 +4879,7 @@
                         id="LV395"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4909,7 +4908,7 @@
                         id="LV399"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4938,7 +4937,7 @@
                         id="LV405"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4967,7 +4966,7 @@
                         id="LV408"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -4996,7 +4995,7 @@
                         id="LV411"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -5025,7 +5024,7 @@
                         id="LV414"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -5082,7 +5081,7 @@
                     type="text"
                     class="form-control text-center"
                     id="resultLvl21"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -5095,7 +5094,7 @@
                     type="text"
                     class="form-control text-center"
                     id="resultAssesmentLvl2"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -5125,7 +5124,7 @@
                           id="GJ46"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5148,7 +5147,7 @@
                         id="GJ47"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -5171,7 +5170,7 @@
                         id="GJ48"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -5218,7 +5217,7 @@
                           id="GBJ52"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5241,7 +5240,7 @@
                           id="GJ51"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5264,7 +5263,7 @@
                           id="GJ52"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5291,7 +5290,7 @@
                           id="GY46"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5314,7 +5313,7 @@
                           id="GY47"
                           class="form-control text-center"
                           style="width: 70%"
-                          value="" step="any"
+                          step="any"
                           readonly
                         />
                         <input
@@ -5344,7 +5343,7 @@
                     type="text"
                     class="form-control text-center"
                     id="GV51"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -5356,7 +5355,7 @@
                     type="text"
                     class="form-control text-center"
                     id="GV54"
-                    value="" step="any" readonly
+                    step="any" readonly
                   />
                   </div>
                 </div>
@@ -5475,7 +5474,7 @@
                         type="number"
                         id="GF60"
                         class="form-control text-center"
-                        value="" step="any" readonly
+                        step="any" readonly
                       />
                       <input
                         type="text"
@@ -5493,7 +5492,7 @@
                         type="number"
                         id="GM60"
                         class="form-control text-center"
-                        value="" step="any" readonly
+                        step="any" readonly
                       />
                       <input
                         type="text"
@@ -5511,7 +5510,7 @@
                         type="number"
                         id="GV60"
                         class="form-control text-center"
-                        value="" step="any" readonly
+                        step="any" readonly
                       />
                       <input
                         type="text"
@@ -5542,7 +5541,7 @@
                       id="GJ64"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5567,7 +5566,7 @@
                       id="GJ65"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5592,7 +5591,7 @@
                       id="GJ66"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5617,7 +5616,7 @@
                       id="GJ67"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5642,7 +5641,7 @@
                       id="GG68"
                       class="form-control text-center"
                       style="width: 40%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     /> &nbsp;
                     <input
@@ -5650,7 +5649,7 @@
                       id="GJ68"
                       class="form-control text-center"
                       style="width: 30%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5675,7 +5674,7 @@
                       id="GJ69"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -5696,7 +5695,7 @@
                         id="GAH64"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                     </div>
@@ -5714,7 +5713,7 @@
                         id="GAH69"
                         class="form-control text-center"
                         style="width: 70%"
-                        value="" step="any"
+                        step="any"
                         readonly
                       />
                       <input
@@ -5750,7 +5749,7 @@
                       id="BAA110"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5776,7 +5775,7 @@
                       id="BAA111"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5802,7 +5801,7 @@
                       id="BAA112"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5828,7 +5827,7 @@
                       id="BAA113"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5854,7 +5853,7 @@
                       id="BAA114"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -5891,7 +5890,7 @@
                     id="BAA117"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -5917,7 +5916,7 @@
                     id="BAA118"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -5955,7 +5954,7 @@
                     id="BAA125"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -5981,7 +5980,7 @@
                     id="BAA126"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -6007,7 +6006,7 @@
                     id="BAA127"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -6035,7 +6034,7 @@
                     id="BAA131"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -6072,7 +6071,7 @@
                   id="BAA145"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6098,7 +6097,7 @@
                   id="BAA146"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6124,7 +6123,7 @@
                   id="BAA147"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6150,7 +6149,7 @@
                   id="BAA148"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6176,7 +6175,7 @@
                   id="BAA149"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6214,7 +6213,7 @@
                   id="BAA152"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6240,7 +6239,7 @@
                   id="BAA153"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6280,7 +6279,7 @@
                   id="BAA159"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6306,7 +6305,7 @@
                   id="BAA160"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6332,7 +6331,7 @@
                   id="BAA161"
                   class="form-control text-center"
                   style="width: 70%"
-                  value="" step="any"
+                  step="any"
                   readonly
                 />
                 <input
@@ -6361,7 +6360,7 @@
                 id="BAA165"
                 class="form-control text-center"
                 style="width: 70%"
-                value="" step="any"
+                step="any"
                 readonly
               />
               <input
@@ -6401,7 +6400,7 @@
                       id="GH153"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -6426,7 +6425,7 @@
                       id="GH156"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -6451,7 +6450,7 @@
                       id="GH159"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -6472,7 +6471,7 @@
                       id="GAA153"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -6497,7 +6496,7 @@
                       id="GAA156"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                     <input
@@ -6522,7 +6521,7 @@
                       id="GAA159"
                       class="form-control text-center"
                       style="width: 70%"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -6538,7 +6537,7 @@
                 type="text"
                 class="form-control text-center"
                 id="GresultLvl1"
-                value="" step="any" readonly
+                step="any" readonly
               />
               </div>
             </div>
@@ -6561,7 +6560,7 @@
                     id="GAA169"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -6587,7 +6586,7 @@
                     id="GAA171"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -6613,7 +6612,7 @@
                     id="GAA173"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                 </div>
@@ -6627,7 +6626,7 @@
                 type="text"
                 class="form-control text-center"
                 id="GresultLvl12"
-                value="" step="any" readonly
+                step="any" readonly
               />
               </div>
             </div>
@@ -6656,7 +6655,7 @@
                      id="GAA181"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -6685,7 +6684,7 @@
              id="GAA182"
              class="form-control text-center"
              style="width: 70%"
-             value="" step="any"
+             step="any"
              readonly
            />
            <input
@@ -6709,7 +6708,7 @@
                id="GAA183"
                class="form-control text-center"
                style="width: 70%"
-               value="" step="any"
+               step="any"
                readonly
              />
              <input
@@ -6734,7 +6733,7 @@
                  id="GAA185"
                  class="form-control text-center"
                  style="width: 70%"
-                 value="" step="any"
+                 step="any"
                  readonly
                />
                <input
@@ -6757,7 +6756,7 @@
                    type="text"
                    id="GAA187"
                    class="form-control text-center"
-                   value="" step="any"
+                   step="any"
                    readonly
                />
            </div>
@@ -6770,7 +6769,7 @@
          type="text"
          class="form-control text-center"
          id="GresultLvl13"
-         value="" step="any" readonly
+         step="any" readonly
        />
        </div>
    </div>
@@ -6790,7 +6789,7 @@
                    type="text"
                    id="GAA193"
                    class="form-control text-center"
-                   value="" step="any"
+                   step="any"
                    readonly
                  />
                </div>
@@ -6806,7 +6805,7 @@
                          type="text"
                          id="GAA194"
                          class="form-control text-center"
-                         value="" step="any"
+                         step="any"
                          readonly
                      />
                  </div>
@@ -6822,7 +6821,7 @@
                        type="text"
                        id="GAA195"
                        class="form-control text-center"
-                       value="" step="any"
+                       step="any"
                        readonly
                    />
                </div>
@@ -6838,7 +6837,7 @@
            type="text"
            class="form-control text-center"
            id="GresultLvl4"
-           value="" step="any" readonly
+           step="any" readonly
          />
          </div>
      </div>
@@ -6959,7 +6958,7 @@
                      type="number"
                      id="GFB228"
                      class="form-control text-center"
-                     value="" step="any" readonly
+                     step="any" readonly
                    />
                    <input
                      type="text"
@@ -6977,7 +6976,7 @@
                      type="number"
                      id="GMB228"
                      class="form-control text-center"
-                     value="" step="any" readonly
+                     step="any" readonly
                    />
                    <input
                      type="text"
@@ -6995,7 +6994,7 @@
                      type="number"
                      id="GVB228"
                      class="form-control text-center"
-                     value="" step="any" readonly
+                     step="any" readonly
                    />
                    <input
                      type="text"
@@ -7031,7 +7030,7 @@
                      id="GH212"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7056,7 +7055,7 @@
                      id="GH215"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7081,7 +7080,7 @@
                      id="GH128"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                  </div>
@@ -7102,7 +7101,7 @@
                      id="GAA212"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7127,7 +7126,7 @@
                      id="GAA215"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7152,7 +7151,7 @@
                      id="GAA218"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                  </div>
@@ -7168,7 +7167,7 @@
                type="text"
                class="form-control text-center"
                id="GresultLvl2"
-               value="" step="any" readonly
+               step="any" readonly
              />
              </div>
            </div>
@@ -7189,7 +7188,7 @@
                    id="GAA228"
                    class="form-control text-center"
                    style="width: 70%"
-                   value="" step="any"
+                   step="any"
                    readonly
                  />
                  <input
@@ -7215,7 +7214,7 @@
                    id="GAA230"
                    class="form-control text-center"
                    style="width: 70%"
-                   value="" step="any"
+                   step="any"
                    readonly
                  />
                  <input
@@ -7241,7 +7240,7 @@
                    id="GAA232"
                    class="form-control text-center"
                    style="width: 70%"
-                   value="" step="any"
+                   step="any"
                    readonly
                  />
                  <input
@@ -7262,7 +7261,7 @@
                type="text"
                class="form-control text-center"
                id="GresultLvl22"
-               value="" step="any" readonly
+               step="any" readonly
              />
              </div>
            </div>
@@ -7285,7 +7284,7 @@
                      id="GAA240"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7310,7 +7309,7 @@
                    id="GAA241"
                    class="form-control text-center"
                    style="width: 70%"
-                   value="" step="any"
+                   step="any"
                    readonly
                  />
                  <input
@@ -7336,7 +7335,7 @@
                      id="GAA242"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7360,7 +7359,7 @@
                      id="GAA243"
                      class="form-control text-center"
                      style="width: 70%"
-                     value="" step="any"
+                     step="any"
                      readonly
                    />
                    <input
@@ -7385,7 +7384,7 @@
                     id="GAA245"
                     class="form-control text-center"
                     style="width: 70%"
-                    value="" step="any"
+                    step="any"
                     readonly
                   />
                   <input
@@ -7408,7 +7407,7 @@
                       type="text"
                       id="GAA247"
                       class="form-control text-center"
-                      value="" step="any"
+                      step="any"
                       readonly
                   />
               </div>
@@ -7421,7 +7420,7 @@
             type="text"
             class="form-control text-center"
             id="GresultLvl23"
-            value="" step="any" readonly
+            step="any" readonly
           />
           </div>
       </div>
@@ -7442,7 +7441,7 @@
                       type="text"
                       id="GAA253"
                       class="form-control text-center"
-                      value="" step="any"
+                      step="any"
                       readonly
                     />
                   </div>
@@ -7458,7 +7457,7 @@
                             type="text"
                             id="GAA254"
                             class="form-control text-center"
-                            value="" step="any"
+                            step="any"
                             readonly
                         />
                     </div>
@@ -7474,7 +7473,7 @@
                           type="text"
                           id="GAA255"
                           class="form-control text-center"
-                          value="" step="any"
+                          step="any"
                           readonly
                       />
                   </div>
@@ -7489,7 +7488,7 @@
             type="text"
             class="form-control text-center"
             id="GresultLv24"
-            value="" step="any" readonly
+            step="any" readonly
           />
           </div>
       </div>
@@ -7511,7 +7510,7 @@
       </div>
   <div class="form-group">
     <div class="input-group-btn">
-        <a asp-action="Platform" class="btn btn-default">Back to List</a>
+        <a asp-action="Index" class="btn btn-default">Back to List</a>
         <input type="submit" value="RUN" class="btn btn-primary"/>    
     </div>
     </div>
@@ -7548,29 +7547,254 @@
 
   var category = '';
   var metalLossCategory = '';
+  const minusAlertMessage = 'Some values entered are negative. Please check your input again.';
+  let minusAlertCooldown = false;
+  let lastUserInputAt = 0;
+  let pendingMinusAlertTimer = null;
+  let rawGJ52 = null;
+  let rawGJ64 = null;
+  let rawGJ65 = null;
+  let rawGJ66 = null;
+  let rawGJ68 = null;
+  let rawGJ69 = null;
+  let rawGAH64 = null;
+  let calculationSourceFieldIds = new Set();
+  const fieldDecimalOverrides = {
+    BAA125: 2,
+    BAA126: 2,
+    BAA127: 2,
+    BAA148: 3,
+    BAA153: 3,
+    BW161: 3,
+    BW172: 2,
+    BW173: 2,
+    GAA153: 3,
+    GAA169: 3,
+    GAA171: 3,
+    GAA173: 2,
+    GAA181: 3,
+    GAA182: 2,
+    GAA183: 2,
+    GAA185: 2,
+    GAA187: 3,
+    GAA193: 3,
+    GAA194: 3,
+    GAA212: 3,
+    GAA215: 3,
+    GAA218: 3,
+    GAA228: 3,
+    GAA230: 3,
+    GAA232: 3,
+    GAA240: 2,
+    GAA241: 2,
+    GAA242: 2,
+    GAA243: 2,
+    GAA245: 2,
+    GAA247: 3,
+    GAA253: 3,
+    GAA254: 3,
+    GAM47: 2,
+    GH153: 3,
+    GH156: 3,
+    GH212: 3,
+    GH215: 3,
+    GJ46: 2,
+    GJ47: 2,
+    GJ48: 0,
+    GJ49: 2,
+    GJ50: 3,
+    GJ66: 3,
+    GJ69: 3,
+    GM60: 3,
+    GV60: 3,
+    GY46: 3,
+    GY47: 3,
+    LJ85: 3,
+    LU93: 2,
+    LU95: 2,
+    LU97: 2,
+    LU99: 3,
+    LV159: 3
+  };
+
+  function showMinusAlert(force = false) {
+    if (!force && Date.now() - lastUserInputAt < 900) {
+      clearTimeout(pendingMinusAlertTimer);
+      pendingMinusAlertTimer = setTimeout(function () {
+        showMinusAlert(false);
+      }, 950);
+      return;
+    }
+    if (minusAlertCooldown) return;
+    minusAlertCooldown = true;
+    alert(minusAlertMessage);
+    setTimeout(function () {
+      minusAlertCooldown = false;
+    }, 1200);
+  }
+
+  function buildCalculationSourceFieldSet() {
+    const ids = new Set();
+    const regex = /parseFloat\(\$\('#([A-Za-z0-9_]+)'\)\.val\(\)\)/g;
+    const allScripts = Array.from(document.querySelectorAll('script'));
+    for (const scriptNode of allScripts) {
+      const content = scriptNode && scriptNode.textContent ? scriptNode.textContent : '';
+      if (!content) continue;
+      let match;
+      while ((match = regex.exec(content)) !== null) {
+        ids.add((match[1] || '').toUpperCase());
+      }
+      regex.lastIndex = 0;
+    }
+    return ids;
+  }
+
+  function preserveExcelDisplayFormat() {
+    const selector = '#assesment input[readonly][type=\"number\"], #breakdown input[readonly][type=\"number\"]';
+    $(selector).each(function () {
+      const id = (this.id || '').toUpperCase();
+      if (id === 'TAG_NUMBER' || id === 'TAG_NUMBER_BREAKDOWN') return;
+      this.setAttribute('type', 'text');
+      this.setAttribute('inputmode', 'decimal');
+      this.setAttribute('autocomplete', 'off');
+    });
+  }
+
+  function applyOutputNumberFormat() {
+    const outputSelector = [
+      '#assesment input[readonly]',
+      '#breakdown input[readonly]'
+    ].join(', ');
+
+    $(outputSelector).each(function () {
+      const raw = (this.value || '').toString().trim();
+      if (raw === '' || raw === '-') return;
+      if (/^(true|false)$/i.test(raw)) return;
+      if (/[a-zA-Z]/.test(raw)) return;
+
+      const normalized = raw.replace(/,/g, '.');
+      const num = Number(normalized);
+      if (!Number.isFinite(num)) return;
+
+      const id = this.id || '';
+      if (id === 'tag_number_breakdown' || id === 'tag_number') return;
+      const upperId = id.toUpperCase();
+      if (calculationSourceFieldIds.has(upperId)) return;
+      if (!Object.prototype.hasOwnProperty.call(fieldDecimalOverrides, upperId)) return;
+
+      this.value = num.toFixed(fieldDecimalOverrides[upperId]);
+    });
+  }
+
+  function enforceNonNegative(inputElement) {
+    if (!inputElement) return;
+    if (inputElement.readOnly || inputElement.disabled) return;
+    const rawValue = inputElement.value;
+    if (rawValue === '' || rawValue === '-' || rawValue === '.' || rawValue === '-.') return;
+
+    const parsedValue = Number(rawValue);
+    if (!Number.isFinite(parsedValue)) return;
+
+    if (parsedValue < 0) {
+      inputElement.value = Math.abs(parsedValue);
+      if (inputElement.dataset.minusAlertShown !== '1') {
+        showMinusAlert(true);
+        inputElement.dataset.minusAlertShown = '1';
+      }
+    } else {
+      inputElement.dataset.minusAlertShown = '0';
+    }
+  }
+
+  function isCtpPtrMatrixInput(inputElement) {
+    const fieldName = (inputElement && inputElement.name ? inputElement.name : '').trim();
+    return fieldName.startsWith('ctp[') || fieldName.startsWith('ptr[');
+  }
+
+  function normalizeNegativeWithoutAlert(inputElement) {
+    if (!inputElement || inputElement.readOnly || inputElement.disabled) return;
+    const rawValue = (inputElement.value || '').toString().trim();
+    if (rawValue === '' || rawValue === '-' || rawValue === '.' || rawValue === '-.') return;
+
+    const parsedValue = Number(rawValue);
+    if (!Number.isFinite(parsedValue)) return;
+
+    if (parsedValue < 0) {
+      inputElement.value = Math.abs(parsedValue);
+      inputElement.dataset.pendingMinusAlert = '1';
+    } else {
+      inputElement.dataset.pendingMinusAlert = '0';
+    }
+  }
+
+  function removeMinus(inputElement) {
+    if (isCtpPtrMatrixInput(inputElement)) {
+      normalizeNegativeWithoutAlert(inputElement);
+      return;
+    }
+    enforceNonNegative(inputElement);
+  }
 
 
   $.validator.setDefaults({
-            ignore: []
+            ignore: ":hidden, [readonly], [disabled]"
   });
 
   
   $(function () {
+    calculationSourceFieldIds = buildCalculationSourceFieldSet();
+    preserveExcelDisplayFormat();
+    const numericSelector = 'input[type="number"], input[type="text"]';
+    $(document).on('input change blur', numericSelector, function (event) {
+      if (event.type === 'input' || event.type === 'change') {
+        lastUserInputAt = Date.now();
+      }
+      if (isCtpPtrMatrixInput(this)) {
+        normalizeNegativeWithoutAlert(this);
+        if (event.type === 'blur' && this.dataset.pendingMinusAlert === '1') {
+          showMinusAlert(true);
+          this.dataset.pendingMinusAlert = '0';
+        }
+        return;
+      }
+      enforceNonNegative(this);
+      applyOutputNumberFormat();
+    });
 
 
 
     $('form[action*="Create"]').on('submit', function (e) {
                 var form = $(this);
+                var categoryText = ($('#category').val() || '').toString().trim().toLowerCase();
+                var isLocalCategory = categoryText.indexOf('local') >= 0;
+
+                var lvl1;
+                var lvl2;
+                if (isLocalCategory) {
+                    lvl1 = $('#resultLvl1Ass').val() || $('#lvl1asses').val() || $('#long_result').val() || $('#circum_result').val();
+                    lvl2 = $('#resultAssesmentLvl2').val() || $('#lvl2asses').val() || $('#long_resultlvl2').val() || $('#circum_resultlvl2').val();
+                } else {
+                    lvl1 = $('#lvl1asses').val() || $('#GresultLvl4').val() || $('#GresultLvl1').val();
+                    lvl2 = $('#lvl2asses').val() || $('#GresultLv24').val() || $('#GresultLvl2').val();
+                }
+                $('#lvl1asses').val(lvl1).prop('disabled', false);
+                $('#lvl2asses').val(lvl2).prop('disabled', false);
+
+                if (form.data('validator')) {
+                    form.data('validator').settings.ignore = ":hidden, [readonly], [disabled]";
+                }
 
                 // Cek apakah validasi gagal
                 if (!form.valid()) {
+                    var visibleInvalid = form.find('.input-validation-error:visible').first();
+                    if (!visibleInvalid.length) {
+                        return true; // jangan blok submit kalau error hanya dari field tersembunyi
+                    }
                     e.preventDefault(); // Stop submit
 
                     // Cari input error pertama
-                    var firstInvalid = form.find('.input-validation-error').first();
+                    var firstInvalid = visibleInvalid;
                     if (firstInvalid.length) {
-
-                        var invalidInputId = firstInvalid.attr('id');
                         var tabPane = firstInvalid.closest('.tab-pane');
                         var tabId = tabPane.attr('id');
 
@@ -7775,6 +7999,7 @@
       $("#Lu64").val(val);
       $("#Lv164").val(val);
       $("#GJ64").val(val);
+      rawGJ64 = Number.isFinite(parseFloat(val)) ? parseFloat(val) : null;
       $("#fcaB4").val(val);
       $("#Bw159").val(val);
       getDml();
@@ -7872,6 +8097,7 @@
       $("#Lv202").val(val);
       $("#GAA84").val(val);
       $("#GJ52").val(val);
+      rawGJ52 = Number.isFinite(parseFloat(val)) ? parseFloat(val) : null;
       $("#Bv105").val(val);
       getcalculateValueQ();
       GTcmin2();
@@ -8285,6 +8511,7 @@ const rowCount= 6;
     $('#BAA111').val(formatResult(minValue));
     $('#BAA146').val(formatResult(minValue));
     $('#GJ65').val(formatResult(minValue));
+    rawGJ65 = Number.isFinite(minValue) ? minValue : null;
     $('#tmmB').val(formatResult(minValue));
     $('#tmmlvl1local').val(formatResult(minValue));
     $('#Bw153').val(formatResult(minValue));
@@ -8302,6 +8529,7 @@ const rowCount= 6;
     LRT();
     Lrtlvl2();
     Ldtclvl22();
+    applyOutputNumberFormat();
     aicurcumlvl2();
     grid = $('#grid').val();
     gridSpacing = $('#gridSpacing').val();
@@ -10240,6 +10468,7 @@ function getml(){
 
 
   GJ66 = (nominal_t - fca_local);
+  rawGJ66 = Number.isFinite(GJ66) ? GJ66 : null;
   if ([nominal_t, fca_local].every(val => !isNaN(val) && val >= 0)){
       if(metalLossCategory === "G"){
         checkValue('GJ66',GJ66)
@@ -10252,11 +10481,12 @@ function getml(){
 }
 
 function getGRT(){
-  GJ65 =  parseFloat($('#GJ65').val());
-  GJ64 =  parseFloat($('#GJ64').val());
-  GJ66 =  parseFloat($('#GJ66').val());
+  GJ65 = Number.isFinite(rawGJ65) ? rawGJ65 : parseFloat($('#GJ65').val());
+  GJ64 = Number.isFinite(rawGJ64) ? rawGJ64 : parseFloat($('#GJ64').val());
+  GJ66 = Number.isFinite(rawGJ66) ? rawGJ66 : parseFloat($('#GJ66').val());
 
   GJ69 = (GJ65 - GJ64) / GJ66;
+  rawGJ69 = Number.isFinite(GJ69) ? GJ69 : null;
   tmmFcaml = (GJ65 - GJ64);
 
   $('#tmmFcaml').val(tmmFcaml);
@@ -10271,13 +10501,14 @@ function getGRT(){
 }
 
 function getcalculateValueQ() {
-  GJ69 =  parseFloat($('#GJ69').val());
-  GJ52 =  parseFloat($('#GJ52').val());
+  GJ69 = Number.isFinite(rawGJ69) ? rawGJ69 : parseFloat($('#GJ69').val());
+  GJ52 = Number.isFinite(rawGJ52) ? rawGJ52 : parseFloat($('#GJ52').val());
   if (GJ69 < GJ52) {
     GAH64 =  1.123 * Math.sqrt(Math.pow(((1 - GJ69) / (1 - (GJ69 / GJ52))), 2) - 1);
   } else {
     GAH64 =  50;
   }
+  rawGAH64 = Number.isFinite(GAH64) ? GAH64 : null;
 
   if ([GJ69, GJ52].every(val => !isNaN(val) && val >= 0)){
       if(metalLossCategory === "G"){
@@ -10289,9 +10520,9 @@ function getcalculateValueQ() {
 }
 
 function getcalculateValueL() {
-  GAH64 =  parseFloat($('#GAH64').val());
-  GJ68 =  parseFloat($('#GJ68').val());
-  GJ66 =  parseFloat($('#GJ66').val());
+  GAH64 = Number.isFinite(rawGAH64) ? rawGAH64 : parseFloat($('#GAH64').val());
+  GJ68 = Number.isFinite(rawGJ68) ? rawGJ68 : parseFloat($('#GJ68').val());
+  GJ66 = Number.isFinite(rawGJ66) ? rawGJ66 : parseFloat($('#GJ66').val());
   GAH69 =  GAH64 * Math.sqrt(GJ68 * GJ66);
 
   if ([GAH64, GJ68,GJ66].every(val => !isNaN(val) && val >= 0)){
@@ -10343,7 +10574,7 @@ function ybLvl1() {
     ["Ferritic steels", 482, 510, 538, 566, 593, 621],
     ["austenitic steels", 0.4, 0.5, 0.7, 0.7, 0.7, 0.7],
     ["other ductile metals", 0.4, 0.4, 0.4, 0.4, 0.5, 0.7],
-    ["cast  iron", 0.4, 0.4, 0.4, 0,4, 0,4, 0,4]
+    ["cast  iron", 0.4, 0.4, 0.4, 0.4, 0.4, 0.4]
   ];
 
   const lookupValue = "Ferritic steels";  // J14
@@ -10356,15 +10587,17 @@ function ybLvl1() {
     } else if (suhu <= 482) {
       nilai =  0.4;
     } else {
-
-      if ([hasil, suhu,suhu1,hasil2,hasil1,suhu2,suhu1].every(val => !isNaN(val) && val >= 0)) {
-        nilai =  hasil + (suhu - suhu1) * (hasil2 - hasil1) / (suhu2 - suhu1);
+      if ([suhu, suhu1, hasil1, hasil2, suhu2].every(val => Number.isFinite(val) && val >= 0) && suhu2 !== suhu1) {
+        nilai = hasil1 + (suhu - suhu1) * (hasil2 - hasil1) / (suhu2 - suhu1);
         checkValue('nilai',nilai)
       }
     }
 
-    $('#BGJ50').val(nilai);
-    $('#LuN113').val(nilai);
+    if (!Number.isFinite(nilai)) {
+      nilai = 0.4;
+    }
+    $('#BGJ50').val(formatResult(nilai));
+    $('#LuN113').val(formatResult(nilai));
     GTcmin();
     GTLmin();
     getDml();
@@ -10393,8 +10626,9 @@ function getDml(){
   if(GJ50 === 'Internal'){
     GJ68 = GJ67 + 2 * GJ64;
   }else{
-    GJ68 = GJ64;
+    GJ68 = GJ67;
   }
+  rawGJ68 = Number.isFinite(GJ68) ? GJ68 : null;
 
   $('#GJ68').val(formatResult(GJ68));
 
@@ -10747,11 +10981,12 @@ function GmawpLCTP(){
 }
 
 function GMAWPr(){
+  GAM47 =  $('#GAM47').val();
   GAA181 =  $('#GAA181').val();
   GAA182 =  $('#GAA182').val();
   GAA183 =  $('#GAA183').val();
 
-  if(category == 'ptr'){
+  if(GAM47 === 'TRUE'){
     GAA185 = GAA181;
   }else{
     GAA185 = Math.min(GAA182, GAA183);
@@ -11085,7 +11320,8 @@ function checkLevel1Criteria() {
                   }
               },
               y: {
-                  beginAtZero: false,
+                  beginAtZero: true,
+                  min: 0,
                   grace: '10%',
                   title: {
                       display: true,
@@ -11160,7 +11396,8 @@ function checkLevel1Criteria() {
                   }
               },
               y: {
-                  beginAtZero: false,
+                  beginAtZero: true,
+                  min: 0,
                   grace: '10%',
                   title: {
                       display: true,
@@ -11201,12 +11438,12 @@ function checkLevel1Criteria() {
       const span = Math.max(maxY - minY, 0.01);
       const bottomPad = Math.max(0.5, span * 0.5);
       const topPad = Math.max(0.2, span * 0.25);
-      const yMin = minY - bottomPad;
+      const yMin = 0;
       const yMax = maxY + topPad;
 
       ctp_chart.options.scales.y = {
         ...ctp_chart.options.scales.y,
-        beginAtZero: false,
+        beginAtZero: true,
         min: yMin,
         max: yMax,
         suggestedMin: yMin,
@@ -11216,7 +11453,7 @@ function checkLevel1Criteria() {
       if (Array.isArray(ctp_chart.options.scales.yAxes) && ctp_chart.options.scales.yAxes[0]) {
         ctp_chart.options.scales.yAxes[0].ticks = {
           ...(ctp_chart.options.scales.yAxes[0].ticks || {}),
-          beginAtZero: false,
+          beginAtZero: true,
           min: yMin,
           max: yMax,
           suggestedMin: yMin,
@@ -11226,10 +11463,10 @@ function checkLevel1Criteria() {
     } else {
       ctp_chart.options.scales.y = {
         ...ctp_chart.options.scales.y,
-        beginAtZero: false,
-        min: undefined,
+        beginAtZero: true,
+        min: 0,
         max: undefined,
-        suggestedMin: undefined,
+        suggestedMin: 0,
         suggestedMax: undefined
       };
     }
@@ -11255,12 +11492,12 @@ function checkLevel1Criteria() {
       const span = Math.max(maxY - minY, 0.01);
       const bottomPad = Math.max(0.5, span * 0.5);
       const topPad = Math.max(0.2, span * 0.25);
-      const yMin = minY - bottomPad;
+      const yMin = 0;
       const yMax = maxY + topPad;
 
       ctp_chart2.options.scales.y = {
         ...ctp_chart2.options.scales.y,
-        beginAtZero: false,
+        beginAtZero: true,
         min: yMin,
         max: yMax,
         suggestedMin: yMin,
@@ -11270,7 +11507,7 @@ function checkLevel1Criteria() {
       if (Array.isArray(ctp_chart2.options.scales.yAxes) && ctp_chart2.options.scales.yAxes[0]) {
         ctp_chart2.options.scales.yAxes[0].ticks = {
           ...(ctp_chart2.options.scales.yAxes[0].ticks || {}),
-          beginAtZero: false,
+          beginAtZero: true,
           min: yMin,
           max: yMax,
           suggestedMin: yMin,
@@ -11280,10 +11517,10 @@ function checkLevel1Criteria() {
     } else {
       ctp_chart2.options.scales.y = {
         ...ctp_chart2.options.scales.y,
-        beginAtZero: false,
-        min: undefined,
+        beginAtZero: true,
+        min: 0,
         max: undefined,
-        suggestedMin: undefined,
+        suggestedMin: 0,
         suggestedMax: undefined
       };
     }
@@ -11487,13 +11724,12 @@ function GBA4(){
   if ([BAA159, BAA160, BAA149].every(val => !isNaN(val) && val >= 0)) {
     if(metalLossCategory === "G"){
       checkValue('BAA161',BAA161)
-      $('#BAA161').val(BAA161.toFixed(2));
+      $('#BAA161').val(formatResult(BAA161, 2));
     }
   }
 
 
-
-  $('#BAA160').val(BAA160.toFixed(2));
+  $('#BAA160').val(formatResult(BAA160, 2));
 
   if(metalLossCategory == 'G' && category == 'ptr'){
       BAA165 =  parseFloat($('#tam').val());
@@ -11688,7 +11924,7 @@ function GMAWPrlvl2(){
   GAA243 =  $('#GAA243').val();
 
 
-  if(category == 'ptr'){
+  if(GAM47 === 'TRUE'){
     GAA245 = Math.min(GAA240, GAA241);
   }else{
     GAA245 = Math.min(GAA242, GAA243);
@@ -11930,16 +12166,24 @@ function tminGlvl2(){
 
   GAA254 = Math.max(GH215,GAA215);
   $('#GAA254').val(formatResult(GAA254));
-  tmmFCAMlmax();
   tmmFCAMlmaxlvl2();
 }
 
 function tmmFCAMlmaxlvl2(){
+  GJ65 =  $('#GJ65').val();
+  GY47 =  $('#GY47').val();
+
+  if(category === 'ctp'){
+    tmm = GJ65;
+  }else{
+    tmm = GY47;
+  }
+
   GAA254 =  $('#GAA254').val();
   GJ64 =  $('#GJ64').val();
   GAA253 =  $('#GAA193').val();
 
-  if((GAA254 - GJ64) >= Math.max((0.5 * GAA254),GAA253)){
+  if((tmm - GJ64) >= Math.max((0.5 * GAA254),GAA253)){
     GAA255 = 'TRUE';
   }else{
     GAA255 = 'FALSE';
@@ -11957,7 +12201,7 @@ function checkLevel1Criterialvl2() {
   GH128 =  $('#GH128').val();
   GAA218 =  $('#GAA218').val();
   if (GAA255 === 'TRUE') {
-  if (category === 'ptr') {
+  if (GAM47 === 'TRUE') {
     if (GAA232 === 'TRUE' && GAA247 === 'TRUE') {
       GresultLv24 = "The Level 2 Criteria (PTR) is Satisfy";
     } else {
@@ -11985,11 +12229,11 @@ function checkLevel1Criterialvl2() {
 
 
   function checkValue(id,val){
-    if (val < 0) {
-      console.log(id)
-      // alert("Some values entered are negative. Please check your input again.");
+    if (Number(val) < 0) {
+      showMinusAlert(false);
+      return true;
     }
-
+    return false;
   }
 
 
@@ -12023,7 +12267,7 @@ function vlookupExact(lookupValue, table, colIndex) {
     return null; // tidak ditemukan
   }
 
-  function formatResult(value, decimal = 3, suffix = "") {
+  function formatResult(value, decimal = null, suffix = "") {
     if (value === null || value === undefined || value === "") return "";
 
     // 1. Ubah koma → titik agar bisa diparse
@@ -12039,15 +12283,14 @@ function vlookupExact(lookupValue, table, colIndex) {
 
     if (isNaN(num) || !isFinite(num)) return "";
 
-    // 2. TRUNC tanpa pembulatan
-    const factor = Math.pow(10, decimal);
-    num = Math.trunc((num + Number.EPSILON) * factor) / factor;
+    if (decimal === null || decimal === undefined) {
+      return num.toLocaleString('en-US', {
+        useGrouping: false,
+        maximumFractionDigits: 15
+      }) + suffix;
+    }
 
-
-    // 3. Format fixed decimal dengan TITIK
-    let result = num.toFixed(decimal); // contoh: "2.600"
-
-    return result + suffix;
+    return num.toFixed(decimal) + suffix;
 }
 
 

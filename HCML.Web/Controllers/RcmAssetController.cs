@@ -237,7 +237,7 @@ public class RcmAssetController : BaseController
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id,
-        [Bind("ID,Si,Oi,RdaSafety,RdaDetectability,RdaOperation,RdaEconomic")] RCMAssetViewModel dto)
+        [Bind("ID,Si,Oi,Di,RdaSafety,RdaDetectability,RdaOperation,RdaEconomic")] RCMAssetViewModel dto)
     {
         if (ModelState.IsValid)
         {

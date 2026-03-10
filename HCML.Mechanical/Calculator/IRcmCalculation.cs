@@ -12,7 +12,6 @@ namespace HCML.Mechanical.Calculator
         /// Calculate RPN based on Occurence, Detectability and Severity.
         /// </summary>
         /// <param name="occurence">occurrence value</param>
-        /// <param name="Detectability">detectability value</param>
         /// <param name="severity">severity value</param>
         /// <returns>RPN value to map with matrix</returns>
         string RPN(int occurence, int severity);
@@ -42,15 +41,9 @@ namespace HCML.Mechanical.Calculator
                 lof = "E";
 
             int cofSev = severity;
-            string rpni = $"{lof},{cofSev}";
+            // Keep RPNi format consistent with existing views/scripts: "COF,LOF".
+            string rpni = $"{cofSev},{lof}";
             RCMAsset.RPNi = rpni;
-
-            var matrix = RcmMatrix.GetMatrix(lof, cofSev); // 1x saja
-
-Console.WriteLine($"[DEBUG] Matrix found: LOF={lof}");
-Console.WriteLine($"[DEBUG] Matrix found: cofSev={cofSev}");
-
-Console.WriteLine($"[DEBUG] Matrix found: COF={matrix.COF}, POF={matrix.POF}, Rank={matrix.Ranking?.Rank}, Code={matrix.Ranking?.Code}, IntValue={matrix.IntValue}");
 
             RCMAsset.SetMatrix(RcmMatrix.GetMatrix(lof, cofSev));
 

@@ -13,6 +13,7 @@
 <section class="content container-fluid">
 
   <form asp-action="Create" method="post">
+  @Html.AntiForgeryToken()
   <div class="box-body">
     <div class="text-center">
       <h1 class="display-4">Pressure Vessel</h1>
@@ -364,7 +365,7 @@
                     <input
                       type="number"
                       class="form-control text-center"
-                      id="Ac19" asp-for="joint_e" value="" step="any"
+                      id="Ac19" asp-for="joint_e" step="any"
                     />
                     <span asp-validation-for="joint_e" class="text-danger"></span>
                   </div>
@@ -736,8 +737,7 @@
                         <input
                           type="number"
                           class="form-control text-center"
-                          id="rsfa" asp-for="remaining_s"
-                          value="" step="any"
+                          id="rsfa" asp-for="remaining_s" step="any"
                         />
                         <span asp-validation-for="remaining_s" class="text-danger"></span>
                       </div>
@@ -1048,7 +1048,7 @@
                         <input
                           type="text" 
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="mawpr" asp-for="mawpr" readonly
                         />
                         <input
@@ -1071,7 +1071,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="mawpc"  asp-for="mawpc" readonly
                         />
                         <input
@@ -1108,7 +1108,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any" asp-for="thickness_based"
+                      step="any" asp-for="thickness_based"
                       id="thickness_based" readonly
                     />
                   </div>
@@ -1119,7 +1119,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any" asp-for="mawp_based"
+                      step="any" asp-for="mawp_based"
                       id="mawp_based" readonly
                     />
                   </div>
@@ -1130,7 +1130,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="minimum_thickness" asp-for="minimum_thickness" readonly
                     />
                   </div>
@@ -1212,7 +1212,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="lamda" asp-for="lamda" readonly
                         />
                       </div>
@@ -1267,7 +1267,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any" asp-for="rsflvl1local"
+                          step="any" asp-for="rsflvl1local"
                           id="rsflvl1local" readonly
                         />
                       </div>
@@ -1281,7 +1281,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"  asp-for="tlminlvl1local"
+                          step="any"  asp-for="tlminlvl1local"
                           id="tlminlvl1local" readonly
                         />
                         <input
@@ -1303,7 +1303,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="long_result" asp-for="long_result" readonly
                     />
                   </div>
@@ -1314,7 +1314,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="circum_result" asp-for="circum_result" readonly
                     />
                   </div>
@@ -1326,7 +1326,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="limitlvl1local" asp-for="limitlvl1local"  readonly
                     />
                   </div>
@@ -1340,9 +1340,9 @@
                   <input
                     type="text"
                     class="form-control bg-warning text-dark fw-bold"
-                    value="" step="any" 
+                    step="any" 
                     id="lvl1asses" 
-                  asp-for="lvl1asses" asp-for="lvl1asses" readonly
+                  asp-for="lvl1asses" readonly
                   />
                 </div>
               </div>
@@ -1363,7 +1363,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tmmFCA" asp-for="tmmFCA"
                         readonly
                       />
@@ -1386,7 +1386,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tcminlvl2" asp-for="tcminlvl2"
                         readonly
                       />
@@ -1410,7 +1410,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="tminlvl2" asp-for="tminlvl2"
                         readonly
                       />
@@ -1427,7 +1427,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawpclvl2" asp-for="mawpclvl2"
                         readonly
                       />
@@ -1450,7 +1450,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawpllvl2"  asp-for="mawpllvl2"
                         readonly
                       />
@@ -1473,7 +1473,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="mawprA" asp-for="mawprA"
                         readonly
                       />
@@ -1496,7 +1496,7 @@
                       <input
                         type="text"
                         class="form-control text-center bg-warning fw-bold"
-                        value="" step="any"
+                        step="any"
                         id="criterialvl2"  asp-for="criterialvl2" readonly
                       />
                     </div>
@@ -1509,7 +1509,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="based_aver" asp-for="based_aver" readonly
                     />
                   </div>
@@ -1520,7 +1520,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="mawpc_criteria"  asp-for="mawpc_criteria" readonly
                     />
                   </div>
@@ -1602,7 +1602,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="lamdalvl2" asp-for="lamdalvl2" readonly
                         />
                       </div>
@@ -1661,7 +1661,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="ailvl2" asp-for="ailvl2" readonly
                         />
                         <input
@@ -1683,7 +1683,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="rsf_longlvl2"  asp-for="rsf_longlvl2"  readonly
                         />
                       </div>
@@ -1701,7 +1701,7 @@
                         <input
                           type="text"
                           class="form-control text-center bg-warning fw-bold"
-                          value="" step="any"
+                          step="any"
                           id="rsf_circumlvl2" asp-for="rsf_circumlvl2" readonly
                         />
                       </div>
@@ -1715,7 +1715,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="long_resultlvl2" asp-for="long_resultlvl2" readonly
                     />
                   </div>
@@ -1726,7 +1726,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="circum_resultlvl2"  asp-for="circum_resultlvl2" readonly
                     />
                   </div>
@@ -1738,7 +1738,7 @@
                     <input
                       type="text"
                       class="form-control bg-warning text-dark fw-bold"
-                      value="" step="any"
+                      step="any"
                       id="limitinglvl2" asp-for="limitinglvl2" readonly
                     />
                   </div>
@@ -1751,9 +1751,9 @@
                 <input
                   type="text"
                   class="form-control bg-warning text-dark fw-bold"
-                  value="" step="any"
+                  step="any"
                   id="lvl2asses" 
-                  asp-for="lvl2asses" asp-for="lvl2asses"
+                  asp-for="lvl2asses"
                   readonly
                 />
               </div>
@@ -1765,7 +1765,7 @@
                 <input
                   type="text"
                   class="form-control bg-warning text-dark fw-bold"
-                  value="" step="any"
+                  step="any"
                   id="additional_note" asp-for="additional_note"
                   readonly
                 />
@@ -7257,7 +7257,7 @@
 </div>
 <div class="form-group">
                             <div class="input-group-btn">
-                                <a asp-action="Platform" class="btn btn-default">Back to List</a>
+                                <a asp-action="Index" class="btn btn-default">Back to List</a>
                                 <input type="submit" value="RUN" class="btn btn-primary"/>    
                             </div>
                         </div>
@@ -7298,6 +7298,8 @@
   
   var category = '';
   var metalLossCategory = '';
+  const minusAlertMessage = 'Some values entered are negative. Please check your input again.';
+  let minusAlertCooldown = false;
   var tableData = [];
   var tableDataLocal = [];
   var designPT = 0;
@@ -7316,6 +7318,298 @@
   var InsideDiameter = 0;
   var height_elip = 0;
   var ratio_major = 0;
+  let rawGJ52 = null;
+  let rawGJ64 = null;
+  let rawGJ65 = null;
+  let rawGJ66 = null;
+  let rawGJ68 = null;
+  let rawGJ69 = null;
+  let rawGAH64 = null;
+  let recalcTimer = null;
+  let isAutoRecalculating = false;
+  let calculationSourceFieldIds = new Set();
+  const fieldDecimalOverrides = {
+    AC19: 3,
+    BAA125: 2,
+    BAA126: 2,
+    BAA127: 2,
+    BAA148: 3,
+    BAA153: 3,
+    BV111: 3,
+    BW161: 3,
+    BW172: 2,
+    BW173: 2,
+    GAA153: 3,
+    GAA169: 3,
+    GAA171: 3,
+    GAA173: 2,
+    GAA181: 3,
+    GAA182: 2,
+    GAA183: 2,
+    GAA185: 2,
+    GAA187: 3,
+    GAA193: 3,
+    GAA194: 3,
+    GAA212: 3,
+    GAA215: 3,
+    GAA218: 3,
+    GAA228: 3,
+    GAA230: 3,
+    GAA232: 3,
+    GAA240: 2,
+    GAA241: 2,
+    GAA242: 2,
+    GAA243: 2,
+    GAA245: 2,
+    GAA247: 3,
+    GAA253: 3,
+    GAA254: 3,
+    GAM47: 2,
+    GG68: 3,
+    GH153: 3,
+    GH156: 3,
+    GH212: 3,
+    GH215: 3,
+    GJ46: 2,
+    GJ47: 2,
+    GJ48: 0,
+    GJ49: 2,
+    GJ50: 3,
+    GJ51: 3,
+    GJ69: 3,
+    GM207: 3,
+    GM60: 3,
+    GV207: 3,
+    GV51: 3,
+    GV60: 3,
+    GY46: 3,
+    GY47: 3,
+    LJ85: 3,
+    LU136: 3,
+    LU83: 3,
+    LU91: 2,
+    LU93: 2,
+    LU95: 2,
+    LU97: 2,
+    LU99: 3,
+    LV124: 3,
+    LV176: 2,
+    LV187: 3,
+    LV212: 3,
+    LV217: 3,
+    LV246: 2,
+    LV250: 3,
+    LV284: 3,
+    LV311: 3,
+    LU101: 2,
+    LU103: 2,
+    LU105: 2,
+    LU85: 3,
+    U75: 3,
+    V70: 3
+  };
+
+  function buildCalculationSourceFieldSet() {
+    const ids = new Set();
+    const regex = /parseFloat\(\$\('#([A-Za-z0-9_]+)'\)\.val\(\)\)/g;
+    const allScripts = Array.from(document.querySelectorAll('script'));
+    for (const scriptNode of allScripts) {
+      const content = scriptNode && scriptNode.textContent ? scriptNode.textContent : '';
+      if (!content) continue;
+      let match;
+      while ((match = regex.exec(content)) !== null) {
+        ids.add((match[1] || '').toUpperCase());
+      }
+      regex.lastIndex = 0;
+    }
+    return ids;
+  }
+
+  function preserveExcelDisplayFormat() {
+    const selector = '#assesment input[readonly][type=\"number\"], #breakdown input[readonly][type=\"number\"]';
+    $(selector).each(function () {
+      const id = (this.id || '').toUpperCase();
+      if (id === 'TAG_NUMBER' || id === 'TAG_NUMBER_BREAKDOWN') return;
+      this.setAttribute('type', 'text');
+      this.setAttribute('inputmode', 'decimal');
+      this.setAttribute('autocomplete', 'off');
+    });
+  }
+
+  function showMinusAlert() {
+    if (minusAlertCooldown) return;
+    minusAlertCooldown = true;
+    alert(minusAlertMessage);
+    setTimeout(function () {
+      minusAlertCooldown = false;
+    }, 1200);
+  }
+
+  function enforceNonNegative(inputElement) {
+    if (!inputElement) return;
+    if (inputElement.readOnly || inputElement.disabled) return;
+    const rawValue = inputElement.value;
+    if (rawValue === '' || rawValue === '-' || rawValue === '.' || rawValue === '-.') return;
+
+    const parsedValue = Number(rawValue);
+    if (!Number.isFinite(parsedValue)) return;
+
+    if (parsedValue < 0) {
+      inputElement.value = Math.abs(parsedValue);
+      if (inputElement.dataset.minusAlertShown !== '1') {
+        showMinusAlert();
+        inputElement.dataset.minusAlertShown = '1';
+      }
+    } else {
+      inputElement.dataset.minusAlertShown = '0';
+    }
+  }
+
+  function removeMinus(inputElement) {
+    if (!inputElement) return;
+    if (isCtpPtrMatrixInput(inputElement)) {
+      normalizeNegativeWithoutAlert(inputElement);
+      return;
+    }
+    enforceNonNegative(inputElement);
+  }
+
+  function isCtpPtrMatrixInput(inputElement) {
+    const fieldName = (inputElement.name || '').trim();
+    return fieldName.startsWith('ctp[') || fieldName.startsWith('ptr[');
+  }
+
+  function normalizeNegativeWithoutAlert(inputElement) {
+    if (!inputElement || inputElement.readOnly || inputElement.disabled) return;
+    const rawValue = (inputElement.value || '').toString().trim();
+    if (rawValue === '' || rawValue === '-' || rawValue === '.' || rawValue === '-.') return;
+    const parsedValue = Number(rawValue);
+    if (!Number.isFinite(parsedValue)) return;
+
+    if (parsedValue < 0) {
+      inputElement.value = Math.abs(parsedValue);
+      inputElement.dataset.pendingMinusAlert = '1';
+    } else {
+      inputElement.dataset.pendingMinusAlert = '0';
+    }
+  }
+
+  function syncCoreVariablesFromForm() {
+    designPT = parseFloat($('#designP').val()) || 0;
+    mawsT = parseFloat($('#AllSa').val()) || 0;
+    joint_eT = parseFloat($('#Ac19').val()) || 0;
+    fcaMLT = parseFloat($('#fca').val()) || 0;
+    rsfaCom = parseFloat($('#rsfa').val()) || 0;
+    InsideDiameter = parseFloat($('#inside_diameter').val()) || 0;
+    height_elip = parseFloat($('#ellip_head').val()) || 0;
+  }
+
+  function runLinkedRecalculation() {
+    if (isAutoRecalculating) return;
+    isAutoRecalculating = true;
+    try {
+      syncCoreVariablesFromForm();
+
+      const selectedCategory = $('#inspectionInput').val();
+      if (selectedCategory === 'ctp' || selectedCategory === 'ptr') {
+        category = selectedCategory;
+        getCTPAverage(category);
+      }
+
+      if ($('#component').val()) {
+        getComponentDataLocal();
+        GmawpCL();
+        GmawplL();
+        Ltlmin();
+      }
+
+      if ($('#component_gen').val()) {
+        getComponentData();
+        GTcmin();
+        GTLmin();
+        GTmin();
+        GmawpCPTR();
+        GmawpCCTP();
+        GmawpLCTP();
+        GTcminlvl2();
+        GTLminlvl2();
+        GTminlvl2();
+        GmawpCPTRlvl2();
+        GmawpLPTRlvl2();
+        GmawpCCTPlvl2();
+        GmawpLCTPlvl2();
+      }
+
+      recommendation();
+      applyOutputNumberFormat();
+    } finally {
+      isAutoRecalculating = false;
+    }
+  }
+
+  function applyOutputNumberFormat() {
+    const outputSelector = [
+      '#assesment input[readonly]',
+      '#breakdown input[readonly]'
+    ].join(', ');
+
+    $(outputSelector).each(function () {
+      const raw = (this.value || '').toString().trim();
+      if (raw === '' || raw === '-') return;
+      if (/^(true|false)$/i.test(raw)) return;
+      if (/[a-zA-Z]/.test(raw)) return;
+
+      const normalized = raw.replace(/,/g, '.');
+      const num = Number(normalized);
+      if (!Number.isFinite(num)) return;
+
+      const id = this.id || '';
+      if (id === 'tag_number_breakdown' || id === 'tag_number') return;
+      const upperId = id.toUpperCase();
+      if (calculationSourceFieldIds.has(upperId)) {
+        return;
+      }
+      if (!Object.prototype.hasOwnProperty.call(fieldDecimalOverrides, upperId)) {
+        // Kolom format General di Excel: jangan dipaksa pembulatan.
+        return;
+      }
+
+      this.value = num.toFixed(fieldDecimalOverrides[upperId]);
+    });
+  }
+
+  function scheduleLinkedRecalculation() {
+    clearTimeout(recalcTimer);
+    recalcTimer = setTimeout(function () {
+      runLinkedRecalculation();
+    }, 220);
+  }
+
+  function hasFilledValue(selector) {
+    return $(selector).toArray().some(function (el) {
+      const v = (el.value || '').toString().trim();
+      return v !== '' && v !== '-' && !Number.isNaN(Number(v));
+    });
+  }
+
+  function syncCtpToPtrIfNeeded() {
+    const ptrHasData = hasFilledValue('input[name^="ptr"]');
+    const ctpHasData = hasFilledValue('input[name^="ctp["]');
+    if (ptrHasData || !ctpHasData) return;
+
+    const desiredRows = 8;
+    const currentRows = parseInt($('#rowCount').val(), 10) || 0;
+    if (currentRows < desiredRows) {
+      $('#rowCount').val(desiredRows);
+      generateTable();
+    }
+
+    for (let m = 1; m <= desiredRows; m++) {
+      const ctpRowMin = parseFloat($(`#ctp_M${m}`).val());
+      if (!Number.isFinite(ctpRowMin)) continue;
+      $(`input[name="ptr[M${m}][C1]"]`).val(ctpRowMin);
+    }
+  }
 
 
   $.validator.setDefaults({
@@ -7323,11 +7617,38 @@
   });
 
   $(function () {
-    // GTcmin();
-    // GTLmin();
+    calculationSourceFieldIds = buildCalculationSourceFieldSet();
+    preserveExcelDisplayFormat();
+    const numericSelector = 'input[type="number"], input[type="text"]';
+    $(document).on('input change blur', numericSelector, function (event) {
+      if (isCtpPtrMatrixInput(this)) {
+        normalizeNegativeWithoutAlert(this);
+        if (event.type === 'blur' && this.dataset.pendingMinusAlert === '1') {
+          showMinusAlert();
+          this.dataset.pendingMinusAlert = '0';
+        }
+        return;
+      }
+      enforceNonNegative(this);
+    });
+    const recalcSelector = [
+      '#inspection input:not([readonly]):not([disabled])',
+      '#inspection select:not([disabled])',
+      '#assesment input:not([readonly]):not([disabled])',
+      '#assesment select:not([disabled])',
+      '#breakdown input:not([readonly]):not([disabled])',
+      '#breakdown select:not([disabled])'
+    ].join(', ');
+    $(document).on('input change', recalcSelector, function () {
+      scheduleLinkedRecalculation();
+    });
 
-    $('form[action*="CreatePV"]').on('submit', function (e) {
+    $('form[action*="Create"]').on('submit', function (e) {
                 var form = $(this);
+                var lvl1 = $('#lvl1asses').val() || $('#GresultLvl4').val() || $('#GresultLvl1').val();
+                var lvl2 = $('#lvl2asses').val() || $('#GresultLv24').val() || $('#GresultLvl2').val();
+                $('#lvl1asses').val(lvl1).prop('disabled', false);
+                $('#lvl2asses').val(lvl2).prop('disabled', false);
 
                 // Cek apakah validasi gagal
                 if (!form.valid()) {
@@ -7337,8 +7658,6 @@
                     var firstInvalid = form.find('.input-validation-error').first();
 
                     if (firstInvalid.length) {
-
-                        var invalidInputId = firstInvalid.attr('id');
                         var tabPane = firstInvalid.closest('.tab-pane');
                         var tabId = tabPane.attr('id');
                         // Aktifkan tab tempat field error ditemukan
@@ -7441,7 +7760,9 @@
         mawpCTPlvl2.prop('hidden', true);
         mawpPTRlvl2.prop('hidden', false);
         category = 'ptr';
+        syncCtpToPtrIfNeeded();
       }
+      runLinkedRecalculation();
     });
 
     $('#fcaMLEx').change(function() {
@@ -7569,6 +7890,7 @@
       $('#Bw190').val(val);
       $('#BAA73').val(val);
       $('#GJ52').val(val);
+      rawGJ52 = parseFloat(val);
       rsfaCom = val
       Lrsf2();
       finalrsflvl2();
@@ -7658,15 +7980,10 @@
 
 
 
-   function removeMinus(inputElement) {
-      if (parseFloat(inputElement.value) < 0) {
-          inputElement.value = Math.abs(parseFloat(inputElement.value));
-      }
-    }
-
     $('#fcaL').change(function() {
       val = $(this).val();
       $('#GJ64').val(val);
+      rawGJ64 = parseFloat(val);
       tamFCAml();
       tsamFCAmllvl2();
       $('#fcaB4').val(val);
@@ -7716,7 +8033,8 @@
     });
 
     
-    generateTable(); 
+    generateTable();
+    runLinkedRecalculation();
    
   });
 
@@ -8024,7 +8342,7 @@
         GV51 = 'Thickness value using CTP';
       }
 
-      if(GAM47 = 'TRUE'){
+      if(GAM47 === 'TRUE'){
         GV54 = 'Thickness value using PTR';
       }else{
         GV54 = 'Thickness value using CTP';
@@ -8038,6 +8356,7 @@
       $('#additional_note').val(additional_note);
       $('#GV54').val(GV54);
       $('#GJ65').val(minValue);
+      rawGJ65 = Number.isFinite(minValue) ? minValue : null;
       // getGRT();
       // tamFCAml();
       // tamFCAmllvl2();
@@ -9349,7 +9668,7 @@ function LIxlvl2(){
   const LU99 = parseFloat($('#LU99').val());
 
   const result = Math.PI * (Math.pow(LU93, 4) - Math.pow(LU99, 4)) / 64;
-  $('#LV363').val(result.toFixed(6)); // ganti dengan ID field hasilnya
+  $('#LV363').val(formatResult(result));
   Liylvl2();
   LIxlvl22();
 }
@@ -9365,7 +9684,7 @@ function LIlxlvl2(){
     const part4 = 1 - LV315 / LAB343 + Math.pow(LV315, 2) / (6 * Math.pow(LAB343, 2));
 
     const result = Math.pow(LAB343, 3) * LV315 * (part1 * part2 + part3 * part4);
-    $('#LV366').val(result.toFixed(6));
+    $('#LV366').val(formatResult(result));
 
     const part12 = 1 - (3 * LV315) / (2 * LAB343)
                 + Math.pow(LV315, 2) / Math.pow(LAB343, 2)
@@ -9374,7 +9693,7 @@ function LIlxlvl2(){
     const part22 = LV276 - Math.sin(LV276) * Math.cos(LV276);
 
     const result2 = Math.pow(LAB343, 3) * LV315 * part12 * part22;
-    $('#LV371').val(result2.toFixed(6));
+    $('#LV371').val(formatResult(result2));
     Liylvl2();
     Lylxlvl2();
     LIxlvl22();
@@ -9385,7 +9704,7 @@ function Liylvl2(){
   const LV371 = parseFloat($('#LV371').val());
 
   LV375 = LV363 - LV371
-  $('#LV375').val(LV375.toFixed(6));
+  $('#LV375').val(formatResult(LV375));
 }
 
 function Lylxlvl2(){
@@ -9399,7 +9718,7 @@ function Lylxlvl2(){
 
     const result = (numerator / denominator) * multiplier;
 
-    $('#LV378').val(result.toFixed(6)); 
+    $('#LV378').val(formatResult(result)); 
     LIxlvl22();
 
 }
@@ -9608,7 +9927,7 @@ function LIxlvl22(){
   const LV378 = parseFloat($('#LV378').val());
 
   const result = LV363 + LV325 * Math.pow(LAB339, 2) - LV366 - LAB332 * Math.pow((LV378 + LAB339), 2);
-  $('#LV382').val(result.toFixed(6)); // Ganti dengan ID field output jika perlu
+  $('#LV382').val(formatResult(result));
   LlongAstreslvl2();
 }
 
@@ -9645,7 +9964,7 @@ function LlongAstreslvl2(){
   const term2 = (LAB350 / LV382) * ((LAB339 + LAB359) * LV279 * LAB329 + LV304);
   const result = (LV311 / denominator) * (term1 + term2);
 
-  $('#LV386').val(result.toFixed(6)); // ganti ID sesuai kebutuhan
+  $('#LV386').val(formatResult(result));
  
   const denominator2 = Ac19 * Math.cos(LU146);
 
@@ -9654,7 +9973,7 @@ function LlongAstreslvl2(){
 
   const result2 = (LV311 / denominator2) * (term12 + term22);
 
-  $('#LV391').val(result2.toFixed(6)); // ganti ID sesuai kebutuhan
+  $('#LV391').val(formatResult(result2));
 
   const denominator3 = Ac19 * Math.cos(LU146);
 
@@ -9663,7 +9982,7 @@ function LlongAstreslvl2(){
 
   const result3 = (LV311 / denominator3) * (term13 + term23);
 
-  $('#LV395').val(result3.toFixed(6));
+  $('#LV395').val(formatResult(result3));
 
   const denominator4 = Ac19 * Math.cos(LU146);
 
@@ -9671,23 +9990,23 @@ function LlongAstreslvl2(){
   const term24 = (LAB356 / LV382) * ((LAB339 + LAB359) * LV279 * LAB329 + LV305);
 
   const result4 = (LV311 / denominator4) * (term14 + term24);
-  $('#LV399').val(result4.toFixed(6));
+  $('#LV399').val(formatResult(result4));
 
 
   const result5 = Math.sqrt(LV288 ** 2 - LV288 * result + result ** 2);
-  $('#LV405').val(result5.toFixed(6));
+  $('#LV405').val(formatResult(result5));
 
 
   const result6 = Math.sqrt(LV288 ** 2 - LV288 * result2 + result2 ** 2);
-  $('#LV408').val(result6.toFixed(6));
+  $('#LV408').val(formatResult(result6));
 
 
   const result7 = Math.sqrt(LV288 ** 2 - LV288 * result3 + result3 ** 2);
-  $('#LV411').val(result7.toFixed(6));
+  $('#LV411').val(formatResult(result7));
 
 
   const result8 = Math.sqrt(LV288 ** 2 - LV288 * result4 + result4 ** 2);
-  $('#LV414').val(result8.toFixed(6));
+  $('#LV414').val(formatResult(result8));
 
   if(Math.max(result7,result5) < LL420 * (AllSa / rsfa) ){
     LL422 = 'TRUE';
@@ -9838,6 +10157,7 @@ function getml(){
   fcaL =  parseFloat($('#fcaL').val());
 
   GJ66 = (nominal_t - fcaL);
+  rawGJ66 = Number.isFinite(GJ66) ? GJ66 : null;
   if ([nominal_t, fcaL].every(val => !isNaN(val) && val >= 0)){
       if(metalLossCategory === "G"){
         checkValue('GJ66',GJ66)
@@ -9850,11 +10170,12 @@ function getml(){
 }
 
 function getGRT(){
-  GJ65 =  parseFloat($('#GJ65').val());
-  GJ64 =  parseFloat($('#GJ64').val());
-  GJ66 =  parseFloat($('#GJ66').val());
+  GJ65 = Number.isFinite(rawGJ65) ? rawGJ65 : parseFloat($('#GJ65').val());
+  GJ64 = Number.isFinite(rawGJ64) ? rawGJ64 : parseFloat($('#GJ64').val());
+  GJ66 = Number.isFinite(rawGJ66) ? rawGJ66 : parseFloat($('#GJ66').val());
 
   GJ69 = (GJ65 - GJ64) / GJ66;
+  rawGJ69 = Number.isFinite(GJ69) ? GJ69 : null;
   tmmFcaml = (GJ65 - GJ64);
 
   $('#tmmFcaml').val(tmmFcaml);
@@ -9869,13 +10190,14 @@ function getGRT(){
 }
 
 function getcalculateValueQ() {
-  GJ69 =  parseFloat($('#GJ69').val());
-  GJ52 =  parseFloat($('#GJ52').val());
+  GJ69 = Number.isFinite(rawGJ69) ? rawGJ69 : parseFloat($('#GJ69').val());
+  GJ52 = Number.isFinite(rawGJ52) ? rawGJ52 : parseFloat($('#GJ52').val());
   if (GJ69 < GJ52) {
     GAH64 =  1.123 * Math.sqrt(Math.pow(((1 - GJ69) / (1 - (GJ69 / GJ52))), 2) - 1);
   } else {
     GAH64 =  50;
   }
+  rawGAH64 = Number.isFinite(GAH64) ? GAH64 : null;
 
   if ([GJ69, GJ52].every(val => !isNaN(val) && val >= 0)){
       if(metalLossCategory === "G"){
@@ -9887,9 +10209,9 @@ function getcalculateValueQ() {
 }
 
 function getcalculateValueL() {
-  GAH64 =  parseFloat($('#GAH64').val());
-  GJ68 =  parseFloat($('#GJ68').val());
-  GJ66 =  parseFloat($('#GJ66').val());
+  GAH64 = Number.isFinite(rawGAH64) ? rawGAH64 : parseFloat($('#GAH64').val());
+  GJ68 = Number.isFinite(rawGJ68) ? rawGJ68 : parseFloat($('#GJ68').val());
+  GJ66 = Number.isFinite(rawGJ66) ? rawGJ66 : parseFloat($('#GJ66').val());
   GAH69 =  GAH64 * Math.sqrt(GJ68 * GJ66);
 
   if ([GAH64, GJ68,GJ66].every(val => !isNaN(val) && val >= 0)){
@@ -9936,8 +10258,9 @@ function getDml(){
   if(GJ50 === 'Internal'){
     GJ68 = GJ67 + 2 * GJ64;
   }else{
-    GJ68 = GJ64;
+    GJ68 = GJ67;
   }
+  rawGJ68 = Number.isFinite(GJ68) ? GJ68 : null;
 
   $('#GJ68').val(formatResult(GJ68));
 
@@ -10010,7 +10333,7 @@ function GMAWPr(){
   GAA182 =  $('#GAA182').val();
   GAA183 =  $('#GAA183').val();
 
-  if(category == 'ptr'){
+  if(GAM47 === 'TRUE'){
     GAA185 = GAA181;
   }else{
     GAA185 = Math.min(GAA182, GAA183);
@@ -10876,7 +11199,7 @@ function GMAWPrlvl2(){
   GAA242 =  $('#GAA242').val();
   GAA243 =  $('#GAA243').val();
 
-  if(category == 'ptr'){
+  if(GAM47 === 'TRUE'){
     GAA245 = Math.min(GAA240, GAA241);
   }else{
     GAA245 = Math.min(GAA242, GAA243);
@@ -11094,7 +11417,7 @@ function checkLevel1Criterialvl2() {
   GH218 =  $('#GH218').val();
   GAA218 =  $('#GAA218').val();
   if (GAA255 === 'TRUE') {
-  if (category === 'ptr') {
+  if (GAM47 === 'TRUE') {
     if (GAA232 === 'TRUE' && GAA247 === 'TRUE') {
       GresultLv24 = "The Level 2 Criteria (PTR) is Satisfy";
     } else {
@@ -11121,9 +11444,8 @@ function checkLevel1Criterialvl2() {
 
 
   function checkValue(id,val){
-    if (val < 0) {
-      console.log(id)
-      // alert("Some values entered are negative. Please check your input again.");
+    if (Number(val) < 0) {
+      showMinusAlert();
     }
 
   }
@@ -11179,7 +11501,7 @@ function checkLevel1Criterialvl2() {
       var mawpcl2CCTPSS = mawpcCCTPSS / rsfaCom;
       var mawpll2CCTPSS = (2 * mawsT * joint_eT * (tcamFCA2 - sup_load)) / (InsideRT + (0.2 * (tcamFCA2 - sup_load))) / rsfaCom;
       var mawpcl2CPTRSS = (2 * mawsT * joint_eT * tsamFCA2) / (InsideRT + (0.2 * tsamFCA2)) / rsfaCom;
-      var mawpll2CPTRSS = (2 * mawsT * joint_eT * (tsamFCA2 - sup_load)) / (InsideRT + (0.2 * (tamFCAmlPTR - sup_load))) / rsfaCom;
+      var mawpll2CPTRSS = (2 * mawsT * joint_eT * (tsamFCA2 - sup_load)) / (InsideRT + (0.2 * (tsamFCA2 - sup_load))) / rsfaCom;
 
       var tcminClvl2SS = (designPT * rsfaCom * (InsideRT + fcaMLT)) / ((2 * mawsT * joint_eT) - (0.2 * designPT * rsfaCom));
       var tlminClvl2SS = tcminClvl2SS;
@@ -11233,30 +11555,28 @@ function checkLevel1Criterialvl2() {
       console.log(tableDataLocal)
   }
 
-  function formatResult(value, decimal = 3, suffix = "") {
+  function formatResult(value, decimal = null, suffix = "") {
     if (value === null || value === undefined || value === "") return "";
 
     // 1. Ubah koma → titik agar bisa diparse
     let val = String(value).trim().replace(/,/g, ".");
     let num = parseFloat(val);
-
-
-
-      // // --- Tambahan: cek nilai minus ---
-      // // if (num < 0) {
-      // //     alert("Some values entered are negative. Please check your input again.");
-      // // }
+    if (num < 0) {
+      showMinusAlert();
+    }
 
     if (isNaN(num) || !isFinite(num)) return "";
 
-    // 2. TRUNC tanpa pembulatan
-    const factor = Math.pow(10, decimal);
-    num = Math.trunc((num + Number.EPSILON) * factor) / factor;
+    // Default ikuti format General Excel: tidak dipaksa dibulatkan.
+    if (decimal === null || decimal === undefined) {
+      return num.toLocaleString('en-US', {
+        useGrouping: false,
+        maximumFractionDigits: 15
+      }) + suffix;
+    }
 
-    // 3. Format fixed decimal dengan TITIK
-    let result = num.toFixed(decimal); // contoh: "2.600"
-
-    return result + suffix;
+    // Excel-like display: rounding dengan jumlah desimal tetap.
+    return num.toFixed(decimal) + suffix;
 }
 
 
