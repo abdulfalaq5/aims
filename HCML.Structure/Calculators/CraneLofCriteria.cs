@@ -133,7 +133,7 @@ namespace HCML.Structure.Calculators
             get
             {
                 int res = 0;
-                res = EnvironmentalData.Item2 * _methodology.DynamicCoeficient;
+                res = EnvironmentalData.Item2 * _methodology.EnvironmentalData;
                 return res;
             }
         }
