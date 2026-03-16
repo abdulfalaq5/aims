@@ -69,7 +69,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
     @*     href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic"> *@
 
     <style>
-        .table tbody tr td[data-coords="@string.Format("{1}_{0}",Model.CofBin,Model.LofBin)"] {
+        .table tbody tr td[data-coords="@string.Format("{0}_{1}", HCML.Structure.Models.PlatformAssessmentBinMapper.ToCofNumber(Model.CofBin), HCML.Structure.Models.PlatformAssessmentBinMapper.ToLofLetter(Model.LofBin))"] {
             border: solid;
             border-color: #df6c02;
             color: #ffffff;
@@ -110,6 +110,19 @@ scratch. This page gets rid of all links and provides the needed markup only.
 </head>
 <body>
     <div id="pdffile" >
+        @{
+            string DisplayCofScore(string? value)
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    return "";
+
+                if (int.TryParse(value, out var numeric))
+                    return numeric.ToString();
+
+                var mapped = HCML.Structure.Models.PlatformAssessmentBinMapper.ToCofNumber(value);
+                return mapped == 0 ? value : mapped.ToString();
+            }
+        }
         <div class="col-md-6">
             <table class="table table-default">
                 <caption>
@@ -176,27 +189,38 @@ scratch. This page gets rid of all links and provides the needed markup only.
 
                                     <tr>
                                         <td> People</td>
-                                        <td>@Model.ConsequenceCriteria?.PeopleScore</td>
-                                        <td rowspan=6>@Model.WorstCOFScore</td>
+                                        <td>@DisplayCofScore(Model.ConsequenceCriteria?.PeopleScore)</td>
+                                        <td rowspan=6>@DisplayCofScore(Model.WorstCOFScore)</td>
                                         <td rowspan=6>@Model.CofCategory</td>
                                     </tr>
                                     <tr>
                                         <td>Environmental</td>
-                                        <td>@Model.ConsequenceCriteria?.EnvironmentalScore</td>
+                                        <td>@DisplayCofScore(Model.ConsequenceCriteria?.EnvironmentalScore)</td>
                                     </tr>
                                     <tr>
                                         <td>Asset : Production Loss</td>
-                                        <td>@Model.ConsequenceCriteria?.ProductionScore</td>
+                                        <td>@DisplayCofScore(Model.ConsequenceCriteria?.ProductionScore)</td>
                                     </tr>
                                     <tr>
                                         <td>Business Reputation</td>
-                                        <td>@Model.ConsequenceCriteria?.BusinessRepScore</td>
+                                        <td>@DisplayCofScore(Model.ConsequenceCriteria?.BusinessRepScore)</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </td>
                     </tr>
 
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.CofCategory):
+                            @HCML.Structure.Models.PlatformAssessmentBinMapper.ToCofNumber(Model.CofBin)-@Html.DisplayFor(model => model.CofCategory)
+
+                        </td>
+                        <td>
+                            @Html.LabelFor(model => model.LofCategory):
+                            @HCML.Structure.Models.PlatformAssessmentBinMapper.ToLofLetter(Model.LofBin)-@Html.DisplayFor(model => model.LofCategory)
+                        </td>
+                    </tr>
                     <tr>
                         <td>
                             @Html.LabelFor(model => model.RiskLevel):
