@@ -68,9 +68,12 @@ namespace Aims.Application.Repositories.Platforms
         public CraneViewModel GetById(int id)
         {
             var model = new CraneViewModel();
-            var data = base.GetById(id);
+            var data = Context.Cranes
+                .Include(d => d.CriticalComponentInspections)
+                .Include(d => d.ReportFiles)
+                .FirstOrDefault(d => d.ID == id);
             _logger.Information($"=== Get Crane {id} ===");
-             Mapper.Map(data,model);
+            Mapper.Map(data,model);
             return model;
         }
 

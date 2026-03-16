@@ -1,11 +1,22 @@
 ﻿@model ConsequenceCriteria
 @{
     Layout = null;
+    string DisplayCofScore(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "";
+
+        if (int.TryParse(value, out var numeric))
+            return numeric.ToString();
+
+        var mapped = HCML.Structure.Models.PlatformAssessmentBinMapper.ToCofNumber(value);
+        return mapped == 0 ? value : mapped.ToString();
+    }
 }
 
 <table class="table table-bordered table-condensed table-striped">
     <caption>
-        <h3>Consequence of Failure</h3>
+        <h3>Consequence of Failure (COF)</h3>
     </caption>
     <thead>
         <tr>
@@ -18,9 +29,9 @@
     <tbody>
         <tr class="text-bold">
             <td colspan="3">@CofCriteria.People</td>
-            <td>@Model.PeopleScore</td>
+            <td>@DisplayCofScore(Model.PeopleScore)</td>
             <td></td>
-            <td rowspan="14" class="text-bold text-center media-middle">@Model.MinCofScore</td>
+            <td rowspan="14" class="text-bold text-center media-middle">@DisplayCofScore(Model.MinCofScore)</td>
 
         </tr>
         <tr>
@@ -53,7 +64,7 @@
 
         <tr class="text-bold">
             <td colspan="3">@CofCriteria.Environmental</td>
-            <td>@Model.EnvironmentalScore</td>
+            <td>@DisplayCofScore(Model.EnvironmentalScore)</td>
             <td></td>
         </tr>
         <tr>
@@ -74,7 +85,7 @@
 
         <tr class="text-bold">
             <td colspan="3">@CofCriteria.Asset</td>
-            <td>@Model.ProductionScore</td>
+            <td>@DisplayCofScore(Model.ProductionScore)</td>
             <td></td>
         </tr>
         <tr>
@@ -109,7 +120,7 @@
         @* </tr> *@
         <tr class="text-bold">
             <td colspan="3">@CofCriteria.BusinessReputation</td>
-            <td>@Model.BusinessRepScore</td>
+            <td>@DisplayCofScore(Model.BusinessRepScore)</td>
             <td></td>
         </tr>
         <tr>

@@ -148,14 +148,7 @@
                                             <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description"/>
                                         </td>
                                         <td>
-                                            @if (item.AssesmentType == RBIAssesmentType.LOF)
-                                            {
-                                                @item.Bin
-                                            }
-                                            else
-                                            {
-                                                @item.BinLetter
-                                            }
+                                            @item.Bin
 
                                         </td>
                                         @* <td> *@
@@ -202,14 +195,7 @@
                                                                             <input type="hidden" value="@item.Description" name="RBIAssesmentScores[@idx].Description" id="RBIAssesmentScores[@idx].Description"/>
                                                                         </td>
                                                                         <td>
-                                                                            @if (item.AssesmentType == RBIAssesmentType.LOF)
-                                                                            {
-                                                                                @item.Bin
-                                                                            }
-                                                                            else
-                                                                            {
-                                                                                @item.BinLetter
-                                                                            }
+                                                                            @HCML.Structure.Models.PlatformAssessmentBinMapper.ToLofLetter(item.Bin)
                                 
                                                                         </td>
                                                                         <td>
