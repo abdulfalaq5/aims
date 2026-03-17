@@ -100,9 +100,15 @@ Artinya: Scheduler secara diam-diam akan memproses file dari FTP ini secara ruti
 Namun, jika Anda baru saja meng-upload data ke FTP dan ingin agar datanya langsung diproses hari ini juga (Trigger Sync Manual FTP), Anda hanya perlu melakukan pemanggilan endpoint yang ditujukan khusus untuk proses FTP tersebut menggunakan curl:
 
 bash
-curl -X POST "http://localhost:5001/WorkPack/ImportSapNotificationAsync" \
+curl -X POST "http://localhost:5000/WorkPack/ImportSapNotificationAsync" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   -d "readAllFiles=true"
+
+jika pathsnya ada di lokal sistem bisa seperti ini:
+curl -X POST "http://localhost:5000/WorkPack/ImportSapNotificationSimulate?filePath=/app/test-data/HM02-20250101-DEV.csv"
+
+
+curl -X POST "http://localhost:5000/WorkPack/ImportSapNotificationSimulate?filePath=/var/www/hcml-dotnet/test-data/HM02-20250101-DEV.csv"
 Penjelasan Parameter:
 
 Endpoint ini (/WorkPack/ImportSapNotificationAsync) adalah trigger asli untuk proses baca FTP.

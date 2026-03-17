@@ -23,7 +23,9 @@ namespace HCML.Utility
         
         public FtpClientWrapper(string uri, string username, string password)
         {
-            client = new FtpClient("192.168.1.12", new System.Net.NetworkCredential(username, password));
+            // client = new FtpClient("192.168.1.12", new System.Net.NetworkCredential(username, password));
+            var host = new Uri(uri).Host;
+            client = new FtpClient(host, new System.Net.NetworkCredential(username, password));
 
             _logger = Log.ForContext<FtpClientWrapper>();
         }
